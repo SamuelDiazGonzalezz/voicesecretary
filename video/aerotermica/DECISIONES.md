@@ -160,12 +160,12 @@ En **Fa mayor a 76 BPM**:
 
 ## Tiempo total
 
-Unas 2 horas desde el encargo:
+Unas 2 horas y 45 minutos desde el encargo:
 - 25 min de material y alineación;
 - 50 min del coche, los componentes y los 56 planos;
 - 15 min de revisión y correcciones;
 - 10 min de música;
-- unos 45 min de render y mezcla.
+- 1 h 15 min de render y mezcla (el primer render se cortó por el límite de tiempo y se reanudó desde el tramo 3).
 
 ## Material de terceros
 
