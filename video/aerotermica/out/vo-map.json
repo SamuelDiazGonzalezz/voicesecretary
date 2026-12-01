@@ -1,0 +1,604 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "end": 1.62,
+  "syl": 13,
+  "text": "En el automovilismo de competición,"
+ },
+ {
+  "i": 1,
+  "start": 1.62,
+  "end": 6.04,
+  "syl": 27,
+  "text": "la potencia no se pierde solo por falta de gasolina o por un fallo mecánico;"
+ },
+ {
+  "i": 2,
+  "start": 6.48,
+  "end": 9.95,
+  "syl": 16,
+  "text": "se evapora por culpa de la termodinámica."
+ },
+ {
+  "i": 3,
+  "start": 9.95,
+  "end": 16.06,
+  "syl": 41,
+  "text": "Cuando un coche de rally exprime 500 caballos térmicos e híbridos en un tramo de tierra a más de 30 grados ambientales,"
+ },
+ {
+  "i": 4,
+  "start": 16.06,
+  "end": 19.91,
+  "syl": 23,
+  "text": "el calor se convierte en el enemigo número uno de la fiabilidad."
+ },
+ {
+  "i": 5,
+  "start": 20.55,
+  "end": 30.53,
+  "syl": 64,
+  "text": "Un grado de más en la batería híbrida o en el aceite del diferencial trasero significa una reducción automática de potencia por software para evitar un incendio o una fusión catastrófica."
+ },
+ {
+  "i": 6,
+  "start": 31.1,
+  "end": 35.95,
+  "syl": 29,
+  "text": "La gestión térmica en el WRC no consiste solo en poner un radiador grande;"
+ },
+ {
+  "i": 7,
+  "start": 36.09,
+  "end": 45.4,
+  "syl": 56,
+  "text": "es una guerra geométrica y aerodinámica para refrigerar componentes extremos sin destruir la carga aerodinámica que mantiene el coche pegado al suelo."
+ },
+ {
+  "i": 8,
+  "start": 45.4,
+  "end": 50.59,
+  "syl": 35,
+  "text": "Hoy vamos a abrir las entrañas de la refrigeración oculta en los coches de rally más avanzados del planeta."
+ },
+ {
+  "i": 9,
+  "start": 51.52,
+  "end": 55.47,
+  "syl": 23,
+  "text": "Si abres el capó de un coche de calle o de un turismo de circuitos,"
+ },
+ {
+  "i": 10,
+  "start": 55.47,
+  "end": 59.33,
+  "syl": 24,
+  "text": "verás el radiador principal colocado de forma vertical frente al motor,"
+ },
+ {
+  "i": 11,
+  "start": 59.33,
+  "end": 61.53,
+  "syl": 15,
+  "text": "recibiendo el impacto directo del aire frontal."
+ },
+ {
+  "i": 12,
+  "start": 62.08,
+  "end": 63.26,
+  "syl": 8,
+  "text": "En el WRC,"
+ },
+ {
+  "i": 13,
+  "start": 63.47,
+  "end": 67.93,
+  "syl": 25,
+  "text": "esa configuración clásica está prohibida por la física del terreno."
+ },
+ {
+  "i": 14,
+  "start": 67.93,
+  "end": 73.7,
+  "syl": 36,
+  "text": "Los ingenieros inclinan drásticamente el radiador principal hacia atrás en el morro por dos razones fundamentales."
+ },
+ {
+  "i": 15,
+  "start": 74.23,
+  "end": 76.61,
+  "syl": 13,
+  "text": "La primera es la protección contra impactos:"
+ },
+ {
+  "i": 16,
+  "start": 77.14,
+  "end": 78.13,
+  "syl": 7,
+  "text": "en un tramo de tierra,"
+ },
+ {
+  "i": 17,
+  "start": 78.29,
+  "end": 80.49,
+  "syl": 15,
+  "text": "el coche golpea constantemente contra rocas,"
+ },
+ {
+  "i": 18,
+  "start": 80.49,
+  "end": 82.44,
+  "syl": 9,
+  "text": "montículos y terraplenes."
+ },
+ {
+  "i": 19,
+  "start": 82.94,
+  "end": 85.56,
+  "syl": 12,
+  "text": "Si el radiador estuviera vertical,"
+ },
+ {
+  "i": 20,
+  "start": 85.56,
+  "end": 91.26,
+  "syl": 44,
+  "text": "cualquier piedra proyectada por el coche de delante atravesaría la parrilla y perforaría los paneles de aluminio en un segundo,"
+ },
+ {
+  "i": 21,
+  "start": 91.26,
+  "end": 94.55,
+  "syl": 20,
+  "text": "vaciando el circuito de refrigeración en medio de un tramo."
+ },
+ {
+  "i": 22,
+  "start": 95.1,
+  "end": 96.77,
+  "syl": 8,
+  "text": "Al inclinarlo hacia atrás,"
+ },
+ {
+  "i": 23,
+  "start": 96.77,
+  "end": 99.34,
+  "syl": 13,
+  "text": "las piedras rebotan o impactan de refilón,"
+ },
+ {
+  "i": 24,
+  "start": 99.53,
+  "end": 101.35,
+  "syl": 11,
+  "text": "salvando la integridad del sistema."
+ },
+ {
+  "i": 25,
+  "start": 101.92,
+  "end": 105.6,
+  "syl": 24,
+  "text": "La segunda razón es la distribución de masas y el flujo de aire interno."
+ },
+ {
+  "i": 26,
+  "start": 105.6,
+  "end": 107.16,
+  "syl": 7,
+  "text": "Al tumbar el radiador,"
+ },
+ {
+  "i": 27,
+  "start": 107.16,
+  "end": 111.41,
+  "syl": 29,
+  "text": "el aire caliente que lo atraviesa ya no rebota de forma violenta hacia adelante,"
+ },
+ {
+  "i": 28,
+  "start": 111.41,
+  "end": 114.37,
+  "syl": 17,
+  "text": "sino que es guiado de manera fluida hacia arriba."
+ },
+ {
+  "i": 29,
+  "start": 114.88,
+  "end": 118.32,
+  "syl": 26,
+  "text": "Aquí es donde la aerodinámica y la termodinámica se dan la mano."
+ },
+ {
+  "i": 30,
+  "start": 118.9,
+  "end": 124.73,
+  "syl": 39,
+  "text": "Todo el aire que entra por la parrilla frontal y atraviesa el radiador inclinado tiene que escapar por alguna parte."
+ },
+ {
+  "i": 31,
+  "start": 125.27,
+  "end": 127.01,
+  "syl": 14,
+  "text": "Si se quedara atrapado bajo el capó,"
+ },
+ {
+  "i": 32,
+  "start": 127.3,
+  "end": 131.22,
+  "syl": 26,
+  "text": "crearía una zona de alta presión estática que actuaría como un paracaídas,"
+ },
+ {
+  "i": 33,
+  "start": 131.42,
+  "end": 134.48,
+  "syl": 21,
+  "text": "frenando el coche y levantando el morro a alta velocidad."
+ },
+ {
+  "i": 34,
+  "start": 135.03,
+  "end": 140.72,
+  "syl": 36,
+  "text": "La solución de los ingenieros son las salidas de aire extractoras situadas estratégicamente sobre el capó."
+ },
+ {
+  "i": 35,
+  "start": 141.01,
+  "end": 143.49,
+  "syl": 14,
+  "text": "Estas aberturas no son simples agujeros;"
+ },
+ {
+  "i": 36,
+  "start": 143.91,
+  "end": 149.67,
+  "syl": 39,
+  "text": "están diseñadas milimétricamente aprovechando la velocidad del aire exterior que fluye por encima del coche."
+ },
+ {
+  "i": 37,
+  "start": 150.3,
+  "end": 153.74,
+  "syl": 22,
+  "text": "Al pasar aire limpio a gran velocidad sobre las rejillas del capó,"
+ },
+ {
+  "i": 38,
+  "start": 153.87,
+  "end": 161.51,
+  "syl": 42,
+  "text": "se crea un efecto Venturi o de baja presión (succión) que extrae activamente el aire caliente del radiador desde el interior."
+ },
+ {
+  "i": 39,
+  "start": 162.06,
+  "end": 168.6,
+  "syl": 41,
+  "text": "Es una bomba extractora natural que enfría el motor sin gastar ni un solo caballo de potencia en ventiladores mecánicos."
+ },
+ {
+  "i": 40,
+  "start": 169.23,
+  "end": 171.68,
+  "syl": 18,
+  "text": "Con la llegada de la era híbrida en 2022,"
+ },
+ {
+  "i": 41,
+  "start": 171.89,
+  "end": 174.71,
+  "syl": 18,
+  "text": "el problema térmico se multiplicó exponencialmente."
+ },
+ {
+  "i": 42,
+  "start": 175.27,
+  "end": 186.8,
+  "syl": 75,
+  "text": "La batería de 3.9 kWh suministrada por Compact Dynamics y el motor eléctrico posterior generan una cantidad masiva de calor interno durante las fases de aceleración y frenada regenerativa."
+ },
+ {
+  "i": 43,
+  "start": 187.34,
+  "end": 191.06,
+  "syl": 26,
+  "text": "Como el morro del coche ya está saturado con el radiador del motor térmico,"
+ },
+ {
+  "i": 44,
+  "start": 191.22,
+  "end": 194.01,
+  "syl": 16,
+  "text": "los intercoolers y el aceite de la caja de cambios,"
+ },
+ {
+  "i": 45,
+  "start": 194.23,
+  "end": 198.9,
+  "syl": 31,
+  "text": "los ingenieros tuvieron que trasladar parte de la refrigeración a la retaguardia del vehículo."
+ },
+ {
+  "i": 46,
+  "start": 199.46,
+  "end": 204.17,
+  "syl": 27,
+  "text": "Si te fijas en los laterales y en las aletas traseras de los Rally1 actuales,"
+ },
+ {
+  "i": 47,
+  "start": 204.17,
+  "end": 206.81,
+  "syl": 13,
+  "text": "verás pequeñas tomas de aire discretas."
+ },
+ {
+  "i": 48,
+  "start": 206.81,
+  "end": 209.39,
+  "syl": 16,
+  "text": "A través de conductos internos de fibra de carbono,"
+ },
+ {
+  "i": 49,
+  "start": 209.39,
+  "end": 215.45,
+  "syl": 40,
+  "text": "canalizan el aire fresco del exterior directamente hacia los intercambiadores de calor de la unidad híbrida y el inversor."
+ },
+ {
+  "i": 50,
+  "start": 215.98,
+  "end": 220.18,
+  "syl": 27,
+  "text": "Este aire no solo refrigera los componentes electrónicos de alto voltaje,"
+ },
+ {
+  "i": 51,
+  "start": 220.18,
+  "end": 223.96,
+  "syl": 29,
+  "text": "sino que también evita que la batería supere el umbral térmico crítico de seguridad,"
+ },
+ {
+  "i": 52,
+  "start": 223.96,
+  "end": 228.77,
+  "syl": 31,
+  "text": "que obligaría a la centralita a desatar una reducción de potencia por sobrecalentamiento."
+ },
+ {
+  "i": 53,
+  "start": 228.77,
+  "end": 233.51,
+  "syl": 26,
+  "text": "Esa característica toma de aire situada en el techo de los coches de rally,"
+ },
+ {
+  "i": 54,
+  "start": 233.75,
+  "end": 238.31,
+  "syl": 31,
+  "text": "que muchos aficionados confunden con una simple ventilación para que los pilotos no sufran calor,"
+ },
+ {
+  "i": 55,
+  "start": 238.31,
+  "end": 241.46,
+  "syl": 19,
+  "text": "cumple en realidad una doble función de ingeniería crítica."
+ },
+ {
+  "i": 56,
+  "start": 241.46,
+  "end": 242.24,
+  "syl": 4,
+  "text": "Por un lado,"
+ },
+ {
+  "i": 57,
+  "start": 242.78,
+  "end": 249.04,
+  "syl": 43,
+  "text": "presuriza el habitáculo para evitar que el polvo y el humo de la tierra entren al interior a través de las juntas de las puertas."
+ },
+ {
+  "i": 58,
+  "start": 249.04,
+  "end": 251.1,
+  "syl": 7,
+  "text": "Pero por otro lado,"
+ },
+ {
+  "i": 59,
+  "start": 251.26,
+  "end": 252.86,
+  "syl": 10,
+  "text": "en muchos diseños avanzados,"
+ },
+ {
+  "i": 60,
+  "start": 253.03,
+  "end": 260.62,
+  "syl": 45,
+  "text": "canaliza aire fresco y limpio hacia los radiadores secundarios del diferencial trasero y los sistemas de lubricación de la transmisión."
+ },
+ {
+  "i": 61,
+  "start": 260.62,
+  "end": 263.0,
+  "syl": 14,
+  "text": "El aire del techo es el más limpio del coche,"
+ },
+ {
+  "i": 62,
+  "start": 263.25,
+  "end": 265.66,
+  "syl": 16,
+  "text": "libre de la turbulencia generada por el suelo,"
+ },
+ {
+  "i": 63,
+  "start": 265.81,
+  "end": 268.58,
+  "syl": 18,
+  "text": "las ruedas delanteras y el rebufo de la carrocería."
+ },
+ {
+  "i": 64,
+  "start": 269.11,
+  "end": 271.44,
+  "syl": 16,
+  "text": "Al capturarlo en la zona más alta y estable,"
+ },
+ {
+  "i": 65,
+  "start": 271.72,
+  "end": 280.67,
+  "syl": 55,
+  "text": "se consigue una densidad de flujo de aire perfecta para enfriar los aceites sometidos a fricción extrema en los diferenciales autoblocantes situados bajo el chasis."
+ },
+ {
+  "i": 66,
+  "start": 280.87,
+  "end": 283.84,
+  "syl": 19,
+  "text": "La gestión térmica no termina en el motor y la batería;"
+ },
+ {
+  "i": 67,
+  "start": 284.23,
+  "end": 287.96,
+  "syl": 27,
+  "text": "el sistema de frenos vive en un infierno constante de 800 grados centígrados."
+ },
+ {
+  "i": 68,
+  "start": 287.96,
+  "end": 293.29,
+  "syl": 30,
+  "text": "Para evitar que el líquido de frenos hierva y las pastillas sufran fatiga térmica (brake fade),"
+ },
+ {
+  "i": 69,
+  "start": 293.47,
+  "end": 297.56,
+  "syl": 26,
+  "text": "los ingenieros diseñan un sistema de canalización invisible desde el exterior."
+ },
+ {
+  "i": 70,
+  "start": 297.56,
+  "end": 307.07,
+  "syl": 57,
+  "text": "El aire frío es capturado por las tomas frontales del parachoques y es guiado a través de conductos aerodinámicos dedicados exclusivamente a los cubos de las ruedas."
+ },
+ {
+  "i": 71,
+  "start": 307.07,
+  "end": 310.63,
+  "syl": 17,
+  "text": "Este aire golpea el centro del disco ventilado,"
+ },
+ {
+  "i": 72,
+  "start": 310.79,
+  "end": 317.12,
+  "syl": 41,
+  "text": "aprovechando la fuerza centrífuga para salir disparado hacia el exterior a través de las aletas internas del propio disco."
+ },
+ {
+  "i": 73,
+  "start": 317.55,
+  "end": 323.34,
+  "syl": 37,
+  "text": "A esto se le suman escudos térmicos de titanio y fibra de carbono que aíslan las pinzas de aluminio-litio,"
+ },
+ {
+  "i": 74,
+  "start": 323.57,
+  "end": 329.79,
+  "syl": 38,
+  "text": "impidiendo que el calor radiante de los discos se propague hacia los pistones y arruine el tacto hidráulico del pedal."
+ },
+ {
+  "i": 75,
+  "start": 330.29,
+  "end": 331.59,
+  "syl": 8,
+  "text": "En el WRC,"
+ },
+ {
+  "i": 76,
+  "start": 331.79,
+  "end": 335.7,
+  "syl": 23,
+  "text": "cada milímetro de la carrocería tiene una misión termodinámica."
+ },
+ {
+  "i": 77,
+  "start": 335.7,
+  "end": 337.0,
+  "syl": 8,
+  "text": "Los radiadores inclinados,"
+ },
+ {
+  "i": 78,
+  "start": 337.12,
+  "end": 338.51,
+  "syl": 8,
+  "text": "las salidas en el capó,"
+ },
+ {
+  "i": 79,
+  "start": 338.65,
+  "end": 345.6,
+  "syl": 45,
+  "text": "las tomas en las aletas traseras y los conductos de techo demuestran que la aerodinámica en los rallys no busca solo generar agarre,"
+ },
+ {
+  "i": 80,
+  "start": 345.6,
+  "end": 351.46,
+  "syl": 31,
+  "text": "sino gobernar el flujo de aire invisible para mantener vivos los 500 caballos del motor."
+ },
+ {
+  "i": 81,
+  "start": 352.13,
+  "end": 356.43,
+  "syl": 25,
+  "text": "Si te ha gustado este viaje a las entrañas de la ingeniería térmica del rally,"
+ },
+ {
+  "i": 82,
+  "start": 356.43,
+  "end": 357.65,
+  "syl": 7,
+  "text": "suscríbete al canal,"
+ },
+ {
+  "i": 83,
+  "start": 357.65,
+  "end": 359.74,
+  "syl": 14,
+  "text": "déjanos un like y dime en los comentarios:"
+ },
+ {
+  "i": 84,
+  "start": 360.19,
+  "end": 364.83,
+  "syl": 32,
+  "text": "¿qué otro sistema oculto del WRC quieres que diseccionemos en el próximo vídeo?"
+ },
+ {
+  "i": 85,
+  "start": 365.3,
+  "end": 366.83,
+  "syl": 10,
+  "text": "¡Nos vemos en el próximo tramo!"
+ }
+]
