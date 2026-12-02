@@ -33,7 +33,10 @@ export function seek(main, t) {
     ctx.fillStyle = `rgba(11,12,14,${fout})`;
     ctx.fillRect(0, 0, W, H);
   }
-  grain(ctx, t, 0.06);
+  // Sin grano de película sobre el fotograma final: en el negro de marca (#0B0C0E) el grano en
+  // modo overlay solo mueve ±1 nivel de código, el x264 a CRF 26 lo convierte en parches de
+  // 8×8/16×16 px más oscuros (bien visibles en los planos de tipografía sobre fondo liso) y
+  // YouTube lo empeora al recodificar. Con el fondo liso el codificador lo deja limpio.
 }
 
 export function init(assets) {

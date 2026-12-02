@@ -174,3 +174,19 @@ Unas 2 horas y 45 minutos desde el encargo:
 - **Logotipo:** EVO HERITAGE, del cliente.
 - **Locución:** la generó el cliente (ElevenLabs).
 - **Fuente:** Red Hat Display, de Red Hat (SIL Open Font License).
+
+## Nota posterior: bloques oscuros en el fondo negro
+
+Al principio del vídeo, sobre el fondo negro liso, se veían cuadrados algo más oscuros. La causa
+no es el render (que sale limpio, a CRF 10 en 4:4:4), sino el grano de película que se aplicaba en modo
+overlay a todo el fotograma. Sobre #0B0C0E ese grano solo mueve ±1 nivel de código; el x264 a CRF 26
+no puede conservarlo ni borrarlo limpiamente y lo agrupa en parches de 8×8 y 16×16 px. Se notaba
+en los primeros minutos porque son sobre todo tipografía sobre fondo liso; luego las fotos y los clips lo tapan.
+
+Probé tres soluciones en el mismo tramo:
+- Subir `aq-mode` o bajar el CRF: los bloques siguen ahí y el archivo crece entre un 16 % y un 60 %.
+- Grano más fuerte, de 2 px y renovado a 30 fps: los parches siguen apareciendo, y YouTube los empeoraría al recodificar.
+- **Quitar el grano del fotograma final**: fondo liso, sin bloques y un archivo más pequeño.
+
+Me quedo con la última. El vídeo ya entregado no se ha vuelto a renderizar; el cambio está en
+`out/tmp/tail.js`, y los próximos vídeos se copian de esta carpeta.

@@ -270,6 +270,7 @@ export function smear(ctx, layer, dx, dy, n = 10) {
 }
 
 // Grano de película: teselas fijas generadas con semilla, elegidas por fotograma.
+// No aplicarlo a pantalla completa sobre fondos oscuros lisos: a CRF 26 se convierte en bloques (ver seek).
 let grainTiles = null;
 export function grain(ctx, t, amount = 0.07) {
   if (!grainTiles) {
