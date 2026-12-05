@@ -71,7 +71,7 @@ Cada afirmación técnica del guion tiene su dibujo:
 
 El vídeo funde unas tomas con otras. Lo revisé segundo a segundo y elegí tramos sin fundidos ni la tarjeta final de «Related videos». Cuatro planos duraban algo más que su tramo; los ralentizo un poco (al 62-93 %) para que no se congelen.
 
-**Sonido real:** en cada tramo suena el audio del propio vídeo. La música baja unos 10 dB y la voz no se toca.
+**Sonido real:** en cada tramo suena el audio del propio vídeo, 4 dB por debajo del nivel de los vídeos anteriores. El arranque del 037 en la salida va otros 5 dB más bajo, porque tapaba la locución. La música baja unos 10 dB y la voz no se toca.
 
 ### 4. Identidad
 - **Paleta:** el negro mate de los últimos vídeos, papel, y el rojo, naranja y ámbar del logotipo de EVO HERITAGE. El azul solo aparece cuando tiene función (aire, agua, tracción total, el plano azul). Los colores Martini solo están en el coche.
@@ -122,6 +122,7 @@ La Menor a 84 BPM. El motivo es una «intriga de despacho»: un pizzicato discre
 7. **Duración de los tramos:** al revisar las cuentas vi que cuatro tramos se quedaban cortos y los ralenticé.
 8. **Música, render, mezcla y hoja de contactos final.**
 9. **Revisión del máster:** en las páginas pequeñas del «muro» del reglamento la cabecera se montaba sobre «GRUPO B». Quité la segunda etiqueta, renderizé de nuevo solo ese tramo (`scripts/splice.sh`) y volví a mezclar.
+10. **Tras tu revisión:** bajé el sonido de los tramos de vídeo para que se oiga mejor al narrador (todos 4 dB, y el arranque de la salida 9 dB en total). Solo se rehízo la mezcla de audio: la imagen del máster se copia sin volver a codificarla (`AUDIO_ONLY=1 node scripts/mix.mjs`).
 
 ## Tiempo total
 Alrededor de 1 h 50 min desde el encargo:

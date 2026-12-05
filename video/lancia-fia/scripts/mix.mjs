@@ -24,6 +24,10 @@ ff(['-i', r('vo', 'take.mp3'), '-af',
 // Sonido real del coche en cada tramo de onboard: el mismo trozo y la misma cámara lenta que la imagen.
 // (CLIP_USE: [ventana, ventana, tramo, inicio del plano, fin del plano, desde, velocidad])
 const uses = CLIP_USE.map(([, , seg, s0, s1, from, speed]) => ({ seg, s0, s1, from, speed }));
+// Ajuste por tramo (dB) sobre el nivel común: todos los tramos 4 dB más bajos para que la locución se oiga mejor,
+// y el arranque del 037 en la salida, que suena muy fuerte, otros 5 dB más.
+const CLIP_ALL = -4;
+const CLIP_GAIN = { salida: -5 };
 const clipWav = r('out', 'tmp', 'clip.wav');
 {
   const inputs = [], parts = [];
@@ -31,7 +35,7 @@ const clipWav = r('out', 'tmp', 'clip.wav');
     inputs.push('-i', r('build', 'clip', `${u.seg}.wav`));
     const d = u.s1 - u.s0, at = Math.round(u.s0 * 1000);
     parts.push(`[${i}:a]asetrate=${Math.round(48000 * u.speed)},aresample=48000,atrim=start=${(u.from / u.speed).toFixed(3)}:duration=${d.toFixed(3)},asetpts=PTS-STARTPTS,`
-      + `afade=t=in:d=0.25,afade=t=out:st=${(d - 0.35).toFixed(3)}:d=0.35,adelay=${at}|${at},apad=whole_dur=${DURATION}[c${i}]`);
+      + `afade=t=in:d=0.25,afade=t=out:st=${(d - 0.35).toFixed(3)}:d=0.35,volume=${CLIP_ALL + (CLIP_GAIN[u.seg] ?? 0)}dB,adelay=${at}|${at},apad=whole_dur=${DURATION}[c${i}]`);
   });
   ff([...inputs, '-filter_complex', parts.join(';') + ';' + uses.map((_, i) => `[c${i}]`).join('') + `amix=inputs=${uses.length}:normalize=0,atrim=0:${DURATION},volume=-10dB[c]`,
     '-map', '[c]', '-c:a', 'pcm_f32le', clipWav]);
@@ -72,6 +76,14 @@ ff(['-i', mixWav, '-af', `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${st.input_i}
   '-c:a', 'pcm_s24le', mixFinal]);
 
 const final = r('out', 'lancia-fia.mp4');
+// AUDIO_ONLY=1: solo se rehace el sonido; la imagen del máster ya codificado se copia tal cual.
+if (process.env.AUDIO_ONLY) {
+  const tmp = r('out', 'tmp', 'remix.mp4');
+  ff(['-i', final, '-i', mixFinal, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', '-t', String(DURATION), tmp]);
+  fs.renameSync(tmp, final);
+  console.log('final (solo audio) ->', final);
+  process.exit(0);
+}
 ff(['-i', r('out', 'render-60fps.mp4'), '-i', mixFinal,
   '-filter_complex', '[0:v]tmix=frames=2:weights=1 1,fps=30,format=yuv420p[v]',
   '-map', '[v]', '-map', '1:a',
