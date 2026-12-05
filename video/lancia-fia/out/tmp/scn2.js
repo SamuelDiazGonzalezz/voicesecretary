@@ -619,7 +619,7 @@ function sWallPlan(t, s0, s1) {
     for (let j = 0; j < 6; j++) for (let i = -1; i < 7; i++) {
       const x = i * 300 + (j % 2) * 150, y = 90 + j * 160;
       const p = ease.outExpo(prog(t, s0 + 0.05 * (i + j), s0 + 0.5 + 0.05 * (i + j)));
-      rulePage(t, x + 6, y + 6 + (1 - p) * 40, 288, 148, { a: p * 0.9, seed: i * 7 + j, lines: 3, head: 'REGLAMENTO', art: 'GRUPO B' });
+      rulePage(t, x + 6, y + 6 + (1 - p) * 40, 288, 148, { a: p * 0.9, seed: i * 7 + j, lines: 3, head: 'REGLAMENTO', art: '' });
     }
     ctx.restore();
   }

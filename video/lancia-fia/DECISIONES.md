@@ -121,9 +121,15 @@ La Menor a 84 BPM. El motivo es una «intriga de despacho»: un pizzicato discre
 6. **Segunda revisión** de los planos corregidos.
 7. **Duración de los tramos:** al revisar las cuentas vi que cuatro tramos se quedaban cortos y los ralenticé.
 8. **Música, render, mezcla y hoja de contactos final.**
+9. **Revisión del máster:** en las páginas pequeñas del «muro» del reglamento la cabecera se montaba sobre «GRUPO B». Quité la segunda etiqueta, renderizé de nuevo solo ese tramo (`scripts/splice.sh`) y volví a mezclar.
 
 ## Tiempo total
-_Se completa al terminar el render._
+Alrededor de 1 h 50 min desde el encargo:
+- 15 min de material, marca de agua y alineación;
+- 30 min del 037, el Montecarlo, los componentes y los 75 planos;
+- 15 min de revisión y correcciones (dos pasadas de fotogramas sueltos);
+- 5 min de música;
+- 45 min de render y mezcla, más un último arreglo: en la hoja de contactos vi que en las páginas pequeñas del «muro» la cabecera se montaba sobre «GRUPO B», y volví a renderizar solo ese tramo de 6 s.
 
 ## Material de terceros
 - **Fotografías:** las proporcionó el cliente (`imagenesvideolancia.zip`).
