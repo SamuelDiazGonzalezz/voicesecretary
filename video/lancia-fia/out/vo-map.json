@@ -1,0 +1,786 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "end": 2.73,
+  "syl": 15,
+  "text": "Cómo Lancia engañó a la FIA en el Grupo B."
+ },
+ {
+  "i": 1,
+  "start": 3.6,
+  "end": 5.42,
+  "syl": 13,
+  "text": "En el automovilismo de competición,"
+ },
+ {
+  "i": 2,
+  "start": 5.59,
+  "end": 8.48,
+  "syl": 19,
+  "text": "los ingenieros no solo luchan contra las leyes de la física;"
+ },
+ {
+  "i": 3,
+  "start": 8.48,
+  "end": 13.35,
+  "syl": 28,
+  "text": "su verdadero rival suele estar escrito en las páginas de un reglamento técnico."
+ },
+ {
+  "i": 4,
+  "start": 14.24,
+  "end": 16.24,
+  "syl": 11,
+  "text": "En 1982,"
+ },
+ {
+  "i": 5,
+  "start": 16.24,
+  "end": 20.34,
+  "syl": 26,
+  "text": "la FIA creó la categoría Grupo B con una premisa aparentemente sencilla:"
+ },
+ {
+  "i": 6,
+  "start": 20.7,
+  "end": 24.2,
+  "syl": 20,
+  "text": "para que un prototipo pudiera competir en el Mundial de Rallys,"
+ },
+ {
+  "i": 7,
+  "start": 24.2,
+  "end": 30.03,
+  "syl": 36,
+  "text": "el fabricante debía producir al menos 200 unidades idénticas homologadas para circular por la calle."
+ },
+ {
+  "i": 8,
+  "start": 30.03,
+  "end": 32.88,
+  "syl": 14,
+  "text": "Para un gigante como Audi o Peugeot,"
+ },
+ {
+  "i": 9,
+  "start": 33.15,
+  "end": 35.96,
+  "syl": 16,
+  "text": "fabricar 200 coches era un trámite industrial."
+ },
+ {
+  "i": 10,
+  "start": 36.59,
+  "end": 37.24,
+  "syl": 4,
+  "text": "Para Lancia,"
+ },
+ {
+  "i": 11,
+  "start": 37.45,
+  "end": 44.48,
+  "syl": 44,
+  "text": "con un presupuesto limitado y una obsesión enfermiza por vencer a la tracción total del Audi Quattro con un coche de propulsión trasera,"
+ },
+ {
+  "i": 12,
+  "start": 44.95,
+  "end": 47.22,
+  "syl": 14,
+  "text": "aquella norma era una sentencia de muerte..."
+ },
+ {
+  "i": 13,
+  "start": 47.92,
+  "end": 50.33,
+  "syl": 15,
+  "text": "a menos que reescribieran las reglas del juego."
+ },
+ {
+  "i": 14,
+  "start": 51.01,
+  "end": 57.04,
+  "syl": 36,
+  "text": "Hoy vamos a abrir las entrañas mecánicas y los secretos de despacho detrás del Lancia Rally 037:"
+ },
+ {
+  "i": 15,
+  "start": 57.32,
+  "end": 62.77,
+  "syl": 32,
+  "text": "el coche de las 200 unidades fantasma y el motor que desafió cada línea del reglamento."
+ },
+ {
+  "i": 16,
+  "start": 63.76,
+  "end": 65.4,
+  "syl": 11,
+  "text": "A principios de los años 80,"
+ },
+ {
+  "i": 17,
+  "start": 65.58,
+  "end": 68.31,
+  "syl": 17,
+  "text": "el Mundial de Rallys vivía un terremoto tecnológico."
+ },
+ {
+  "i": 18,
+  "start": 68.93,
+  "end": 71.78,
+  "syl": 20,
+  "text": "Audi había demostrado que la tracción total era el futuro,"
+ },
+ {
+  "i": 19,
+  "start": 71.78,
+  "end": 75.19,
+  "syl": 20,
+  "text": "humillando a los coches tradicionales de dos ruedas motrices."
+ },
+ {
+  "i": 20,
+  "start": 75.84,
+  "end": 77.0,
+  "syl": 3,
+  "text": "En Turín,"
+ },
+ {
+  "i": 21,
+  "start": 77.0,
+  "end": 85.0,
+  "syl": 49,
+  "text": "Cesare Fiorio y el brillante ingeniero Sergio Limone sabían que desarrollar un sistema de tracción a las cuatro ruedas fiable desde cero llevaría años,"
+ },
+ {
+  "i": 22,
+  "start": 85.37,
+  "end": 87.69,
+  "syl": 14,
+  "text": "y Lancia necesitaba ganar de inmediato."
+ },
+ {
+  "i": 23,
+  "start": 88.43,
+  "end": 89.86,
+  "syl": 8,
+  "text": "Su apuesta fue radical:"
+ },
+ {
+  "i": 24,
+  "start": 90.3,
+  "end": 92.0,
+  "syl": 12,
+  "text": "construir un prototipo de motor central,"
+ },
+ {
+  "i": 25,
+  "start": 92.0,
+  "end": 93.34,
+  "syl": 8,
+  "text": "ligero como una pluma,"
+ },
+ {
+  "i": 26,
+  "start": 93.34,
+  "end": 96.28,
+  "syl": 17,
+  "text": "con un reparto de pesos perfecto y tracción trasera,"
+ },
+ {
+  "i": 27,
+  "start": 96.28,
+  "end": 104.54,
+  "syl": 45,
+  "text": "capaz de compensar la falta de agarre en tierra mediante una agilidad quirúrgica en asfalto y una entrega de potencia instantánea."
+ },
+ {
+  "i": 28,
+  "start": 105.25,
+  "end": 107.01,
+  "syl": 13,
+  "text": "Pero había un obstáculo monumental:"
+ },
+ {
+  "i": 29,
+  "start": 107.5,
+  "end": 118.82,
+  "syl": 64,
+  "text": "la ficha de homologación del Grupo B exigía 200 unidades Stradale (de calle) ya fabricadas e inspeccionadas por los comisarios de la FIA antes de poder inscribir el coche en el campeonato."
+ },
+ {
+  "i": 30,
+  "start": 119.79,
+  "end": 124.8,
+  "syl": 27,
+  "text": "El primer truco de ingeniería legal estuvo en la propia estructura del vehículo."
+ },
+ {
+  "i": 31,
+  "start": 124.8,
+  "end": 131.07,
+  "syl": 34,
+  "text": "El reglamento del Grupo B permitía partir de un coche existente o construir un vehículo desde cero."
+ },
+ {
+  "i": 32,
+  "start": 131.07,
+  "end": 138.76,
+  "syl": 52,
+  "text": "Lancia decidió tomar únicamente la célula central del habitáculo del Lancia Beta Montecarlo de calle para cumplir con la apariencia de producción en serie,"
+ },
+ {
+  "i": 33,
+  "start": 138.92,
+  "end": 142.68,
+  "syl": 21,
+  "text": "pero amputó por completo las secciones delantera y trasera."
+ },
+ {
+  "i": 34,
+  "start": 142.68,
+  "end": 143.57,
+  "syl": 4,
+  "text": "En su lugar,"
+ },
+ {
+  "i": 35,
+  "start": 143.57,
+  "end": 155.06,
+  "syl": 72,
+  "text": "soldaron dos enormes subchasis tubulares de acero espacial diseñadas exclusivamente para albergar suspensiones de doble triángulo con recorridos gigantescos y un motor colocado en posición longitudinal,"
+ },
+ {
+  "i": 36,
+  "start": 155.4,
+  "end": 157.6,
+  "syl": 14,
+  "text": "no transversal como en el coche original."
+ },
+ {
+  "i": 37,
+  "start": 158.3,
+  "end": 159.54,
+  "syl": 8,
+  "text": "La carrocería exterior,"
+ },
+ {
+  "i": 38,
+  "start": 159.68,
+  "end": 162.93,
+  "syl": 23,
+  "text": "esculpida por Pininfarina en fibra de vidrio reforzada con Kevlar,"
+ },
+ {
+  "i": 39,
+  "start": 162.93,
+  "end": 172.69,
+  "syl": 57,
+  "text": "era literalmente una cáscara desmontable en tres piezas que ocultaba un auténtico prototipo de carreras puro bajo la apariencia de un deportivo matriculable."
+ },
+ {
+  "i": 40,
+  "start": 173.41,
+  "end": 178.28,
+  "syl": 34,
+  "text": "Pero la verdadera obra maestra de la ingeniería y la picaresca estaba bajo la tapa del motor."
+ },
+ {
+  "i": 41,
+  "start": 179.19,
+  "end": 187.34,
+  "syl": 51,
+  "text": "Lancia necesitaba una respuesta instantánea al acelerador para controlar el sobreviraje de un coche de tracción trasera con más de 300 caballos."
+ },
+ {
+  "i": 42,
+  "start": 188.02,
+  "end": 194.91,
+  "syl": 42,
+  "text": "Descartaron el turbocompresor tradicional por su insoportable turbo lag y apostaron por un compresor volumétrico mecánico:"
+ },
+ {
+  "i": 43,
+  "start": 195.43,
+  "end": 197.45,
+  "syl": 12,
+  "text": "el Volumex desarrollado por Abarth."
+ },
+ {
+  "i": 44,
+  "start": 198.2,
+  "end": 199.93,
+  "syl": 13,
+  "text": "Aquí entran los números del reglamento."
+ },
+ {
+  "i": 45,
+  "start": 199.93,
+  "end": 209.41,
+  "syl": 57,
+  "text": "La FIA aplicaba un factor de multiplicación de 1.4 a la cilindrada de los motores sobrealimentados para encuadrarlos en su categoría de peso mínimo."
+ },
+ {
+  "i": 46,
+  "start": 209.91,
+  "end": 214.25,
+  "syl": 29,
+  "text": "Si el motor superaba los 2.000 centímetros cúbicos tras multiplicar por 1.4,"
+ },
+ {
+  "i": 47,
+  "start": 214.25,
+  "end": 217.32,
+  "syl": 16,
+  "text": "el coche estaría obligado a pesar mucho más,"
+ },
+ {
+  "i": 48,
+  "start": 217.62,
+  "end": 220.93,
+  "syl": 22,
+  "text": "arruinando toda la ventaja de agilidad frente al Audi Quattro."
+ },
+ {
+  "i": 49,
+  "start": 221.72,
+  "end": 225.48,
+  "syl": 27,
+  "text": "Para mantenerse en la categoría de peso pluma de 960 kilos,"
+ },
+ {
+  "i": 50,
+  "start": 225.88,
+  "end": 233.85,
+  "syl": 45,
+  "text": "el motor original del 037 nació con una cilindrada exacta de 1.995 cc,"
+ },
+ {
+  "i": 51,
+  "start": 233.85,
+  "end": 240.12,
+  "syl": 33,
+  "text": "que al multiplicarse por 1.4 daba 2.793 cc,"
+ },
+ {
+  "i": 52,
+  "start": 240.12,
+  "end": 245.9,
+  "syl": 34,
+  "text": "encajando milimétricamente por debajo del límite de los 2.800 cc."
+ },
+ {
+  "i": 53,
+  "start": 246.06,
+  "end": 246.47,
+  "syl": 4,
+  "text": "Sin embargo,"
+ },
+ {
+  "i": 54,
+  "start": 246.47,
+  "end": 250.85,
+  "syl": 24,
+  "text": "para las evoluciones de competición (Evolution 1 y Evolution 2),"
+ },
+ {
+  "i": 55,
+  "start": 250.85,
+  "end": 257.26,
+  "syl": 36,
+  "text": "los ingenieros de Abarth aumentaron el diámetro de los cilindros hasta los 2.111 cc."
+ },
+ {
+  "i": 56,
+  "start": 257.26,
+  "end": 259.1,
+  "syl": 12,
+  "text": "Al aplicar el factor 1.4,"
+ },
+ {
+  "i": 57,
+  "start": 259.28,
+  "end": 260.12,
+  "syl": 6,
+  "text": "superaban el umbral,"
+ },
+ {
+  "i": 58,
+  "start": 260.12,
+  "end": 262.87,
+  "syl": 15,
+  "text": "pero jugaron con los márgenes de tolerancia,"
+ },
+ {
+  "i": 59,
+  "start": 263.04,
+  "end": 276.05,
+  "syl": 74,
+  "text": "los pistones forjados especiales y las homologaciones de piezas \"opcionales\" (las famosas Evoluzione de 20 unidades adicionales) para exprimir más de 325 caballos de un bloque de cuatro cilindros que,"
+ },
+ {
+  "i": 60,
+  "start": 276.23,
+  "end": 278.91,
+  "syl": 15,
+  "text": "en el coche de calle entregado a los clientes,"
+ },
+ {
+  "i": 61,
+  "start": 279.05,
+  "end": 285.8,
+  "syl": 38,
+  "text": "apenas rondaba los 205 caballos y montaba sistemas de inyección y carburación completamente distintos."
+ },
+ {
+  "i": 62,
+  "start": 285.99,
+  "end": 287.4,
+  "syl": 9,
+  "text": "Llegó el momento crítico:"
+ },
+ {
+  "i": 63,
+  "start": 287.9,
+  "end": 294.94,
+  "syl": 46,
+  "text": "la visita de los comisarios técnicos de la FIA a Italia para contar físicamente los 200 coches exigidos para la homologación."
+ },
+ {
+  "i": 64,
+  "start": 295.61,
+  "end": 305.5,
+  "syl": 65,
+  "text": "La realidad en las fábricas de Abarth y Pininfarina era que la producción artesanal avanzaba muy lenta y apenas tenían alrededor de la mitad de los coches terminados y operativos."
+ },
+ {
+  "i": 65,
+  "start": 306.26,
+  "end": 310.57,
+  "syl": 28,
+  "text": "Aquí es donde la leyenda del automovilismo italiano alcanzó su punto álgido."
+ },
+ {
+  "i": 66,
+  "start": 311.2,
+  "end": 315.71,
+  "syl": 25,
+  "text": "Según relataron años después los propios protagonistas de aquella hazaña,"
+ },
+ {
+  "i": 67,
+  "start": 315.71,
+  "end": 319.18,
+  "syl": 24,
+  "text": "Lancia organizó una coreografía logística digna de una película."
+ },
+ {
+  "i": 68,
+  "start": 319.8,
+  "end": 325.4,
+  "syl": 37,
+  "text": "Los comisarios inspeccionaron un primer lote de aproximadamente 100 coches alineados en una nave de Turín."
+ },
+ {
+  "i": 69,
+  "start": 325.97,
+  "end": 326.76,
+  "syl": 5,
+  "text": "A continuación,"
+ },
+ {
+  "i": 70,
+  "start": 326.93,
+  "end": 335.93,
+  "syl": 56,
+  "text": "la directiva italiana invitó a los inspectores de la FIA a un largo y copioso almuerzo tradicional italiano en un restaurante situado a varios kilómetros de distancia."
+ },
+ {
+  "i": 71,
+  "start": 336.52,
+  "end": 338.77,
+  "syl": 16,
+  "text": "Mientras los comisarios disfrutaban de la comida,"
+ },
+ {
+  "i": 72,
+  "start": 339.11,
+  "end": 348.2,
+  "syl": 57,
+  "text": "un ejército de mecánicos y conductores de pruebas de Lancia trasladó a toda velocidad esos mismos coches por carreteras secundarias hasta otra instalación diferente,"
+ },
+ {
+  "i": 73,
+  "start": 348.34,
+  "end": 353.0,
+  "syl": 26,
+  "text": "cambiando matrículas provisionales y mezclándolos con unas pocas unidades nuevas."
+ },
+ {
+  "i": 74,
+  "start": 353.57,
+  "end": 354.16,
+  "syl": 4,
+  "text": "Por la tarde,"
+ },
+ {
+  "i": 75,
+  "start": 354.37,
+  "end": 358.17,
+  "syl": 25,
+  "text": "los inspectores visitaron la segunda nave y contaron otros 100 vehículos,"
+ },
+ {
+  "i": 76,
+  "start": 358.17,
+  "end": 365.89,
+  "syl": 43,
+  "text": "firmando sin saberlo la homologación oficial de 200 unidades cuando en realidad apenas existía poco más de la mitad."
+ },
+ {
+  "i": 77,
+  "start": 366.51,
+  "end": 372.02,
+  "syl": 37,
+  "text": "Incluso se cuenta que algunos coches de la primera fila no tenían ni siquiera el motor completo montado por dentro,"
+ },
+ {
+  "i": 78,
+  "start": 372.02,
+  "end": 376.97,
+  "syl": 27,
+  "text": "sino simples bloques vacíos para que la altura de la suspensión pareciera correcta."
+ },
+ {
+  "i": 79,
+  "start": 377.68,
+  "end": 379.71,
+  "syl": 15,
+  "text": "Una vez obtenida la ficha de homologación,"
+ },
+ {
+  "i": 80,
+  "start": 379.93,
+  "end": 383.48,
+  "syl": 23,
+  "text": "la ingeniería de Lancia siguió operando en la zona gris del reglamento."
+ },
+ {
+  "i": 81,
+  "start": 384.1,
+  "end": 387.73,
+  "syl": 23,
+  "text": "El compresor Volumex calentaba muchísimo el aire al comprimirlo,"
+ },
+ {
+  "i": 82,
+  "start": 388.07,
+  "end": 393.04,
+  "syl": 30,
+  "text": "y al no disponer de un intercooler enorme por falta de espacio en el vano motor central,"
+ },
+ {
+  "i": 83,
+  "start": 393.04,
+  "end": 397.02,
+  "syl": 24,
+  "text": "el riesgo de detonación destructiva (picado de biela) era altísimo."
+ },
+ {
+  "i": 84,
+  "start": 397.62,
+  "end": 399.45,
+  "syl": 12,
+  "text": "¿La solución de los ingenieros de Abarth?"
+ },
+ {
+  "i": 85,
+  "start": 399.95,
+  "end": 405.18,
+  "syl": 31,
+  "text": "Homologaron como \"equipo opcional de serie\" un sistema de inyección de agua en la admisión."
+ },
+ {
+  "i": 86,
+  "start": 405.77,
+  "end": 410.57,
+  "syl": 28,
+  "text": "Al pulverizar una fina niebla de agua dentro del colector de admisión a plena carga,"
+ },
+ {
+  "i": 87,
+  "start": 410.57,
+  "end": 413.23,
+  "syl": 18,
+  "text": "el agua absorbía el calor latente de vaporización,"
+ },
+ {
+  "i": 88,
+  "start": 413.51,
+  "end": 416.13,
+  "syl": 15,
+  "text": "enfriando la mezcla aire-combustible de golpe."
+ },
+ {
+  "i": 89,
+  "start": 416.7,
+  "end": 422.64,
+  "syl": 38,
+  "text": "Esto permitía aumentar la presión de soplado del compresor y adelantar el encendido sin que el motor explotara,"
+ },
+ {
+  "i": 90,
+  "start": 422.92,
+  "end": 429.02,
+  "syl": 36,
+  "text": "ganando más de 30 caballos extra de forma totalmente legal dentro de las lagunas del reglamento técnico."
+ },
+ {
+  "i": 91,
+  "start": 429.32,
+  "end": 434.87,
+  "syl": 37,
+  "text": "A esto se sumaba una caja de cambios ZF de dientes rectos derivada de los prototipos de resistencia,"
+ },
+ {
+  "i": 92,
+  "start": 434.87,
+  "end": 441.56,
+  "syl": 41,
+  "text": "camuflada bajo una carcasa homologada para calle que ningún comprador particular utilizó jamás en tráfico abierto."
+ },
+ {
+  "i": 93,
+  "start": 441.56,
+  "end": 444.49,
+  "syl": 12,
+  "text": "Toda aquella ingeniería al límite,"
+ },
+ {
+  "i": 94,
+  "start": 444.78,
+  "end": 446.35,
+  "syl": 8,
+  "text": "los subchasis tubulares,"
+ },
+ {
+  "i": 95,
+  "start": 446.35,
+  "end": 453.99,
+  "syl": 46,
+  "text": "el compresor Volumex y las 200 unidades homologadas con astucia dieron sus frutos en la temporada de 1983."
+ },
+ {
+  "i": 96,
+  "start": 454.37,
+  "end": 458.7,
+  "syl": 26,
+  "text": "Contra todo pronóstico y desafiando la lógica física de la tracción total,"
+ },
+ {
+  "i": 97,
+  "start": 458.86,
+  "end": 463.64,
+  "syl": 25,
+  "text": "el Lancia 037 se proclamó Campeón del Mundo de Constructores,"
+ },
+ {
+  "i": 98,
+  "start": 463.79,
+  "end": 469.59,
+  "syl": 36,
+  "text": "convirtiéndose en el último coche de propulsión trasera en ganar el título mundial de rallys en toda la historia."
+ },
+ {
+  "i": 99,
+  "start": 469.59,
+  "end": 472.13,
+  "syl": 16,
+  "text": "Fue la victoria definitiva de la ligereza,"
+ },
+ {
+  "i": 100,
+  "start": 472.13,
+  "end": 475.88,
+  "syl": 22,
+  "text": "la rigidez torsional y la brillantez técnica sobre la fuerza bruta."
+ },
+ {
+  "i": 101,
+  "start": 475.88,
+  "end": 482.56,
+  "syl": 31,
+  "text": "La historia del Lancia Rally 037 demuestra que en el automovilismo de élite,"
+ },
+ {
+  "i": 102,
+  "start": 482.75,
+  "end": 484.78,
+  "syl": 13,
+  "text": "el reglamento técnico no es un muro,"
+ },
+ {
+  "i": 103,
+  "start": 485.06,
+  "end": 489.95,
+  "syl": 30,
+  "text": "sino un plano sobre el que los mejores ingenieros dibujan soluciones que nadie más supo ver."
+ },
+ {
+  "i": 104,
+  "start": 490.39,
+  "end": 492.72,
+  "syl": 11,
+  "text": "Entre chasis tubulares ocultos,"
+ },
+ {
+  "i": 105,
+  "start": 492.72,
+  "end": 496.11,
+  "syl": 21,
+  "text": "compresores mecánicos y una logística de inspección legendaria,"
+ },
+ {
+  "i": 106,
+  "start": 496.28,
+  "end": 502.61,
+  "syl": 34,
+  "text": "Lancia construyó uno de los coches más puros y fascinantes que jamás haya pisado un tramo cronometrado."
+ },
+ {
+  "i": 107,
+  "start": 503.45,
+  "end": 507.64,
+  "syl": 27,
+  "text": "Si te ha apasionado esta historia de ingeniería y picaresca en el Grupo B,"
+ },
+ {
+  "i": 108,
+  "start": 507.64,
+  "end": 508.88,
+  "syl": 7,
+  "text": "suscríbete al canal,"
+ },
+ {
+  "i": 109,
+  "start": 508.88,
+  "end": 510.81,
+  "syl": 13,
+  "text": "deja tu like y dime en los comentarios:"
+ },
+ {
+  "i": 110,
+  "start": 511.05,
+  "end": 515.03,
+  "syl": 26,
+  "text": "¿qué otro secreto oculto del rally quieres que destapemos en el próximo vídeo?"
+ },
+ {
+  "i": 111,
+  "start": 515.47,
+  "end": 517.1,
+  "syl": 10,
+  "text": "¡Nos vemos en el próximo tramo!"
+ }
+]
