@@ -151,7 +151,12 @@ Los sonidos están sincronizados con la pieza: la abrazadera que se aprieta y se
 8. **Música, render, mezcla y hoja de contactos final.**
 
 ## Tiempo total
-_Se completa al terminar el render._
+Alrededor de 1 h 25 min desde el encargo:
+- 10 min de material y alineación;
+- 30 min de la brida, el Celica (y su corrección con tus referencias) y los 55 planos;
+- 10 min de revisión y correcciones (dos pasadas de fotogramas sueltos);
+- 5 min de música;
+- 30 min de render, mezcla y revisión de la hoja de contactos.
 
 ## Material de terceros
 - **Fotografías y esquemas:** los proporcionó el cliente (`videotoyota.zip`).
