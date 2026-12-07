@@ -17,7 +17,7 @@ Los mecanismos se dibujan y se animan por código, fotograma a fotograma, con un
 | `out/tmp/cel.js` | El Celica ST205 de perfil, en milímetros reales, y su radiografía con el turbo y la brida |
 | `out/tmp/brida.js` | La brida retráctil en sección (carcasa, casquillo, brida de 34 mm, Belleville, manguera, abrazadera, precinto, calibre, rodete del compresor y flujos), la arandela Belleville y la tobera de flujo estrangulado |
 | `out/tmp/scn1.js`, `out/tmp/scn2.js` | Las escenas dibujadas |
-| `out/tmp/shots.js` | Los 57 planos y el montaje |
+| `out/tmp/shots.js` | Los 55 planos y el montaje |
 | `src/scenes.js` | Todo lo anterior montado (`./build.sh`) |
 | `src/timeline.js`, `src/vo.js` | Tiempos, secciones de la música y mapa de la locución |
 | `scripts/clips.json` | Los seis tramos del vídeo |
@@ -140,7 +140,7 @@ Los sonidos están sincronizados con la pieza: la abrazadera que se aprieta y se
 4. **El coche:**
    - **Primera versión:** parecía un sedán.
    - **Tras tus referencias:** techo corto, luneta tendida, cola alta, alerón grande con placas laterales, morro redondo, ventanilla trasera en punta y llantas de seis radios.
-5. **Planos:** escribí los 57 planos y comprobé la línea de tiempo entera sin errores.
+5. **Planos:** escribí los 55 planos y comprobé la línea de tiempo entera sin errores.
 6. **Primera revisión (110 fotogramas):**
    - la brida se salía del encuadre o pisaba los títulos en diez planos; rehice las cámaras para que la pieza viva en los dos tercios inferiores;
    - «30 años» y «Sofisticada · Elegante · Audaz» se solapaban;
