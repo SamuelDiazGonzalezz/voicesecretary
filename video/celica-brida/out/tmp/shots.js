@@ -1,0 +1,67 @@
+// ---------------------------------------------------------------------------
+// Montaje: [inicio, plano, transición de entrada]. Los cortes caen una décima antes de la frase que ilustran.
+const SHOTS = [
+  [0, sIdent],
+  [cut(1), kClip({ seg: 'llegada', from: 0.0, z: [1.02, 1.08], fy: 0.5 }), 'dissolve'],
+  [cut(3), sConsensus, 'wipe'],
+  [cut(7), sNoElec, 'slices'],
+  [cut(10), sHeroCelica, 'cube'],
+  [cut(11), sTeaser, 'fly'],
+  [cut(13), kPhoto3({ img: 'vanoCastrol', tag: 'EL MAYOR ESCÁNDALO DEL MUNDIAL DE RALLYS', title: ['Pieza por pieza'], tt: at(13, 0.6), size: 120, fx: 0.5, fy: 0.5, dark: 0.4, yaw: [-0.05, 0.03] }), 'whip'],
+  // La física.
+  [cut(14), kPhoto3({ img: 'sedeTTE', tag: 'TOYOTA TEAM EUROPE · 1995', title: ['La física del', 'estrangulamiento'], tt: at(15, 0.2), size: 110, fx: 0.5, fy: 0.5, dark: 0.45, yaw: [0.05, -0.02] }), 'wipe'],
+  [cut(16), sEras, 'cube'],
+  [cut(18), s600, 'slices'],
+  [cut(20), sAirPath, 'cubeV'],
+  [cut(21), s3834, 'wipe'],
+  [cut(24), kClip({ seg: 'acerca', from: 0.0, tag: 'TOYOTA CELICA ST205', title: ['Un golpe devastador'], tt: at(24, 1.4), size: 110 }), 'whip'],
+  [cut(25), sChoke, 'fly'],
+  [cut(27), sChokeGraph, 'cube'],
+  [cut(30), kType({ title: ['Sin oxígeno extra,', 'no hay más gasolina'], size: 130, tt: at(30, 0.0), colors: [COLOR.paper, COLOR.red] }), 'slices'],
+  [cut(32), kPhoto3({ img: 'tresRivales', tag: 'SUBARU IMPREZA · MITSUBISHI LANCER EVOLUTION', title: ['Toyota, sin caballos'], tt: at(32, 0.6), size: 110, fx: 0.5, fy: 0.55, dark: 0.35, yaw: [-0.05, 0.03] }), 'whip'],
+  // La trampa.
+  [cut(33), sGauge, 'wipe'],
+  [cut(34), kType({ title: ['¿Cómo metes más aire', 'en el turbo?'], size: 130, tt: at(34, 0.0) }), 'cubeV'],
+  [cut(35), kPhoto3({ img: 'bridaCalibre', tag: 'TOYOTA TEAM EUROPE · COLONIA', title: ['Digno de un relojero'], tt: at(37, -0.2), size: 110, fx: 0.4, fy: 0.5, dark: 0.45, yaw: [0.05, -0.03] }), 'whip'],
+  [cut(38), sAround, 'fly'],
+  [cut(39), sLegal, 'dissolve'],
+  [cut(42), sMachining, 'cube'],
+  [cut(44), sBelleville, 'slices'],
+  [cut(48), sParc, 'wipe'],
+  [cut(52), sClampOn, 'dissolve'],
+  [cut(56), sGap, 'cubeV'],
+  // Los números.
+  [cut(61), kType({ title: ['Hagamos', 'los números'], size: 150, tt: at(61, 0.0), stripes: true }), 'slices'],
+  [cut(62), sArea, 'cube'],
+  [cut(63), sArea2, 'dissolve'],
+  [cut(66), kClip({ seg: 'motor', from: 0.0, tag: '3S-GTE · 2.0 TURBO · CUATRO CILINDROS', title: ['Más oxígeno'], tt: at(66, 0.6), size: 110 }), 'whip'],
+  [cut(67), sBoost, 'fly'],
+  [cut(69), sPower50, 'slices'],
+  [cut(70), sDepression, 'cube'],
+  // La inspección.
+  [cut(74), kPhoto3({ img: 'inspeccion', tag: 'EL SISTEMA', title: ['Prácticamente', 'indetectable'], tt: at(74, 0.4), size: 110, fx: 0.5, fy: 0.45, dark: 0.4, yaw: [-0.05, 0.03] }), 'wipe'],
+  [cut(75), sProtocol, 'cubeV'],
+  [cut(78), sClick, 'dissolve'],
+  // Cataluña.
+  [cut(81), kClip({ seg: 'onboard', from: 0.0, tag: 'DURANTE VARIOS RALLYS', title: ['Sin dejar rastro'], tt: at(82, 0.2), size: 110 }), 'wipe'],
+  [cut(83), kPhoto3({ img: 'curvaPublico', tag: 'OCTUBRE DE 1995', title: ['Rally de Cataluña'], tt: at(84, -0.2), size: 120, fx: 0.5, fy: 0.5, dark: 0.35, yaw: [0.05, -0.03] }), 'cube'],
+  [cut(85), kPhoto3({ img: 'saltoAsfalto', tag: 'JUHA KANKKUNEN', title: ['Una superioridad', 'aplastante'], tt: at(85, 0.6), size: 110, fx: 0.5, fy: 0.45, dark: 0.35, yaw: [-0.05, 0.03], label: 'hasta que sufrió un accidente', labelT: at(85, 4.6) }), 'whip'],
+  [cut(86), kClip({ seg: 'volante', from: 0.0, tag: 'DIDIER AURIOL', title: ['Problemas mecánicos', 'y de rendimiento'], tt: at(87, 1.2), size: 100 }), 'slices'],
+  [cut(88), kType({ title: ['Algo no encajaba'], size: 160, tt: at(89, -0.3) }), 'cubeV'],
+  [cut(91), sSpeed, 'wipe'],
+  [cut(93), sWear, 'cube'],
+  [cut(98), sPush, 'dissolve'],
+  [cut(100), kType({ title: ['El secreto,', 'al descubierto'], size: 150, tt: at(100, 0.0), colors: [COLOR.paper, COLOR.red] }), 'slices'],
+  // París.
+  [cut(101), sParis, 'wipe'],
+  [cut(103), sExploded, 'cube'],
+  [cut(105), kPhoto3({ img: 'mosley', tag: 'MAX MOSLEY · PRESIDENTE DE LA FIA', title: ['«El dispositivo más', 'sofisticado»'], tt: at(107, 0.6), size: 100, fx: 0.4, fy: 0.4, dark: 0.45, yaw: [0.04, -0.02], label: 'en treinta años de inspecciones técnicas', labelT: at(107, 4.6) }), 'whip'],
+  [cut(108), sSanction, 'slices'],
+  [cut(113), kPhoto3({ img: 'revista', tag: 'SEGÚN TOYOTA, JAPÓN DESCONOCÍA EL DISPOSITIVO', title: ['Un golpe', 'reputacional sísmico'], tt: at(114, -0.2), size: 104, fx: 0.5, fy: 0.5, dark: 0.5, yaw: [-0.05, 0.03] }), 'cubeV'],
+  // Cierre.
+  [cut(115), sMonument, 'dissolve'],
+  [cut(117), sThree, 'wipe'],
+  [cut(120), kClip({ seg: 'final', from: 0.0, title: ['La admiración eterna'], tt: at(122, 0.2), size: 110, z: [1.02, 1.06] }), 'dissolve'],
+  [cut(123), sChannel, 'dissolve'],
+];
+export const CLIP_USE = SHOTS.map(([s0, fn], i) => fn.seg ? [s0 - 0.4, (SHOTS[i + 1]?.[0] ?? DURATION) + 0.4, fn.seg, s0, SHOTS[i + 1]?.[0] ?? DURATION, fn.from, fn.speed] : null).filter(Boolean);

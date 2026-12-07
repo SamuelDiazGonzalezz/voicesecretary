@@ -1,0 +1,898 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "end": 3.58,
+  "syl": 23,
+  "text": "La trampa mecánica más brillante de la historia del automovilismo."
+ },
+ {
+  "i": 1,
+  "start": 4.62,
+  "end": 5.67,
+  "syl": 7,
+  "text": "En el rally de élite,"
+ },
+ {
+  "i": 2,
+  "start": 5.84,
+  "end": 12.42,
+  "syl": 43,
+  "text": "existe una delgada línea entre interpretar el reglamento y reescribir las leyes de la física a espaldas de los comisarios."
+ },
+ {
+  "i": 3,
+  "start": 13.21,
+  "end": 14.65,
+  "syl": 9,
+  "text": "Durante casi treinta años,"
+ },
+ {
+  "i": 4,
+  "start": 14.65,
+  "end": 17.79,
+  "syl": 17,
+  "text": "ha existido un consenso unánime entre ingenieros,"
+ },
+ {
+  "i": 5,
+  "start": 17.92,
+  "end": 22.91,
+  "syl": 29,
+  "text": "pilotos y directores de equipo sobre cuál es la trampa mecánica más sofisticada,"
+ },
+ {
+  "i": 6,
+  "start": 22.91,
+  "end": 26.74,
+  "syl": 23,
+  "text": "elegante y audaz jamás construida en la historia del deporte motor."
+ },
+ {
+  "i": 7,
+  "start": 27.55,
+  "end": 29.55,
+  "syl": 12,
+  "text": "No utilizó electrónica oculta,"
+ },
+ {
+  "i": 8,
+  "start": 29.55,
+  "end": 30.84,
+  "syl": 8,
+  "text": "ni software reprogramable,"
+ },
+ {
+  "i": 9,
+  "start": 30.84,
+  "end": 32.12,
+  "syl": 9,
+  "text": "ni combustibles exóticos."
+ },
+ {
+  "i": 10,
+  "start": 32.61,
+  "end": 39.38,
+  "syl": 43,
+  "text": "Fue puro ingenio mecánico suizo-alemán aplicado al corazón de un Toyota Celica GT-Four en 1995."
+ },
+ {
+  "i": 11,
+  "start": 39.38,
+  "end": 45.78,
+  "syl": 42,
+  "text": "Un mecanismo de muelles invisibles que desplazaba la brida restrictora del turbo cinco milímetros hacia atrás al cerrar el capó,"
+ },
+ {
+  "i": 12,
+  "start": 45.78,
+  "end": 51.22,
+  "syl": 31,
+  "text": "y volvía a su posición legal en el instante en que un inspector de la FIA tocaba un solo tornillo."
+ },
+ {
+  "i": 13,
+  "start": 51.35,
+  "end": 58.56,
+  "syl": 35,
+  "text": "Hoy vamos a desmontar pieza por pieza la ingeniería detrás del mayor escándalo de la historia del Mundial de Rallys."
+ },
+ {
+  "i": 14,
+  "start": 58.56,
+  "end": 64.95,
+  "syl": 32,
+  "text": "Para entender la genialidad de lo que hizo Toyota Team Europe en 1995,"
+ },
+ {
+  "i": 15,
+  "start": 64.95,
+  "end": 68.85,
+  "syl": 19,
+  "text": "primero hay que comprender la física del estrangulamiento."
+ },
+ {
+  "i": 16,
+  "start": 69.66,
+  "end": 73.84,
+  "syl": 24,
+  "text": "Tras la prohibición del salvaje Grupo B en 1986,"
+ },
+ {
+  "i": 17,
+  "start": 73.84,
+  "end": 76.73,
+  "syl": 15,
+  "text": "el Mundial de Rallys pasó a la era del Grupo A."
+ },
+ {
+  "i": 18,
+  "start": 76.73,
+  "end": 81.11,
+  "syl": 27,
+  "text": "Para evitar que los coches alcanzaran potencias ingobernables de 600 caballos,"
+ },
+ {
+  "i": 19,
+  "start": 81.11,
+  "end": 82.68,
+  "syl": 10,
+  "text": "la FIA impuso una regla de hierro:"
+ },
+ {
+  "i": 20,
+  "start": 83.31,
+  "end": 92.16,
+  "syl": 59,
+  "text": "todo el aire que entrara en el motor debía pasar obligatoriamente a través de una brida restrictora metálica colocada justo delante de la rueda compresora del turbo."
+ },
+ {
+  "i": 21,
+  "start": 92.89,
+  "end": 95.04,
+  "syl": 12,
+  "text": "En 1995,"
+ },
+ {
+  "i": 22,
+  "start": 95.04,
+  "end": 97.1,
+  "syl": 12,
+  "text": "la FIA endureció aún más esa norma,"
+ },
+ {
+  "i": 23,
+  "start": 97.1,
+  "end": 102.7,
+  "syl": 33,
+  "text": "reduciendo el diámetro interior máximo de la brida de 38 a 34 milímetros."
+ },
+ {
+  "i": 24,
+  "start": 102.7,
+  "end": 109.34,
+  "syl": 44,
+  "text": "Esa reducción de apenas cuatro milímetros supuso un golpe devastador para el nuevo Toyota Celica ST205."
+ },
+ {
+  "i": 25,
+  "start": 110.05,
+  "end": 116.46,
+  "syl": 47,
+  "text": "El aire que atraviesa un tubo de 34 milímetros alcanza rápidamente la velocidad del sonido en la garganta del restrictor,"
+ },
+ {
+  "i": 26,
+  "start": 116.91,
+  "end": 121.7,
+  "syl": 29,
+  "text": "un fenómeno conocido en dinámica de fluidos como flujo estrangulado o choked flow."
+ },
+ {
+  "i": 27,
+  "start": 122.45,
+  "end": 125.29,
+  "syl": 20,
+  "text": "Una vez que el aire alcanza Mach 1 en ese cuello de botella,"
+ },
+ {
+  "i": 28,
+  "start": 125.29,
+  "end": 129.43,
+  "syl": 23,
+  "text": "da igual cuánto aumentes la presión del turbo o las revoluciones del motor:"
+ },
+ {
+  "i": 29,
+  "start": 129.91,
+  "end": 133.32,
+  "syl": 22,
+  "text": "físicamente no puede pasar ni una molécula más de oxígeno."
+ },
+ {
+  "i": 30,
+  "start": 133.83,
+  "end": 134.96,
+  "syl": 8,
+  "text": "Y sin oxígeno extra,"
+ },
+ {
+  "i": 31,
+  "start": 135.09,
+  "end": 136.63,
+  "syl": 10,
+  "text": "no puedes quemar más gasolina."
+ },
+ {
+  "i": 32,
+  "start": 137.33,
+  "end": 143.01,
+  "syl": 38,
+  "text": "Toyota se había quedado sin caballos frente al Subaru Impreza de Colin McRae y el Mitsubishi Lancer Evolution."
+ },
+ {
+  "i": 33,
+  "start": 143.14,
+  "end": 150.81,
+  "syl": 50,
+  "text": "Si no puedes agrandar el agujero de 34 milímetros porque los comisarios lo miden con un calibre pasa-no pasa en cada verificación,"
+ },
+ {
+  "i": 34,
+  "start": 150.81,
+  "end": 153.37,
+  "syl": 11,
+  "text": "¿cómo metes más aire en el turbo?"
+ },
+ {
+  "i": 35,
+  "start": 153.37,
+  "end": 155.52,
+  "syl": 15,
+  "text": "La respuesta de los ingenieros de Toyota Team Europe,"
+ },
+ {
+  "i": 36,
+  "start": 155.52,
+  "end": 156.63,
+  "syl": 8,
+  "text": "en su sede de Colonia,"
+ },
+ {
+  "i": 37,
+  "start": 156.76,
+  "end": 157.98,
+  "syl": 9,
+  "text": "fue digna de un relojero:"
+ },
+ {
+  "i": 38,
+  "start": 157.98,
+  "end": 161.38,
+  "syl": 17,
+  "text": "haciendo que el aire rodeara la brida por fuera."
+ },
+ {
+  "i": 39,
+  "start": 161.89,
+  "end": 163.06,
+  "syl": 7,
+  "text": "El conjunto parecía,"
+ },
+ {
+  "i": 40,
+  "start": 163.06,
+  "end": 164.26,
+  "syl": 5,
+  "text": "a simple vista,"
+ },
+ {
+  "i": 41,
+  "start": 164.4,
+  "end": 171.59,
+  "syl": 49,
+  "text": "una carcasa de admisión estándar con su brida de 34 milímetros perfectamente soldada y precintada con los sellos oficiales de la FIA."
+ },
+ {
+  "i": 42,
+  "start": 172.26,
+  "end": 172.77,
+  "syl": 4,
+  "text": "Sin embargo,"
+ },
+ {
+  "i": 43,
+  "start": 172.77,
+  "end": 181.65,
+  "syl": 56,
+  "text": "los ingenieros habían mecanizado el interior de la carcasa con una tolerancia micrométrica para que el soporte de la brida pudiera deslizarse axialmente hacia atrás."
+ },
+ {
+  "i": 44,
+  "start": 182.07,
+  "end": 184.85,
+  "syl": 14,
+  "text": "En el interior oculto de esa doble pared,"
+ },
+ {
+  "i": 45,
+  "start": 184.85,
+  "end": 188.22,
+  "syl": 22,
+  "text": "instalaron un conjunto de arandelas elásticas de alta precisión,"
+ },
+ {
+  "i": 46,
+  "start": 188.22,
+  "end": 189.74,
+  "syl": 10,
+  "text": "conocidas como muelles Belleville,"
+ },
+ {
+  "i": 47,
+  "start": 190.02,
+  "end": 191.48,
+  "syl": 11,
+  "text": "calibradas con una tensión exacta."
+ },
+ {
+  "i": 48,
+  "start": 191.48,
+  "end": 197.38,
+  "syl": 38,
+  "text": "Cuando el coche estaba en el parque de asistencia con el tubo de admisión desmontado para las inspecciones técnicas,"
+ },
+ {
+  "i": 49,
+  "start": 197.38,
+  "end": 200.18,
+  "syl": 16,
+  "text": "los muelles empujaban la brida hacia adelante,"
+ },
+ {
+  "i": 50,
+  "start": 200.18,
+  "end": 202.88,
+  "syl": 16,
+  "text": "sellándola herméticamente contra su asiento."
+ },
+ {
+  "i": 51,
+  "start": 203.33,
+  "end": 209.37,
+  "syl": 36,
+  "text": "Los precintos de la FIA estaban intactos y el diámetro interior era exactamente de 34 milímetros."
+ },
+ {
+  "i": 52,
+  "start": 210.03,
+  "end": 215.92,
+  "syl": 47,
+  "text": "Pero cuando los mecánicos montaban la manguera de goma de la admisión y apretaban la abrazadera metálica antes de salir a tramo,"
+ },
+ {
+  "i": 53,
+  "start": 216.32,
+  "end": 220.03,
+  "syl": 23,
+  "text": "el borde rígido del conducto empujaba el conjunto hacia adentro,"
+ },
+ {
+  "i": 54,
+  "start": 220.03,
+  "end": 222.34,
+  "syl": 15,
+  "text": "venciendo la resistencia de los muelles ocultos."
+ },
+ {
+  "i": 55,
+  "start": 222.99,
+  "end": 226.43,
+  "syl": 25,
+  "text": "La brida completa retrocedía 5 milímetros hacia la rueda compresora."
+ },
+ {
+  "i": 56,
+  "start": 226.43,
+  "end": 228.02,
+  "syl": 9,
+  "text": "Al desplazarse hacia atrás,"
+ },
+ {
+  "i": 57,
+  "start": 228.02,
+  "end": 233.24,
+  "syl": 31,
+  "text": "se abría una ranura anular perfectamente calculada alrededor del exterior de la brida."
+ },
+ {
+  "i": 58,
+  "start": 233.62,
+  "end": 238.43,
+  "syl": 29,
+  "text": "El turbo seguía aspirando aire por el agujero central de 34 milímetros,"
+ },
+ {
+  "i": 59,
+  "start": 238.43,
+  "end": 244.35,
+  "syl": 39,
+  "text": "pero simultáneamente succionaba un flujo masivo de aire adicional por esa rendija perimetral oculta,"
+ },
+ {
+  "i": 60,
+  "start": 244.35,
+  "end": 247.16,
+  "syl": 21,
+  "text": "burlándose por completo del límite sónico de la normativa."
+ },
+ {
+  "i": 61,
+  "start": 247.9,
+  "end": 251.06,
+  "syl": 23,
+  "text": "Hagamos los números desde el punto de vista de la ingeniería de fluidos."
+ },
+ {
+  "i": 62,
+  "start": 251.44,
+  "end": 258.61,
+  "syl": 46,
+  "text": "Un círculo de 34 milímetros de diámetro ofrece un área de paso de aire de exactamente 907,9 milímetros cuadrados."
+ },
+ {
+  "i": 63,
+  "start": 258.61,
+  "end": 264.59,
+  "syl": 34,
+  "text": "Al desplazar el anillo restrictor 5 milímetros hacia atrás dentro de un conducto de mayor diámetro,"
+ },
+ {
+  "i": 64,
+  "start": 264.59,
+  "end": 271.93,
+  "syl": 43,
+  "text": "la superficie efectiva por la que podía fluir el aire hacia los álabes del compresor aumentaba en más de un 25 por ciento,"
+ },
+ {
+  "i": 65,
+  "start": 272.08,
+  "end": 278.66,
+  "syl": 36,
+  "text": "equivaliendo en términos prácticos a competir con una brida de casi 39 o 40 milímetros."
+ },
+ {
+  "i": 66,
+  "start": 278.66,
+  "end": 282.21,
+  "syl": 23,
+  "text": "En un motor 2.0 turbo de cuatro cilindros como el 3S-GTE de Toyota,"
+ },
+ {
+  "i": 67,
+  "start": 282.21,
+  "end": 289.05,
+  "syl": 40,
+  "text": "ese caudal extra de oxígeno permitía mantener la presión de soplado alta en la zona media y alta del cuentavueltas,"
+ },
+ {
+  "i": 68,
+  "start": 289.05,
+  "end": 291.56,
+  "syl": 14,
+  "text": "donde los rivales se quedaban sin aliento."
+ },
+ {
+  "i": 69,
+  "start": 292.24,
+  "end": 301.98,
+  "syl": 62,
+  "text": "Los cálculos de los ingenieros de la época estiman que el Celica ST205 ganaba alrededor de 50 caballos de potencia extra y un incremento brutal en el par motor."
+ },
+ {
+  "i": 70,
+  "start": 302.61,
+  "end": 303.92,
+  "syl": 9,
+  "text": "Y lo más brillante de todo:"
+ },
+ {
+  "i": 71,
+  "start": 304.21,
+  "end": 307.07,
+  "syl": 17,
+  "text": "como la brida seguía estando delante del compresor,"
+ },
+ {
+  "i": 72,
+  "start": 307.07,
+  "end": 309.76,
+  "syl": 20,
+  "text": "seguía cumpliendo su función de generar depresión en la admisión,"
+ },
+ {
+  "i": 73,
+  "start": 309.76,
+  "end": 315.33,
+  "syl": 34,
+  "text": "por lo que los sensores de presión atmosférica y telemetría básica no levantaban sospechas inmediatas."
+ },
+ {
+  "i": 74,
+  "start": 315.67,
+  "end": 318.42,
+  "syl": 15,
+  "text": "El sistema era prácticamente indetectable."
+ },
+ {
+  "i": 75,
+  "start": 319.16,
+  "end": 320.78,
+  "syl": 13,
+  "text": "Para comprobar el diámetro de la brida,"
+ },
+ {
+  "i": 76,
+  "start": 321.0,
+  "end": 326.45,
+  "syl": 36,
+  "text": "el protocolo de los comisarios de la FIA consistía en aflojar la abrazadera de la manguera de admisión,"
+ },
+ {
+  "i": 77,
+  "start": 326.45,
+  "end": 330.16,
+  "syl": 28,
+  "text": "retirar el tubo de goma e introducir el calibre metálico en la boca del turbo."
+ },
+ {
+  "i": 78,
+  "start": 330.59,
+  "end": 336.01,
+  "syl": 33,
+  "text": "En el mismísimo instante en que el comisario aflojaba la abrazadera y retiraba el tubo,"
+ },
+ {
+  "i": 79,
+  "start": 336.01,
+  "end": 342.01,
+  "syl": 38,
+  "text": "la presión axial desaparecía y los muelles internos devolvían la brida a su posición delantera con un clic silencioso,"
+ },
+ {
+  "i": 80,
+  "start": 342.14,
+  "end": 344.71,
+  "syl": 14,
+  "text": "dejando todo sellado y dentro de la ley."
+ },
+ {
+  "i": 81,
+  "start": 345.44,
+  "end": 346.51,
+  "syl": 6,
+  "text": "Durante varios rallys,"
+ },
+ {
+  "i": 82,
+  "start": 346.63,
+  "end": 348.85,
+  "syl": 17,
+  "text": "el sistema funcionó a la perfección sin dejar rastro."
+ },
+ {
+  "i": 83,
+  "start": 348.85,
+  "end": 356.28,
+  "syl": 44,
+  "text": "Pero la física y la fatiga de materiales acabaron traicionando a Toyota en octubre de 1995,"
+ },
+ {
+  "i": 84,
+  "start": 356.28,
+  "end": 358.39,
+  "syl": 10,
+  "text": "durante el Rally de Cataluña."
+ },
+ {
+  "i": 85,
+  "start": 358.39,
+  "end": 364.31,
+  "syl": 42,
+  "text": "Juha Kankkunen lideraba la prueba con una superioridad aplastante sobre el asfalto español hasta que sufrió un accidente."
+ },
+ {
+  "i": 86,
+  "start": 364.87,
+  "end": 365.93,
+  "syl": 4,
+  "text": "Mientras tanto,"
+ },
+ {
+  "i": 87,
+  "start": 365.93,
+  "end": 370.57,
+  "syl": 32,
+  "text": "el coche de su compañero Didier Auriol empezó a sufrir problemas mecánicos y de rendimiento."
+ },
+ {
+  "i": 88,
+  "start": 371.21,
+  "end": 374.65,
+  "syl": 21,
+  "text": "Cuando el Celica de Auriol entró en la verificación técnica,"
+ },
+ {
+  "i": 89,
+  "start": 374.65,
+  "end": 376.26,
+  "syl": 7,
+  "text": "algo no encajaba."
+ },
+ {
+  "i": 90,
+  "start": 376.26,
+  "end": 379.23,
+  "syl": 21,
+  "text": "Existen dos versiones complementarias sobre cómo saltó la liebre:"
+ },
+ {
+  "i": 91,
+  "start": 379.62,
+  "end": 380.32,
+  "syl": 4,
+  "text": "por un lado,"
+ },
+ {
+  "i": 92,
+  "start": 380.45,
+  "end": 386.52,
+  "syl": 43,
+  "text": "los comisarios ya sospechaban de la velocidad punta inexplicable de los Toyota en las rectas frente a los Subaru y Mitsubishi;"
+ },
+ {
+  "i": 93,
+  "start": 386.79,
+  "end": 387.62,
+  "syl": 3,
+  "text": "por otro,"
+ },
+ {
+  "i": 94,
+  "start": 387.78,
+  "end": 392.62,
+  "syl": 30,
+  "text": "el desgaste por vibración y temperatura en el mecanizado de uno de los tubos hizo que,"
+ },
+ {
+  "i": 95,
+  "start": 392.62,
+  "end": 394.1,
+  "syl": 8,
+  "text": "al desmontar la admisión,"
+ },
+ {
+  "i": 96,
+  "start": 394.1,
+  "end": 395.99,
+  "syl": 16,
+  "text": "el muelle no retornara con la suavidad habitual,"
+ },
+ {
+  "i": 97,
+  "start": 395.99,
+  "end": 407.7,
+  "syl": 70,
+  "text": "dejando una mínima holgura visible o permitiendo que un inspector especialmente meticuloso notara que el conducto de goma estaba anormalmente rígido y tenía un tope interno que no debería existir."
+ },
+ {
+  "i": 98,
+  "start": 408.31,
+  "end": 411.36,
+  "syl": 21,
+  "text": "Al aplicar presión manual sobre la carcasa con el tubo quitado,"
+ },
+ {
+  "i": 99,
+  "start": 411.66,
+  "end": 415.03,
+  "syl": 18,
+  "text": "el comisario sintió cómo la brida cedía hacia atrás."
+ },
+ {
+  "i": 100,
+  "start": 415.03,
+  "end": 417.25,
+  "syl": 14,
+  "text": "El secreto había quedado al descubierto."
+ },
+ {
+  "i": 101,
+  "start": 417.44,
+  "end": 420.47,
+  "syl": 18,
+  "text": "El 3 de noviembre de 1995,"
+ },
+ {
+  "i": 102,
+  "start": 420.47,
+  "end": 424.74,
+  "syl": 28,
+  "text": "el Consejo Mundial del Deporte Motor de la FIA se reunió en París para juzgar el caso."
+ },
+ {
+  "i": 103,
+  "start": 425.45,
+  "end": 429.15,
+  "syl": 23,
+  "text": "Cuando los comisarios presentaron la pieza desmontada sobre la mesa,"
+ },
+ {
+  "i": 104,
+  "start": 429.15,
+  "end": 435.15,
+  "syl": 41,
+  "text": "incluso los ingenieros más veteranos de la federación quedaron atónitos ante la calidad de fabricación del dispositivo."
+ },
+ {
+  "i": 105,
+  "start": 435.52,
+  "end": 437.19,
+  "syl": 10,
+  "text": "El propio presidente de la FIA,"
+ },
+ {
+  "i": 106,
+  "start": 437.19,
+  "end": 437.87,
+  "syl": 3,
+  "text": "Max Mosley,"
+ },
+ {
+  "i": 107,
+  "start": 437.87,
+  "end": 445.6,
+  "syl": 47,
+  "text": "declaró públicamente que era el dispositivo más sofisticado y bien ejecutado que habían visto en treinta años de inspecciones técnicas."
+ },
+ {
+  "i": 108,
+  "start": 445.6,
+  "end": 449.24,
+  "syl": 19,
+  "text": "A pesar de la admiración técnica que despertó la pieza,"
+ },
+ {
+  "i": 109,
+  "start": 449.54,
+  "end": 451.17,
+  "syl": 10,
+  "text": "el reglamento era implacable."
+ },
+ {
+  "i": 110,
+  "start": 451.64,
+  "end": 458.14,
+  "syl": 40,
+  "text": "Toyota fue descalificada de forma inmediata de todo el Campeonato del Mundo de 1995,"
+ },
+ {
+  "i": 111,
+  "start": 458.29,
+  "end": 460.81,
+  "syl": 17,
+  "text": "perdiendo todos los puntos de pilotos y constructores,"
+ },
+ {
+  "i": 112,
+  "start": 460.81,
+  "end": 465.57,
+  "syl": 33,
+  "text": "y fue expulsada de la competición durante toda la temporada de 1996."
+ },
+ {
+  "i": 113,
+  "start": 465.91,
+  "end": 474.69,
+  "syl": 53,
+  "text": "Aunque Toyota siempre sostuvo oficialmente que la dirección de Japón desconocía el dispositivo y que fue obra aislada de ingenieros del equipo europeo,"
+ },
+ {
+  "i": 114,
+  "start": 474.69,
+  "end": 477.14,
+  "syl": 12,
+  "text": "el golpe reputacional fue sísmico."
+ },
+ {
+  "i": 115,
+  "start": 477.14,
+  "end": 484.74,
+  "syl": 46,
+  "text": "La brida retráctil del Toyota Celica GT-Four de 1995 pasó a la historia no solo como una infracción reglamentaria,"
+ },
+ {
+  "i": 116,
+  "start": 484.74,
+  "end": 488.48,
+  "syl": 28,
+  "text": "sino como un monumento a la creatividad extrema de la ingeniería mecánica."
+ },
+ {
+  "i": 117,
+  "start": 489.06,
+  "end": 493.73,
+  "syl": 29,
+  "text": "En una era en la que los ordenadores aún no gobernaban cada milisegundo del motor,"
+ },
+ {
+  "i": 118,
+  "start": 493.73,
+  "end": 499.19,
+  "syl": 37,
+  "text": "un grupo de ingenieros resolvió un problema complejo de dinámica de fluidos mediante tolerancias micrométricas,"
+ },
+ {
+  "i": 119,
+  "start": 499.42,
+  "end": 502.03,
+  "syl": 14,
+  "text": "muelles de disco y pura astucia física."
+ },
+ {
+  "i": 120,
+  "start": 502.34,
+  "end": 503.69,
+  "syl": 8,
+  "text": "Una pieza tan brillante que,"
+ },
+ {
+  "i": 121,
+  "start": 503.69,
+  "end": 505.94,
+  "syl": 11,
+  "text": "aunque les costó un campeonato,"
+ },
+ {
+  "i": 122,
+  "start": 506.19,
+  "end": 509.6,
+  "syl": 23,
+  "text": "les ganó la admiración eterna de cualquier amante de la mecánica."
+ },
+ {
+  "i": 123,
+  "start": 510.27,
+  "end": 512.76,
+  "syl": 16,
+  "text": "Si te ha apasionado esta disección técnica,"
+ },
+ {
+  "i": 124,
+  "start": 512.76,
+  "end": 513.84,
+  "syl": 7,
+  "text": "suscríbete al canal,"
+ },
+ {
+  "i": 125,
+  "start": 513.84,
+  "end": 515.7,
+  "syl": 13,
+  "text": "dale a like y dime en los comentarios:"
+ },
+ {
+  "i": 126,
+  "start": 516.14,
+  "end": 521.08,
+  "syl": 37,
+  "text": "¿qué otra obra maestra oculta de la ingeniería de competición quieres que analicemos en el próximo vídeo?"
+ },
+ {
+  "i": 127,
+  "start": 521.58,
+  "end": 523.23,
+  "syl": 10,
+  "text": "¡Nos vemos en el próximo tramo!"
+ }
+]
