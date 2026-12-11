@@ -166,6 +166,7 @@ Segunda versión, más tranquila y más baja a petición del cliente: la primera
    - música más tranquila y 6 dB más baja;
    - cinco pausas con el coche solo y su sonido a buen volumen, que llevan el vídeo a 4:59;
    - nuevo render completo y revisión de fotogramas en las pausas.
+   - la pausa del circuito cortaba la toma con el «Aun-» de «Aunque» ya dicho (la alineación daba el inicio de la cláusula 0,2 s tarde): corte movido al silencio real, medido en la toma, y tramo re-renderizado con `scripts/splice.sh`.
 
 ## Tiempo total
 Unas 3 h 15 min de trabajo, incluidas las cuatro versiones del perfil y los cambios tras la primera entrega. Es una estimación: el reloj del contenedor no es fiable para medirlo con exactitud.
