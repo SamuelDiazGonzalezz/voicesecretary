@@ -1,9 +1,9 @@
 # El tanque secreto que Ford escondió en el Focus RS: decisiones de producción
 
-Este documental de ingeniería dura 4:25, está en 16:9 y es para el canal EVO HERITAGE. Trata del depósito de aire a presión del Ford Focus RS WRC 03 (2003): 45 litros de titanio en el paragolpes trasero, unidos a la admisión por unos 4 m de tubo de 30 mm y una válvula. Usa:
+Este documental de ingeniería dura 4:59, está en 16:9 y es para el canal EVO HERITAGE. Trata del depósito de aire a presión del Ford Focus RS WRC 03 (2003): 45 litros de titanio en el paragolpes trasero, unidos a la admisión por unos 4 m de tubo de 30 mm y una válvula. Usa:
 - la locución del cliente (4:20), que empieza leyendo el título;
 - 5 de sus 24 imágenes;
-- cinco tramos de `videofordfocursrs.mp4`, del Google Drive del cliente: uno al empezar (la llegada del Focus), tres repartidos por los capítulos y otro al final (de noche, alejándose).
+- cinco tramos de `videofordfocursrs.mp4`, del Google Drive del cliente: uno al empezar (la llegada del Focus), tres repartidos por los capítulos y otro al final (de noche, alejándose). Cada uno empieza con una pausa de 6 o 7 s en la que solo se ve y se oye el coche (ver punto 4).
 
 Todo lo demás se dibuja y se anima por código, fotograma a fotograma, con una función `seek(t)`: el coche, el sistema del depósito, el circuito del turbo y los gráficos. La música, tranquila, de documental, está sintetizada desde cero. No hay `Math.random` sin semilla. Lo único «aleatorio» son las moléculas de aire dentro del depósito, y salen de un generador con semilla, así que es determinista.
 
@@ -11,7 +11,7 @@ Todo lo demás se dibuja y se anima por código, fotograma a fotograma, con una 
 
 | Archivo | Qué es |
 |---|---|
-| `out/focus-tanque.mp4` | Máster: 4:25, 1920×1080, 30 fps, H.264, AAC, −14 LUFS, 42 MB |
+| `out/focus-tanque.mp4` | Máster: 4:59, 1920×1080, 30 fps, H.264, AAC, −14 LUFS |
 | `out/hoja-de-contactos.jpg` | Un fotograma cada 5 s del máster |
 | `out/vo-map.json` | Las 67 cláusulas del guion con su inicio y su fin en la toma |
 | `out/tmp/foc.js` | El Focus RS WRC 03 de perfil, calcado del plano del cliente, y el sistema dentro del coche (motor y turbo, tubo, válvula y depósito) |
@@ -105,11 +105,15 @@ Los tramos son:
 - el coche en circuito;
 - el final de noche.
 
-En cada tramo suena el audio real del coche:
-- 4 dB por debajo del nivel de los primeros vídeos, como pediste en el del Lancia;
-- el tramo de la entrada, otros 5 dB más bajo, para no tapar la locución que lee el título.
+**Pausas con el coche solo.** A petición del cliente, el vídeo se alarga con cinco pausas sin locución ni música: 6 s tras el título y 7 s al empezar el derrape, la curva, el circuito y el final (34 s en total, de 4:25 a 4:59). La toma de voz se parte en el silencio entre dos cláusulas y todo lo que viene después se desplaza (`BREAKS_RAW` en `src/timeline.js`), así que las escenas siguen sincronizadas sin tocarlas. Los rótulos de esos tramos esperan a que vuelva la voz.
 
-La música baja 10 dB en los tramos y la voz no se toca.
+En cada tramo suena el audio real del coche:
+- en las pausas, solo y a buen volumen, unos 2-3 dB por encima de la voz;
+- cuando vuelve la locución baja en 0,8 s a su nivel discreto: 4 dB por debajo del de los primeros vídeos (como pediste en el del Lancia) y el tramo de la entrada otros 5 dB más.
+
+Cada tramo de sonido se coloca muestra a muestra en el instante en que empieza su imagen. La primera versión lo colocaba con `adelay` + `amix` de ffmpeg, que adelantaba todos los tramos lo que medía el retraso del primero: el sonido entraba unos 5 s antes que el vídeo. Lo detectó el cliente y lo comprobé midiendo la envolvente.
+
+La música baja 8 dB bajo los tramos con voz, desaparece en las pausas y la voz no se toca.
 
 ### 5. Identidad
 - **Paleta:** el negro mate de los últimos vídeos, papel, y el ámbar, el naranja y el rojo del logotipo de EVO HERITAGE.
@@ -125,15 +129,15 @@ La música baja 10 dB en los tramos y la voz no se toca.
 ### 6. Música, distinta de las anteriores
 Do menor a 80 BPM. El motivo es la carga y la descarga del depósito:
 - una campanita que sube nota a nota durante cuatro tiempos (se llena) y baja de golpe (se vacía);
-- un pulso grave suave en corcheas con puntillo, como una válvula;
-- cuerdas cálidas, pad y piano.
+- un bajo de una sola nota larga por compás;
+- cuerdas cálidas, pad y piano escaso.
 
 Por capítulos:
 - **Física:** armonía más técnica.
 - **Debate de la FIA y prohibición:** se oscurece.
 - **Cierre:** se abre a Mi bemol.
 
-Los cortes de capítulo llevan su golpe, y los barridos, sus transiciones.
+Segunda versión, más tranquila y más baja a petición del cliente: la primera tenía un pulso de bajo en corcheas, campanita más presente, golpes graves en los cambios de capítulo y estaba 6 dB más alta en la mezcla. Ahora los cambios de capítulo solo crecen con cuerdas y los barridos de las transiciones son más discretos.
 
 ## Qué descarté
 - **Difuminar las marcas de agua:** deja una mancha que se nota; el recorte es limpio y apenas pierde encuadre.
@@ -156,7 +160,12 @@ Los cortes de capítulo llevan su golpe, y los barridos, sus transiciones.
    3. Calcada de la ilustración de perfil puro.
    4. Calcada punto a punto del plano a línea del cliente («haz el render exactamente así»). Con ella reubiqué motor, turbo, tubo y depósito para que encajen en la carrocería nueva y corregí dos encuadres que cambiaron con el coche.
 6. **Plano «Física real»:** durante cuatro segundos solo había una etiqueta mientras la voz decía «45 litros… cuatro metros de tubería»; añadí las dos cifras grandes, que dejan paso a la lista.
-7. **Render, mezcla y hoja de contactos final.**
+7. **Render, mezcla y hoja de contactos.**
+8. **Tras la primera entrega:**
+   - sonido de los tramos resincronizado con su imagen (entraba unos 5 s antes);
+   - música más tranquila y 6 dB más baja;
+   - cinco pausas con el coche solo y su sonido a buen volumen, que llevan el vídeo a 4:59;
+   - nuevo render completo y revisión de fotogramas en las pausas.
 
 ## Tiempo total
-Unas 2 h 30 min de trabajo, incluidas las cuatro versiones del perfil. Es una estimación: el reloj del contenedor no es fiable para medirlo con exactitud.
+Unas 3 h 15 min de trabajo, incluidas las cuatro versiones del perfil y los cambios tras la primera entrega. Es una estimación: el reloj del contenedor no es fiable para medirlo con exactitud.
