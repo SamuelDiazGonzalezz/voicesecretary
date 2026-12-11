@@ -3,7 +3,7 @@
 // Golpes de cámara: solo en los momentos en que rompe la música.
 // Golpes de cámara suaves solo en los cambios de época.
 const SEC = Object.fromEntries(SECTIONS.map((x) => [x.name, x.start]));
-export const HITS = [cut(12), cut(21), cut(31), cut(42), cut(52), cut(59)];
+export const HITS = [brk(12), cut(21), brk(31), cut(42), cut(52), cut(59)];
 const SHAKES = [];
 
 export function seek(main, t) {

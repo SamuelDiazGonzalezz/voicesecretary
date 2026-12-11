@@ -1,5 +1,5 @@
 // Escenas del documental sobre la evolución de los neumáticos en el rally. Todo depende solo de `t`.
-import { W, H, V, cut, DURATION, CLIP_FPS, SECTIONS } from './timeline.js';
+import { W, H, V, cut, brk, BREAKS, DURATION, CLIP_FPS, SECTIONS } from './timeline.js';
 import {
   clamp, lerp, prog, ease, noise1, punch, COLOR, FONT, GRID, makeCanvas, drawCover,
   revealText, fitSize, label, stripesH, stripeWipe, smear, grain, vignette, STRIPES, rng,

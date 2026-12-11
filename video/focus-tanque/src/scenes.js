@@ -1,5 +1,5 @@
 // Escenas del documental sobre la evolución de los neumáticos en el rally. Todo depende solo de `t`.
-import { W, H, V, cut, DURATION, CLIP_FPS, SECTIONS } from './timeline.js';
+import { W, H, V, cut, brk, BREAKS, DURATION, CLIP_FPS, SECTIONS } from './timeline.js';
 import {
   clamp, lerp, prog, ease, noise1, punch, COLOR, FONT, GRID, makeCanvas, drawCover,
   revealText, fitSize, label, stripesH, stripeWipe, smear, grain, vignette, STRIPES, rng,
@@ -691,7 +691,7 @@ function titleBlock(t, o, s0) {
   let y0 = o.pos === 'top' ? 330 : 975 - (n - 1) * lead;
   if (o.y0) y0 = o.y0;
   const x = o.x ?? M;
-  if (o.tag) tag(t, o.tag, x, y0 - size - 34, o.tagT ?? s0 + 0.1, o.tagColor ?? COLOR.yellow, { align: o.align ?? 'left' });
+  if (o.tag) tag(t, o.tag, x, y0 - size - 34, o.tagT ?? (BREAKS.some((b) => b.t0 < s0 + 0.5 && b.t1 > s0) ? tt - 0.5 : s0 + 0.1), o.tagColor ?? COLOR.yellow, { align: o.align ?? 'left' });
   if (n) lines(t, o.title, x, y0, lead, size, tt, { colors: o.colors, color: o.color ?? COLOR.paper, maxW: o.maxW ?? GRID.w, align: o.align ?? 'left' });
   if (o.label) label(ctx, o.label, x, y0 + (n - 1) * lead + (o.labelDy ?? 74), o.labelColor ?? DIM, prog(t, o.labelT ?? tt + 0.8, (o.labelT ?? tt + 0.8) + 0.5), { size: 40, spacing: 0, weight: 600, align: o.align ?? 'left' });
 }
@@ -1472,7 +1472,7 @@ const at = (i, d = 0) => V(i) + d;
 function focus(x, y, z, Fx, Fy, fn) { ctx.save(); ctx.translate(Fx, Fy); ctx.scale(z, z); ctx.translate(-x, -y); fn(); ctx.restore(); }
 
 // Tramos del vídeo: a cámara lenta se funden dos fotogramas vecinos.
-export const CLIP_N = { llegada: 165, derrape: 141, curva: 147, circuito: 306, final: 270 };
+export const CLIP_N = { llegada: 375, derrape: 330, curva: 330, circuito: 525, final: 339 };
 function drawSeg(seg, local, { zoom = 1.03, fx = 0.5, fy = 0.5, dark = 0 } = {}) {
   const fr = A.clips?.[seg];
   if (!fr) { bg(); return; }
@@ -3495,7 +3495,7 @@ function sChannel(t, s0, s1) {
 // Montaje: [inicio, plano, transición de entrada]. Los cortes caen una décima antes de la frase que ilustran.
 const SHOTS = [
   [0, sIdent],
-  [cut(1), kClip({ seg: 'llegada', from: 0.6, z: [1.02, 1.08], fy: 0.5 }), 'dissolve'],
+  [brk(1), kClip({ seg: 'llegada', from: 0.6, z: [1.02, 1.08], fy: 0.5 }), 'dissolve'],
   [cut(3), sStore, 'wipe'],
   [cut(4), sFocus03, 'cube'],
   [cut(6), sTankReveal, 'fly'],
@@ -3504,7 +3504,7 @@ const SHOTS = [
   [cut(9), sGrey, 'wipe'],
   [cut(10), kPhoto3({ img: 'tanqueTrasero', tag: 'HOY VAMOS A DISECCIONAR', title: ['El acumulador', 'de presión'], tt: at(10, 0.4), size: 110, fx: 0.5, fy: 0.6, dark: 0.45, yaw: [-0.05, 0.03] }), 'whip'],
   // El anti-lag.
-  [cut(12), kClip({ seg: 'derrape', from: 0.0, speed: 0.8, tag: 'UN MOTOR TURBO DE RALLYS', title: ['Cuando el piloto suelta', 'el acelerador'], tt: at(12, 1.6), size: 100 }), 'wipe'],
+  [brk(12), kClip({ seg: 'derrape', from: 0.0, speed: 0.8, tag: 'UN MOTOR TURBO DE RALLYS', title: ['Cuando el piloto suelta', 'el acelerador'], tt: at(12, 1.6), size: 100 }), 'wipe'],
   [cut(13), sALS, 'cube'],
   [cut(15), sOverpress, 'slices'],
   [cut(18), kPhoto3({ img: 'vanoMotor', tag: 'LOS INGENIEROS DE FORD', title: ['Vieron una', 'oportunidad'], tt: at(18, 0.4), size: 110, fx: 0.5, fy: 0.5, dark: 0.45, yaw: [0.05, -0.02] }), 'whip'],
@@ -3516,7 +3516,7 @@ const SHOTS = [
   [cut(26), sCharge, 'cubeV'],
   [cut(28), sDischarge, 'dissolve'],
   // El tramo y la física.
-  [cut(31), kClip({ seg: 'curva', from: 0.0, speed: 0.82, tag: 'EN UN TRAMO REVIRADO', title: ['Decenas de veces', 'por tramo'], tt: at(32, 0.4), size: 104 }), 'wipe'],
+  [brk(31), kClip({ seg: 'curva', from: 0.0, speed: 0.82, tag: 'EN UN TRAMO REVIRADO', title: ['Decenas de veces', 'por tramo'], tt: at(32, 0.4), size: 104 }), 'wipe'],
   [cut(33), sBoostCycles, 'cube'],
   [cut(36), sPhysics, 'slices'],
   // El debate.
@@ -3524,7 +3524,7 @@ const SHOTS = [
   [cut(43), sRestrictor, 'cubeV'],
   [cut(45), sLetter, 'slices'],
   [cut(47), sCriteria, 'cube'],
-  [cut(50), kClip({ seg: 'circuito', from: 0.0, tag: '2003', title: ['El rendimiento no cumplió', 'todas las expectativas'], tt: at(51, 0.6), size: 96 }), 'whip'],
+  [brk(50), kClip({ seg: 'circuito', from: 0.0, tag: '2003', title: ['El rendimiento no cumplió', 'todas las expectativas'], tt: at(51, 0.6), size: 96 }), 'whip'],
   // La prohibición.
   [cut(52), sBan, 'wipe'],
   [cut(53), sArms, 'cube'],
@@ -3532,7 +3532,7 @@ const SHOTS = [
   // Cierre.
   [cut(59), sOutroCar, 'dissolve'],
   [cut(60), sSometimes, 'slices'],
-  [cut(62), kClip({ seg: 'final', from: 0.0, title: ['Una lección clara'], tt: at(62, 0.6), size: 110, z: [1.02, 1.06] }), 'dissolve'],
+  [brk(62), kClip({ seg: 'final', from: 0.0, title: ['Una lección clara'], tt: at(62, 0.6), size: 110, z: [1.02, 1.06] }), 'dissolve'],
   [cut(63), sChannel, 'dissolve'],
 ];
 export const CLIP_USE = SHOTS.map(([s0, fn], i) => fn.seg ? [s0 - 0.4, (SHOTS[i + 1]?.[0] ?? DURATION) + 0.4, fn.seg, s0, SHOTS[i + 1]?.[0] ?? DURATION, fn.from, fn.speed] : null).filter(Boolean);
@@ -3628,7 +3628,7 @@ function compose(t) {
 // Golpes de cámara: solo en los momentos en que rompe la música.
 // Golpes de cámara suaves solo en los cambios de época.
 const SEC = Object.fromEntries(SECTIONS.map((x) => [x.name, x.start]));
-export const HITS = [cut(12), cut(21), cut(31), cut(42), cut(52), cut(59)];
+export const HITS = [brk(12), cut(21), brk(31), cut(42), cut(52), cut(59)];
 const SHAKES = [];
 
 export function seek(main, t) {

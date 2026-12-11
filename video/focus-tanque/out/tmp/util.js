@@ -17,7 +17,7 @@ const at = (i, d = 0) => V(i) + d;
 function focus(x, y, z, Fx, Fy, fn) { ctx.save(); ctx.translate(Fx, Fy); ctx.scale(z, z); ctx.translate(-x, -y); fn(); ctx.restore(); }
 
 // Tramos del vídeo: a cámara lenta se funden dos fotogramas vecinos.
-export const CLIP_N = { llegada: 165, derrape: 141, curva: 147, circuito: 306, final: 270 };
+export const CLIP_N = { llegada: 375, derrape: 330, curva: 330, circuito: 525, final: 339 };
 function drawSeg(seg, local, { zoom = 1.03, fx = 0.5, fy = 0.5, dark = 0 } = {}) {
   const fr = A.clips?.[seg];
   if (!fr) { bg(); return; }

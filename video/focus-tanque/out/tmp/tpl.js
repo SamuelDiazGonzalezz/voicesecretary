@@ -12,7 +12,7 @@ function titleBlock(t, o, s0) {
   let y0 = o.pos === 'top' ? 330 : 975 - (n - 1) * lead;
   if (o.y0) y0 = o.y0;
   const x = o.x ?? M;
-  if (o.tag) tag(t, o.tag, x, y0 - size - 34, o.tagT ?? s0 + 0.1, o.tagColor ?? COLOR.yellow, { align: o.align ?? 'left' });
+  if (o.tag) tag(t, o.tag, x, y0 - size - 34, o.tagT ?? (BREAKS.some((b) => b.t0 < s0 + 0.5 && b.t1 > s0) ? tt - 0.5 : s0 + 0.1), o.tagColor ?? COLOR.yellow, { align: o.align ?? 'left' });
   if (n) lines(t, o.title, x, y0, lead, size, tt, { colors: o.colors, color: o.color ?? COLOR.paper, maxW: o.maxW ?? GRID.w, align: o.align ?? 'left' });
   if (o.label) label(ctx, o.label, x, y0 + (n - 1) * lead + (o.labelDy ?? 74), o.labelColor ?? DIM, prog(t, o.labelT ?? tt + 0.8, (o.labelT ?? tt + 0.8) + 0.5), { size: 40, spacing: 0, weight: 600, align: o.align ?? 'left' });
 }
