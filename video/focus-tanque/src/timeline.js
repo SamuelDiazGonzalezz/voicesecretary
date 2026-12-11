@@ -10,8 +10,10 @@ export const BEAT = 60 / BPM;
 export const VO_OFFSET = 1.2;
 // Pausas sin locución: el Focus corriendo con su sonido real, solo, sin voz ni música. Cada una se abre en el
 // silencio entre dos cláusulas de la toma y desplaza todo lo que viene después. [cláusula que espera, segundos]
-export const BREAKS_RAW = [[1, 6], [12, 7], [31, 7], [50, 7], [62, 7]];
-const splitAt = (i) => (VO_RAW[i - 1][1] + VO_RAW[i][0]) / 2;
+// El tercer valor, si está, es el punto de corte en la toma medido a mano en el silencio: en la 50 la alineación
+// daba 191,41 s, con el «Aun-» de «Aunque» ya dicho (empieza a 191,2 s); en la 62 el silencio acaba a 245,1 s.
+export const BREAKS_RAW = [[1, 6], [12, 7], [31, 7], [50, 7, 191.0], [62, 7, 244.95]];
+const splitAt = (i) => BREAKS_RAW.find((b) => b[0] === i)?.[2] ?? (VO_RAW[i - 1][1] + VO_RAW[i][0]) / 2;
 export const shiftRaw = (x) => BREAKS_RAW.reduce((s, [i, d]) => s + (x >= splitAt(i) ? d : 0), 0);
 export const BREAKS = BREAKS_RAW.map(([i, d]) => { const raw = splitAt(i), t0 = raw + VO_OFFSET + shiftRaw(raw) - d; return { i, dur: d, raw, t0, t1: t0 + d }; });
 export const VO = VO_RAW.map(([a, b, text]) => ({ start: a + VO_OFFSET + shiftRaw(a), end: b + VO_OFFSET + shiftRaw(a), text }));
