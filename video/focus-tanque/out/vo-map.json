@@ -1,0 +1,471 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "end": 3.32,
+  "syl": 19,
+  "text": "El tanque secreto que Ford escondió en el Focus RS."
+ },
+ {
+  "i": 1,
+  "start": 4.21,
+  "end": 5.35,
+  "syl": 6,
+  "text": "En el Mundial de Rallys,"
+ },
+ {
+  "i": 2,
+  "start": 5.5,
+  "end": 8.51,
+  "syl": 22,
+  "text": "cuando los ingenieros se topan con un muro físico o reglamentario,"
+ },
+ {
+  "i": 3,
+  "start": 8.67,
+  "end": 12.04,
+  "syl": 21,
+  "text": "siempre buscan la forma de almacenar energía donde nadie mira."
+ },
+ {
+  "i": 4,
+  "start": 12.6,
+  "end": 13.24,
+  "syl": 4,
+  "text": "En 2003,"
+ },
+ {
+  "i": 5,
+  "start": 13.24,
+  "end": 22.84,
+  "syl": 66,
+  "text": "el equipo oficial de Ford presentó una evolución del Focus RS WRC con un rediseño aerodinámico y un secreto mecánico escondido en la parte trasera del coche:"
+ },
+ {
+  "i": 6,
+  "start": 23.26,
+  "end": 26.41,
+  "syl": 25,
+  "text": "un depósito de aire a presión de gran capacidad fabricado en titanio,"
+ },
+ {
+  "i": 7,
+  "start": 26.41,
+  "end": 29.78,
+  "syl": 24,
+  "text": "conectado al circuito de admisión mediante unos cuatro metros de tubería."
+ },
+ {
+  "i": 8,
+  "start": 29.78,
+  "end": 33.54,
+  "syl": 20,
+  "text": "No era una trampa burda ni una manguera saltándose la brida;"
+ },
+ {
+  "i": 9,
+  "start": 33.71,
+  "end": 38.1,
+  "syl": 32,
+  "text": "era una jugada de ingeniería térmica y neumática en plena zona gris del reglamento de la FIA."
+ },
+ {
+  "i": 10,
+  "start": 38.1,
+  "end": 41.74,
+  "syl": 24,
+  "text": "Hoy vamos a diseccionar cómo funcionaba ese acumulador de presión,"
+ },
+ {
+  "i": 11,
+  "start": 41.74,
+  "end": 45.81,
+  "syl": 23,
+  "text": "qué papel jugaba el anti-lag y por qué la FIA terminó prohibiéndolo."
+ },
+ {
+  "i": 12,
+  "start": 46.47,
+  "end": 52.27,
+  "syl": 39,
+  "text": "Para entender este sistema hay que mirar qué pasa en un motor turbo de rallys cuando el piloto suelta el acelerador."
+ },
+ {
+  "i": 13,
+  "start": 52.27,
+  "end": 53.41,
+  "syl": 6,
+  "text": "Gracias al anti-lag,"
+ },
+ {
+  "i": 14,
+  "start": 53.41,
+  "end": 62.42,
+  "syl": 66,
+  "text": "la turbina sigue soplando y el compresor continúa comprimiendo aire incluso cuando la mariposa de admisión se cierra o el motor ingiere mucho menos volumen de aire del que el turbo es capaz de mover."
+ },
+ {
+  "i": 15,
+  "start": 62.83,
+  "end": 64.55,
+  "syl": 13,
+  "text": "Ese aire comprimido busca salida:"
+ },
+ {
+  "i": 16,
+  "start": 64.75,
+  "end": 67.1,
+  "syl": 14,
+  "text": "si se queda atrapado o se desperdicia,"
+ },
+ {
+  "i": 17,
+  "start": 67.1,
+  "end": 70.94,
+  "syl": 28,
+  "text": "pierdes respuesta o generas sobrepresiones y contrapulsos indeseados en el sistema."
+ },
+ {
+  "i": 18,
+  "start": 71.4,
+  "end": 73.73,
+  "syl": 16,
+  "text": "Los ingenieros de Ford vieron ahí una oportunidad:"
+ },
+ {
+  "i": 19,
+  "start": 74.04,
+  "end": 78.76,
+  "syl": 36,
+  "text": "en lugar de dejar escapar o desaprovechar ese exceso de presión cuando el motor no lo traga por completo,"
+ },
+ {
+  "i": 20,
+  "start": 78.94,
+  "end": 83.84,
+  "syl": 28,
+  "text": "¿qué pasaría si lo canalizaran hacia un pulmón o acumulador de aire a presión?"
+ },
+ {
+  "i": 21,
+  "start": 83.84,
+  "end": 90.18,
+  "syl": 50,
+  "text": "El corazón del invento era un depósito de unos 45 litros fabricado con planchas de titanio de alrededor de dos milímetros de espesor,"
+ },
+ {
+  "i": 22,
+  "start": 90.31,
+  "end": 92.21,
+  "syl": 16,
+  "text": "escondido en la zona del paragolpes trasero,"
+ },
+ {
+  "i": 23,
+  "start": 92.21,
+  "end": 94.33,
+  "syl": 15,
+  "text": "aprovechando el volumen de la carrocería."
+ },
+ {
+  "i": 24,
+  "start": 94.8,
+  "end": 100.65,
+  "syl": 46,
+  "text": "Desde allí partía una canalización de unos cuatro metros de longitud y unos treinta milímetros de diámetro conectada al sistema de admisión,"
+ },
+ {
+  "i": 25,
+  "start": 100.65,
+  "end": 102.03,
+  "syl": 9,
+  "text": "gobernada por una válvula."
+ },
+ {
+  "i": 26,
+  "start": 102.03,
+  "end": 106.3,
+  "syl": 32,
+  "text": "Cuando el piloto levantaba el acelerador y el sistema anti-lag seguía generando presión,"
+ },
+ {
+  "i": 27,
+  "start": 106.3,
+  "end": 111.46,
+  "syl": 38,
+  "text": "el aire presurizado que no entraba en el motor podía derivarse hacia el depósito a través de la válvula."
+ },
+ {
+  "i": 28,
+  "start": 111.83,
+  "end": 113.56,
+  "syl": 12,
+  "text": "Al volver a pisar el acelerador,"
+ },
+ {
+  "i": 29,
+  "start": 113.56,
+  "end": 118.02,
+  "syl": 38,
+  "text": "esa reserva de aire comprimido ayudaba a estabilizar y entregar presión de soplado de forma inmediata,"
+ },
+ {
+  "i": 30,
+  "start": 118.02,
+  "end": 121.43,
+  "syl": 24,
+  "text": "reduciendo el retardo en la transición entre frenada y aceleración."
+ },
+ {
+  "i": 31,
+  "start": 121.89,
+  "end": 123.38,
+  "syl": 10,
+  "text": "En un tramo revirado de rallys,"
+ },
+ {
+  "i": 32,
+  "start": 123.38,
+  "end": 127.44,
+  "syl": 28,
+  "text": "un coche pasa decenas de veces de plena carga a retención y vuelta a acelerar."
+ },
+ {
+  "i": 33,
+  "start": 127.6,
+  "end": 133.46,
+  "syl": 39,
+  "text": "Cada milisegundo que tarda el turbo en recuperar presión plena a la salida de una curva cuesta décimas preciosas."
+ },
+ {
+  "i": 34,
+  "start": 133.77,
+  "end": 139.62,
+  "syl": 41,
+  "text": "Al contar con un volumen de almacenamiento de 45 litros alimentado por el exceso de presión del anti-lag,"
+ },
+ {
+  "i": 35,
+  "start": 139.62,
+  "end": 143.53,
+  "syl": 26,
+  "text": "el sistema actuaba como un amortiguador neumático de alta capacidad."
+ },
+ {
+  "i": 36,
+  "start": 143.53,
+  "end": 144.34,
+  "syl": 4,
+  "text": "Sin embargo,"
+ },
+ {
+  "i": 37,
+  "start": 144.34,
+  "end": 149.09,
+  "syl": 35,
+  "text": "trabajar con 45 litros de aire comprimido y cuatro metros de tubería implica física real:"
+ },
+ {
+  "i": 38,
+  "start": 149.28,
+  "end": 150.28,
+  "syl": 6,
+  "text": "volumen que llenar,"
+ },
+ {
+  "i": 39,
+  "start": 150.5,
+  "end": 152.27,
+  "syl": 12,
+  "text": "pérdidas de carga en conductos largos,"
+ },
+ {
+  "i": 40,
+  "start": 152.47,
+  "end": 156.08,
+  "syl": 25,
+  "text": "variaciones térmicas del aire al comprimirse y enfriarse en el recorrido,"
+ },
+ {
+  "i": 41,
+  "start": 156.08,
+  "end": 159.33,
+  "syl": 24,
+  "text": "y un peso extra que había que justificar en el balance global del coche."
+ },
+ {
+  "i": 42,
+  "start": 159.69,
+  "end": 165.78,
+  "syl": 43,
+  "text": "Lo más fascinante del caso del Focus RS WRC 03 es el debate técnico y reglamentario que generó."
+ },
+ {
+  "i": 43,
+  "start": 165.78,
+  "end": 170.25,
+  "syl": 29,
+  "text": "El aire que alimentaba el sistema había pasado por la brida restrictora oficial,"
+ },
+ {
+  "i": 44,
+  "start": 170.25,
+  "end": 172.93,
+  "syl": 21,
+  "text": "por lo que no vulneraba de forma directa la norma del restrictor."
+ },
+ {
+  "i": 45,
+  "start": 173.22,
+  "end": 174.66,
+  "syl": 9,
+  "text": "Pero en el deporte motor,"
+ },
+ {
+  "i": 46,
+  "start": 174.66,
+  "end": 178.38,
+  "syl": 27,
+  "text": "cumplir la letra de una regla no siempre garantiza sobrevivir al criterio de la FIA."
+ },
+ {
+  "i": 47,
+  "start": 178.65,
+  "end": 181.94,
+  "syl": 26,
+  "text": "Cuando los comisarios y responsables técnicos evalúan un dispositivo así,"
+ },
+ {
+  "i": 48,
+  "start": 182.12,
+  "end": 184.33,
+  "syl": 18,
+  "text": "analizan si altera el espíritu del reglamento,"
+ },
+ {
+  "i": 49,
+  "start": 184.52,
+  "end": 191.41,
+  "syl": 48,
+  "text": "si introduce un acumulador de energía neumática no previsto o si crea ventajas difíciles de controlar y verificar en parque cerrado."
+ },
+ {
+  "i": 50,
+  "start": 191.41,
+  "end": 193.95,
+  "syl": 19,
+  "text": "Aunque Ford apostó fuerte por la innovación con este sistema,"
+ },
+ {
+  "i": 51,
+  "start": 194.11,
+  "end": 201.06,
+  "syl": 48,
+  "text": "el rendimiento global del proyecto en 2003 no cumplió todas las expectativas y la FIA acabó cerrando la puerta a este tipo de soluciones."
+ },
+ {
+  "i": 52,
+  "start": 201.34,
+  "end": 209.33,
+  "syl": 53,
+  "text": "La prohibición de este tipo de acumuladores de presión marcó un antes y un después en cómo se entendía la gestión del aire en la admisión de los World Rally Cars."
+ },
+ {
+  "i": 53,
+  "start": 209.33,
+  "end": 210.04,
+  "syl": 4,
+  "text": "Para la FIA,"
+ },
+ {
+  "i": 54,
+  "start": 210.04,
+  "end": 216.0,
+  "syl": 45,
+  "text": "permitir depósitos dedicados a almacenar presión de sobrealimentación abría la puerta a una carrera armamentística de tanques,"
+ },
+ {
+  "i": 55,
+  "start": 216.0,
+  "end": 218.13,
+  "syl": 16,
+  "text": "válvulas y tuberías ocultas en la carrocería."
+ },
+ {
+  "i": 56,
+  "start": 218.4,
+  "end": 218.79,
+  "syl": 3,
+  "text": "Aun así,"
+ },
+ {
+  "i": 57,
+  "start": 218.79,
+  "end": 221.09,
+  "syl": 17,
+  "text": "desde el punto de vista estrictamente mecánico,"
+ },
+ {
+  "i": 58,
+  "start": 221.25,
+  "end": 229.32,
+  "syl": 56,
+  "text": "sigue siendo un ejemplo brillante de cómo los ingenieros de rallys exprimeron hasta el último resquicio físico del sistema anti-lag para intentar rascar décimas en cada curva."
+ },
+ {
+  "i": 59,
+  "start": 229.32,
+  "end": 240.33,
+  "syl": 77,
+  "text": "Un depósito de titanio escondido bajo el paragolpes trasero para guardar presión de aire es el tipo de idea que solo se le ocurre a un ingeniero obsesionado con ganar décimas donde los demás solo ven chapa y plástico."
+ },
+ {
+  "i": 60,
+  "start": 240.61,
+  "end": 241.49,
+  "syl": 6,
+  "text": "A veces funciona,"
+ },
+ {
+  "i": 61,
+  "start": 241.65,
+  "end": 244.92,
+  "syl": 23,
+  "text": "a veces se queda corto en pista y a veces la FIA lo borra del mapa,"
+ },
+ {
+  "i": 62,
+  "start": 245.13,
+  "end": 248.91,
+  "syl": 26,
+  "text": "pero siempre deja una lección clara sobre cómo se piensa en la élite del rally."
+ },
+ {
+  "i": 63,
+  "start": 249.12,
+  "end": 251.29,
+  "syl": 15,
+  "text": "Si te ha gustado este análisis técnico,"
+ },
+ {
+  "i": 64,
+  "start": 251.29,
+  "end": 252.45,
+  "syl": 7,
+  "text": "suscríbete al canal,"
+ },
+ {
+  "i": 65,
+  "start": 252.45,
+  "end": 257.79,
+  "syl": 40,
+  "text": "deja tu like y cuéntame en los comentarios qué otro truco mecánico del WRC quieres que desmontemos a fondo."
+ },
+ {
+  "i": 66,
+  "start": 258.16,
+  "end": 259.87,
+  "syl": 10,
+  "text": "¡Nos vemos en el próximo tramo!"
+ }
+]
