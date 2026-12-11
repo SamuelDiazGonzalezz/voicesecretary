@@ -11,7 +11,7 @@ Todo lo demás se dibuja y se anima por código, fotograma a fotograma, con una 
 
 | Archivo | Qué es |
 |---|---|
-| `out/focus-tanque.mp4` | Máster: 1920×1080, 30 fps, H.264, AAC, −14 LUFS |
+| `out/focus-tanque.mp4` | Máster: 4:25, 1920×1080, 30 fps, H.264, AAC, −14 LUFS, 42 MB |
 | `out/hoja-de-contactos.jpg` | Un fotograma cada 5 s del máster |
 | `out/vo-map.json` | Las 67 cláusulas del guion con su inicio y su fin en la toma |
 | `out/tmp/foc.js` | El Focus RS WRC 03 de perfil, calcado del plano del cliente, y el sistema dentro del coche (motor y turbo, tubo, válvula y depósito) |
