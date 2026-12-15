@@ -1,0 +1,576 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "end": 4.85,
+  "syl": 27,
+  "text": "El secreto hidráulico oculto bajo el invencible Citroën Xsara WRC."
+ },
+ {
+  "i": 1,
+  "start": 5.8,
+  "end": 6.85,
+  "syl": 7,
+  "text": "En el Mundial de Rallys,"
+ },
+ {
+  "i": 2,
+  "start": 7.15,
+  "end": 11.07,
+  "syl": 28,
+  "text": "cuando la electrónica y las suspensiones activas quedan prohibidas por reglamento,"
+ },
+ {
+  "i": 3,
+  "start": 11.43,
+  "end": 13.9,
+  "syl": 13,
+  "text": "los mejores ingenieros no bajan los brazos:"
+ },
+ {
+  "i": 4,
+  "start": 14.3,
+  "end": 18.29,
+  "syl": 22,
+  "text": "buscan cómo hacer que la propia física del fluido trabaje por ellos."
+ },
+ {
+  "i": 5,
+  "start": 18.93,
+  "end": 20.56,
+  "syl": 10,
+  "text": "A principios de los años 2000,"
+ },
+ {
+  "i": 6,
+  "start": 20.79,
+  "end": 30.71,
+  "syl": 61,
+  "text": "el equipo Citroën Sport escondió bajo la carrocería del Xsara WRC un sistema hidráulico interconectado que replicaba gran parte del comportamiento de una suspensión activa,"
+ },
+ {
+  "i": 7,
+  "start": 30.71,
+  "end": 35.35,
+  "syl": 22,
+  "text": "sin usar un solo sensor electrónico ni un actuador motorizado."
+ },
+ {
+  "i": 8,
+  "start": 36.05,
+  "end": 37.03,
+  "syl": 6,
+  "text": "Sin electrónica,"
+ },
+ {
+  "i": 9,
+  "start": 37.22,
+  "end": 41.57,
+  "syl": 31,
+  "text": "sin ordenadores que movieran los amortiguadores y respetando la letra de la normativa..."
+ },
+ {
+  "i": 10,
+  "start": 42.23,
+  "end": 45.13,
+  "syl": 16,
+  "text": "al menos hasta que la FIA decidió cerrar el grifo."
+ },
+ {
+  "i": 11,
+  "start": 45.86,
+  "end": 52.57,
+  "syl": 40,
+  "text": "Hoy vamos a desmontar la ingeniería hidráulica detrás de la suspensión \"activa\" mecánica del Citroën Xsara WRC."
+ },
+ {
+  "i": 12,
+  "start": 54.15,
+  "end": 56.31,
+  "syl": 15,
+  "text": "Para entender el valor de lo que hizo Citroën,"
+ },
+ {
+  "i": 13,
+  "start": 56.51,
+  "end": 60.93,
+  "syl": 27,
+  "text": "hay que recordar por qué la FIA prohibió las suspensiones activas en el Mundial de Rallys."
+ },
+ {
+  "i": 14,
+  "start": 61.55,
+  "end": 63.0,
+  "syl": 10,
+  "text": "En los primeros años 90,"
+ },
+ {
+  "i": 15,
+  "start": 63.15,
+  "end": 66.33,
+  "syl": 22,
+  "text": "los sistemas activos computerizados permitían variar la dureza,"
+ },
+ {
+  "i": 16,
+  "start": 66.33,
+  "end": 70.94,
+  "syl": 25,
+  "text": "la altura y la actitud del coche en milisegundos según la velocidad,"
+ },
+ {
+  "i": 17,
+  "start": 71.27,
+  "end": 73.04,
+  "syl": 12,
+  "text": "el ángulo de giro o la frenada."
+ },
+ {
+  "i": 18,
+  "start": 73.73,
+  "end": 76.21,
+  "syl": 13,
+  "text": "Era extraordinariamente eficaz,"
+ },
+ {
+  "i": 19,
+  "start": 76.21,
+  "end": 81.53,
+  "syl": 38,
+  "text": "pero disparaba los costes de desarrollo y alejaba los World Rally Cars de la base técnica de los coches de serie."
+ },
+ {
+  "i": 20,
+  "start": 82.43,
+  "end": 88.1,
+  "syl": 38,
+  "text": "Cuando la FIA cerró la puerta a las suspensiones activas electrónicas y a los sistemas controlados activamente,"
+ },
+ {
+  "i": 21,
+  "start": 88.39,
+  "end": 92.41,
+  "syl": 26,
+  "text": "los ingenieros se encontraron con un dilema clásico de la suspensión automotriz:"
+ },
+ {
+  "i": 22,
+  "start": 92.93,
+  "end": 99.2,
+  "syl": 33,
+  "text": "el compromiso inevitable entre confort/absorción de baches y control del balanceo y el cabeceo."
+ },
+ {
+  "i": 23,
+  "start": 99.88,
+  "end": 106.26,
+  "syl": 35,
+  "text": "Si pones muelles y amortiguadores muy duros para que el coche no se incline en curvas ni se hunda al frenar,"
+ },
+ {
+  "i": 24,
+  "start": 106.26,
+  "end": 108.61,
+  "syl": 14,
+  "text": "pierdes tracción y comodidad en baches rotos."
+ },
+ {
+  "i": 25,
+  "start": 109.22,
+  "end": 112.12,
+  "syl": 17,
+  "text": "Si los haces blandos para copiar el terreno en tierra,"
+ },
+ {
+  "i": 26,
+  "start": 112.12,
+  "end": 114.54,
+  "syl": 16,
+  "text": "el coche balancea y cabecea en exceso."
+ },
+ {
+  "i": 27,
+  "start": 115.45,
+  "end": 121.27,
+  "syl": 36,
+  "text": "Los ingenieros franceses afrontaron ese compromiso con una arquitectura hidráulica pasiva interconectada,"
+ },
+ {
+  "i": 28,
+  "start": 121.44,
+  "end": 124.71,
+  "syl": 23,
+  "text": "heredera de una larga tradición de ingeniería hidráulica en la casa,"
+ },
+ {
+  "i": 29,
+  "start": 124.71,
+  "end": 127.75,
+  "syl": 18,
+  "text": "pero adaptada a las exigencias extremas del rally."
+ },
+ {
+  "i": 30,
+  "start": 128.47,
+  "end": 131.81,
+  "syl": 21,
+  "text": "En lugar de tratar cada esquina del coche como una isla aislada,"
+ },
+ {
+  "i": 31,
+  "start": 132.16,
+  "end": 139.25,
+  "syl": 46,
+  "text": "el sistema conectaba hidráulicamente las ruedas mediante circuitos de aceite y acumuladores cargados con gas nitrógeno a presión."
+ },
+ {
+  "i": 32,
+  "start": 140.22,
+  "end": 143.55,
+  "syl": 25,
+  "text": "¿Cómo funciona un acumulador de nitrógeno en un sistema hidráulico?"
+ },
+ {
+  "i": 33,
+  "start": 144.24,
+  "end": 146.63,
+  "syl": 14,
+  "text": "El aceite es prácticamente incompresible;"
+ },
+ {
+  "i": 34,
+  "start": 147.1,
+  "end": 148.2,
+  "syl": 6,
+  "text": "el gas nitrógeno,"
+ },
+ {
+  "i": 35,
+  "start": 148.2,
+  "end": 148.95,
+  "syl": 3,
+  "text": "en cambio,"
+ },
+ {
+  "i": 36,
+  "start": 148.95,
+  "end": 152.61,
+  "syl": 21,
+  "text": "sí se comprime y actúa como un muelle neumático progresivo."
+ },
+ {
+  "i": 37,
+  "start": 152.61,
+  "end": 156.57,
+  "syl": 26,
+  "text": "Al separar el fluido hidráulico del nitrógeno mediante una membrana o pistón,"
+ },
+ {
+  "i": 38,
+  "start": 156.85,
+  "end": 161.9,
+  "syl": 30,
+  "text": "el sistema puede absorber picos de presión bruscos cuando una rueda golpea un bache violento,"
+ },
+ {
+  "i": 39,
+  "start": 162.25,
+  "end": 168.5,
+  "syl": 41,
+  "text": "devolviendo la energía de forma controlada sin el efecto rebote descontrolado de un resorte metálico convencional."
+ },
+ {
+  "i": 40,
+  "start": 169.05,
+  "end": 175.67,
+  "syl": 40,
+  "text": "La clave estaba en cómo se distribuía ese fluido a través de válvulas hidráulicas pasivas y conductos de interconexión."
+ },
+ {
+  "i": 41,
+  "start": 176.31,
+  "end": 182.76,
+  "syl": 37,
+  "text": "Al variar el flujo entre cámaras y jugar con las resistencias hidráulicas mediante pasos calibrados y válvulas,"
+ },
+ {
+  "i": 42,
+  "start": 182.76,
+  "end": 186.75,
+  "syl": 26,
+  "text": "el sistema respondía de forma distinta según el tipo de movimiento del chasis:"
+ },
+ {
+  "i": 43,
+  "start": 187.26,
+  "end": 195.21,
+  "syl": 49,
+  "text": "un golpe rápido de una sola rueda en un bache no se comportaba igual que una transferencia de carga sostenida en una curva larga o una frenada fuerte."
+ },
+ {
+  "i": 44,
+  "start": 195.84,
+  "end": 198.05,
+  "syl": 15,
+  "text": "Aquí está la magia del diseño mecánico."
+ },
+ {
+  "i": 45,
+  "start": 198.65,
+  "end": 202.94,
+  "syl": 25,
+  "text": "Una suspensión activa electrónica lee sensores y decide cómo actuar;"
+ },
+ {
+  "i": 46,
+  "start": 203.43,
+  "end": 211.42,
+  "syl": 51,
+  "text": "un sistema hidráulico pasivo bien diseñado utiliza las propias fuerzas del coche y la dinámica de fluidos para comportarse de manera adaptativa."
+ },
+ {
+  "i": 47,
+  "start": 212.02,
+  "end": 212.9,
+  "syl": 7,
+  "text": "En una frenada intensa,"
+ },
+ {
+  "i": 48,
+  "start": 212.9,
+  "end": 215.69,
+  "syl": 16,
+  "text": "el peso se transfiere hacia el eje delantero."
+ },
+ {
+  "i": 49,
+  "start": 216.14,
+  "end": 219.15,
+  "syl": 22,
+  "text": "En un esquema interconectado y calibrado con válvulas pasivas,"
+ },
+ {
+  "i": 50,
+  "start": 219.15,
+  "end": 229.69,
+  "syl": 65,
+  "text": "la presión generada en los amortiguadores delanteros y la transferencia de fluido entre circuitos ayudan a sostener la actitud del chasis y mantener el contacto de los neumáticos con el suelo."
+ },
+ {
+  "i": 51,
+  "start": 230.21,
+  "end": 231.38,
+  "syl": 8,
+  "text": "En una curva en apoyo,"
+ },
+ {
+  "i": 52,
+  "start": 231.54,
+  "end": 243.53,
+  "syl": 82,
+  "text": "la resistencia al flujo entre lados opuestos y el trabajo de los acumuladores de nitrógeno limitan el balanceo excesivo sin recurrir a barras estabilizadoras desproporcionadas que restarían motricidad en superficies irregulares."
+ },
+ {
+  "i": 53,
+  "start": 244.5,
+  "end": 246.88,
+  "syl": 17,
+  "text": "Y cuando el coche ataca un tramo roto de tierra,"
+ },
+ {
+  "i": 54,
+  "start": 247.06,
+  "end": 252.77,
+  "syl": 38,
+  "text": "las válvulas de paso y la elasticidad del nitrógeno permiten que la rueda absorba el impacto seco con rapidez,"
+ },
+ {
+  "i": 55,
+  "start": 252.77,
+  "end": 259.18,
+  "syl": 38,
+  "text": "manteniendo la huella del neumático pegada al terreno para maximizar la tracción y la precisión en la dirección."
+ },
+ {
+  "i": 56,
+  "start": 259.69,
+  "end": 265.61,
+  "syl": 36,
+  "text": "Todo ello sin un solo cable de control activo ni una unidad electrónica tomando decisiones por el chasis."
+ },
+ {
+  "i": 57,
+  "start": 266.18,
+  "end": 269.22,
+  "syl": 22,
+  "text": "Como ocurre con tantas innovaciones brillantes en el deporte motor,"
+ },
+ {
+  "i": 58,
+  "start": 269.22,
+  "end": 277.88,
+  "syl": 55,
+  "text": "el sistema del Citroën Xsara WRC vivió en esa frontera delicada donde la ingeniería de competición lleva al límite las definiciones del reglamento."
+ },
+ {
+  "i": 59,
+  "start": 277.88,
+  "end": 278.78,
+  "syl": 5,
+  "text": "Sobre el papel,"
+ },
+ {
+  "i": 60,
+  "start": 279.28,
+  "end": 283.41,
+  "syl": 24,
+  "text": "no había actuación electrónica ni control motorizado en tiempo real;"
+ },
+ {
+  "i": 61,
+  "start": 283.41,
+  "end": 285.65,
+  "syl": 8,
+  "text": "eran válvulas pasivas,"
+ },
+ {
+  "i": 62,
+  "start": 285.88,
+  "end": 288.37,
+  "syl": 15,
+  "text": "fluido hidráulico y acumuladores de gas."
+ },
+ {
+  "i": 63,
+  "start": 288.54,
+  "end": 289.4,
+  "syl": 4,
+  "text": "Sin embargo,"
+ },
+ {
+  "i": 64,
+  "start": 289.4,
+  "end": 298.52,
+  "syl": 58,
+  "text": "cuando un sistema hidráulico interconectado logra emular efectos típicos de una suspensión activa o introduce arquitecturas complejas de interconexión entre ejes y lados,"
+ },
+ {
+  "i": 65,
+  "start": 298.52,
+  "end": 303.9,
+  "syl": 30,
+  "text": "la FIA siempre examina con lupa si se respeta el espíritu de la normativa técnica."
+ },
+ {
+  "i": 66,
+  "start": 304.49,
+  "end": 306.1,
+  "syl": 10,
+  "text": "Con el paso de las temporadas,"
+ },
+ {
+  "i": 67,
+  "start": 306.1,
+  "end": 318.33,
+  "syl": 79,
+  "text": "la federación fue endureciendo y aclarando las reglas sobre suspensiones para evitar sistemas hidráulicos complejos o interconectados que se acercaran demasiado a lo que se quería prohibir cuando se vetaron las suspensiones activas."
+ },
+ {
+  "i": 68,
+  "start": 318.89,
+  "end": 329.1,
+  "syl": 61,
+  "text": "El Citroën Xsara WRC demostró que la suspensión es el vínculo invisible entre los cientos de caballos del motor y el agarre real del neumático sobre el asfalto o la grava."
+ },
+ {
+  "i": 69,
+  "start": 329.6,
+  "end": 331.61,
+  "syl": 14,
+  "text": "Un coche puede tener un motor explosivo,"
+ },
+ {
+  "i": 70,
+  "start": 331.89,
+  "end": 335.72,
+  "syl": 25,
+  "text": "pero si la suspensión no mantiene la geometría y el contacto de las ruedas,"
+ },
+ {
+  "i": 71,
+  "start": 335.98,
+  "end": 339.01,
+  "syl": 19,
+  "text": "esa potencia se convierte en humo o pérdida de tiempo."
+ },
+ {
+  "i": 72,
+  "start": 339.59,
+  "end": 351.31,
+  "syl": 74,
+  "text": "La solución hidráulica con válvulas pasivas y acumuladores de nitrógeno mostró hasta qué punto se podía refinar el comportamiento dinámico de un coche de rallys usando puramente mecánica y física de fluidos."
+ },
+ {
+  "i": 73,
+  "start": 351.81,
+  "end": 361.04,
+  "syl": 56,
+  "text": "Replicar el comportamiento de una suspensión activa usando válvulas hidráulicas pasivas y acumuladores de nitrógeno es una lección magistral de ingeniería aplicada:"
+ },
+ {
+  "i": 74,
+  "start": 361.6,
+  "end": 368.05,
+  "syl": 41,
+  "text": "entender tan bien la física del movimiento y de los fluidos que no necesitas electrónica para que el coche lea el tramo."
+ },
+ {
+  "i": 75,
+  "start": 368.65,
+  "end": 369.8,
+  "syl": 7,
+  "text": "En el Mundial de Rallys,"
+ },
+ {
+  "i": 76,
+  "start": 369.95,
+  "end": 373.25,
+  "syl": 21,
+  "text": "las grandes diferencias rara vez nacen de un solo golpe de suerte;"
+ },
+ {
+  "i": 77,
+  "start": 373.25,
+  "end": 378.48,
+  "syl": 29,
+  "text": "nacen de soluciones silenciosas escondidas bajo el chasis que nadie ve a simple vista."
+ },
+ {
+  "i": 78,
+  "start": 378.48,
+  "end": 381.84,
+  "syl": 16,
+  "text": "Si te ha gustado este análisis de ingeniería,"
+ },
+ {
+  "i": 79,
+  "start": 381.97,
+  "end": 383.07,
+  "syl": 7,
+  "text": "suscríbete al canal,"
+ },
+ {
+  "i": 80,
+  "start": 383.33,
+  "end": 390.82,
+  "syl": 44,
+  "text": "deja tu like y dime en los comentarios qué otro sistema oculto de rally o motos quieres que diseccionemos en el próximo vídeo."
+ },
+ {
+  "i": 81,
+  "start": 390.82,
+  "end": 392.15,
+  "syl": 10,
+  "text": "¡Nos vemos en el próximo tramo!"
+ }
+]
