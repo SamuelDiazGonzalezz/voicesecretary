@@ -71,7 +71,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Red Hat Display Black,62,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,4,3,2,120,120,26,1
+Style: Sub,Red Hat Display Black,58,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,4,3,2,120,120,20,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -89,19 +89,19 @@ def header_png(path, title):
     """Recuadro blanco de esquinas redondeadas con el título en negro, centrado arriba, sobre fondo transparente."""
     W, H = 1920, 1080
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f = ImageFont.truetype(FONT, 52)
+    f = ImageFont.truetype(FONT, 38)
     x0, y0, x1, y1 = d.textbbox((0, 0), title, font=f)
     tw, th = x1 - x0, y1 - y0
-    padx, pady = 34, 20
+    padx, pady = 26, 13
     bw, bh = tw + padx * 2, th + pady * 2
-    bx, by = (W - bw) // 2, 44
+    bx, by = (W - bw) // 2, 16
     # Sombra suave debajo del recuadro.
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
-    ds.rounded_rectangle((bx, by + 6, bx + bw, by + bh + 6), radius=16, fill=(0, 0, 0, 110))
+    ds.rounded_rectangle((bx, by + 6, bx + bw, by + bh + 6), radius=12, fill=(0, 0, 0, 110))
     from PIL import ImageFilter
     sh = sh.filter(ImageFilter.GaussianBlur(8))
     im = Image.alpha_composite(im, sh); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=16, fill=(255, 255, 255, 255))
+    d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=12, fill=(255, 255, 255, 255))
     d.text((bx + padx - x0, by + pady - y0), title, font=f, fill=(12, 12, 14, 255))
     im.save(path)
 
@@ -111,7 +111,9 @@ for k, (a, b, title) in enumerate(CLIPS, 1):
     ass = os.path.join(OUT, f'clip{k}.ass'); png = os.path.join(OUT, f'clip{k}-header.png')
     n = write_ass(ass, a, b); header_png(png, title)
     out = os.path.join(OUT, f'xsara-clip{k}.mp4'); d = b - a
-    vf = (f"[0:v][1:v]overlay=0:0:format=auto[v1];[v1]subtitles='{ass}':fontsdir='{os.path.join(OUT, 'fonts')}',"
+    # El vídeo va a 1600×900 en el centro: arriba queda la franja del encabezado y abajo la de los subtítulos, así
+    # ninguno de los dos tapa los rótulos del propio vídeo.
+    vf = (f"[0:v]scale=1600:900:flags=lanczos,pad=1920:1080:160:88:color=0x0B0C0E[v0];[v0][1:v]overlay=0:0:format=auto[v1];[v1]subtitles='{ass}':fontsdir='{os.path.join(OUT, 'fonts')}',"
           f"fade=t=in:st=0:d=0.3,fade=t=out:st={d - 0.5:.3f}:d=0.5[v]")
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-t', f'{d:.3f}', '-i', MASTER, '-loop', '1', '-t', f'{d:.3f}', '-i', png,
                     '-filter_complex', vf, '-map', '[v]', '-map', '0:a',
