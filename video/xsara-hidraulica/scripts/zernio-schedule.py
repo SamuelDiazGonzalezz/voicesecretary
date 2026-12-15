@@ -1,4 +1,5 @@
 # Sube los clips a Zernio y programa una publicación por clip en YouTube y Facebook, cada 4 horas.
+# Con REELS=1 sube los verticales de reels/ (YouTube los clasifica como Shorts; en Facebook van como Reel).
 # La clave de API la inyecta el proxy del entorno (cabecera Authorization); aquí va un valor de relleno.
 import json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,10 +15,11 @@ def api(method, path, body=None):
     out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
     return json.loads(out)
 
+REELS = os.environ.get('REELS') == '1'
 posts = json.load(open(os.path.join(ROOT, 'clips', 'posts.json')))
 done = []
 for p, when in zip(posts, WHEN):
-    f = os.path.join(ROOT, 'clips', f"xsara-clip{p['clip']}.mp4")
+    f = os.path.join(ROOT, 'reels', f"xsara-reel{p['clip']}.mp4") if REELS else os.path.join(ROOT, 'clips', f"xsara-clip{p['clip']}.mp4")
     pre = api('POST', '/media/presign', {'filename': os.path.basename(f), 'contentType': 'video/mp4'})
     r = subprocess.run(['curl', '-sS', '-m', '900', '-X', 'PUT', pre['uploadUrl'], '-H', 'Content-Type: video/mp4', '--data-binary', '@' + f,
                         '-o', '/dev/null', '-w', '%{http_code}'], capture_output=True, text=True, check=True).stdout
@@ -27,7 +29,8 @@ for p, when in zip(posts, WHEN):
         'mediaItems': [{'type': 'video', 'url': pre['publicUrl']}],
         'platforms': [
             {'platform': 'youtube', 'accountId': YT},
-            {'platform': 'facebook', 'accountId': FB, 'customContent': p['title'] + '\n\n' + p['text']},
+            {'platform': 'facebook', 'accountId': FB, 'customContent': p['title'] + '\n\n' + p['text'],
+             **({'platformSpecificData': {'contentType': 'reel'}} if REELS else {})},
         ],
         'tags': p['tags'], 'visibility': 'public',
     }
@@ -35,4 +38,4 @@ for p, when in zip(posts, WHEN):
     post = res.get('post', res)
     print(p['clip'], when, post.get('_id'), post.get('status'), [x.get('status') for x in post.get('platforms', [])] or res)
     done.append({'clip': p['clip'], 'when': when, 'postId': post.get('_id'), 'mediaUrl': pre['publicUrl']})
-json.dump(done, open(os.path.join(ROOT, 'clips', 'scheduled.json'), 'w'), indent=1)
+json.dump(done, open(os.path.join(ROOT, 'reels' if REELS else 'clips', 'scheduled.json'), 'w'), indent=1)
