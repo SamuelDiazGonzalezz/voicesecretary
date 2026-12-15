@@ -1,0 +1,47 @@
+[
+ {
+  "clip": 1,
+  "from": 0.0,
+  "to": 86.75,
+  "dur": 86.75,
+  "title": "EL SECRETO HIDRÁULICO DEL XSARA WRC",
+  "subs": 70,
+  "file": "xsara-clip1.mp4"
+ },
+ {
+  "clip": 2,
+  "from": 86.75,
+  "to": 171.5,
+  "dur": 84.75,
+  "title": "EL DILEMA DE LA SUSPENSIÓN",
+  "subs": 76,
+  "file": "xsara-clip2.mp4"
+ },
+ {
+  "clip": 3,
+  "from": 171.5,
+  "to": 255.25,
+  "dur": 83.75,
+  "title": "ACEITE, NITRÓGENO Y VÁLVULAS",
+  "subs": 79,
+  "file": "xsara-clip3.mp4"
+ },
+ {
+  "clip": 4,
+  "from": 255.25,
+  "to": 334.5,
+  "dur": 79.25,
+  "title": "AL LÍMITE DEL REGLAMENTO",
+  "subs": 72,
+  "file": "xsara-clip4.mp4"
+ },
+ {
+  "clip": 5,
+  "from": 334.5,
+  "to": 414.5,
+  "dur": 80.0,
+  "title": "UNA LECCIÓN DE INGENIERÍA",
+  "subs": 76,
+  "file": "xsara-clip5.mp4"
+ }
+]

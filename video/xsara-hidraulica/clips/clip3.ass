@@ -1,0 +1,91 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Red Hat Display Black,58,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,4,3,2,120,120,20,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.31,Sub,,0,0,0,,{\fad(40,40)}PROGRESIVO
+Dialogue: 0,0:00:00.31,0:00:01.10,Sub,,0,0,0,,{\fad(40,40)}AL SEPARAR EL
+Dialogue: 0,0:00:01.10,0:00:02.12,Sub,,0,0,0,,{\fad(40,40)}FLUIDO HIDRÁULICO DEL
+Dialogue: 0,0:00:02.12,0:00:03.07,Sub,,0,0,0,,{\fad(40,40)}NITRÓGENO MEDIANTE
+Dialogue: 0,0:00:03.07,0:00:03.97,Sub,,0,0,0,,{\fad(40,40)}UNA MEMBRANA O
+Dialogue: 0,0:00:03.97,0:00:04.27,Sub,,0,0,0,,{\fad(40,40)}PISTÓN
+Dialogue: 0,0:00:04.55,0:00:05.56,Sub,,0,0,0,,{\fad(40,40)}EL SISTEMA PUEDE
+Dialogue: 0,0:00:05.56,0:00:06.57,Sub,,0,0,0,,{\fad(40,40)}ABSORBER PICOS DE
+Dialogue: 0,0:00:06.57,0:00:07.58,Sub,,0,0,0,,{\fad(40,40)}PRESIÓN BRUSCOS CUANDO
+Dialogue: 0,0:00:07.58,0:00:08.59,Sub,,0,0,0,,{\fad(40,40)}UNA RUEDA GOLPEA
+Dialogue: 0,0:00:08.59,0:00:09.60,Sub,,0,0,0,,{\fad(40,40)}UN BACHE VIOLENTO
+Dialogue: 0,0:00:09.95,0:00:11.16,Sub,,0,0,0,,{\fad(40,40)}DEVOLVIENDO LA ENERGÍA
+Dialogue: 0,0:00:11.16,0:00:12.25,Sub,,0,0,0,,{\fad(40,40)}DE FORMA CONTROLADA
+Dialogue: 0,0:00:12.25,0:00:13.09,Sub,,0,0,0,,{\fad(40,40)}SIN EL EFECTO
+Dialogue: 0,0:00:13.09,0:00:14.22,Sub,,0,0,0,,{\fad(40,40)}REBOTE DESCONTROLADO
+Dialogue: 0,0:00:14.22,0:00:15.06,Sub,,0,0,0,,{\fad(40,40)}DE UN RESORTE
+Dialogue: 0,0:00:15.06,0:00:16.20,Sub,,0,0,0,,{\fad(40,40)}METÁLICO CONVENCIONAL
+Dialogue: 0,0:00:16.75,0:00:17.74,Sub,,0,0,0,,{\fad(40,40)}LA CLAVE ESTABA
+Dialogue: 0,0:00:17.74,0:00:18.47,Sub,,0,0,0,,{\fad(40,40)}EN CÓMO SE
+Dialogue: 0,0:00:18.47,0:00:19.58,Sub,,0,0,0,,{\fad(40,40)}DISTRIBUÍA ESE FLUIDO
+Dialogue: 0,0:00:19.58,0:00:20.31,Sub,,0,0,0,,{\fad(40,40)}A TRAVÉS DE
+Dialogue: 0,0:00:20.31,0:00:21.35,Sub,,0,0,0,,{\fad(40,40)}VÁLVULAS HIDRÁULICAS
+Dialogue: 0,0:00:21.35,0:00:22.46,Sub,,0,0,0,,{\fad(40,40)}PASIVAS Y CONDUCTOS
+Dialogue: 0,0:00:22.46,0:00:23.37,Sub,,0,0,0,,{\fad(40,40)}DE INTERCONEXIÓN
+Dialogue: 0,0:00:24.01,0:00:24.80,Sub,,0,0,0,,{\fad(40,40)}AL VARIAR EL
+Dialogue: 0,0:00:24.80,0:00:26.01,Sub,,0,0,0,,{\fad(40,40)}FLUJO ENTRE CÁMARAS
+Dialogue: 0,0:00:26.01,0:00:26.80,Sub,,0,0,0,,{\fad(40,40)}Y JUGAR CON
+Dialogue: 0,0:00:26.80,0:00:28.27,Sub,,0,0,0,,{\fad(40,40)}LAS RESISTENCIAS HIDRÁULICAS
+Dialogue: 0,0:00:28.27,0:00:29.75,Sub,,0,0,0,,{\fad(40,40)}MEDIANTE PASOS CALIBRADOS
+Dialogue: 0,0:00:29.75,0:00:30.46,Sub,,0,0,0,,{\fad(40,40)}Y VÁLVULAS
+Dialogue: 0,0:00:30.46,0:00:31.50,Sub,,0,0,0,,{\fad(40,40)}EL SISTEMA RESPONDÍA
+Dialogue: 0,0:00:31.50,0:00:32.42,Sub,,0,0,0,,{\fad(40,40)}DE FORMA DISTINTA
+Dialogue: 0,0:00:32.42,0:00:33.22,Sub,,0,0,0,,{\fad(40,40)}SEGÚN EL TIPO
+Dialogue: 0,0:00:33.22,0:00:34.14,Sub,,0,0,0,,{\fad(40,40)}DE MOVIMIENTO DEL
+Dialogue: 0,0:00:34.14,0:00:34.45,Sub,,0,0,0,,{\fad(40,40)}CHASIS
+Dialogue: 0,0:00:34.96,0:00:35.84,Sub,,0,0,0,,{\fad(40,40)}UN GOLPE RÁPIDO
+Dialogue: 0,0:00:35.84,0:00:36.60,Sub,,0,0,0,,{\fad(40,40)}DE UNA SOLA
+Dialogue: 0,0:00:36.60,0:00:37.25,Sub,,0,0,0,,{\fad(40,40)}RUEDA EN UN
+Dialogue: 0,0:00:37.25,0:00:37.90,Sub,,0,0,0,,{\fad(40,40)}BACHE NO SE
+Dialogue: 0,0:00:37.90,0:00:38.89,Sub,,0,0,0,,{\fad(40,40)}COMPORTABA IGUAL QUE
+Dialogue: 0,0:00:38.89,0:00:39.88,Sub,,0,0,0,,{\fad(40,40)}UNA TRANSFERENCIA DE
+Dialogue: 0,0:00:39.88,0:00:40.87,Sub,,0,0,0,,{\fad(40,40)}CARGA SOSTENIDA EN
+Dialogue: 0,0:00:40.87,0:00:41.74,Sub,,0,0,0,,{\fad(40,40)}UNA CURVA LARGA
+Dialogue: 0,0:00:41.74,0:00:42.62,Sub,,0,0,0,,{\fad(40,40)}O UNA FRENADA
+Dialogue: 0,0:00:42.62,0:00:42.91,Sub,,0,0,0,,{\fad(40,40)}FUERTE
+Dialogue: 0,0:00:43.54,0:00:44.32,Sub,,0,0,0,,{\fad(40,40)}AQUÍ ESTÁ LA
+Dialogue: 0,0:00:44.32,0:00:45.22,Sub,,0,0,0,,{\fad(40,40)}MAGIA DEL DISEÑO
+Dialogue: 0,0:00:45.22,0:00:45.75,Sub,,0,0,0,,{\fad(40,40)}MECÁNICO
+Dialogue: 0,0:00:46.35,0:00:47.71,Sub,,0,0,0,,{\fad(40,40)}UNA SUSPENSIÓN ACTIVA
+Dialogue: 0,0:00:47.71,0:00:49.20,Sub,,0,0,0,,{\fad(40,40)}ELECTRÓNICA LEE SENSORES
+Dialogue: 0,0:00:49.20,0:00:50.28,Sub,,0,0,0,,{\fad(40,40)}Y DECIDE CÓMO
+Dialogue: 0,0:00:50.28,0:00:50.64,Sub,,0,0,0,,{\fad(40,40)}ACTUAR
+Dialogue: 0,0:00:51.13,0:00:52.33,Sub,,0,0,0,,{\fad(40,40)}UN SISTEMA HIDRÁULICO
+Dialogue: 0,0:00:52.33,0:00:53.53,Sub,,0,0,0,,{\fad(40,40)}PASIVO BIEN DISEÑADO
+Dialogue: 0,0:00:53.53,0:00:54.61,Sub,,0,0,0,,{\fad(40,40)}UTILIZA LAS PROPIAS
+Dialogue: 0,0:00:54.61,0:00:55.44,Sub,,0,0,0,,{\fad(40,40)}FUERZAS DEL COCHE
+Dialogue: 0,0:00:55.44,0:00:56.40,Sub,,0,0,0,,{\fad(40,40)}Y LA DINÁMICA
+Dialogue: 0,0:00:56.40,0:00:57.23,Sub,,0,0,0,,{\fad(40,40)}DE FLUIDOS PARA
+Dialogue: 0,0:00:57.23,0:00:58.43,Sub,,0,0,0,,{\fad(40,40)}COMPORTARSE DE MANERA
+Dialogue: 0,0:00:58.43,0:00:59.12,Sub,,0,0,0,,{\fad(40,40)}ADAPTATIVA
+Dialogue: 0,0:01:05.72,0:01:06.32,Sub,,0,0,0,,{\fad(40,40)}EN UNA FRENADA
+Dialogue: 0,0:01:06.32,0:01:06.60,Sub,,0,0,0,,{\fad(40,40)}INTENSA
+Dialogue: 0,0:01:06.60,0:01:07.38,Sub,,0,0,0,,{\fad(40,40)}EL PESO SE
+Dialogue: 0,0:01:07.38,0:01:08.42,Sub,,0,0,0,,{\fad(40,40)}TRANSFIERE HACIA EL
+Dialogue: 0,0:01:08.42,0:01:09.39,Sub,,0,0,0,,{\fad(40,40)}EJE DELANTERO
+Dialogue: 0,0:01:09.84,0:01:10.56,Sub,,0,0,0,,{\fad(40,40)}EN UN ESQUEMA
+Dialogue: 0,0:01:10.56,0:01:11.92,Sub,,0,0,0,,{\fad(40,40)}INTERCONECTADO Y CALIBRADO
+Dialogue: 0,0:01:11.92,0:01:12.85,Sub,,0,0,0,,{\fad(40,40)}CON VÁLVULAS PASIVAS
+Dialogue: 0,0:01:12.85,0:01:13.96,Sub,,0,0,0,,{\fad(40,40)}LA PRESIÓN GENERADA
+Dialogue: 0,0:01:13.96,0:01:15.20,Sub,,0,0,0,,{\fad(40,40)}EN LOS AMORTIGUADORES
+Dialogue: 0,0:01:15.20,0:01:16.18,Sub,,0,0,0,,{\fad(40,40)}DELANTEROS Y LA
+Dialogue: 0,0:01:16.18,0:01:17.29,Sub,,0,0,0,,{\fad(40,40)}TRANSFERENCIA DE FLUIDO
+Dialogue: 0,0:01:17.29,0:01:18.52,Sub,,0,0,0,,{\fad(40,40)}ENTRE CIRCUITOS AYUDAN
+Dialogue: 0,0:01:18.52,0:01:19.38,Sub,,0,0,0,,{\fad(40,40)}A SOSTENER LA
+Dialogue: 0,0:01:19.38,0:01:20.36,Sub,,0,0,0,,{\fad(40,40)}ACTITUD DEL CHASIS
+Dialogue: 0,0:01:20.36,0:01:21.22,Sub,,0,0,0,,{\fad(40,40)}Y MANTENER EL
+Dialogue: 0,0:01:21.22,0:01:22.08,Sub,,0,0,0,,{\fad(40,40)}CONTACTO DE LOS
+Dialogue: 0,0:01:22.08,0:01:23.06,Sub,,0,0,0,,{\fad(40,40)}NEUMÁTICOS CON EL
+Dialogue: 0,0:01:23.06,0:01:23.39,Sub,,0,0,0,,{\fad(40,40)}SUELO

@@ -1,0 +1,84 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Red Hat Display Black,58,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,4,3,2,120,120,20,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.16,0:00:00.82,Sub,,0,0,0,,{\fad(40,40)}EN UNA CURVA
+Dialogue: 0,0:00:00.82,0:00:01.33,Sub,,0,0,0,,{\fad(40,40)}EN APOYO
+Dialogue: 0,0:00:01.49,0:00:02.42,Sub,,0,0,0,,{\fad(40,40)}LA RESISTENCIA AL
+Dialogue: 0,0:00:02.42,0:00:03.35,Sub,,0,0,0,,{\fad(40,40)}FLUJO ENTRE LADOS
+Dialogue: 0,0:00:03.35,0:00:04.16,Sub,,0,0,0,,{\fad(40,40)}OPUESTOS Y EL
+Dialogue: 0,0:00:04.16,0:00:04.97,Sub,,0,0,0,,{\fad(40,40)}TRABAJO DE LOS
+Dialogue: 0,0:00:04.97,0:00:06.50,Sub,,0,0,0,,{\fad(40,40)}ACUMULADORES DE NITRÓGENO
+Dialogue: 0,0:00:06.50,0:00:07.54,Sub,,0,0,0,,{\fad(40,40)}LIMITAN EL BALANCEO
+Dialogue: 0,0:00:07.54,0:00:08.71,Sub,,0,0,0,,{\fad(40,40)}EXCESIVO SIN RECURRIR
+Dialogue: 0,0:00:08.71,0:00:10.12,Sub,,0,0,0,,{\fad(40,40)}A BARRAS ESTABILIZADORAS
+Dialogue: 0,0:00:10.12,0:00:11.10,Sub,,0,0,0,,{\fad(40,40)}DESPROPORCIONADAS QUE
+Dialogue: 0,0:00:11.10,0:00:12.07,Sub,,0,0,0,,{\fad(40,40)}RESTARÍAN MOTRICIDAD
+Dialogue: 0,0:00:12.07,0:00:13.48,Sub,,0,0,0,,{\fad(40,40)}EN SUPERFICIES IRREGULARES
+Dialogue: 0,0:00:19.45,0:00:20.05,Sub,,0,0,0,,{\fad(40,40)}Y CUANDO EL
+Dialogue: 0,0:00:20.05,0:00:20.86,Sub,,0,0,0,,{\fad(40,40)}COCHE ATACA UN
+Dialogue: 0,0:00:20.86,0:00:21.56,Sub,,0,0,0,,{\fad(40,40)}TRAMO ROTO DE
+Dialogue: 0,0:00:21.56,0:00:21.83,Sub,,0,0,0,,{\fad(40,40)}TIERRA
+Dialogue: 0,0:00:22.01,0:00:22.78,Sub,,0,0,0,,{\fad(40,40)}LAS VÁLVULAS DE
+Dialogue: 0,0:00:22.78,0:00:23.44,Sub,,0,0,0,,{\fad(40,40)}PASO Y LA
+Dialogue: 0,0:00:23.44,0:00:24.77,Sub,,0,0,0,,{\fad(40,40)}ELASTICIDAD DEL NITRÓGENO
+Dialogue: 0,0:00:24.77,0:00:25.54,Sub,,0,0,0,,{\fad(40,40)}PERMITEN QUE LA
+Dialogue: 0,0:00:25.54,0:00:26.43,Sub,,0,0,0,,{\fad(40,40)}RUEDA ABSORBA EL
+Dialogue: 0,0:00:26.43,0:00:27.31,Sub,,0,0,0,,{\fad(40,40)}IMPACTO SECO CON
+Dialogue: 0,0:00:27.31,0:00:27.72,Sub,,0,0,0,,{\fad(40,40)}RAPIDEZ
+Dialogue: 0,0:00:27.72,0:00:28.88,Sub,,0,0,0,,{\fad(40,40)}MANTENIENDO LA HUELLA
+Dialogue: 0,0:00:28.88,0:00:30.16,Sub,,0,0,0,,{\fad(40,40)}DEL NEUMÁTICO PEGADA
+Dialogue: 0,0:00:30.16,0:00:31.19,Sub,,0,0,0,,{\fad(40,40)}AL TERRENO PARA
+Dialogue: 0,0:00:31.19,0:00:32.34,Sub,,0,0,0,,{\fad(40,40)}MAXIMIZAR LA TRACCIÓN
+Dialogue: 0,0:00:32.34,0:00:33.24,Sub,,0,0,0,,{\fad(40,40)}Y LA PRECISIÓN
+Dialogue: 0,0:00:33.24,0:00:34.13,Sub,,0,0,0,,{\fad(40,40)}EN LA DIRECCIÓN
+Dialogue: 0,0:00:34.64,0:00:35.46,Sub,,0,0,0,,{\fad(40,40)}TODO ELLO SIN
+Dialogue: 0,0:00:35.46,0:00:36.29,Sub,,0,0,0,,{\fad(40,40)}UN SOLO CABLE
+Dialogue: 0,0:00:36.29,0:00:37.24,Sub,,0,0,0,,{\fad(40,40)}DE CONTROL ACTIVO
+Dialogue: 0,0:00:37.24,0:00:38.18,Sub,,0,0,0,,{\fad(40,40)}NI UNA UNIDAD
+Dialogue: 0,0:00:38.18,0:00:39.30,Sub,,0,0,0,,{\fad(40,40)}ELECTRÓNICA TOMANDO
+Dialogue: 0,0:00:39.30,0:00:40.24,Sub,,0,0,0,,{\fad(40,40)}DECISIONES POR EL
+Dialogue: 0,0:00:40.24,0:00:40.56,Sub,,0,0,0,,{\fad(40,40)}CHASIS
+Dialogue: 0,0:00:41.13,0:00:41.95,Sub,,0,0,0,,{\fad(40,40)}COMO OCURRE CON
+Dialogue: 0,0:00:41.95,0:00:42.81,Sub,,0,0,0,,{\fad(40,40)}TANTAS INNOVACIONES
+Dialogue: 0,0:00:42.81,0:00:43.52,Sub,,0,0,0,,{\fad(40,40)}BRILLANTES EN EL
+Dialogue: 0,0:00:43.52,0:00:44.17,Sub,,0,0,0,,{\fad(40,40)}DEPORTE MOTOR
+Dialogue: 0,0:00:44.17,0:00:45.08,Sub,,0,0,0,,{\fad(40,40)}EL SISTEMA DEL
+Dialogue: 0,0:00:45.08,0:00:45.99,Sub,,0,0,0,,{\fad(40,40)}CITROËN XSARA WRC
+Dialogue: 0,0:00:45.99,0:00:46.90,Sub,,0,0,0,,{\fad(40,40)}VIVIÓ EN ESA
+Dialogue: 0,0:00:46.90,0:00:48.34,Sub,,0,0,0,,{\fad(40,40)}FRONTERA DELICADA DONDE
+Dialogue: 0,0:00:48.34,0:00:49.38,Sub,,0,0,0,,{\fad(40,40)}LA INGENIERÍA DE
+Dialogue: 0,0:00:49.38,0:00:50.56,Sub,,0,0,0,,{\fad(40,40)}COMPETICIÓN LLEVA AL
+Dialogue: 0,0:00:50.56,0:00:52.00,Sub,,0,0,0,,{\fad(40,40)}LÍMITE LAS DEFINICIONES
+Dialogue: 0,0:00:52.00,0:00:52.83,Sub,,0,0,0,,{\fad(40,40)}DEL REGLAMENTO
+Dialogue: 0,0:00:52.83,0:00:53.73,Sub,,0,0,0,,{\fad(40,40)}SOBRE EL PAPEL
+Dialogue: 0,0:00:54.23,0:00:55.34,Sub,,0,0,0,,{\fad(40,40)}NO HABÍA ACTUACIÓN
+Dialogue: 0,0:00:55.34,0:00:56.74,Sub,,0,0,0,,{\fad(40,40)}ELECTRÓNICA NI CONTROL
+Dialogue: 0,0:00:56.74,0:00:58.13,Sub,,0,0,0,,{\fad(40,40)}MOTORIZADO EN TIEMPO
+Dialogue: 0,0:00:58.13,0:00:58.36,Sub,,0,0,0,,{\fad(40,40)}REAL
+Dialogue: 0,0:00:58.36,0:01:00.60,Sub,,0,0,0,,{\fad(40,40)}ERAN VÁLVULAS PASIVAS
+Dialogue: 0,0:01:00.83,0:01:02.01,Sub,,0,0,0,,{\fad(40,40)}FLUIDO HIDRÁULICO Y
+Dialogue: 0,0:01:02.01,0:01:03.32,Sub,,0,0,0,,{\fad(40,40)}ACUMULADORES DE GAS
+Dialogue: 0,0:01:03.49,0:01:04.35,Sub,,0,0,0,,{\fad(40,40)}SIN EMBARGO
+Dialogue: 0,0:01:04.35,0:01:05.29,Sub,,0,0,0,,{\fad(40,40)}CUANDO UN SISTEMA
+Dialogue: 0,0:01:05.29,0:01:06.64,Sub,,0,0,0,,{\fad(40,40)}HIDRÁULICO INTERCONECTADO
+Dialogue: 0,0:01:06.64,0:01:07.82,Sub,,0,0,0,,{\fad(40,40)}LOGRA EMULAR EFECTOS
+Dialogue: 0,0:01:07.82,0:01:08.75,Sub,,0,0,0,,{\fad(40,40)}TÍPICOS DE UNA
+Dialogue: 0,0:01:08.75,0:01:09.81,Sub,,0,0,0,,{\fad(40,40)}SUSPENSIÓN ACTIVA O
+Dialogue: 0,0:01:09.81,0:01:11.04,Sub,,0,0,0,,{\fad(40,40)}INTRODUCE ARQUITECTURAS
+Dialogue: 0,0:01:11.04,0:01:12.34,Sub,,0,0,0,,{\fad(40,40)}COMPLEJAS DE INTERCONEXIÓN
+Dialogue: 0,0:01:12.34,0:01:13.16,Sub,,0,0,0,,{\fad(40,40)}ENTRE EJES Y
+Dialogue: 0,0:01:13.16,0:01:13.47,Sub,,0,0,0,,{\fad(40,40)}LADOS
+Dialogue: 0,0:01:13.47,0:01:14.27,Sub,,0,0,0,,{\fad(40,40)}LA FIA SIEMPRE
+Dialogue: 0,0:01:14.27,0:01:15.48,Sub,,0,0,0,,{\fad(40,40)}EXAMINA CON LUPA
+Dialogue: 0,0:01:15.48,0:01:16.42,Sub,,0,0,0,,{\fad(40,40)}SI SE RESPETA
+Dialogue: 0,0:01:16.42,0:01:17.50,Sub,,0,0,0,,{\fad(40,40)}EL ESPÍRITU DE
+Dialogue: 0,0:01:17.50,0:01:18.85,Sub,,0,0,0,,{\fad(40,40)}LA NORMATIVA TÉCNICA

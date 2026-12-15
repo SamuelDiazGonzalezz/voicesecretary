@@ -1,0 +1,88 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Red Hat Display Black,58,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,4,3,2,120,120,20,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.19,0:00:00.88,Sub,,0,0,0,,{\fad(40,40)}CON EL PASO
+Dialogue: 0,0:00:00.88,0:00:01.80,Sub,,0,0,0,,{\fad(40,40)}DE LAS TEMPORADAS
+Dialogue: 0,0:00:01.80,0:00:02.76,Sub,,0,0,0,,{\fad(40,40)}LA FEDERACIÓN FUE
+Dialogue: 0,0:00:02.76,0:00:04.20,Sub,,0,0,0,,{\fad(40,40)}ENDURECIENDO Y ACLARANDO
+Dialogue: 0,0:00:04.20,0:00:05.04,Sub,,0,0,0,,{\fad(40,40)}LAS REGLAS SOBRE
+Dialogue: 0,0:00:05.04,0:00:06.36,Sub,,0,0,0,,{\fad(40,40)}SUSPENSIONES PARA EVITAR
+Dialogue: 0,0:00:06.36,0:00:07.36,Sub,,0,0,0,,{\fad(40,40)}SISTEMAS HIDRÁULICOS
+Dialogue: 0,0:00:07.36,0:00:08.81,Sub,,0,0,0,,{\fad(40,40)}COMPLEJOS O INTERCONECTADOS
+Dialogue: 0,0:00:08.81,0:00:09.77,Sub,,0,0,0,,{\fad(40,40)}QUE SE ACERCARAN
+Dialogue: 0,0:00:09.77,0:00:10.72,Sub,,0,0,0,,{\fad(40,40)}DEMASIADO A LO
+Dialogue: 0,0:00:10.72,0:00:11.43,Sub,,0,0,0,,{\fad(40,40)}QUE SE QUERÍA
+Dialogue: 0,0:00:11.43,0:00:12.39,Sub,,0,0,0,,{\fad(40,40)}PROHIBIR CUANDO SE
+Dialogue: 0,0:00:12.39,0:00:13.59,Sub,,0,0,0,,{\fad(40,40)}VETARON LAS SUSPENSIONES
+Dialogue: 0,0:00:13.59,0:00:14.03,Sub,,0,0,0,,{\fad(40,40)}ACTIVAS
+Dialogue: 0,0:00:20.59,0:00:21.52,Sub,,0,0,0,,{\fad(40,40)}EL CITROËN XSARA
+Dialogue: 0,0:00:21.52,0:00:22.45,Sub,,0,0,0,,{\fad(40,40)}WRC DEMOSTRÓ QUE
+Dialogue: 0,0:00:22.45,0:00:23.38,Sub,,0,0,0,,{\fad(40,40)}LA SUSPENSIÓN ES
+Dialogue: 0,0:00:23.38,0:00:24.72,Sub,,0,0,0,,{\fad(40,40)}EL VÍNCULO INVISIBLE
+Dialogue: 0,0:00:24.72,0:00:25.65,Sub,,0,0,0,,{\fad(40,40)}ENTRE LOS CIENTOS
+Dialogue: 0,0:00:25.65,0:00:26.58,Sub,,0,0,0,,{\fad(40,40)}DE CABALLOS DEL
+Dialogue: 0,0:00:26.58,0:00:27.38,Sub,,0,0,0,,{\fad(40,40)}MOTOR Y EL
+Dialogue: 0,0:00:27.38,0:00:28.31,Sub,,0,0,0,,{\fad(40,40)}AGARRE REAL DEL
+Dialogue: 0,0:00:28.31,0:00:29.51,Sub,,0,0,0,,{\fad(40,40)}NEUMÁTICO SOBRE EL
+Dialogue: 0,0:00:29.51,0:00:30.44,Sub,,0,0,0,,{\fad(40,40)}ASFALTO O LA
+Dialogue: 0,0:00:30.44,0:00:30.80,Sub,,0,0,0,,{\fad(40,40)}GRAVA
+Dialogue: 0,0:00:31.30,0:00:32.05,Sub,,0,0,0,,{\fad(40,40)}UN COCHE PUEDE
+Dialogue: 0,0:00:32.05,0:00:32.80,Sub,,0,0,0,,{\fad(40,40)}TENER UN MOTOR
+Dialogue: 0,0:00:32.80,0:00:33.31,Sub,,0,0,0,,{\fad(40,40)}EXPLOSIVO
+Dialogue: 0,0:00:33.59,0:00:34.28,Sub,,0,0,0,,{\fad(40,40)}PERO SI LA
+Dialogue: 0,0:00:34.28,0:00:35.32,Sub,,0,0,0,,{\fad(40,40)}SUSPENSIÓN NO MANTIENE
+Dialogue: 0,0:00:35.32,0:00:36.12,Sub,,0,0,0,,{\fad(40,40)}LA GEOMETRÍA Y
+Dialogue: 0,0:00:36.12,0:00:36.92,Sub,,0,0,0,,{\fad(40,40)}EL CONTACTO DE
+Dialogue: 0,0:00:36.92,0:00:37.42,Sub,,0,0,0,,{\fad(40,40)}LAS RUEDAS
+Dialogue: 0,0:00:37.68,0:00:38.63,Sub,,0,0,0,,{\fad(40,40)}ESA POTENCIA SE
+Dialogue: 0,0:00:38.63,0:00:39.57,Sub,,0,0,0,,{\fad(40,40)}CONVIERTE EN HUMO
+Dialogue: 0,0:00:39.57,0:00:40.39,Sub,,0,0,0,,{\fad(40,40)}O PÉRDIDA DE
+Dialogue: 0,0:00:40.39,0:00:40.71,Sub,,0,0,0,,{\fad(40,40)}TIEMPO
+Dialogue: 0,0:00:41.29,0:00:42.52,Sub,,0,0,0,,{\fad(40,40)}LA SOLUCIÓN HIDRÁULICA
+Dialogue: 0,0:00:42.52,0:00:43.63,Sub,,0,0,0,,{\fad(40,40)}CON VÁLVULAS PASIVAS
+Dialogue: 0,0:00:43.63,0:00:44.86,Sub,,0,0,0,,{\fad(40,40)}Y ACUMULADORES DE
+Dialogue: 0,0:00:44.86,0:00:46.09,Sub,,0,0,0,,{\fad(40,40)}NITRÓGENO MOSTRÓ HASTA
+Dialogue: 0,0:00:46.09,0:00:46.82,Sub,,0,0,0,,{\fad(40,40)}QUÉ PUNTO SE
+Dialogue: 0,0:00:46.82,0:00:47.80,Sub,,0,0,0,,{\fad(40,40)}PODÍA REFINAR EL
+Dialogue: 0,0:00:47.80,0:00:49.09,Sub,,0,0,0,,{\fad(40,40)}COMPORTAMIENTO DINÁMICO
+Dialogue: 0,0:00:49.09,0:00:49.82,Sub,,0,0,0,,{\fad(40,40)}DE UN COCHE
+Dialogue: 0,0:00:49.82,0:00:50.67,Sub,,0,0,0,,{\fad(40,40)}DE RALLYS USANDO
+Dialogue: 0,0:00:50.67,0:00:51.83,Sub,,0,0,0,,{\fad(40,40)}PURAMENTE MECÁNICA
+Dialogue: 0,0:00:51.83,0:00:52.68,Sub,,0,0,0,,{\fad(40,40)}Y FÍSICA DE
+Dialogue: 0,0:00:52.68,0:00:53.01,Sub,,0,0,0,,{\fad(40,40)}FLUIDOS
+Dialogue: 0,0:00:53.51,0:00:54.87,Sub,,0,0,0,,{\fad(40,40)}REPLICAR EL COMPORTAMIENTO
+Dialogue: 0,0:00:54.87,0:00:55.86,Sub,,0,0,0,,{\fad(40,40)}DE UNA SUSPENSIÓN
+Dialogue: 0,0:00:55.86,0:00:57.22,Sub,,0,0,0,,{\fad(40,40)}ACTIVA USANDO VÁLVULAS
+Dialogue: 0,0:00:57.22,0:00:58.25,Sub,,0,0,0,,{\fad(40,40)}HIDRÁULICAS PASIVAS
+Dialogue: 0,0:00:58.25,0:00:59.49,Sub,,0,0,0,,{\fad(40,40)}Y ACUMULADORES DE
+Dialogue: 0,0:00:59.49,0:01:00.60,Sub,,0,0,0,,{\fad(40,40)}NITRÓGENO ES UNA
+Dialogue: 0,0:01:00.60,0:01:01.58,Sub,,0,0,0,,{\fad(40,40)}LECCIÓN MAGISTRAL DE
+Dialogue: 0,0:01:01.58,0:01:02.74,Sub,,0,0,0,,{\fad(40,40)}INGENIERÍA APLICADA
+Dialogue: 0,0:01:03.30,0:01:04.12,Sub,,0,0,0,,{\fad(40,40)}ENTENDER TAN BIEN
+Dialogue: 0,0:01:04.12,0:01:04.95,Sub,,0,0,0,,{\fad(40,40)}LA FÍSICA DEL
+Dialogue: 0,0:01:04.95,0:01:05.89,Sub,,0,0,0,,{\fad(40,40)}MOVIMIENTO Y DE
+Dialogue: 0,0:01:05.89,0:01:06.60,Sub,,0,0,0,,{\fad(40,40)}LOS FLUIDOS QUE
+Dialogue: 0,0:01:06.60,0:01:08.03,Sub,,0,0,0,,{\fad(40,40)}NO NECESITAS ELECTRÓNICA
+Dialogue: 0,0:01:08.03,0:01:08.73,Sub,,0,0,0,,{\fad(40,40)}PARA QUE EL
+Dialogue: 0,0:01:08.73,0:01:09.43,Sub,,0,0,0,,{\fad(40,40)}COCHE LEA EL
+Dialogue: 0,0:01:09.43,0:01:09.75,Sub,,0,0,0,,{\fad(40,40)}TRAMO
+Dialogue: 0,0:01:10.35,0:01:11.09,Sub,,0,0,0,,{\fad(40,40)}EN EL MUNDIAL
+Dialogue: 0,0:01:11.09,0:01:11.50,Sub,,0,0,0,,{\fad(40,40)}DE RALLYS
+Dialogue: 0,0:01:11.65,0:01:12.68,Sub,,0,0,0,,{\fad(40,40)}LAS GRANDES DIFERENCIAS
+Dialogue: 0,0:01:12.68,0:01:13.48,Sub,,0,0,0,,{\fad(40,40)}RARA VEZ NACEN
+Dialogue: 0,0:01:13.48,0:01:14.15,Sub,,0,0,0,,{\fad(40,40)}DE UN SOLO
+Dialogue: 0,0:01:14.15,0:01:14.95,Sub,,0,0,0,,{\fad(40,40)}GOLPE DE SUERTE
+Dialogue: 0,0:01:14.95,0:01:16.18,Sub,,0,0,0,,{\fad(40,40)}NACEN DE SOLUCIONES
+Dialogue: 0,0:01:16.18,0:01:17.47,Sub,,0,0,0,,{\fad(40,40)}SILENCIOSAS ESCONDIDAS
+Dialogue: 0,0:01:17.47,0:01:18.42,Sub,,0,0,0,,{\fad(40,40)}BAJO EL CHASIS
+Dialogue: 0,0:01:18.42,0:01:19.23,Sub,,0,0,0,,{\fad(40,40)}QUE NADIE VE
+Dialogue: 0,0:01:19.23,0:01:20.00,Sub,,0,0,0,,{\fad(40,40)}A SIMPLE VISTA

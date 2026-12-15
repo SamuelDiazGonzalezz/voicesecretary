@@ -1,0 +1,82 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Red Hat Display Black,58,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,4,3,2,120,120,20,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.20,0:00:02.84,Sub,,0,0,0,,{\fad(40,40)}EL SECRETO HIDRÁULICO
+Dialogue: 0,0:00:02.84,0:00:04.14,Sub,,0,0,0,,{\fad(40,40)}OCULTO BAJO EL
+Dialogue: 0,0:00:04.14,0:00:05.35,Sub,,0,0,0,,{\fad(40,40)}INVENCIBLE CITROËN
+Dialogue: 0,0:00:05.35,0:00:06.05,Sub,,0,0,0,,{\fad(40,40)}XSARA WRC
+Dialogue: 0,0:00:13.00,0:00:13.68,Sub,,0,0,0,,{\fad(40,40)}EN EL MUNDIAL
+Dialogue: 0,0:00:13.68,0:00:14.05,Sub,,0,0,0,,{\fad(40,40)}DE RALLYS
+Dialogue: 0,0:00:14.35,0:00:15.46,Sub,,0,0,0,,{\fad(40,40)}CUANDO LA ELECTRÓNICA
+Dialogue: 0,0:00:15.46,0:00:16.34,Sub,,0,0,0,,{\fad(40,40)}Y LAS SUSPENSIONES
+Dialogue: 0,0:00:16.34,0:00:17.57,Sub,,0,0,0,,{\fad(40,40)}ACTIVAS QUEDAN PROHIBIDAS
+Dialogue: 0,0:00:17.57,0:00:18.27,Sub,,0,0,0,,{\fad(40,40)}POR REGLAMENTO
+Dialogue: 0,0:00:18.63,0:00:19.96,Sub,,0,0,0,,{\fad(40,40)}LOS MEJORES INGENIEROS
+Dialogue: 0,0:00:19.96,0:00:20.75,Sub,,0,0,0,,{\fad(40,40)}NO BAJAN LOS
+Dialogue: 0,0:00:20.75,0:00:21.10,Sub,,0,0,0,,{\fad(40,40)}BRAZOS
+Dialogue: 0,0:00:21.50,0:00:22.57,Sub,,0,0,0,,{\fad(40,40)}BUSCAN CÓMO HACER
+Dialogue: 0,0:00:22.57,0:00:23.36,Sub,,0,0,0,,{\fad(40,40)}QUE LA PROPIA
+Dialogue: 0,0:00:23.36,0:00:24.42,Sub,,0,0,0,,{\fad(40,40)}FÍSICA DEL FLUIDO
+Dialogue: 0,0:00:24.42,0:00:25.49,Sub,,0,0,0,,{\fad(40,40)}TRABAJE POR ELLOS
+Dialogue: 0,0:00:26.13,0:00:27.01,Sub,,0,0,0,,{\fad(40,40)}A PRINCIPIOS DE
+Dialogue: 0,0:00:27.01,0:00:27.76,Sub,,0,0,0,,{\fad(40,40)}LOS AÑOS 2000
+Dialogue: 0,0:00:27.99,0:00:29.05,Sub,,0,0,0,,{\fad(40,40)}EL EQUIPO CITROËN
+Dialogue: 0,0:00:29.05,0:00:30.11,Sub,,0,0,0,,{\fad(40,40)}SPORT ESCONDIÓ BAJO
+Dialogue: 0,0:00:30.11,0:00:31.17,Sub,,0,0,0,,{\fad(40,40)}LA CARROCERÍA DEL
+Dialogue: 0,0:00:31.17,0:00:31.96,Sub,,0,0,0,,{\fad(40,40)}XSARA WRC UN
+Dialogue: 0,0:00:31.96,0:00:33.07,Sub,,0,0,0,,{\fad(40,40)}SISTEMA HIDRÁULICO
+Dialogue: 0,0:00:33.07,0:00:34.19,Sub,,0,0,0,,{\fad(40,40)}INTERCONECTADO QUE
+Dialogue: 0,0:00:34.19,0:00:35.38,Sub,,0,0,0,,{\fad(40,40)}REPLICABA GRAN PARTE
+Dialogue: 0,0:00:35.38,0:00:36.36,Sub,,0,0,0,,{\fad(40,40)}DEL COMPORTAMIENTO
+Dialogue: 0,0:00:36.36,0:00:37.42,Sub,,0,0,0,,{\fad(40,40)}DE UNA SUSPENSIÓN
+Dialogue: 0,0:00:37.42,0:00:37.91,Sub,,0,0,0,,{\fad(40,40)}ACTIVA
+Dialogue: 0,0:00:37.91,0:00:38.84,Sub,,0,0,0,,{\fad(40,40)}SIN USAR UN
+Dialogue: 0,0:00:38.84,0:00:40.57,Sub,,0,0,0,,{\fad(40,40)}SOLO SENSOR ELECTRÓNICO
+Dialogue: 0,0:00:40.57,0:00:41.65,Sub,,0,0,0,,{\fad(40,40)}NI UN ACTUADOR
+Dialogue: 0,0:00:41.65,0:00:42.55,Sub,,0,0,0,,{\fad(40,40)}MOTORIZADO
+Dialogue: 0,0:00:43.25,0:00:44.23,Sub,,0,0,0,,{\fad(40,40)}SIN ELECTRÓNICA
+Dialogue: 0,0:00:44.42,0:00:45.41,Sub,,0,0,0,,{\fad(40,40)}SIN ORDENADORES QUE
+Dialogue: 0,0:00:45.41,0:00:46.73,Sub,,0,0,0,,{\fad(40,40)}MOVIERAN LOS AMORTIGUADORES
+Dialogue: 0,0:00:46.73,0:00:47.60,Sub,,0,0,0,,{\fad(40,40)}Y RESPETANDO LA
+Dialogue: 0,0:00:47.60,0:00:48.25,Sub,,0,0,0,,{\fad(40,40)}LETRA DE LA
+Dialogue: 0,0:00:48.25,0:00:48.77,Sub,,0,0,0,,{\fad(40,40)}NORMATIVA
+Dialogue: 0,0:00:49.43,0:00:50.33,Sub,,0,0,0,,{\fad(40,40)}AL MENOS HASTA
+Dialogue: 0,0:00:50.33,0:00:50.96,Sub,,0,0,0,,{\fad(40,40)}QUE LA FIA
+Dialogue: 0,0:00:50.96,0:00:51.99,Sub,,0,0,0,,{\fad(40,40)}DECIDIÓ CERRAR EL
+Dialogue: 0,0:00:51.99,0:00:52.33,Sub,,0,0,0,,{\fad(40,40)}GRIFO
+Dialogue: 0,0:00:53.06,0:00:53.90,Sub,,0,0,0,,{\fad(40,40)}HOY VAMOS A
+Dialogue: 0,0:00:53.90,0:00:55.33,Sub,,0,0,0,,{\fad(40,40)}DESMONTAR LA INGENIERÍA
+Dialogue: 0,0:00:55.33,0:00:56.60,Sub,,0,0,0,,{\fad(40,40)}HIDRÁULICA DETRÁS DE
+Dialogue: 0,0:00:56.60,0:00:57.88,Sub,,0,0,0,,{\fad(40,40)}LA SUSPENSIÓN ACTIVA
+Dialogue: 0,0:00:57.88,0:00:59.16,Sub,,0,0,0,,{\fad(40,40)}MECÁNICA DEL CITROËN
+Dialogue: 0,0:00:59.16,0:00:59.77,Sub,,0,0,0,,{\fad(40,40)}XSARA WRC
+Dialogue: 0,0:01:07.35,0:01:08.18,Sub,,0,0,0,,{\fad(40,40)}PARA ENTENDER EL
+Dialogue: 0,0:01:08.18,0:01:08.79,Sub,,0,0,0,,{\fad(40,40)}VALOR DE LO
+Dialogue: 0,0:01:08.79,0:01:09.51,Sub,,0,0,0,,{\fad(40,40)}QUE HIZO CITROËN
+Dialogue: 0,0:01:09.71,0:01:10.55,Sub,,0,0,0,,{\fad(40,40)}HAY QUE RECORDAR
+Dialogue: 0,0:01:10.55,0:01:11.15,Sub,,0,0,0,,{\fad(40,40)}POR QUÉ LA
+Dialogue: 0,0:01:11.15,0:01:11.99,Sub,,0,0,0,,{\fad(40,40)}FIA PROHIBIÓ LAS
+Dialogue: 0,0:01:11.99,0:01:13.01,Sub,,0,0,0,,{\fad(40,40)}SUSPENSIONES ACTIVAS
+Dialogue: 0,0:01:13.01,0:01:13.73,Sub,,0,0,0,,{\fad(40,40)}EN EL MUNDIAL
+Dialogue: 0,0:01:13.73,0:01:14.13,Sub,,0,0,0,,{\fad(40,40)}DE RALLYS
+Dialogue: 0,0:01:14.75,0:01:15.65,Sub,,0,0,0,,{\fad(40,40)}EN LOS PRIMEROS
+Dialogue: 0,0:01:15.65,0:01:16.20,Sub,,0,0,0,,{\fad(40,40)}AÑOS 90
+Dialogue: 0,0:01:16.35,0:01:17.39,Sub,,0,0,0,,{\fad(40,40)}LOS SISTEMAS ACTIVOS
+Dialogue: 0,0:01:17.39,0:01:18.60,Sub,,0,0,0,,{\fad(40,40)}COMPUTERIZADOS PERMITÍAN
+Dialogue: 0,0:01:18.60,0:01:19.53,Sub,,0,0,0,,{\fad(40,40)}VARIAR LA DUREZA
+Dialogue: 0,0:01:19.53,0:01:20.50,Sub,,0,0,0,,{\fad(40,40)}LA ALTURA Y
+Dialogue: 0,0:01:20.50,0:01:21.48,Sub,,0,0,0,,{\fad(40,40)}LA ACTITUD DEL
+Dialogue: 0,0:01:21.48,0:01:22.88,Sub,,0,0,0,,{\fad(40,40)}COCHE EN MILISEGUNDOS
+Dialogue: 0,0:01:22.88,0:01:24.14,Sub,,0,0,0,,{\fad(40,40)}SEGÚN LA VELOCIDAD
+Dialogue: 0,0:01:24.47,0:01:25.21,Sub,,0,0,0,,{\fad(40,40)}EL ÁNGULO DE
+Dialogue: 0,0:01:25.21,0:01:25.85,Sub,,0,0,0,,{\fad(40,40)}GIRO O LA
+Dialogue: 0,0:01:25.85,0:01:26.24,Sub,,0,0,0,,{\fad(40,40)}FRENADA

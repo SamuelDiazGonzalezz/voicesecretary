@@ -1,0 +1,88 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Red Hat Display Black,58,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,4,3,2,120,120,20,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.18,0:00:02.01,Sub,,0,0,0,,{\fad(40,40)}ERA EXTRAORDINARIAMENTE
+Dialogue: 0,0:00:02.01,0:00:02.66,Sub,,0,0,0,,{\fad(40,40)}EFICAZ
+Dialogue: 0,0:00:02.66,0:00:03.60,Sub,,0,0,0,,{\fad(40,40)}PERO DISPARABA LOS
+Dialogue: 0,0:00:03.60,0:00:04.55,Sub,,0,0,0,,{\fad(40,40)}COSTES DE DESARROLLO
+Dialogue: 0,0:00:04.55,0:00:05.38,Sub,,0,0,0,,{\fad(40,40)}Y ALEJABA LOS
+Dialogue: 0,0:00:05.38,0:00:05.90,Sub,,0,0,0,,{\fad(40,40)}WORLD RALLY CARS
+Dialogue: 0,0:00:05.90,0:00:06.52,Sub,,0,0,0,,{\fad(40,40)}DE LA BASE
+Dialogue: 0,0:00:06.52,0:00:07.25,Sub,,0,0,0,,{\fad(40,40)}TÉCNICA DE LOS
+Dialogue: 0,0:00:07.25,0:00:07.98,Sub,,0,0,0,,{\fad(40,40)}COCHES DE SERIE
+Dialogue: 0,0:00:08.88,0:00:09.56,Sub,,0,0,0,,{\fad(40,40)}CUANDO LA FIA
+Dialogue: 0,0:00:09.56,0:00:10.36,Sub,,0,0,0,,{\fad(40,40)}CERRÓ LA PUERTA
+Dialogue: 0,0:00:10.36,0:00:11.28,Sub,,0,0,0,,{\fad(40,40)}A LAS SUSPENSIONES
+Dialogue: 0,0:00:11.28,0:00:12.36,Sub,,0,0,0,,{\fad(40,40)}ACTIVAS ELECTRÓNICAS
+Dialogue: 0,0:00:12.36,0:00:12.93,Sub,,0,0,0,,{\fad(40,40)}Y A LOS
+Dialogue: 0,0:00:12.93,0:00:13.89,Sub,,0,0,0,,{\fad(40,40)}SISTEMAS CONTROLADOS
+Dialogue: 0,0:00:13.89,0:00:14.55,Sub,,0,0,0,,{\fad(40,40)}ACTIVAMENTE
+Dialogue: 0,0:00:14.84,0:00:15.76,Sub,,0,0,0,,{\fad(40,40)}LOS INGENIEROS SE
+Dialogue: 0,0:00:15.76,0:00:16.67,Sub,,0,0,0,,{\fad(40,40)}ENCONTRARON CON UN
+Dialogue: 0,0:00:16.67,0:00:17.71,Sub,,0,0,0,,{\fad(40,40)}DILEMA CLÁSICO DE
+Dialogue: 0,0:00:17.71,0:00:18.86,Sub,,0,0,0,,{\fad(40,40)}LA SUSPENSIÓN AUTOMOTRIZ
+Dialogue: 0,0:00:19.38,0:00:21.21,Sub,,0,0,0,,{\fad(40,40)}EL COMPROMISO INEVITABLE
+Dialogue: 0,0:00:21.21,0:00:22.48,Sub,,0,0,0,,{\fad(40,40)}ENTRE CONFORT/ABSORCIÓN
+Dialogue: 0,0:00:22.48,0:00:23.38,Sub,,0,0,0,,{\fad(40,40)}DE BACHES Y
+Dialogue: 0,0:00:23.38,0:00:24.59,Sub,,0,0,0,,{\fad(40,40)}CONTROL DEL BALANCEO
+Dialogue: 0,0:00:24.59,0:00:25.65,Sub,,0,0,0,,{\fad(40,40)}Y EL CABECEO
+Dialogue: 0,0:00:26.33,0:00:27.22,Sub,,0,0,0,,{\fad(40,40)}SI PONES MUELLES
+Dialogue: 0,0:00:27.22,0:00:28.51,Sub,,0,0,0,,{\fad(40,40)}Y AMORTIGUADORES MUY
+Dialogue: 0,0:00:28.51,0:00:29.40,Sub,,0,0,0,,{\fad(40,40)}DUROS PARA QUE
+Dialogue: 0,0:00:29.40,0:00:30.16,Sub,,0,0,0,,{\fad(40,40)}EL COCHE NO
+Dialogue: 0,0:00:30.16,0:00:31.06,Sub,,0,0,0,,{\fad(40,40)}SE INCLINE EN
+Dialogue: 0,0:00:31.06,0:00:31.82,Sub,,0,0,0,,{\fad(40,40)}CURVAS NI SE
+Dialogue: 0,0:00:31.82,0:00:32.71,Sub,,0,0,0,,{\fad(40,40)}HUNDA AL FRENAR
+Dialogue: 0,0:00:32.71,0:00:33.59,Sub,,0,0,0,,{\fad(40,40)}PIERDES TRACCIÓN Y
+Dialogue: 0,0:00:33.59,0:00:34.72,Sub,,0,0,0,,{\fad(40,40)}COMODIDAD EN BACHES
+Dialogue: 0,0:00:34.72,0:00:35.06,Sub,,0,0,0,,{\fad(40,40)}ROTOS
+Dialogue: 0,0:00:35.67,0:00:36.40,Sub,,0,0,0,,{\fad(40,40)}SI LOS HACES
+Dialogue: 0,0:00:36.40,0:00:37.38,Sub,,0,0,0,,{\fad(40,40)}BLANDOS PARA COPIAR
+Dialogue: 0,0:00:37.38,0:00:38.24,Sub,,0,0,0,,{\fad(40,40)}EL TERRENO EN
+Dialogue: 0,0:00:38.24,0:00:38.57,Sub,,0,0,0,,{\fad(40,40)}TIERRA
+Dialogue: 0,0:00:38.57,0:00:39.61,Sub,,0,0,0,,{\fad(40,40)}EL COCHE BALANCEA
+Dialogue: 0,0:00:39.61,0:00:40.51,Sub,,0,0,0,,{\fad(40,40)}Y CABECEA EN
+Dialogue: 0,0:00:40.51,0:00:40.99,Sub,,0,0,0,,{\fad(40,40)}EXCESO
+Dialogue: 0,0:00:47.90,0:00:49.13,Sub,,0,0,0,,{\fad(40,40)}LOS INGENIEROS FRANCESES
+Dialogue: 0,0:00:49.13,0:00:50.62,Sub,,0,0,0,,{\fad(40,40)}AFRONTARON ESE COMPROMISO
+Dialogue: 0,0:00:50.62,0:00:51.86,Sub,,0,0,0,,{\fad(40,40)}CON UNA ARQUITECTURA
+Dialogue: 0,0:00:51.86,0:00:53.72,Sub,,0,0,0,,{\fad(40,40)}HIDRÁULICA PASIVA INTERCONECTADA
+Dialogue: 0,0:00:53.89,0:00:54.80,Sub,,0,0,0,,{\fad(40,40)}HEREDERA DE UNA
+Dialogue: 0,0:00:54.80,0:00:55.61,Sub,,0,0,0,,{\fad(40,40)}LARGA TRADICIÓN DE
+Dialogue: 0,0:00:55.61,0:00:56.56,Sub,,0,0,0,,{\fad(40,40)}INGENIERÍA HIDRÁULICA
+Dialogue: 0,0:00:56.56,0:00:57.16,Sub,,0,0,0,,{\fad(40,40)}EN LA CASA
+Dialogue: 0,0:00:57.16,0:00:58.39,Sub,,0,0,0,,{\fad(40,40)}PERO ADAPTADA A
+Dialogue: 0,0:00:58.39,0:00:59.75,Sub,,0,0,0,,{\fad(40,40)}LAS EXIGENCIAS EXTREMAS
+Dialogue: 0,0:00:59.75,0:01:00.20,Sub,,0,0,0,,{\fad(40,40)}DEL RALLY
+Dialogue: 0,0:01:00.92,0:01:01.56,Sub,,0,0,0,,{\fad(40,40)}EN LUGAR DE
+Dialogue: 0,0:01:01.56,0:01:02.53,Sub,,0,0,0,,{\fad(40,40)}TRATAR CADA ESQUINA
+Dialogue: 0,0:01:02.53,0:01:03.29,Sub,,0,0,0,,{\fad(40,40)}DEL COCHE COMO
+Dialogue: 0,0:01:03.29,0:01:04.26,Sub,,0,0,0,,{\fad(40,40)}UNA ISLA AISLADA
+Dialogue: 0,0:01:04.61,0:01:05.83,Sub,,0,0,0,,{\fad(40,40)}EL SISTEMA CONECTABA
+Dialogue: 0,0:01:05.83,0:01:06.86,Sub,,0,0,0,,{\fad(40,40)}HIDRÁULICAMENTE LAS
+Dialogue: 0,0:01:06.86,0:01:08.08,Sub,,0,0,0,,{\fad(40,40)}RUEDAS MEDIANTE CIRCUITOS
+Dialogue: 0,0:01:08.08,0:01:08.93,Sub,,0,0,0,,{\fad(40,40)}DE ACEITE Y
+Dialogue: 0,0:01:08.93,0:01:10.20,Sub,,0,0,0,,{\fad(40,40)}ACUMULADORES CARGADOS
+Dialogue: 0,0:01:10.20,0:01:11.18,Sub,,0,0,0,,{\fad(40,40)}CON GAS NITRÓGENO
+Dialogue: 0,0:01:11.18,0:01:11.70,Sub,,0,0,0,,{\fad(40,40)}A PRESIÓN
+Dialogue: 0,0:01:12.67,0:01:13.51,Sub,,0,0,0,,{\fad(40,40)}¿CÓMO FUNCIONA UN
+Dialogue: 0,0:01:13.51,0:01:14.78,Sub,,0,0,0,,{\fad(40,40)}ACUMULADOR DE NITRÓGENO
+Dialogue: 0,0:01:14.78,0:01:15.51,Sub,,0,0,0,,{\fad(40,40)}EN UN SISTEMA
+Dialogue: 0,0:01:15.51,0:01:16.00,Sub,,0,0,0,,{\fad(40,40)}HIDRÁULICO?
+Dialogue: 0,0:01:16.69,0:01:17.59,Sub,,0,0,0,,{\fad(40,40)}EL ACEITE ES
+Dialogue: 0,0:01:17.59,0:01:19.08,Sub,,0,0,0,,{\fad(40,40)}PRÁCTICAMENTE INCOMPRESIBLE
+Dialogue: 0,0:01:19.55,0:01:20.65,Sub,,0,0,0,,{\fad(40,40)}EL GAS NITRÓGENO
+Dialogue: 0,0:01:20.65,0:01:21.40,Sub,,0,0,0,,{\fad(40,40)}EN CAMBIO
+Dialogue: 0,0:01:21.40,0:01:22.32,Sub,,0,0,0,,{\fad(40,40)}SÍ SE COMPRIME
+Dialogue: 0,0:01:22.32,0:01:23.24,Sub,,0,0,0,,{\fad(40,40)}Y ACTÚA COMO
+Dialogue: 0,0:01:23.24,0:01:24.44,Sub,,0,0,0,,{\fad(40,40)}UN MUELLE NEUMÁTICO
+Dialogue: 0,0:01:24.44,0:01:24.75,Sub,,0,0,0,,{\fad(40,40)}PROGRESIVO
