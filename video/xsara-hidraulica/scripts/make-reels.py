@@ -116,6 +116,8 @@ def title_png(path, title):
         d.text(((W - (x1 - x0)) / 2 - x0, by + pady + k * lh - 6), l, font=f, fill=(12, 12, 14, 255))
     im.save(path)
 
+# El recuadro blanco del título dura los primeros 5 s del clip (petición del cliente) y luego se funde.
+TITLE_S = 5.0
 os.makedirs(OUT, exist_ok=True)
 info = []
 ONLY = int(os.environ.get('ONLY', '0'))
@@ -127,9 +129,9 @@ for k, (a, b, title) in enumerate(CLIPS, 1):
     vf = (f"[0:v]split=2[a][b];"
           f"[a]scale=-2:{H}:flags=bilinear,crop={W}:{H},gblur=sigma=38,eq=brightness=-0.10:saturation=0.85[bg];"
           f"[b]scale={W}:-2:flags=lanczos[fg];"
-          f"[bg][fg]overlay=0:{VID_Y}[v0];[v0][1:v]overlay=0:0:format=auto[v1];"
+          f"[bg][fg]overlay=0:{VID_Y}[v0];[1:v]format=rgba,fade=t=out:st={TITLE_S - 0.3:.2f}:d=0.3:alpha=1[ti];[v0][ti]overlay=0:0:format=auto:eof_action=pass[v1];"
           f"[v1]subtitles='{ass}':fontsdir='{FONTDIR}',fade=t=in:st=0:d=0.3,fade=t=out:st={d - 0.5:.3f}:d=0.5,format=yuv420p[v]")
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-t', f'{d:.3f}', '-i', MASTER, '-loop', '1', '-t', f'{d:.3f}', '-i', png,
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-t', f'{d:.3f}', '-i', MASTER, '-loop', '1', '-t', f'{TITLE_S:.3f}', '-i', png,
                     '-filter_complex', vf, '-map', '[v]', '-map', '0:a',
                     '-af', f'afade=t=in:st=0:d=0.3,afade=t=out:st={d - 0.6:.3f}:d=0.6',
                     '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-profile:v', 'high', '-r', '30',

@@ -105,6 +105,8 @@ def header_png(path, title):
     d.text((bx + padx - x0, by + pady - y0), title, font=f, fill=(12, 12, 14, 255))
     im.save(path)
 
+# El recuadro blanco del título dura los primeros 5 s del clip (petición del cliente) y luego se funde.
+TITLE_S = 5.0
 os.makedirs(OUT, exist_ok=True)
 info = []
 for k, (a, b, title) in enumerate(CLIPS, 1):
@@ -113,9 +115,9 @@ for k, (a, b, title) in enumerate(CLIPS, 1):
     out = os.path.join(OUT, f'xsara-clip{k}.mp4'); d = b - a
     # El vídeo va a 1600×900 en el centro: arriba queda la franja del encabezado y abajo la de los subtítulos, así
     # ninguno de los dos tapa los rótulos del propio vídeo.
-    vf = (f"[0:v]scale=1600:900:flags=lanczos,pad=1920:1080:160:88:color=0x0B0C0E[v0];[v0][1:v]overlay=0:0:format=auto[v1];[v1]subtitles='{ass}':fontsdir='{os.path.join(OUT, 'fonts')}',"
+    vf = (f"[0:v]scale=1600:900:flags=lanczos,pad=1920:1080:160:88:color=0x0B0C0E[v0];[1:v]format=rgba,fade=t=out:st={TITLE_S - 0.3:.2f}:d=0.3:alpha=1[ti];[v0][ti]overlay=0:0:format=auto:eof_action=pass[v1];[v1]subtitles='{ass}':fontsdir='{os.path.join(OUT, 'fonts')}',"
           f"fade=t=in:st=0:d=0.3,fade=t=out:st={d - 0.5:.3f}:d=0.5[v]")
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-t', f'{d:.3f}', '-i', MASTER, '-loop', '1', '-t', f'{d:.3f}', '-i', png,
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-t', f'{d:.3f}', '-i', MASTER, '-loop', '1', '-t', f'{TITLE_S:.3f}', '-i', png,
                     '-filter_complex', vf, '-map', '[v]', '-map', '0:a',
                     '-af', f'afade=t=in:st=0:d=0.3,afade=t=out:st={d - 0.6:.3f}:d=0.6',
                     '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
