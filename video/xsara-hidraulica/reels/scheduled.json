@@ -1,0 +1,32 @@
+[
+ {
+  "clip": 1,
+  "when": "2026-12-16T07:00:00Z",
+  "postId": "6b21be5958ed784dcc1b39ce",
+  "mediaUrl": "https://media.zernio.com/temp/1797373526327_d8928d90c195fe2f_xsara-reel1.mp4"
+ },
+ {
+  "clip": 2,
+  "when": "2026-12-16T11:00:00Z",
+  "postId": "6b21be5d7ffdc126aa7034a7",
+  "mediaUrl": "https://media.zernio.com/temp/1797373531101_79227f63e729edc6_xsara-reel2.mp4"
+ },
+ {
+  "clip": 3,
+  "when": "2026-12-16T15:00:00Z",
+  "postId": "6b21be606a1a189378bc439c",
+  "mediaUrl": "https://media.zernio.com/temp/1797373534864_c6b97b33f215526a_xsara-reel3.mp4"
+ },
+ {
+  "clip": 4,
+  "when": "2026-12-16T19:00:00Z",
+  "postId": "6b21be637ffdc126aa7034c6",
+  "mediaUrl": "https://media.zernio.com/temp/1797373538352_1cedcbc3a5a21fd8_xsara-reel4.mp4"
+ },
+ {
+  "clip": 5,
+  "when": "2026-12-16T23:00:00Z",
+  "postId": "6b21be687ffdc126aa7034db",
+  "mediaUrl": "https://media.zernio.com/temp/1797373542259_4214e9506482b16b_xsara-reel5.mp4"
+ }
+]

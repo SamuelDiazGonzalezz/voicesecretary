@@ -1,0 +1,47 @@
+[
+ {
+  "clip": 1,
+  "from": 0.0,
+  "to": 86.75,
+  "dur": 86.75,
+  "title": "CITROËN IMITÓ UNA SUSPENSIÓN ACTIVA SIN ELECTRÓNICA",
+  "subs": 111,
+  "file": "xsara-reel1.mp4"
+ },
+ {
+  "clip": 2,
+  "from": 86.75,
+  "to": 171.5,
+  "dur": 84.75,
+  "title": "EL DILEMA QUE TODA SUSPENSIÓN DE RALLY TIENE QUE RESOLVER",
+  "subs": 121,
+  "file": "xsara-reel2.mp4"
+ },
+ {
+  "clip": 3,
+  "from": 171.5,
+  "to": 255.25,
+  "dur": 83.75,
+  "title": "ACEITE Y NITRÓGENO: ASÍ ABSORBÍA LOS BACHES EL XSARA",
+  "subs": 128,
+  "file": "xsara-reel3.mp4"
+ },
+ {
+  "clip": 4,
+  "from": 255.25,
+  "to": 334.5,
+  "dur": 79.25,
+  "title": "LEGAL SOBRE EL PAPEL… HASTA QUE LA FIA LO MIRÓ CON LUPA",
+  "subs": 115,
+  "file": "xsara-reel4.mp4"
+ },
+ {
+  "clip": 5,
+  "from": 334.5,
+  "to": 414.5,
+  "dur": 80.0,
+  "title": "LA SUSPENSIÓN, EL VÍNCULO INVISIBLE DEL XSARA WRC",
+  "subs": 123,
+  "file": "xsara-reel5.mp4"
+ }
+]

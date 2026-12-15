@@ -1,0 +1,243 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Glow,Red Hat Display Black,104,&HFFFFFFFF,&HFFFFFFFF,&H40FFFFFF,&HFF000000,0,0,0,0,100,100,2,0,1,9,0,2,60,60,420,1
+Style: Sub,Red Hat Display Black,104,&H00FFFFFF,&H00FFFFFF,&H50202020,&H80000000,0,0,0,0,100,100,2,0,1,1.5,3,2,60,60,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.16,0:00:00.57,Glow,,0,0,0,,{\blur14\fad(30,30)}EN UNA
+Dialogue: 1,0:00:00.16,0:00:00.57,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN UNA
+Dialogue: 0,0:00:00.57,0:00:00.98,Glow,,0,0,0,,{\blur14\fad(30,30)}CURVA EN
+Dialogue: 1,0:00:00.57,0:00:00.98,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CURVA EN
+Dialogue: 0,0:00:00.98,0:00:01.33,Glow,,0,0,0,,{\blur14\fad(30,30)}APOYO
+Dialogue: 1,0:00:00.98,0:00:01.33,Sub,,0,0,0,,{\blur0.6\fad(30,30)}APOYO
+Dialogue: 0,0:00:01.49,0:00:02.23,Glow,,0,0,0,,{\blur14\fad(30,30)}LA RESISTENCIA
+Dialogue: 1,0:00:01.49,0:00:02.23,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA RESISTENCIA
+Dialogue: 0,0:00:02.23,0:00:02.73,Glow,,0,0,0,,{\blur14\fad(30,30)}AL FLUJO
+Dialogue: 1,0:00:02.23,0:00:02.73,Sub,,0,0,0,,{\blur0.6\fad(30,30)}AL FLUJO
+Dialogue: 0,0:00:02.73,0:00:03.35,Glow,,0,0,0,,{\blur14\fad(30,30)}ENTRE LADOS
+Dialogue: 1,0:00:02.73,0:00:03.35,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ENTRE LADOS
+Dialogue: 0,0:00:03.35,0:00:03.97,Glow,,0,0,0,,{\blur14\fad(30,30)}OPUESTOS Y
+Dialogue: 1,0:00:03.35,0:00:03.97,Sub,,0,0,0,,{\blur0.6\fad(30,30)}OPUESTOS Y
+Dialogue: 0,0:00:03.97,0:00:04.59,Glow,,0,0,0,,{\blur14\fad(30,30)}EL TRABAJO
+Dialogue: 1,0:00:03.97,0:00:04.59,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL TRABAJO
+Dialogue: 0,0:00:04.59,0:00:04.97,Glow,,0,0,0,,{\blur14\fad(30,30)}DE LOS
+Dialogue: 1,0:00:04.59,0:00:04.97,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE LOS
+Dialogue: 0,0:00:04.97,0:00:05.76,Glow,,0,0,0,,{\blur14\fad(30,30)}ACUMULADORES
+Dialogue: 1,0:00:04.97,0:00:05.76,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ACUMULADORES
+Dialogue: 0,0:00:05.76,0:00:06.50,Glow,,0,0,0,,{\blur14\fad(30,30)}DE NITRÓGENO
+Dialogue: 1,0:00:05.76,0:00:06.50,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE NITRÓGENO
+Dialogue: 0,0:00:06.50,0:00:07.12,Glow,,0,0,0,,{\blur14\fad(30,30)}LIMITAN EL
+Dialogue: 1,0:00:06.50,0:00:07.12,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LIMITAN EL
+Dialogue: 0,0:00:07.12,0:00:07.54,Glow,,0,0,0,,{\blur14\fad(30,30)}BALANCEO
+Dialogue: 1,0:00:07.12,0:00:07.54,Sub,,0,0,0,,{\blur0.6\fad(30,30)}BALANCEO
+Dialogue: 0,0:00:07.54,0:00:08.28,Glow,,0,0,0,,{\blur14\fad(30,30)}EXCESIVO SIN
+Dialogue: 1,0:00:07.54,0:00:08.28,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EXCESIVO SIN
+Dialogue: 0,0:00:08.28,0:00:08.90,Glow,,0,0,0,,{\blur14\fad(30,30)}RECURRIR A
+Dialogue: 1,0:00:08.28,0:00:08.90,Sub,,0,0,0,,{\blur0.6\fad(30,30)}RECURRIR A
+Dialogue: 0,0:00:08.90,0:00:09.21,Glow,,0,0,0,,{\blur14\fad(30,30)}BARRAS
+Dialogue: 1,0:00:08.90,0:00:09.21,Sub,,0,0,0,,{\blur0.6\fad(30,30)}BARRAS
+Dialogue: 0,0:00:09.21,0:00:10.12,Glow,,0,0,0,,{\blur14\fad(30,30)}ESTABILIZADORAS
+Dialogue: 1,0:00:09.21,0:00:10.12,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ESTABILIZADORAS
+Dialogue: 0,0:00:10.12,0:00:10.91,Glow,,0,0,0,,{\blur14\fad(30,30)}DESPROPORCIONADAS
+Dialogue: 1,0:00:10.12,0:00:10.91,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DESPROPORCIONADAS
+Dialogue: 0,0:00:10.91,0:00:11.53,Glow,,0,0,0,,{\blur14\fad(30,30)}QUE RESTARÍAN
+Dialogue: 1,0:00:10.91,0:00:11.53,Sub,,0,0,0,,{\blur0.6\fad(30,30)}QUE RESTARÍAN
+Dialogue: 0,0:00:11.53,0:00:12.26,Glow,,0,0,0,,{\blur14\fad(30,30)}MOTRICIDAD EN
+Dialogue: 1,0:00:11.53,0:00:12.26,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MOTRICIDAD EN
+Dialogue: 0,0:00:12.26,0:00:12.81,Glow,,0,0,0,,{\blur14\fad(30,30)}SUPERFICIES
+Dialogue: 1,0:00:12.26,0:00:12.81,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SUPERFICIES
+Dialogue: 0,0:00:12.81,0:00:13.48,Glow,,0,0,0,,{\blur14\fad(30,30)}IRREGULARES
+Dialogue: 1,0:00:12.81,0:00:13.48,Sub,,0,0,0,,{\blur0.6\fad(30,30)}IRREGULARES
+Dialogue: 0,0:00:19.45,0:00:19.88,Glow,,0,0,0,,{\blur14\fad(30,30)}Y CUANDO
+Dialogue: 1,0:00:19.45,0:00:19.88,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y CUANDO
+Dialogue: 0,0:00:19.88,0:00:20.32,Glow,,0,0,0,,{\blur14\fad(30,30)}EL COCHE
+Dialogue: 1,0:00:19.88,0:00:20.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL COCHE
+Dialogue: 0,0:00:20.32,0:00:20.86,Glow,,0,0,0,,{\blur14\fad(30,30)}ATACA UN
+Dialogue: 1,0:00:20.32,0:00:20.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ATACA UN
+Dialogue: 0,0:00:20.86,0:00:21.40,Glow,,0,0,0,,{\blur14\fad(30,30)}TRAMO ROTO
+Dialogue: 1,0:00:20.86,0:00:21.40,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TRAMO ROTO
+Dialogue: 0,0:00:21.40,0:00:21.83,Glow,,0,0,0,,{\blur14\fad(30,30)}DE TIERRA
+Dialogue: 1,0:00:21.40,0:00:21.83,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE TIERRA
+Dialogue: 0,0:00:22.01,0:00:22.60,Glow,,0,0,0,,{\blur14\fad(30,30)}LAS VÁLVULAS
+Dialogue: 1,0:00:22.01,0:00:22.60,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LAS VÁLVULAS
+Dialogue: 0,0:00:22.60,0:00:23.07,Glow,,0,0,0,,{\blur14\fad(30,30)}DE PASO
+Dialogue: 1,0:00:22.60,0:00:23.07,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE PASO
+Dialogue: 0,0:00:23.07,0:00:23.44,Glow,,0,0,0,,{\blur14\fad(30,30)}Y LA
+Dialogue: 1,0:00:23.07,0:00:23.44,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y LA
+Dialogue: 0,0:00:23.44,0:00:24.07,Glow,,0,0,0,,{\blur14\fad(30,30)}ELASTICIDAD
+Dialogue: 1,0:00:23.44,0:00:24.07,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ELASTICIDAD
+Dialogue: 0,0:00:24.07,0:00:24.77,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL NITRÓGENO
+Dialogue: 1,0:00:24.07,0:00:24.77,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL NITRÓGENO
+Dialogue: 0,0:00:24.77,0:00:25.36,Glow,,0,0,0,,{\blur14\fad(30,30)}PERMITEN QUE
+Dialogue: 1,0:00:24.77,0:00:25.36,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PERMITEN QUE
+Dialogue: 0,0:00:25.36,0:00:25.84,Glow,,0,0,0,,{\blur14\fad(30,30)}LA RUEDA
+Dialogue: 1,0:00:25.36,0:00:25.84,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA RUEDA
+Dialogue: 0,0:00:25.84,0:00:26.43,Glow,,0,0,0,,{\blur14\fad(30,30)}ABSORBA EL
+Dialogue: 1,0:00:25.84,0:00:26.43,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ABSORBA EL
+Dialogue: 0,0:00:26.43,0:00:27.13,Glow,,0,0,0,,{\blur14\fad(30,30)}IMPACTO SECO
+Dialogue: 1,0:00:26.43,0:00:27.13,Sub,,0,0,0,,{\blur0.6\fad(30,30)}IMPACTO SECO
+Dialogue: 0,0:00:27.13,0:00:27.72,Glow,,0,0,0,,{\blur14\fad(30,30)}CON RAPIDEZ
+Dialogue: 1,0:00:27.13,0:00:27.72,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CON RAPIDEZ
+Dialogue: 0,0:00:27.72,0:00:28.32,Glow,,0,0,0,,{\blur14\fad(30,30)}MANTENIENDO
+Dialogue: 1,0:00:27.72,0:00:28.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MANTENIENDO
+Dialogue: 0,0:00:28.32,0:00:28.88,Glow,,0,0,0,,{\blur14\fad(30,30)}LA HUELLA
+Dialogue: 1,0:00:28.32,0:00:28.88,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA HUELLA
+Dialogue: 0,0:00:28.88,0:00:29.69,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL NEUMÁTICO
+Dialogue: 1,0:00:28.88,0:00:29.69,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL NEUMÁTICO
+Dialogue: 0,0:00:29.69,0:00:30.37,Glow,,0,0,0,,{\blur14\fad(30,30)}PEGADA AL
+Dialogue: 1,0:00:29.69,0:00:30.37,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PEGADA AL
+Dialogue: 0,0:00:30.37,0:00:31.19,Glow,,0,0,0,,{\blur14\fad(30,30)}TERRENO PARA
+Dialogue: 1,0:00:30.37,0:00:31.19,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TERRENO PARA
+Dialogue: 0,0:00:31.19,0:00:32.00,Glow,,0,0,0,,{\blur14\fad(30,30)}MAXIMIZAR LA
+Dialogue: 1,0:00:31.19,0:00:32.00,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MAXIMIZAR LA
+Dialogue: 0,0:00:32.00,0:00:32.55,Glow,,0,0,0,,{\blur14\fad(30,30)}TRACCIÓN Y
+Dialogue: 1,0:00:32.00,0:00:32.55,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TRACCIÓN Y
+Dialogue: 0,0:00:32.55,0:00:33.24,Glow,,0,0,0,,{\blur14\fad(30,30)}LA PRECISIÓN
+Dialogue: 1,0:00:32.55,0:00:33.24,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA PRECISIÓN
+Dialogue: 0,0:00:33.24,0:00:33.66,Glow,,0,0,0,,{\blur14\fad(30,30)}EN LA
+Dialogue: 1,0:00:33.24,0:00:33.66,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN LA
+Dialogue: 0,0:00:33.66,0:00:34.13,Glow,,0,0,0,,{\blur14\fad(30,30)}DIRECCIÓN
+Dialogue: 1,0:00:33.66,0:00:34.13,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DIRECCIÓN
+Dialogue: 0,0:00:34.64,0:00:35.27,Glow,,0,0,0,,{\blur14\fad(30,30)}TODO ELLO
+Dialogue: 1,0:00:34.64,0:00:35.27,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TODO ELLO
+Dialogue: 0,0:00:35.27,0:00:35.66,Glow,,0,0,0,,{\blur14\fad(30,30)}SIN UN
+Dialogue: 1,0:00:35.27,0:00:35.66,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SIN UN
+Dialogue: 0,0:00:35.66,0:00:36.29,Glow,,0,0,0,,{\blur14\fad(30,30)}SOLO CABLE
+Dialogue: 1,0:00:35.66,0:00:36.29,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SOLO CABLE
+Dialogue: 0,0:00:36.29,0:00:36.80,Glow,,0,0,0,,{\blur14\fad(30,30)}DE CONTROL
+Dialogue: 1,0:00:36.29,0:00:36.80,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE CONTROL
+Dialogue: 0,0:00:36.80,0:00:37.43,Glow,,0,0,0,,{\blur14\fad(30,30)}ACTIVO NI
+Dialogue: 1,0:00:36.80,0:00:37.43,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ACTIVO NI
+Dialogue: 0,0:00:37.43,0:00:38.18,Glow,,0,0,0,,{\blur14\fad(30,30)}UNA UNIDAD
+Dialogue: 1,0:00:37.43,0:00:38.18,Sub,,0,0,0,,{\blur0.6\fad(30,30)}UNA UNIDAD
+Dialogue: 0,0:00:38.18,0:00:38.86,Glow,,0,0,0,,{\blur14\fad(30,30)}ELECTRÓNICA
+Dialogue: 1,0:00:38.18,0:00:38.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ELECTRÓNICA
+Dialogue: 0,0:00:38.86,0:00:39.30,Glow,,0,0,0,,{\blur14\fad(30,30)}TOMANDO
+Dialogue: 1,0:00:38.86,0:00:39.30,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TOMANDO
+Dialogue: 0,0:00:39.30,0:00:40.05,Glow,,0,0,0,,{\blur14\fad(30,30)}DECISIONES POR
+Dialogue: 1,0:00:39.30,0:00:40.05,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DECISIONES POR
+Dialogue: 0,0:00:40.05,0:00:40.56,Glow,,0,0,0,,{\blur14\fad(30,30)}EL CHASIS
+Dialogue: 1,0:00:40.05,0:00:40.56,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL CHASIS
+Dialogue: 0,0:00:41.13,0:00:41.78,Glow,,0,0,0,,{\blur14\fad(30,30)}COMO OCURRE
+Dialogue: 1,0:00:41.13,0:00:41.78,Sub,,0,0,0,,{\blur0.6\fad(30,30)}COMO OCURRE
+Dialogue: 0,0:00:41.78,0:00:42.22,Glow,,0,0,0,,{\blur14\fad(30,30)}CON TANTAS
+Dialogue: 1,0:00:41.78,0:00:42.22,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CON TANTAS
+Dialogue: 0,0:00:42.22,0:00:42.81,Glow,,0,0,0,,{\blur14\fad(30,30)}INNOVACIONES
+Dialogue: 1,0:00:42.22,0:00:42.81,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INNOVACIONES
+Dialogue: 0,0:00:42.81,0:00:43.35,Glow,,0,0,0,,{\blur14\fad(30,30)}BRILLANTES EN
+Dialogue: 1,0:00:42.81,0:00:43.35,Sub,,0,0,0,,{\blur0.6\fad(30,30)}BRILLANTES EN
+Dialogue: 0,0:00:43.35,0:00:43.90,Glow,,0,0,0,,{\blur14\fad(30,30)}EL DEPORTE
+Dialogue: 1,0:00:43.35,0:00:43.90,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL DEPORTE
+Dialogue: 0,0:00:43.90,0:00:44.17,Glow,,0,0,0,,{\blur14\fad(30,30)}MOTOR
+Dialogue: 1,0:00:43.90,0:00:44.17,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MOTOR
+Dialogue: 0,0:00:44.17,0:00:44.86,Glow,,0,0,0,,{\blur14\fad(30,30)}EL SISTEMA
+Dialogue: 1,0:00:44.17,0:00:44.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL SISTEMA
+Dialogue: 0,0:00:44.86,0:00:45.43,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL CITROËN
+Dialogue: 1,0:00:44.86,0:00:45.43,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL CITROËN
+Dialogue: 0,0:00:45.43,0:00:45.99,Glow,,0,0,0,,{\blur14\fad(30,30)}XSARA WRC
+Dialogue: 1,0:00:45.43,0:00:45.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}XSARA WRC
+Dialogue: 0,0:00:45.99,0:00:46.55,Glow,,0,0,0,,{\blur14\fad(30,30)}VIVIÓ EN
+Dialogue: 1,0:00:45.99,0:00:46.55,Sub,,0,0,0,,{\blur0.6\fad(30,30)}VIVIÓ EN
+Dialogue: 0,0:00:46.55,0:00:47.38,Glow,,0,0,0,,{\blur14\fad(30,30)}ESA FRONTERA
+Dialogue: 1,0:00:46.55,0:00:47.38,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ESA FRONTERA
+Dialogue: 0,0:00:47.38,0:00:48.34,Glow,,0,0,0,,{\blur14\fad(30,30)}DELICADA DONDE
+Dialogue: 1,0:00:47.38,0:00:48.34,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DELICADA DONDE
+Dialogue: 0,0:00:48.34,0:00:49.17,Glow,,0,0,0,,{\blur14\fad(30,30)}LA INGENIERÍA
+Dialogue: 1,0:00:48.34,0:00:49.17,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA INGENIERÍA
+Dialogue: 0,0:00:49.17,0:00:50.00,Glow,,0,0,0,,{\blur14\fad(30,30)}DE COMPETICIÓN
+Dialogue: 1,0:00:49.17,0:00:50.00,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE COMPETICIÓN
+Dialogue: 0,0:00:50.00,0:00:50.56,Glow,,0,0,0,,{\blur14\fad(30,30)}LLEVA AL
+Dialogue: 1,0:00:50.00,0:00:50.56,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LLEVA AL
+Dialogue: 0,0:00:50.56,0:00:51.25,Glow,,0,0,0,,{\blur14\fad(30,30)}LÍMITE LAS
+Dialogue: 1,0:00:50.56,0:00:51.25,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LÍMITE LAS
+Dialogue: 0,0:00:51.25,0:00:52.00,Glow,,0,0,0,,{\blur14\fad(30,30)}DEFINICIONES
+Dialogue: 1,0:00:51.25,0:00:52.00,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEFINICIONES
+Dialogue: 0,0:00:52.00,0:00:52.22,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL
+Dialogue: 1,0:00:52.00,0:00:52.22,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL
+Dialogue: 0,0:00:52.22,0:00:52.83,Glow,,0,0,0,,{\blur14\fad(30,30)}REGLAMENTO
+Dialogue: 1,0:00:52.22,0:00:52.83,Sub,,0,0,0,,{\blur0.6\fad(30,30)}REGLAMENTO
+Dialogue: 0,0:00:52.83,0:00:53.39,Glow,,0,0,0,,{\blur14\fad(30,30)}SOBRE EL
+Dialogue: 1,0:00:52.83,0:00:53.39,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SOBRE EL
+Dialogue: 0,0:00:53.39,0:00:53.73,Glow,,0,0,0,,{\blur14\fad(30,30)}PAPEL
+Dialogue: 1,0:00:53.39,0:00:53.73,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PAPEL
+Dialogue: 0,0:00:54.23,0:00:54.83,Glow,,0,0,0,,{\blur14\fad(30,30)}NO HABÍA
+Dialogue: 1,0:00:54.23,0:00:54.83,Sub,,0,0,0,,{\blur0.6\fad(30,30)}NO HABÍA
+Dialogue: 0,0:00:54.83,0:00:55.34,Glow,,0,0,0,,{\blur14\fad(30,30)}ACTUACIÓN
+Dialogue: 1,0:00:54.83,0:00:55.34,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ACTUACIÓN
+Dialogue: 0,0:00:55.34,0:00:56.37,Glow,,0,0,0,,{\blur14\fad(30,30)}ELECTRÓNICA NI
+Dialogue: 1,0:00:55.34,0:00:56.37,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ELECTRÓNICA NI
+Dialogue: 0,0:00:56.37,0:00:56.74,Glow,,0,0,0,,{\blur14\fad(30,30)}CONTROL
+Dialogue: 1,0:00:56.37,0:00:56.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CONTROL
+Dialogue: 0,0:00:56.74,0:00:57.76,Glow,,0,0,0,,{\blur14\fad(30,30)}MOTORIZADO EN
+Dialogue: 1,0:00:56.74,0:00:57.76,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MOTORIZADO EN
+Dialogue: 0,0:00:57.76,0:00:58.36,Glow,,0,0,0,,{\blur14\fad(30,30)}TIEMPO REAL
+Dialogue: 1,0:00:57.76,0:00:58.36,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TIEMPO REAL
+Dialogue: 0,0:00:58.36,0:00:59.78,Glow,,0,0,0,,{\blur14\fad(30,30)}ERAN VÁLVULAS
+Dialogue: 1,0:00:58.36,0:00:59.78,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ERAN VÁLVULAS
+Dialogue: 0,0:00:59.78,0:01:00.60,Glow,,0,0,0,,{\blur14\fad(30,30)}PASIVAS
+Dialogue: 1,0:00:59.78,0:01:00.60,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PASIVAS
+Dialogue: 0,0:01:00.83,0:01:01.18,Glow,,0,0,0,,{\blur14\fad(30,30)}FLUIDO
+Dialogue: 1,0:01:00.83,0:01:01.18,Sub,,0,0,0,,{\blur0.6\fad(30,30)}FLUIDO
+Dialogue: 0,0:01:01.18,0:01:02.01,Glow,,0,0,0,,{\blur14\fad(30,30)}HIDRÁULICO Y
+Dialogue: 1,0:01:01.18,0:01:02.01,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HIDRÁULICO Y
+Dialogue: 0,0:01:02.01,0:01:02.89,Glow,,0,0,0,,{\blur14\fad(30,30)}ACUMULADORES
+Dialogue: 1,0:01:02.01,0:01:02.89,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ACUMULADORES
+Dialogue: 0,0:01:02.89,0:01:03.32,Glow,,0,0,0,,{\blur14\fad(30,30)}DE GAS
+Dialogue: 1,0:01:02.89,0:01:03.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE GAS
+Dialogue: 0,0:01:03.49,0:01:04.35,Glow,,0,0,0,,{\blur14\fad(30,30)}SIN EMBARGO
+Dialogue: 1,0:01:03.49,0:01:04.35,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SIN EMBARGO
+Dialogue: 0,0:01:04.35,0:01:04.86,Glow,,0,0,0,,{\blur14\fad(30,30)}CUANDO UN
+Dialogue: 1,0:01:04.35,0:01:04.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CUANDO UN
+Dialogue: 0,0:01:04.86,0:01:05.29,Glow,,0,0,0,,{\blur14\fad(30,30)}SISTEMA
+Dialogue: 1,0:01:04.86,0:01:05.29,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SISTEMA
+Dialogue: 0,0:01:05.29,0:01:05.84,Glow,,0,0,0,,{\blur14\fad(30,30)}HIDRÁULICO
+Dialogue: 1,0:01:05.29,0:01:05.84,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HIDRÁULICO
+Dialogue: 0,0:01:05.84,0:01:06.64,Glow,,0,0,0,,{\blur14\fad(30,30)}INTERCONECTADO
+Dialogue: 1,0:01:05.84,0:01:06.64,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INTERCONECTADO
+Dialogue: 0,0:01:06.64,0:01:07.38,Glow,,0,0,0,,{\blur14\fad(30,30)}LOGRA EMULAR
+Dialogue: 1,0:01:06.64,0:01:07.38,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LOGRA EMULAR
+Dialogue: 0,0:01:07.38,0:01:07.82,Glow,,0,0,0,,{\blur14\fad(30,30)}EFECTOS
+Dialogue: 1,0:01:07.38,0:01:07.82,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EFECTOS
+Dialogue: 0,0:01:07.82,0:01:08.44,Glow,,0,0,0,,{\blur14\fad(30,30)}TÍPICOS DE
+Dialogue: 1,0:01:07.82,0:01:08.44,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TÍPICOS DE
+Dialogue: 0,0:01:08.44,0:01:09.19,Glow,,0,0,0,,{\blur14\fad(30,30)}UNA SUSPENSIÓN
+Dialogue: 1,0:01:08.44,0:01:09.19,Sub,,0,0,0,,{\blur0.6\fad(30,30)}UNA SUSPENSIÓN
+Dialogue: 0,0:01:09.19,0:01:09.81,Glow,,0,0,0,,{\blur14\fad(30,30)}ACTIVA O
+Dialogue: 1,0:01:09.19,0:01:09.81,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ACTIVA O
+Dialogue: 0,0:01:09.81,0:01:10.37,Glow,,0,0,0,,{\blur14\fad(30,30)}INTRODUCE
+Dialogue: 1,0:01:09.81,0:01:10.37,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INTRODUCE
+Dialogue: 0,0:01:10.37,0:01:11.04,Glow,,0,0,0,,{\blur14\fad(30,30)}ARQUITECTURAS
+Dialogue: 1,0:01:10.37,0:01:11.04,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ARQUITECTURAS
+Dialogue: 0,0:01:11.04,0:01:11.67,Glow,,0,0,0,,{\blur14\fad(30,30)}COMPLEJAS DE
+Dialogue: 1,0:01:11.04,0:01:11.67,Sub,,0,0,0,,{\blur0.6\fad(30,30)}COMPLEJAS DE
+Dialogue: 0,0:01:11.67,0:01:12.34,Glow,,0,0,0,,{\blur14\fad(30,30)}INTERCONEXIÓN
+Dialogue: 1,0:01:11.67,0:01:12.34,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INTERCONEXIÓN
+Dialogue: 0,0:01:12.34,0:01:12.96,Glow,,0,0,0,,{\blur14\fad(30,30)}ENTRE EJES
+Dialogue: 1,0:01:12.34,0:01:12.96,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ENTRE EJES
+Dialogue: 0,0:01:12.96,0:01:13.47,Glow,,0,0,0,,{\blur14\fad(30,30)}Y LADOS
+Dialogue: 1,0:01:12.96,0:01:13.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y LADOS
+Dialogue: 0,0:01:13.47,0:01:13.91,Glow,,0,0,0,,{\blur14\fad(30,30)}LA FIA
+Dialogue: 1,0:01:13.47,0:01:13.91,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA FIA
+Dialogue: 0,0:01:13.91,0:01:14.27,Glow,,0,0,0,,{\blur14\fad(30,30)}SIEMPRE
+Dialogue: 1,0:01:13.91,0:01:14.27,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SIEMPRE
+Dialogue: 0,0:01:14.27,0:01:15.13,Glow,,0,0,0,,{\blur14\fad(30,30)}EXAMINA CON
+Dialogue: 1,0:01:14.27,0:01:15.13,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EXAMINA CON
+Dialogue: 0,0:01:15.13,0:01:15.70,Glow,,0,0,0,,{\blur14\fad(30,30)}LUPA SI
+Dialogue: 1,0:01:15.13,0:01:15.70,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LUPA SI
+Dialogue: 0,0:01:15.70,0:01:16.42,Glow,,0,0,0,,{\blur14\fad(30,30)}SE RESPETA
+Dialogue: 1,0:01:15.70,0:01:16.42,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SE RESPETA
+Dialogue: 0,0:01:16.42,0:01:17.28,Glow,,0,0,0,,{\blur14\fad(30,30)}EL ESPÍRITU
+Dialogue: 1,0:01:16.42,0:01:17.28,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL ESPÍRITU
+Dialogue: 0,0:01:17.28,0:01:17.72,Glow,,0,0,0,,{\blur14\fad(30,30)}DE LA
+Dialogue: 1,0:01:17.28,0:01:17.72,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE LA
+Dialogue: 0,0:01:17.72,0:01:18.35,Glow,,0,0,0,,{\blur14\fad(30,30)}NORMATIVA
+Dialogue: 1,0:01:17.72,0:01:18.35,Sub,,0,0,0,,{\blur0.6\fad(30,30)}NORMATIVA
+Dialogue: 0,0:01:18.35,0:01:18.85,Glow,,0,0,0,,{\blur14\fad(30,30)}TÉCNICA
+Dialogue: 1,0:01:18.35,0:01:18.85,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TÉCNICA
