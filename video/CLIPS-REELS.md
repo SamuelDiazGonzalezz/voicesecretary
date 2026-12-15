@@ -17,10 +17,14 @@ Cuando el cliente pida «clipéalo» un vídeo largo, se hace así. El ejemplo c
 - API: `https://zernio.com/api/v1`, clave ya guardada en el entorno (el proxy la inyecta en `Authorization`).
   Documentación: `https://zernio.com/llms.txt`.
 - Cuentas: YouTube `evoheritagerally` y página de Facebook `EvoHeritage` (`GET /v1/accounts` da los ids).
+- **TikTok** (`@evoheritage`) está en una **segunda cuenta de Zernio** (el plan gratuito deja 2 cuentas): su clave está
+  guardada para `api.zernio.com`, que sirve la misma API en `https://api.zernio.com/v1`. `TIKTOK=1` en el script la usa.
+  TikTok necesita `tiktokSettings` (público, comentarios, dúos, consentimiento; `video_made_with_ai` = sí por la voz sintética).
 - Subida: `POST /v1/media/presign` → `PUT` del archivo al `uploadUrl` → `publicUrl` en `mediaItems`.
 - Publicación: `POST /v1/posts` con `title` (YouTube, ≤ 100 caracteres, «Parte X/N»), `content` (descripción con
   «Vídeo completo en el canal EVO HERITAGE» y hashtags), `tags`, y en Facebook `platformSpecificData:
   {"contentType": "reel"}`. YouTube los clasifica solos como Shorts (vertical y < 3 min).
-- **Una publicación cada 4 horas**, hora de Madrid. Script: `REELS=1 python3 scripts/zernio-schedule.py`
+- **Una publicación cada 4 horas**, hora de Madrid. Script: `REELS=1 TIKTOK=1 python3 scripts/zernio-schedule.py`
+  (`ONLY_TIKTOK=1` para programar solo TikTok)
   (textos en `clips/posts.json`, horas en `WHEN`).
 - Para quitar publicaciones programadas: `DELETE /v1/posts/{id}` (los ids quedan en `reels/scheduled.json`).
