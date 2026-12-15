@@ -11,7 +11,7 @@ Todo lo demás se dibuja y se anima por código, fotograma a fotograma, con una 
 
 | Archivo | Qué es |
 |---|---|
-| `out/xsara-hidraulica.mp4` | Máster: 7:12, 1920×1080, 30 fps, H.264, AAC, −14 LUFS |
+| `out/xsara-hidraulica.mp4` | Máster: 7:12, 1920×1080, 30 fps, H.264, AAC, −14 LUFS, 82 MB |
 | `out/hoja-de-contactos.jpg` | Un fotograma cada 5 s del máster |
 | `out/vo-map.json` | Las 82 cláusulas del guion con su inicio y su fin en la toma |
 | `out/tmp/xsa.js` | El Xsara WRC de perfil, de frente y en planta, calcado de la lámina del cliente, en sólido, radiografía y alambre |
@@ -161,7 +161,7 @@ Siguiendo lo que pediste en el vídeo del Focus, no hay golpes graves y va baja 
    - «sin el sistema» se salía por la derecha;
    - el rótulo de la gráfica de rebote coincidía con el del eje de tiempo;
    - la silueta sin el sistema en la frenada casi no se veía (ahora va en rojo).
-6. **Render completo, mezcla y hoja de contactos.**
+6. **Render completo, mezcla y hoja de contactos.** En la hoja, el titular sobre la foto del esquema hidráulico se leía mal sobre las zonas claras: oscurecí la foto y re-rendericé solo ese tramo con `scripts/splice.sh`.
 
 ## Tiempo total
 Unas 3 h de trabajo. Es una estimación: el reloj del contenedor no es fiable para medirlo con exactitud.
