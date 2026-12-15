@@ -62,4 +62,5 @@ for p, when in zip(posts, WHEN):
         print(p['clip'], when, 'TikTok', post.get('_id'), post.get('status'), [x.get('status') for x in post.get('platforms', [])] or res)
         entry['tiktokPostId'] = post.get('_id')
     done.append(entry)
-json.dump(done, open(os.path.join(ROOT, 'reels' if REELS else 'clips', 'scheduled.json'), 'w'), indent=1)
+# Solo TikTok: se guarda aparte para no pisar los ids de YouTube y Facebook ya programados.
+json.dump(done, open(os.path.join(ROOT, 'reels' if REELS else 'clips', 'scheduled-tiktok.json' if ONLY_TIKTOK else 'scheduled.json'), 'w'), indent=1)
