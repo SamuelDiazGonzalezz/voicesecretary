@@ -17,7 +17,7 @@ const SHOTS = [
   [cut(23), sStiff, 'cubeV'],
   [cut(25), sSoft, 'wipe'],
   [brk(27), kClip({ seg: 'curso', from: 0.0, tag: 'LOS INGENIEROS FRANCESES', title: ['Una arquitectura hidráulica', 'pasiva e interconectada'], tt: at(27, 0.6), size: 96 }), 'dissolve'],
-  [cut(28), kPhoto3({ img: 'esquemaHidraulico', tag: 'HEREDERA DE UNA LARGA TRADICIÓN', title: ['Adaptada a las exigencias', 'extremas del rally'], tt: at(29, 0.0), size: 96, dark: 0.2 }), 'whip'],
+  [cut(28), kPhoto3({ img: 'esquemaHidraulico', tag: 'HEREDERA DE UNA LARGA TRADICIÓN', title: ['Adaptada a las exigencias', 'extremas del rally'], tt: at(29, 0.0), size: 96, dark: 0.5 }), 'whip'],
   [cut(30), sNetwork, 'fly'],
   [cut(32), sIncompress, 'cube'],
   [cut(35), sGasSpring, 'slices'],
