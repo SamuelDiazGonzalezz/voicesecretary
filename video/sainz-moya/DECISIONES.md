@@ -2,7 +2,7 @@
 
 Este documental dura 8:02, está en 16:9 y es para el canal EVO HERITAGE. Recorre la historia del dúo en el Mundial de Rallys, de 1988 al reencuentro de Asturias en 2026. Usa:
 - la locución del cliente (7:29), que empieza leyendo el título;
-- 17 de sus 31 imágenes;
+- 17 de sus 31 imágenes y la portada del AS Color de diciembre de 1990;
 - tres tramos de `onboard.mp4`, siempre dentro de la tele antigua del cliente y con la locución en pausa;
 - cinco tramos de `recopilaciondetodaslasepocassainzmoya.mp4`, de fondo mientras la voz sigue.
 
@@ -68,6 +68,7 @@ La recopilación cambia de plano muy rápido y mezcla coches de otros pilotos, a
 - **Recopilación:** lleva el logotipo «TELESPORT» arriba a la derecha (y = 35-85). La recorto por debajo de y = 96, a 1110 × 624, misma proporción 16:9, y la escalo.
 - **Fotos:** dos llevaban marca. «motorsport.com» abajo a la derecha de la foto del Celica en tierra y «M KLEN» abajo a la derecha de la foto de la cabina; las recorté.
 - **Onboard:** no lleva marca de agua fija.
+- **Portada del AS Color:** recorté «www.todocoleccion.net» de abajo a la derecha.
 
 ### 4. Una idea por plano
 - **Presentación:**
@@ -83,7 +84,7 @@ La recopilación cambia de plano muy rápido y mezcla coches de otros pilotos, a
   - las tres leyes del Mundial: la tierra rota, el hielo y los tramos más largos que hoy, con una barra de «entonces» y otra de «hoy» sin cifras, porque el guion no las da.
 - **1990-1992:**
   - el mapa de Europa con la chincheta de Grecia (Acrópolis, primera victoria) y la de Finlandia (1000 Lagos, «la catedral de los pilotos nórdicos»);
-  - el título de 1990;
+  - el título de 1990, con la portada del AS Color del 16 de diciembre de 1990 que mandaste, presentada como una revista de papel;
   - el duelo de 1991;
   - el segundo título de 1992;
   - Sainz frente a Moya: un perfil de carretera con un rasante ciego, la línea de vista del piloto que llega hasta la cresta y el «radar» del copiloto que ve el peligro oculto detrás.
@@ -164,6 +165,7 @@ No suena durante el onboard en la tele y no tiene golpes graves.
    - un «0» suelto antes de que apareciera el velocímetro.
 5. **Mezcla:** el onboard de Margam venía 5 dB más bajo que el de la entrada; ahora cada tramo de pausa se mide y se iguala.
 6. **Render completo, mezcla y hoja de contactos.**
+7. **La foto del primer título:** para «campeones del mundo por primera vez» usé al principio una foto del dúo con monos de Toyota que no era de 1990. La cambié por la portada del AS Color del 16 de diciembre de 1990 y re-rendericé solo ese plano.
 
 ## Tiempo total
 Unas 2 h 30 min de trabajo. Es una estimación: el reloj del contenedor no es fiable para medirlo con exactitud.

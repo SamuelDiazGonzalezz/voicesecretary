@@ -16,7 +16,7 @@ const SHOTS = [
   [cut(28), P3('celica165Llegada', '1989 · EQUIPO OFICIAL TOYOTA', ['Toyota Celica', 'GT-Four ST165'], at(28, 1.2)), 'whip'],
   [cut(29), sLaws, 'slices'],
   [cut(33), sMapGlory, 'fly'],
-  [cut(42), P3('podioToyota', '1990 · TOYOTA CELICA ST165', ['Campeones del mundo', 'por primera vez'], at(44, 0.2)), 'whip'],
+  [cut(42), sMagazine, 'whip'],
   [cut(46), kClip({ seg: 'celica185', from: 0.0, tag: '1991', title: ['Un duelo agónico', 'con Juha Kankkunen'], tt: at(46, 1.2), size: 100 }), 'wipe'],
   [cut(47), P3('podio1992', '1992 · TOYOTA CELICA ST185', ['Segundo título', 'mundial'], at(49, 0.6)), 'cube'],
   [cut(50), sRadar, 'cubeV'],

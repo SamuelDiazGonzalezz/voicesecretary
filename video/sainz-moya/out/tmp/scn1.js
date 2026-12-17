@@ -203,3 +203,29 @@ function sMapFord(t, s0, s1) {
   tag(t, 'VICTORIAS ÉPICAS', M, 880, s0 + 0.1);
   lines(t, ['Indonesia o el Acrópolis'], M, 980, 92, 88, at(71, 0.6), { maxW: 1300 });
 }
+
+// «Al final de la temporada, con el Toyota Celica ST165, se proclamaron campeones del mundo por primera vez…»
+// La portada del AS Color del 16 de diciembre de 1990 (la que mandó el cliente), como una revista de papel: entra con un
+// giro suave y queda un poco inclinada, sobre la misma portada desenfocada de fondo.
+function sMagazine(t, s0, s1) {
+  bg();
+  const im = A.revista1990;
+  const u = span(t, s0, s1);
+  if (im) {
+    ctx.save(); ctx.globalAlpha = 0.35; ctx.filter = 'blur(28px)'; drawCover(ctx, im, -60, -60, W + 120, H + 120, { zoom: 1.2, fy: 0.3 }); ctx.restore();
+    ctx.fillStyle = 'rgba(11,12,14,0.55)'; ctx.fillRect(0, 0, W, H);
+    const h = 900, w = h * (im.width / im.height);
+    const enter = ease.outExpo(prog(t, s0 + 0.1, s0 + 1.4));
+    const cx = 1340 + (1 - enter) * 160, cy = 545 - 10 * u;
+    const rot = lerp(0.09, 0.035, enter) - 0.01 * u;
+    ctx.save(); ctx.globalAlpha = enter; ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(lerp(1.06, 1.0, enter) + 0.02 * u, lerp(1.06, 1.0, enter) + 0.02 * u);
+    ctx.save(); ctx.filter = 'blur(22px)'; ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(-w / 2 + 24, -h / 2 + 34, w, h); ctx.restore();
+    ctx.drawImage(im, -w / 2, -h / 2, w, h);
+    const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,0.12)');
+    ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+  tag(t, '1990 · TOYOTA CELICA ST165', M, 560, s0 + 0.4);
+  lines(t, ['Campeones', 'del mundo', 'por primera vez'], M, 680, 104, 100, at(44, 0.2), { maxW: 760, colors: [COLOR.paper, COLOR.paper, COLOR.yellow] });
+  label(ctx, 'AS COLOR · 16 DE DICIEMBRE DE 1990', M, 1000, DIM, prog(t, s0 + 1.0, s0 + 1.6), { size: 20, spacing: 5, weight: 800 });
+}
