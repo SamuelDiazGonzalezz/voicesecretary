@@ -10,9 +10,14 @@ seg=0
 while [ $# -gt 0 ]; do
   a=$1; b=$2; shift 2
   node scripts/render.mjs --fps 60 --from "$a" --to "$b" --out "out/tmp/seg$seg.mp4" | tail -1
-  args+=(-ss "$prev" -t "$(python3 -c "print($a-$prev)")" -i "$src" -i "out/tmp/seg$seg.mp4")
-  filt+="[$n:v]setpts=PTS-STARTPTS[v$n];[$((n+1)):v]setpts=PTS-STARTPTS[v$((n+1))];"
-  n=$((n+2)); prev=$b; seg=$((seg+1))
+  # Si el tramo empieza en el segundo 0 no hay trozo del vídeo base delante (con -t 0 ffmpeg tomaría el vídeo entero).
+  if python3 -c "import sys; sys.exit(0 if $a > $prev else 1)"; then
+    args+=(-ss "$prev" -t "$(python3 -c "print($a-$prev)")" -i "$src")
+    filt+="[$n:v]setpts=PTS-STARTPTS[v$n];"; n=$((n+1))
+  fi
+  args+=(-i "out/tmp/seg$seg.mp4")
+  filt+="[$n:v]setpts=PTS-STARTPTS[v$n];"
+  n=$((n+1)); prev=$b; seg=$((seg+1))
 done
 args+=(-ss "$prev" -i "$src")
 filt+="[$n:v]setpts=PTS-STARTPTS[v$n];"
