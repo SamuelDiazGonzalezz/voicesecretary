@@ -13,7 +13,7 @@ Todo lo demás se dibuja y se anima por código, fotograma a fotograma, con una 
 
 | Archivo | Qué es |
 |---|---|
-| `out/sainz-moya.mp4` | Máster: 8:05, 1920×1080, 30 fps, H.264, AAC, −14 LUFS |
+| `out/sainz-moya.mp4` | Máster: 8:05, 1920×1080, 30 fps, H.264, AAC, −14 LUFS, 72 MB |
 | `out/hoja-de-contactos.jpg` | Un fotograma cada 5 s del máster |
 | `out/vo-map.json` | Las 142 cláusulas del guion con su inicio y su fin en la toma |
 | `out/tmp/sm.js` | La tele antigua con el onboard dentro, el mapa del mundo con sus chinchetas, los contadores y el habitáculo visto desde arriba |
