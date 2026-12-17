@@ -167,9 +167,9 @@ No suena durante el onboard en la tele y no tiene golpes graves.
    - un «0» suelto antes de que apareciera el velocímetro.
 5. **Mezcla:** el onboard de Margam venía 5 dB más bajo que el de la entrada; ahora cada tramo de pausa se mide y se iguala.
 6. **Render completo, mezcla y hoja de contactos.**
-9. **La entrada:** a petición del cliente, el plano del principio ahora empieza con la tele apagada, se ve y se oye cómo se enciende con el interruptor, y la cámara se acerca hasta meterse en la pantalla. Solo se re-renderizaron los primeros 11 s.
-8. **El momento original de Margam:** a petición del cliente, la frase «¡Trata de arrancarlo, Carlos! ¡Trata de arrancarlo, por Dios!» ya no la lee la locución. Quité de la toma el tramo de 290,7 a 294,7 s (medido en sus silencios) y en su lugar suena el vídeo original de 6,7 s dentro de la tele, con su sonido. Ese vídeo es 4:3 entre bandas negras: se recorta a 1440×1080 y entra entero en la pantalla de la tele. La alineación había puesto «En cualquier otro equipo» dentro de la frase; lo corregí con la medición (empieza a 295,15 s). Todo lo que viene después se desplazó unos 3 s.
 7. **La foto del primer título:** para «campeones del mundo por primera vez» usé al principio una foto del dúo con monos de Toyota que no era de 1990. La cambié por la portada del AS Color del 16 de diciembre de 1990 y re-rendericé solo ese plano.
+8. **El momento original de Margam:** a petición del cliente, la frase «¡Trata de arrancarlo, Carlos! ¡Trata de arrancarlo, por Dios!» ya no la lee la locución. Quité de la toma el tramo de 290,7 a 294,7 s (medido en sus silencios) y en su lugar suena el vídeo original de 6,7 s dentro de la tele, con su sonido. Ese vídeo es 4:3 entre bandas negras: se recorta a 1440×1080 y entra entero en la pantalla de la tele. La alineación había puesto «En cualquier otro equipo» dentro de la frase; lo corregí con la medición (empieza a 295,15 s). Todo lo que viene después se desplazó unos 3 s.
+9. **La entrada:** a petición del cliente, el plano del principio ahora empieza con la tele apagada, se ve y se oye cómo se enciende con el interruptor, y la cámara se acerca hasta meterse en la pantalla. Solo se re-renderizaron los primeros 11 s.
 
 ## Tiempo total
 Unas 2 h 30 min de trabajo. Es una estimación: el reloj del contenedor no es fiable para medirlo con exactitud.
