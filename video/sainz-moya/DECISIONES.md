@@ -1,10 +1,11 @@
 # Carlos Sainz y Luis Moya, el dúo legendario: decisiones de producción
 
-Este documental dura 8:02, está en 16:9 y es para el canal EVO HERITAGE. Recorre la historia del dúo en el Mundial de Rallys, de 1988 al reencuentro de Asturias en 2026. Usa:
+Este documental dura 8:05, está en 16:9 y es para el canal EVO HERITAGE. Recorre la historia del dúo en el Mundial de Rallys, de 1988 al reencuentro de Asturias en 2026. Usa:
 - la locución del cliente (7:29), que empieza leyendo el título;
 - 17 de sus 31 imágenes y la portada del AS Color de diciembre de 1990;
 - tres tramos de `onboard.mp4`, siempre dentro de la tele antigua del cliente y con la locución en pausa;
-- cinco tramos de `recopilaciondetodaslasepocassainzmoya.mp4`, de fondo mientras la voz sigue.
+- cinco tramos de `recopilaciondetodaslasepocassainzmoya.mp4`, de fondo mientras la voz sigue;
+- el momento original de Margam 1998 («¡Trata de arrancarlo, Carlos!»), `trata_de_arrancarlo.mp4`, también en la tele.
 
 Todo lo demás se dibuja y se anima por código, fotograma a fotograma, con una función `seek(t)`: la tele, los mapas, los contadores, el habitáculo, el rasante ciego, la cuenta atrás de Margam y la lectura de las notas. La música, tranquila, de documental, está sintetizada desde cero. No hay `Math.random` sin semilla.
 
@@ -12,7 +13,7 @@ Todo lo demás se dibuja y se anima por código, fotograma a fotograma, con una 
 
 | Archivo | Qué es |
 |---|---|
-| `out/sainz-moya.mp4` | Máster: 8:02, 1920×1080, 30 fps, H.264, AAC, −14 LUFS |
+| `out/sainz-moya.mp4` | Máster: 8:05, 1920×1080, 30 fps, H.264, AAC, −14 LUFS |
 | `out/hoja-de-contactos.jpg` | Un fotograma cada 5 s del máster |
 | `out/vo-map.json` | Las 142 cláusulas del guion con su inicio y su fin en la toma |
 | `out/tmp/sm.js` | La tele antigua con el onboard dentro, el mapa del mundo con sus chinchetas, los contadores y el habitáculo visto desde arriba |
@@ -97,7 +98,8 @@ La recopilación cambia de plano muy rápido y mezcla coches de otros pilotos, a
   - el Corolla;
   - la clasificación con los cuatro primeros puestos marcados («bastaba con acabar aquí») y Mäkinen tachado;
   - la cuenta atrás en Margam: el tramo en línea con la meta, el coche que se para a 300 m, la temperatura del motor que se dispara y el humo;
-  - la frase «¡Trata de arrancarlo, Carlos! ¡Trata de arrancarlo, por Dios!» en grande, sobre la foto de Margam.
+  - la foto de Margam con «la escena dio la vuelta al mundo» y «la frase más famosa del deporte español»;
+  - y la frase no la lee la voz: suena el momento original, dentro de la tele (ver punto 1).
 - **Madurez:**
   - el Focus;
   - el mapa con Chipre (2000) y Argentina (2002);
@@ -165,6 +167,7 @@ No suena durante el onboard en la tele y no tiene golpes graves.
    - un «0» suelto antes de que apareciera el velocímetro.
 5. **Mezcla:** el onboard de Margam venía 5 dB más bajo que el de la entrada; ahora cada tramo de pausa se mide y se iguala.
 6. **Render completo, mezcla y hoja de contactos.**
+8. **El momento original de Margam:** a petición del cliente, la frase «¡Trata de arrancarlo, Carlos! ¡Trata de arrancarlo, por Dios!» ya no la lee la locución. Quité de la toma el tramo de 290,7 a 294,7 s (medido en sus silencios) y en su lugar suena el vídeo original de 6,7 s dentro de la tele, con su sonido. Ese vídeo es 4:3 entre bandas negras: se recorta a 1440×1080 y entra entero en la pantalla de la tele. La alineación había puesto «En cualquier otro equipo» dentro de la frase; lo corregí con la medición (empieza a 295,15 s). Todo lo que viene después se desplazó unos 3 s.
 7. **La foto del primer título:** para «campeones del mundo por primera vez» usé al principio una foto del dúo con monos de Toyota que no era de 1990. La cambié por la portada del AS Color del 16 de diciembre de 1990 y re-rendericé solo ese plano.
 
 ## Tiempo total

@@ -33,6 +33,7 @@ const SHOTS = [
   [cut(74), sStandings, 'cube'],
   [cut(80), sMargam300, 'slices'],
   [cut(85), sQuote, 'dissolve'],
+  [brk(88), kTV({ seg: 'tvArranca', h: 920, z0: 1.0, z1: 1.05, tag: 'MARGAM · 1998 · EL MOMENTO ORIGINAL' }), 'dissolve'],
   [cut(92), P3('duoFord', 'EN CUALQUIER OTRO EQUIPO LO HABRÍA ROTO', ['En ellos, solo', 'reforzó el vínculo'], at(94, 0)), 'wipe'],
   [cut(96), P3('focusSalto', '2000 · FORD FOCUS RS WRC', ['Una nueva era,', 'de nuevo con McRae'], at(97, 1.0)), 'whip'],
   [cut(99), sMapMature, 'fly'],

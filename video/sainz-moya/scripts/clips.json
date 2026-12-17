@@ -6,5 +6,6 @@
  "celica185": {"src": "recop", "from": 1815.0, "dur": 6.4},
  "subaru": {"src": "recop", "from": 2776.5, "dur": 6.4},
  "escort": {"src": "recop", "from": 3381.0, "dur": 6.4},
- "celicaLento": {"src": "recop", "from": 2421.0, "dur": 7.0}
+ "celicaLento": {"src": "recop", "from": 2421.0, "dur": 7.0},
+ "tvArranca": {"src": "arranca", "from": 0.0, "dur": 6.67}
 }

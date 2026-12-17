@@ -13,10 +13,14 @@ export const INTRO_END = 10.25;
 export const VO_OFFSET = 11.0;
 // Pausas sin locución: el onboard en la tele antigua, con su sonido real (Moya cantando las notas), sin voz ni música.
 // Cada una se abre en un silencio de la toma (corte medido a mano) y desplaza todo lo que viene después.
-// [cláusula que espera, segundos, corte en la toma]
-export const BREAKS_RAW = [[72, 9, 247.7], [108, 9, 348.3]];
+// [cláusula que espera, segundos, corte en la toma, fin del tramo de voz que se quita (opcional)]
+// En Margam no se lee la frase «¡Trata de arrancarlo, Carlos! ¡Trata de arrancarlo, por Dios!»: la voz de la toma de
+// 290,7 a 294,7 s se quita y en su lugar suena el momento original, en la tele (petición del cliente).
+export const BREAKS_RAW = [[72, 9, 247.7], [88, 6.9, 290.7, 294.7], [108, 9, 348.3]];
 const splitAt = (i) => BREAKS_RAW.find((b) => b[0] === i)?.[2] ?? (VO_RAW[i - 1][1] + VO_RAW[i][0]) / 2;
-export const shiftRaw = (x) => BREAKS_RAW.reduce((s, [i, d]) => s + (x >= splitAt(i) ? d : 0), 0);
+export const CUTS = BREAKS_RAW.filter((b) => b[3]).map(([i, , a, b]) => [a, b]);
+export const inCut = (x) => CUTS.some(([a, b]) => x >= a && x < b);
+export const shiftRaw = (x) => BREAKS_RAW.reduce((s, [i, d, , e]) => s + (x >= splitAt(i) ? d : 0) - (e && x >= e ? e - splitAt(i) : 0), 0);
 // La entrada cuenta como una pausa más para la mezcla (coche solo, sin música).
 export const BREAKS = [{ i: -1, dur: INTRO_END, raw: 0, t0: 0, t1: INTRO_END },
   ...BREAKS_RAW.map(([i, d]) => { const raw = splitAt(i), t0 = raw + VO_OFFSET + shiftRaw(raw) - d; return { i, dur: d, raw, t0, t1: t0 + d }; })];

@@ -15,7 +15,7 @@
   import { DURATION } from './timeline.js';
 
   const fonts = [400, 500, 700, 800, 900].map((w) => ['Red Hat Display', `RedHatDisplay-${w}.woff2`, { weight: String(w) }]);
-  const images = ['cabinaToyota', 'cartelAsturias', 'celica165Llegada', 'celica165Tierra', 'celica185', 'celicaNieve', 'celicaSalto', 'champan', 'corollaGB', 'corollaWRC', 'cuaderno', 'duoFord', 'escortPolvo', 'escortRepsol', 'escortSalto', 'focusPolvo', 'focusSalto', 'lanciaDelta', 'margam1998', 'margamHumo', 'podio1992', 'podioToyota', 'pumaAsturias', 'sainzSubaru', 'sainzVolante', 'sierraAsfalto', 'sierraSalto', 'subaru555', 'subaruMcRae'];
+  const images = ['cabinaToyota', 'cartelAsturias', 'celica165Llegada', 'celica165Tierra', 'celica185', 'celicaNieve', 'celicaSalto', 'champan', 'corollaGB', 'corollaWRC', 'cuaderno', 'duoFord', 'escortPolvo', 'escortRepsol', 'escortSalto', 'focusPolvo', 'focusSalto', 'lanciaDelta', 'margam1998', 'margamHumo', 'podio1992', 'podioToyota', 'pumaAsturias', 'revista1990', 'sainzSubaru', 'sainzVolante', 'sierraAsfalto', 'sierraSalto', 'subaru555', 'subaruMcRae'];
   const loadImg = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const assets = { clips: {} };
 

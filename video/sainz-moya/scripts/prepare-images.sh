@@ -16,7 +16,8 @@ done
 python3 -I - <<'PY'
 import json, subprocess, os
 VF = {'onboard': 'scale=960:720:flags=lanczos,fps=30,eq=contrast=1.04:saturation=1.05',
-      'recop': 'crop=1110:624:85:96,scale=1600:900:flags=lanczos,fps=30,eq=contrast=1.04:saturation=1.05'}
+      'recop': 'crop=1110:624:85:96,scale=1600:900:flags=lanczos,fps=30,eq=contrast=1.04:saturation=1.05',
+      'arranca': 'crop=1440:1080:240:0,scale=960:720:flags=lanczos,fps=30'}   # momento original de Margam: 4:3 entre bandas negras
 for k, v in json.load(open('scripts/clips.json')).items():
     os.makedirs(f'build/clip/{k}', exist_ok=True)
     src = f"assets/clip/{v['src']}.mp4"

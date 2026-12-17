@@ -1472,7 +1472,7 @@ const at = (i, d = 0) => V(i) + d;
 function focus(x, y, z, Fx, Fy, fn) { ctx.save(); ctx.translate(Fx, Fy); ctx.scale(z, z); ctx.translate(-x, -y); fn(); ctx.restore(); }
 
 // Tramos del vídeo: a cámara lenta se funden dos fotogramas vecinos.
-export const CLIP_N = { tvIntro: 336, tvMargam: 300, tvNotas: 300, celica165: 228, celica185: 192, subaru: 192, escort: 192, celicaLento: 210 };
+export const CLIP_N = { tvIntro: 336, tvMargam: 300, tvNotas: 300, celica165: 228, celica185: 192, subaru: 192, escort: 192, celicaLento: 210 , tvArranca: 200 };
 function drawSeg(seg, local, { zoom = 1.03, fx = 0.5, fy = 0.5, dark = 0 } = {}) {
   const fr = A.clips?.[seg];
   if (!fr) { bg(); return; }
@@ -1906,6 +1906,32 @@ function sMapFord(t, s0, s1) {
   tag(t, 'VICTORIAS ÉPICAS', M, 880, s0 + 0.1);
   lines(t, ['Indonesia o el Acrópolis'], M, 980, 92, 88, at(71, 0.6), { maxW: 1300 });
 }
+
+// «Al final de la temporada, con el Toyota Celica ST165, se proclamaron campeones del mundo por primera vez…»
+// La portada del AS Color del 16 de diciembre de 1990 (la que mandó el cliente), como una revista de papel: entra con un
+// giro suave y queda un poco inclinada, sobre la misma portada desenfocada de fondo.
+function sMagazine(t, s0, s1) {
+  bg();
+  const im = A.revista1990;
+  const u = span(t, s0, s1);
+  if (im) {
+    ctx.save(); ctx.globalAlpha = 0.35; ctx.filter = 'blur(28px)'; drawCover(ctx, im, -60, -60, W + 120, H + 120, { zoom: 1.2, fy: 0.3 }); ctx.restore();
+    ctx.fillStyle = 'rgba(11,12,14,0.55)'; ctx.fillRect(0, 0, W, H);
+    const h = 900, w = h * (im.width / im.height);
+    const enter = ease.outExpo(prog(t, s0 + 0.1, s0 + 1.4));
+    const cx = 1340 + (1 - enter) * 160, cy = 545 - 10 * u;
+    const rot = lerp(0.09, 0.035, enter) - 0.01 * u;
+    ctx.save(); ctx.globalAlpha = enter; ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(lerp(1.06, 1.0, enter) + 0.02 * u, lerp(1.06, 1.0, enter) + 0.02 * u);
+    ctx.save(); ctx.filter = 'blur(22px)'; ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(-w / 2 + 24, -h / 2 + 34, w, h); ctx.restore();
+    ctx.drawImage(im, -w / 2, -h / 2, w, h);
+    const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,0.12)');
+    ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+  tag(t, '1990 · TOYOTA CELICA ST165', M, 560, s0 + 0.4);
+  lines(t, ['Campeones', 'del mundo', 'por primera vez'], M, 680, 104, 100, at(44, 0.2), { maxW: 760, colors: [COLOR.paper, COLOR.paper, COLOR.yellow] });
+  label(ctx, 'AS COLOR · 16 DE DICIEMBRE DE 1990', M, 1000, DIM, prog(t, s0 + 1.0, s0 + 1.6), { size: 20, spacing: 5, weight: 800 });
+}
 // ---------------------------------------------------------------------------
 // Escenas (2/2): Margam 1998, la madurez, el idioma propio y Asturias.
 
@@ -1974,19 +2000,19 @@ function sMargam300(t, s0, s1) {
   if (swap2 > 0) { tag(t, 'EL MOTOR DEL COROLLA', M, 200, at(84, 0)); lines(t, ['Dijo basta'], M, 300, 96, 96, at(84, 0.1), { maxW: 1100, colors: [COLOR.red] }); }
 }
 
-// «La escena dio la vuelta al mundo… "¡Trata de arrancarlo, Carlos! ¡Trata de arrancarlo, por Dios!"»
+// «La escena dio la vuelta al mundo: Carlos quieto dentro del coche con la mirada perdida, y Luis Moya golpeando con
+// rabia y desesperación mientras nacía la frase más famosa del deporte español:» (la frase la dice el vídeo original).
 function sQuote(t, s0, s1) {
   photo3D('margam1998', t, s0, s1, { fx: 0.5, fy: 0.45, yaw: [-0.04, 0.03], zoom: [1.14, 1.04], dark: 0.55 });
   scrimB(700, 0.9);
-  const qa = prog(t, at(88, -0.1), at(88, 0.5));
-  revealText(ctx, '«¡Trata de arrancarlo, Carlos!', M, 800, FONT.display(800, 100), COLOR.paper, qa, { stagger: 0.015 });
-  revealText(ctx, '¡Trata de arrancarlo, por Dios!»', M, 920, FONT.display(800, 100), COLOR.yellow, prog(t, at(90, -0.1), at(90, 0.5)), { stagger: 0.015 });
-  const sa = 1 - prog(t, at(88, -0.6), at(88, -0.2));
-  if (sa > 0) {
-    ctx.save(); ctx.globalAlpha = sa;
-    tag(t, 'MARGAM · 1998', M, 760, s0 + 0.2);
-    lines(t, ['La escena dio la', 'vuelta al mundo'], M, 860, 100, 100, at(85, 0), { maxW: 1100 });
-    ctx.restore();
+  const sw = prog(t, at(87, -0.3), at(87, 0.1));
+  ctx.save(); ctx.globalAlpha = 1 - sw;
+  tag(t, 'MARGAM · 1998', M, 760, s0 + 0.2);
+  lines(t, ['La escena dio la', 'vuelta al mundo'], M, 860, 100, 100, at(85, 0), { maxW: 1100 });
+  ctx.restore();
+  if (sw > 0) {
+    tag(t, 'LUIS MOYA, CON RABIA Y DESESPERACIÓN', M, 760, at(87, 0));
+    lines(t, ['La frase más famosa', 'del deporte español'], M, 860, 100, 100, at(87, 2.2), { maxW: 1200, colors: [COLOR.paper, COLOR.yellow] });
   }
 }
 
@@ -2136,7 +2162,7 @@ const SHOTS = [
   [cut(28), P3('celica165Llegada', '1989 · EQUIPO OFICIAL TOYOTA', ['Toyota Celica', 'GT-Four ST165'], at(28, 1.2)), 'whip'],
   [cut(29), sLaws, 'slices'],
   [cut(33), sMapGlory, 'fly'],
-  [cut(42), P3('podioToyota', '1990 · TOYOTA CELICA ST165', ['Campeones del mundo', 'por primera vez'], at(44, 0.2)), 'whip'],
+  [cut(42), sMagazine, 'whip'],
   [cut(46), kClip({ seg: 'celica185', from: 0.0, tag: '1991', title: ['Un duelo agónico', 'con Juha Kankkunen'], tt: at(46, 1.2), size: 100 }), 'wipe'],
   [cut(47), P3('podio1992', '1992 · TOYOTA CELICA ST185', ['Segundo título', 'mundial'], at(49, 0.6)), 'cube'],
   [cut(50), sRadar, 'cubeV'],
@@ -2153,6 +2179,7 @@ const SHOTS = [
   [cut(74), sStandings, 'cube'],
   [cut(80), sMargam300, 'slices'],
   [cut(85), sQuote, 'dissolve'],
+  [brk(88), kTV({ seg: 'tvArranca', h: 920, z0: 1.0, z1: 1.05, tag: 'MARGAM · 1998 · EL MOMENTO ORIGINAL' }), 'dissolve'],
   [cut(92), P3('duoFord', 'EN CUALQUIER OTRO EQUIPO LO HABRÍA ROTO', ['En ellos, solo', 'reforzó el vínculo'], at(94, 0)), 'wipe'],
   [cut(96), P3('focusSalto', '2000 · FORD FOCUS RS WRC', ['Una nueva era,', 'de nuevo con McRae'], at(97, 1.0)), 'whip'],
   [cut(99), sMapMature, 'fly'],

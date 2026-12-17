@@ -66,19 +66,19 @@ function sMargam300(t, s0, s1) {
   if (swap2 > 0) { tag(t, 'EL MOTOR DEL COROLLA', M, 200, at(84, 0)); lines(t, ['Dijo basta'], M, 300, 96, 96, at(84, 0.1), { maxW: 1100, colors: [COLOR.red] }); }
 }
 
-// «La escena dio la vuelta al mundo… "¡Trata de arrancarlo, Carlos! ¡Trata de arrancarlo, por Dios!"»
+// «La escena dio la vuelta al mundo: Carlos quieto dentro del coche con la mirada perdida, y Luis Moya golpeando con
+// rabia y desesperación mientras nacía la frase más famosa del deporte español:» (la frase la dice el vídeo original).
 function sQuote(t, s0, s1) {
   photo3D('margam1998', t, s0, s1, { fx: 0.5, fy: 0.45, yaw: [-0.04, 0.03], zoom: [1.14, 1.04], dark: 0.55 });
   scrimB(700, 0.9);
-  const qa = prog(t, at(88, -0.1), at(88, 0.5));
-  revealText(ctx, '«¡Trata de arrancarlo, Carlos!', M, 800, FONT.display(800, 100), COLOR.paper, qa, { stagger: 0.015 });
-  revealText(ctx, '¡Trata de arrancarlo, por Dios!»', M, 920, FONT.display(800, 100), COLOR.yellow, prog(t, at(90, -0.1), at(90, 0.5)), { stagger: 0.015 });
-  const sa = 1 - prog(t, at(88, -0.6), at(88, -0.2));
-  if (sa > 0) {
-    ctx.save(); ctx.globalAlpha = sa;
-    tag(t, 'MARGAM · 1998', M, 760, s0 + 0.2);
-    lines(t, ['La escena dio la', 'vuelta al mundo'], M, 860, 100, 100, at(85, 0), { maxW: 1100 });
-    ctx.restore();
+  const sw = prog(t, at(87, -0.3), at(87, 0.1));
+  ctx.save(); ctx.globalAlpha = 1 - sw;
+  tag(t, 'MARGAM · 1998', M, 760, s0 + 0.2);
+  lines(t, ['La escena dio la', 'vuelta al mundo'], M, 860, 100, 100, at(85, 0), { maxW: 1100 });
+  ctx.restore();
+  if (sw > 0) {
+    tag(t, 'LUIS MOYA, CON RABIA Y DESESPERACIÓN', M, 760, at(87, 0));
+    lines(t, ['La frase más famosa', 'del deporte español'], M, 860, 100, 100, at(87, 2.2), { maxW: 1200, colors: [COLOR.paper, COLOR.yellow] });
   }
 }
 

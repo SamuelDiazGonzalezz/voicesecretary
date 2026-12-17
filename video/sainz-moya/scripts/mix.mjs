@@ -5,7 +5,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { DURATION, VO_OFFSET, BREAKS, shiftRaw } from '../src/timeline.js';
+import { DURATION, VO_OFFSET, BREAKS, shiftRaw, inCut } from '../src/timeline.js';
 import { CLIP_USE } from '../src/scenes.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -33,7 +33,9 @@ const voWav = r('out', 'tmp', 'vo.wav');
     + 'equalizer=f=9500:t=h:w=0.7:g=1.5,acompressor=threshold=-22dB:ratio=3:attack=4:release=90:makeup=3dB']);
   const L = new Float32Array(NS), R = new Float32Array(NS);
   for (let k = 0; k * 2 + 1 < a.length; k++) {
-    const x = k / SR, o = Math.round((x + VO_OFFSET + shiftRaw(x)) * SR);
+    const x = k / SR;
+    if (inCut(x)) continue;   // la frase de Margam se sustituye por el momento original
+    const o = Math.round((x + VO_OFFSET + shiftRaw(x)) * SR);
     if (o < NS) { L[o] = a[k * 2]; R[o] = a[k * 2 + 1]; }
   }
   writeWav(voWav, L, R);
