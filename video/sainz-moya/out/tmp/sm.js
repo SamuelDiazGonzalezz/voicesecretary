@@ -4,7 +4,8 @@
 
 // --- La tele antigua (PNG del cliente, 1240×1270, pantalla 4:3 transparente en x 117-1103, y 133-884) -------------
 const TV = { w: 1240, h: 1270, sx: 117, sy: 133, sw: 986, sh: 751 };
-function drawTV(seg, local, cx, cy, hpx, { a = 1, power = 1 } = {}) {
+// crt: encendido del tubo (0 apagado → 1 imagen completa); press: el interruptor pulsado; led: el piloto rojo.
+function drawTV(seg, local, cx, cy, hpx, { a = 1, power = 1, crt = 1, press = 0, led = 0 } = {}) {
   const s = hpx / TV.h, x0 = cx - (TV.w * s) / 2, y0 = cy - hpx / 2;
   const scr = { x: x0 + TV.sx * s, y: y0 + TV.sy * s, w: TV.sw * s, h: TV.sh * s };
   ctx.save(); ctx.globalAlpha *= a;
@@ -15,7 +16,12 @@ function drawTV(seg, local, cx, cy, hpx, { a = 1, power = 1 } = {}) {
   // La imagen: el onboard a 4:3, con un poco de tubo (bordes más oscuros, líneas muy finas y un reflejo de cristal).
   ctx.fillStyle = '#050506'; ctx.fillRect(scr.x, scr.y, scr.w, scr.h);
   const fr = A.clips?.[seg];
-  if (fr && power > 0) {
+  // Encendido de tubo: primero una línea horizontal que se abre a lo ancho, luego la imagen se abre en vertical desde
+  // esa línea, con un destello blanco que se apaga.
+  const lineP = clamp(crt / 0.3), openP = ease.outExpo(clamp((crt - 0.3) / 0.7));
+  ctx.save();
+  if (crt < 1) { const bh = Math.max(2, scr.h * openP); ctx.beginPath(); ctx.rect(scr.x, scr.y + (scr.h - bh) / 2, scr.w, bh); ctx.clip(); }
+  if (fr && power > 0 && crt > 0.3) {
     const f = clamp(local * CLIP_FPS, 0, CLIP_N[seg] - 1), k = Math.floor(f);
     ctx.save(); ctx.globalAlpha *= power;
     if (fr[k]) drawCover(ctx, fr[k], scr.x, scr.y, scr.w, scr.h, { zoom: 1.02 });
@@ -24,13 +30,42 @@ function drawTV(seg, local, cx, cy, hpx, { a = 1, power = 1 } = {}) {
     for (let y = scr.y; y < scr.y + scr.h; y += 3) ctx.fillRect(scr.x, y, scr.w, 1);
     ctx.restore();
   }
+  if (crt > 0.3 && crt < 1) { ctx.fillStyle = `rgba(235,242,250,${0.85 * (1 - openP)})`; ctx.fillRect(scr.x, scr.y, scr.w, scr.h); }
+  ctx.restore();
+  if (crt > 0 && crt <= 0.32) {
+    const lw = scr.w * ease.outExpo(lineP), ly = scr.y + scr.h / 2;
+    ctx.save(); ctx.shadowColor = 'rgba(220,235,255,0.9)'; ctx.shadowBlur = 18; ctx.fillStyle = '#F4F8FF'; ctx.fillRect(scr.x + (scr.w - lw) / 2, ly - 2, lw, 4); ctx.restore();
+  }
   vignette(ctx, scr.x, scr.y, scr.w, scr.h, 0.7);
   ctx.save(); const gg = ctx.createLinearGradient(scr.x, scr.y, scr.x + scr.w * 0.6, scr.y + scr.h * 0.6);
   gg.addColorStop(0, 'rgba(255,255,255,0.10)'); gg.addColorStop(0.45, 'rgba(255,255,255,0.02)'); gg.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = gg; ctx.fillRect(scr.x, scr.y, scr.w, scr.h); ctx.restore();
   ctx.drawImage(A.tv, x0, y0, TV.w * s, hpx);
+  // Interruptor (x 1097-1212, y 1079-1122 en el PNG) y piloto rojo (x 977-1000, y 1118-1126).
+  if (press > 0) { ctx.save(); ctx.fillStyle = `rgba(0,0,0,${0.35 * press})`; ctx.fillRect(x0 + 1099 * s, y0 + 1081 * s, 111 * s, 40 * s); ctx.fillStyle = `rgba(255,255,255,${0.12 * (1 - press)})`; ctx.fillRect(x0 + 1099 * s, y0 + (1081 + 3 * press) * s, 111 * s, 3 * s); ctx.restore(); }
+  if (led > 0) { ctx.save(); ctx.globalAlpha *= led; ctx.shadowColor = 'rgba(255,60,40,1)'; ctx.shadowBlur = 14; ctx.fillStyle = '#FF4A36'; ctx.fillRect(x0 + 979 * s, y0 + 1118 * s, 20 * s, 7 * s); ctx.restore(); }
   ctx.restore();
 }
+// Centro de la pantalla de la tele dibujada en (cx, cy) con altura hpx, para acercar la cámara a su interior.
+const tvScreenCenter = (cx, cy, hpx) => { const s = hpx / TV.h; return [cx - (TV.w * s) / 2 + (TV.sx + TV.sw / 2) * s, cy - hpx / 2 + (TV.sy + TV.sh / 2) * s, TV.sw * s, TV.sh * s]; };
+// Plano de entrada: la tele apagada, se pulsa el interruptor, el tubo se enciende y la cámara se va metiendo en la
+// pantalla hasta llenar el cuadro con el onboard.
+const kTVIntro = (o) => { const ON = o.on ?? 0.6, f = (t, s0, s1) => {
+  bg('#08090B');
+  const press = ease.out(prog(t, s0 + ON - 0.08, s0 + ON + 0.06)) * (1 - ease.out(prog(t, s0 + ON + 0.25, s0 + ON + 0.45)));
+  const led = ease.out(prog(t, s0 + ON + 0.05, s0 + ON + 0.2));
+  const crt = prog(t, s0 + ON + 0.15, s0 + ON + 1.0);
+  const cx = W / 2, cy = H / 2 - 22, h = o.h ?? 920;
+  const [scx, scy, sw] = tvScreenCenter(cx, cy, h);
+  const zEnd = W / sw * 1.02;
+  const k = ease.inOut(prog(t, s0 + ON + 1.1, s1 - 0.15));
+  const z = lerp(1, zEnd, k);
+  ctx.save();
+  ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-lerp(W / 2, scx, Math.min(1, k * 1.6)), -lerp(H / 2, scy, Math.min(1, k * 1.6)));
+  drawTV(o.seg, Math.max(0, (o.from ?? 0) + (t - s0 - f.delay) * (o.speed ?? 1)), cx, cy, h, { crt, press, led });
+  ctx.restore();
+  if (o.tag) { ctx.save(); ctx.globalAlpha = 1 - ease.out(prog(t, s0 + ON + 2.0, s0 + ON + 2.8)); tag(t, o.tag, M, H - 36, s0 + ON + 1.0, COLOR.yellow); ctx.restore(); }
+}; f.seg = o.seg; f.from = o.from ?? 0; f.speed = o.speed ?? 1; f.delay = ON + 0.5; return f; };
 // Plano de tele: la tele grande en el centro, con un empuje lento de cámara; el sonido del onboard entra por CLIP_USE.
 const kTV = (o) => { const f = (t, s0, s1) => {
   bg('#08090B');

@@ -41,7 +41,7 @@ El onboard es de 640 × 480, el mismo 4:3 que la pantalla, así que entra entero
 - un halo suave detrás, como una tele encendida en una habitación a oscuras.
 
 Como pediste:
-- **El vídeo empieza con el onboard en la tele, en grande** (10 s), con su sonido real: Moya cantando las notas dentro del Corolla.
+- **El vídeo empieza con la tele apagada.** Se pulsa el interruptor (el grande de abajo a la derecha, con su raya roja), se enciende el piloto rojo y el tubo se enciende como los de antes: una línea de luz que se abre a lo ancho y luego la imagen que se abre en vertical, con un destello. Suenan el clic, el golpe sordo del tubo y su zumbido agudo. Al encenderse entra el onboard con su sonido real (Moya cantando las notas dentro del Corolla) y la cámara se va metiendo en la pantalla hasta que la imagen llena el cuadro (10 s en total).
 - **La locución no entra hasta que termina:** al acabar el onboard aparecen el logotipo y el título, y la voz lo lee.
 - **Cada vez que vuelve el onboard, vuelve dentro de la tele y con la voz en pausa**, 9 s cada vez:
   - antes del capítulo de 1998;
@@ -167,6 +167,7 @@ No suena durante el onboard en la tele y no tiene golpes graves.
    - un «0» suelto antes de que apareciera el velocímetro.
 5. **Mezcla:** el onboard de Margam venía 5 dB más bajo que el de la entrada; ahora cada tramo de pausa se mide y se iguala.
 6. **Render completo, mezcla y hoja de contactos.**
+9. **La entrada:** a petición del cliente, el plano del principio ahora empieza con la tele apagada, se ve y se oye cómo se enciende con el interruptor, y la cámara se acerca hasta meterse en la pantalla. Solo se re-renderizaron los primeros 11 s.
 8. **El momento original de Margam:** a petición del cliente, la frase «¡Trata de arrancarlo, Carlos! ¡Trata de arrancarlo, por Dios!» ya no la lee la locución. Quité de la toma el tramo de 290,7 a 294,7 s (medido en sus silencios) y en su lugar suena el vídeo original de 6,7 s dentro de la tele, con su sonido. Ese vídeo es 4:3 entre bandas negras: se recorta a 1440×1080 y entra entero en la pantalla de la tele. La alineación había puesto «En cualquier otro equipo» dentro de la frase; lo corregí con la medición (empieza a 295,15 s). Todo lo que viene después se desplazó unos 3 s.
 7. **La foto del primer título:** para «campeones del mundo por primera vez» usé al principio una foto del dúo con monos de Toyota que no era de 1990. La cambié por la portada del AS Color del 16 de diciembre de 1990 y re-rendericé solo ese plano.
 

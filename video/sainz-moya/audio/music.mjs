@@ -67,6 +67,12 @@ for (const [t, type] of SHOT_TRANS) {
   if (type === 'cube' || type === 'cubeV' || type === 'fly') S.whoosh(t - 0.24, 0.48, { from: 0.6, to: -0.6, f0: 300, f1: 4200, peak: 0.55, vel: 0.14 });
 }
 
+// Encendido de la tele de la entrada: el clic del interruptor, el golpe sordo del tubo y su zumbido agudo, que se apaga.
+S.tick(0.6, 0.9, 1100); S.tick(0.62, 0.55, 2600);
+S.tom(0.78, 46, 0.32);
+S.whoosh(0.74, 0.55, { f0: 2400, f1: 600, peak: 0.2, vel: 0.22 });
+S.bell(0.8, 114, { vel: 0.012, dur: 1.6, pan: 0, ratio: 1.0, index: 0.2 });
+
 // Diseño sonoro sincronizado con los dibujos.
 S.tick(at(78, 1.6), 0.3, 1800);                                                     // Mäkinen, tachado
 S.tom(at(84, 0.4), 55, 0.18);                                                        // el motor dice basta (sordo, sin golpe)

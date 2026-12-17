@@ -3,7 +3,7 @@
 // en pausa; la recopilación de épocas va de fondo mientras la voz sigue.
 const P3 = (img, tagS, title, tt, o = {}) => kPhoto3({ img, tag: tagS, title, tt, size: o.size ?? 100, fy: o.fy ?? 0.45, fx: o.fx ?? 0.5, dark: o.dark });
 const SHOTS = [
-  [0, kTV({ seg: 'tvIntro', h: 920, tag: 'ONBOARD · TOYOTA COROLLA WRC · 1998' })],
+  [0, kTVIntro({ seg: 'tvIntro', h: 920, on: 0.6, tag: 'ONBOARD · TOYOTA COROLLA WRC · 1998' })],
   [INTRO_END, sIdent, 'dissolve'],
   [cut(2), kClip({ seg: 'celica165', from: 0.0, speed: 0.7, tag: 'Y LUEGO HAY DÚOS', title: ['Que cambian para siempre', 'un deporte'], tt: at(3, 0.3), size: 100 }), 'dissolve'],
   [cut(4), sCage, 'cube'],
@@ -49,4 +49,5 @@ const SHOTS = [
   [cut(137), P3('champan', 'EL ECO DE CARLOS SAINZ Y LUIS MOYA', ['Seguirá resonando', 'en cada rincón del rally'], at(137, 0.6), { fy: 0.35 }), 'dissolve'],
   [cut(138), sChannel, 'dissolve'],
 ];
-export const CLIP_USE = SHOTS.map(([s0, fn], i) => fn.seg ? [s0 - 0.4, (SHOTS[i + 1]?.[0] ?? DURATION) + 0.4, fn.seg, s0, SHOTS[i + 1]?.[0] ?? DURATION, fn.from, fn.speed] : null).filter(Boolean);
+// fn.delay: el sonido (y la imagen) del tramo empiezan unos segundos después del plano (la tele de la entrada se enciende).
+export const CLIP_USE = SHOTS.map(([s0, fn], i) => fn.seg ? [s0 - 0.4, (SHOTS[i + 1]?.[0] ?? DURATION) + 0.4, fn.seg, s0 + (fn.delay ?? 0), SHOTS[i + 1]?.[0] ?? DURATION, fn.from, fn.speed] : null).filter(Boolean);

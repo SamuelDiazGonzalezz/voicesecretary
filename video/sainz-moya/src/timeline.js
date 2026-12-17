@@ -22,7 +22,7 @@ export const CUTS = BREAKS_RAW.filter((b) => b[3]).map(([i, , a, b]) => [a, b]);
 export const inCut = (x) => CUTS.some(([a, b]) => x >= a && x < b);
 export const shiftRaw = (x) => BREAKS_RAW.reduce((s, [i, d, , e]) => s + (x >= splitAt(i) ? d : 0) - (e && x >= e ? e - splitAt(i) : 0), 0);
 // La entrada cuenta como una pausa más para la mezcla (coche solo, sin música).
-export const BREAKS = [{ i: -1, dur: INTRO_END, raw: 0, t0: 0, t1: INTRO_END },
+export const BREAKS = [{ i: -1, dur: INTRO_END - 1.6, raw: 0, t0: 1.6, t1: INTRO_END },
   ...BREAKS_RAW.map(([i, d]) => { const raw = splitAt(i), t0 = raw + VO_OFFSET + shiftRaw(raw) - d; return { i, dur: d, raw, t0, t1: t0 + d }; })];
 export const VO = VO_RAW.map(([a, b, text]) => ({ start: a + VO_OFFSET + shiftRaw(a), end: b + VO_OFFSET + shiftRaw(a), text }));
 export const DURATION = Math.ceil(VO.at(-1).end + 3);
