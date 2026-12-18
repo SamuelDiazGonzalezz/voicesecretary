@@ -2,10 +2,10 @@
  "tvIntro": {"src": "onboard", "from": 58.0, "dur": 11.2},
  "tvMargam": {"src": "onboard", "from": 285.0, "dur": 10.0},
  "tvNotas": {"src": "onboard", "from": 603.0, "dur": 10.0},
- "celica165": {"src": "recop", "from": 381.0, "dur": 7.6},
- "celica185": {"src": "recop", "from": 1815.0, "dur": 6.4},
+ "celica165": {"src": "recop", "from": 495.0, "dur": 8.4},
+ "celica185": {"src": "recop", "from": 1888.0, "dur": 6.2},
  "subaru": {"src": "recop", "from": 2776.5, "dur": 6.4},
  "escort": {"src": "recop", "from": 3381.0, "dur": 6.4},
- "celicaLento": {"src": "recop", "from": 2421.0, "dur": 7.0},
+ "celicaLento": {"src": "recop", "from": 1815.0, "dur": 11.4},
  "tvArranca": {"src": "arranca", "from": 0.0, "dur": 6.67}
 }

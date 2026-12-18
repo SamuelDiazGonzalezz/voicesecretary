@@ -1472,7 +1472,7 @@ const at = (i, d = 0) => V(i) + d;
 function focus(x, y, z, Fx, Fy, fn) { ctx.save(); ctx.translate(Fx, Fy); ctx.scale(z, z); ctx.translate(-x, -y); fn(); ctx.restore(); }
 
 // Tramos del vídeo: a cámara lenta se funden dos fotogramas vecinos.
-export const CLIP_N = { tvIntro: 336, tvMargam: 300, tvNotas: 300, celica165: 228, celica185: 192, subaru: 192, escort: 192, celicaLento: 210 , tvArranca: 200 };
+export const CLIP_N = { tvIntro: 336, tvMargam: 300, tvNotas: 300, celica165: 252, celica185: 186, subaru: 192, escort: 192, celicaLento: 342 , tvArranca: 200 };
 function drawSeg(seg, local, { zoom = 1.03, fx = 0.5, fy = 0.5, dark = 0 } = {}) {
   const fr = A.clips?.[seg];
   if (!fr) { bg(); return; }
@@ -2186,7 +2186,7 @@ const P3 = (img, tagS, title, tt, o = {}) => kPhoto3({ img, tag: tagS, title, tt
 const SHOTS = [
   [0, kTVIntro({ seg: 'tvIntro', h: 920, on: 0.6, tag: 'ONBOARD · TOYOTA COROLLA WRC · 1998' })],
   [INTRO_END, sIdent, 'dissolve'],
-  [cut(2), kClip({ seg: 'celica165', from: 0.0, speed: 0.7, tag: 'Y LUEGO HAY DÚOS', title: ['Que cambian para siempre', 'un deporte'], tt: at(3, 0.3), size: 100 }), 'dissolve'],
+  [cut(2), kClip({ seg: 'celica165', from: 0.0, tag: 'Y LUEGO HAY DÚOS', title: ['Que cambian para siempre', 'un deporte'], tt: at(3, 0.3), size: 100 }), 'dissolve'],
   [cut(4), sCage, 'cube'],
   [cut(7), sStats, 'slices'],
   [cut(9), sRoute, 'wipe'],
@@ -2224,7 +2224,7 @@ const SHOTS = [
   [cut(113), sVoice, 'slices'],
   [cut(116), sLine, 'wipe'],
   [cut(121), sRivals, 'cube'],
-  [cut(127), kClip({ seg: 'celicaLento', from: 0.0, speed: 0.65, tag: 'EL TIEMPO PASA', title: ['Hay lazos que el cronómetro', 'nunca consigue romper'], tt: at(129, 0.2), size: 92 }), 'dissolve'],
+  [cut(127), kClip({ seg: 'celicaLento', from: 0.0, tag: 'EL TIEMPO PASA', title: ['Hay lazos que el cronómetro', 'nunca consigue romper'], tt: at(129, 0.2), size: 92 }), 'dissolve'],
   [cut(130), P3('pumaAsturias', 'OCTUBRE 2026 · 17.º RALLY DE ASTURIAS HISTÓRICO', ['Juntos otra vez,', 'Ford Puma Rally1 con el 1'], at(132, 1.0)), 'whip'],
   [cut(133), P3('cuaderno', 'NO HACÍA FALTA DEMOSTRAR NADA', ['Un tramo de tierra,', 'un cuaderno de notas'], at(135, 0.6), { fy: 0.5 }), 'wipe'],
   [cut(137), P3('champan', 'EL ECO DE CARLOS SAINZ Y LUIS MOYA', ['Seguirá resonando', 'en cada rincón del rally'], at(137, 0.6), { fy: 0.35 }), 'dissolve'],

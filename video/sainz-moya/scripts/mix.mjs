@@ -47,7 +47,8 @@ const uses = CLIP_USE.map(([, , seg, s0, s1, from, speed]) => ({ seg, s0, s1, fr
 // Ajuste por tramo (dB) sobre el nivel común: todos los tramos 4 dB más bajos para que la locución se oiga mejor,
 // y el arranque del 037 en la salida, que suena muy fuerte, otros 5 dB más.
 const CLIP_ALL = -4;
-const CLIP_GAIN = {};
+// La recopilación, bajo la voz, 4 dB más baja que el nivel común (petición del cliente).
+const CLIP_GAIN = { celica165: -4, celica185: -4, subaru: -4, escort: -4, celicaLento: -4 };
 const clipWav = r('out', 'tmp', 'clip.wav');
 // Cada tramo se procesa por separado (cámara lenta y recorte) y se coloca a mano, muestra a muestra, en el instante
 // exacto en que empieza su imagen. (Antes se colocaba con adelay + amix y ffmpeg adelantaba todos los tramos lo que

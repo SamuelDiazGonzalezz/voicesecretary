@@ -55,15 +55,15 @@ El onboard es del Toyota Corolla WRC de 1998 (Portugal y Argentina, por sus prop
 `recopilaciondetodaslasepocassainzmoya.mp4` dura 1 h 24 min y va en orden cronológico: Celica ST165 y ST185, Lancia, Subaru 555, Escort, Corolla, Focus y Xsara.
 
 Elegí cinco tramos cortos en los que se ve claramente el coche del dúo de cada época:
-- el Celica ST165 al presentar el dúo;
+- el Celica ST165 en un bosque de tierra al presentar el dúo;
 - el ST185 en el duelo de 1991 con Kankkunen;
 - el Subaru 555 al fichar por Subaru;
 - el Escort en la etapa Ford;
-- un Celica a cámara lenta en «el tiempo pasa».
+- el Celica ST185 Repsol número 8 en «el tiempo pasa».
 
 La voz sigue mientras se ven, como pediste. El sonido de la recopilación queda debajo de la voz.
 
-La recopilación cambia de plano muy rápido y mezcla coches de otros pilotos, así que no usé los tramos en los que el coche no es el del dúo ni los que llevan fichas técnicas a pantalla completa o entrevistas. El primer tramo acababa en una escena de asistencia con un rótulo de la tele («CARLOS SAINZ»); lo acorté con una cámara lenta suave.
+La recopilación cambia de plano muy rápido y mezcla coches de otros pilotos, así que no usé los tramos en los que el coche no es el del dúo ni los que llevan fichas técnicas a pantalla completa o entrevistas. Todos van a velocidad normal: a cámara lenta, la voz de fondo del vídeo sonaba grave.
 
 ### 3. Marcas de agua
 - **Recopilación:** lleva el logotipo «TELESPORT» arriba a la derecha (y = 35-85). La recorto por debajo de y = 96, a 1110 × 624, misma proporción 16:9, y la escalo.
@@ -170,6 +170,7 @@ No suena durante el onboard en la tele y no tiene golpes graves.
 7. **La foto del primer título:** para «campeones del mundo por primera vez» usé al principio una foto del dúo con monos de Toyota que no era de 1990. La cambié por la portada del AS Color del 16 de diciembre de 1990 y re-rendericé solo ese plano.
 8. **El momento original de Margam:** a petición del cliente, la frase «¡Trata de arrancarlo, Carlos! ¡Trata de arrancarlo, por Dios!» ya no la lee la locución. Quité de la toma el tramo de 290,7 a 294,7 s (medido en sus silencios) y en su lugar suena el vídeo original de 6,7 s dentro de la tele, con su sonido. Ese vídeo es 4:3 entre bandas negras: se recorta a 1440×1080 y entra entero en la pantalla de la tele. La alineación había puesto «En cualquier otro equipo» dentro de la frase; lo corregí con la medición (empieza a 295,15 s). Todo lo que viene después se desplazó unos 3 s.
 9. **La entrada:** a petición del cliente, el plano del principio ahora empieza con la tele apagada, se ve y se oye cómo se enciende con el interruptor, y la cámara se acerca hasta meterse en la pantalla. Solo se re-renderizaron los primeros 11 s.
+10. **Recopilación a velocidad normal y más baja:** el cliente notó que, en los tramos de la recopilación que iban a cámara lenta, la voz de fondo del vídeo sonaba grave y rara (al ralentizar, también se ralentiza el sonido). Todos van ahora a velocidad normal, con tramos más largos del coche del dúo (Celica ST165 en un bosque de tierra para la presentación, el ST185 Repsol número 8 para «el tiempo pasa» y otro Celica Repsol para el duelo de 1991, porque el anterior empezaba con un Celica de Toyota Kenya que no era el suyo), y su sonido bajo la voz va 4 dB más bajo. Se re-renderizaron solo esos tres planos.
 
 ## Tiempo total
 Unas 2 h 30 min de trabajo. Es una estimación: el reloj del contenedor no es fiable para medirlo con exactitud.
