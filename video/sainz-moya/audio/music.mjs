@@ -76,7 +76,7 @@ S.bell(0.8, 114, { vel: 0.012, dur: 1.6, pan: 0, ratio: 1.0, index: 0.2 });
 // Diseño sonoro sincronizado con los dibujos.
 S.tick(at(78, 1.6), 0.3, 1800);                                                     // Mäkinen, tachado
 S.tom(at(84, 0.4), 55, 0.18);                                                        // el motor dice basta (sordo, sin golpe)
-for (let i = 0; i < 5; i++) S.tick([at(122, 1.6), at(123, 0), at(124, 0), at(125, 0), at(125, 0.4)][i], 0.22, 2400); // los nombres
+for (let i = 0; i < 5; i++) S.tick([at(122, 1.78), at(123, 0), at(124, 0), at(125, 0), at(125, 0.32)][i], 0.22, 2400); // los nombres
 S.tick(at(139, 0.5), 0.8, 1400); S.tick(at(139, 0.52), 0.5, 2600);                 // botón del canal
 
 const res = S.render(path.join(root, 'out', 'music.wav'));
