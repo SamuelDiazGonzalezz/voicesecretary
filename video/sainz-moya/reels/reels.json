@@ -1,0 +1,56 @@
+[
+ {
+  "clip": 1,
+  "from": 0.0,
+  "to": 77,
+  "dur": 80.4,
+  "title": "EL DÚO QUE CAMBIÓ PARA SIEMPRE EL RALLY ESPAÑOL",
+  "subs": 109,
+  "file": "sainz-reel1.mp4"
+ },
+ {
+  "clip": 2,
+  "from": 77,
+  "to": 153,
+  "dur": 79.4,
+  "title": "ASÍ LLEGARON A SER CAMPEONES DEL MUNDO EN 1990",
+  "subs": 120,
+  "file": "sainz-reel2.mp4"
+ },
+ {
+  "clip": 3,
+  "from": 153,
+  "to": 233.25,
+  "dur": 83.65,
+  "title": "DEL SEGUNDO MUNDIAL AL AÑO MÁS DURO DE SU CARRERA",
+  "subs": 112,
+  "file": "sainz-reel3.mp4"
+ },
+ {
+  "clip": 4,
+  "from": 233.25,
+  "to": 317.75,
+  "dur": 87.9,
+  "title": "A 300 METROS DEL TÍTULO: LA TRAGEDIA DE MARGAM",
+  "subs": 110,
+  "file": "sainz-reel4.mp4"
+ },
+ {
+  "clip": 5,
+  "from": 317.75,
+  "to": 392.5,
+  "dur": 78.15,
+  "title": "EL GOLPE QUE NO PUDO ROMPER AL DÚO",
+  "subs": 103,
+  "file": "sainz-reel5.mp4"
+ },
+ {
+  "clip": 6,
+  "from": 392.5,
+  "to": 469.0,
+  "dur": 79.9,
+  "title": "EL IDIOMA SECRETO ENTRE SAINZ Y MOYA",
+  "subs": 130,
+  "file": "sainz-reel6.mp4"
+ }
+]

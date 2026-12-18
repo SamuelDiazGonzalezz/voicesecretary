@@ -1,0 +1,233 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Glow,Red Hat Display Black,104,&HFFFFFFFF,&HFFFFFFFF,&H40FFFFFF,&HFF000000,0,0,0,0,100,100,2,0,1,9,0,2,60,60,420,1
+Style: Sub,Red Hat Display Black,104,&H00FFFFFF,&H00FFFFFF,&H50202020,&H80000000,0,0,0,0,100,100,2,0,1,1.5,3,2,60,60,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.18,0:00:01.05,Glow,,0,0,0,,{\blur14\fad(30,30)}AQUELLA ETAPA
+Dialogue: 1,0:00:00.18,0:00:01.05,Sub,,0,0,0,,{\blur0.6\fad(30,30)}AQUELLA ETAPA
+Dialogue: 0,0:00:01.05,0:00:01.80,Glow,,0,0,0,,{\blur14\fad(30,30)}CONSOLIDÓ A
+Dialogue: 1,0:00:01.05,0:00:01.80,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CONSOLIDÓ A
+Dialogue: 0,0:00:01.80,0:00:02.19,Glow,,0,0,0,,{\blur14\fad(30,30)}SAINZ Y
+Dialogue: 1,0:00:01.80,0:00:02.19,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SAINZ Y
+Dialogue: 0,0:00:02.19,0:00:02.82,Glow,,0,0,0,,{\blur14\fad(30,30)}MOYA COMO
+Dialogue: 1,0:00:02.19,0:00:02.82,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MOYA COMO
+Dialogue: 0,0:00:02.82,0:00:03.33,Glow,,0,0,0,,{\blur14\fad(30,30)}LOS GRANDES
+Dialogue: 1,0:00:02.82,0:00:03.33,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LOS GRANDES
+Dialogue: 0,0:00:03.33,0:00:03.83,Glow,,0,0,0,,{\blur14\fad(30,30)}MAESTROS DE
+Dialogue: 1,0:00:03.33,0:00:03.83,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MAESTROS DE
+Dialogue: 0,0:00:03.83,0:00:04.34,Glow,,0,0,0,,{\blur14\fad(30,30)}LA PUESTA
+Dialogue: 1,0:00:03.83,0:00:04.34,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA PUESTA
+Dialogue: 0,0:00:04.34,0:00:04.85,Glow,,0,0,0,,{\blur14\fad(30,30)}A PUNTO
+Dialogue: 1,0:00:04.34,0:00:04.85,Sub,,0,0,0,,{\blur0.6\fad(30,30)}A PUNTO
+Dialogue: 0,0:00:05.14,0:00:05.93,Glow,,0,0,0,,{\blur14\fad(30,30)}LOS INGENIEROS
+Dialogue: 1,0:00:05.14,0:00:05.93,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LOS INGENIEROS
+Dialogue: 0,0:00:05.93,0:00:06.46,Glow,,0,0,0,,{\blur14\fad(30,30)}SABÍAN QUE
+Dialogue: 1,0:00:05.93,0:00:06.46,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SABÍAN QUE
+Dialogue: 0,0:00:06.46,0:00:06.97,Glow,,0,0,0,,{\blur14\fad(30,30)}SI CARLOS
+Dialogue: 1,0:00:06.46,0:00:06.97,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SI CARLOS
+Dialogue: 0,0:00:06.97,0:00:07.36,Glow,,0,0,0,,{\blur14\fad(30,30)}Y LUIS
+Dialogue: 1,0:00:06.97,0:00:07.36,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y LUIS
+Dialogue: 0,0:00:07.36,0:00:07.99,Glow,,0,0,0,,{\blur14\fad(30,30)}PROBABAN UN
+Dialogue: 1,0:00:07.36,0:00:07.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PROBABAN UN
+Dialogue: 0,0:00:07.99,0:00:08.74,Glow,,0,0,0,,{\blur14\fad(30,30)}CHASIS DURANTE
+Dialogue: 1,0:00:07.99,0:00:08.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CHASIS DURANTE
+Dialogue: 0,0:00:08.74,0:00:09.13,Glow,,0,0,0,,{\blur14\fad(30,30)}DOS DÍAS
+Dialogue: 1,0:00:08.74,0:00:09.13,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DOS DÍAS
+Dialogue: 0,0:00:09.13,0:00:09.76,Glow,,0,0,0,,{\blur14\fad(30,30)}DEVOLVÍAN UN
+Dialogue: 1,0:00:09.13,0:00:09.76,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEVOLVÍAN UN
+Dialogue: 0,0:00:09.76,0:00:10.32,Glow,,0,0,0,,{\blur14\fad(30,30)}DIAGNÓSTICO
+Dialogue: 1,0:00:09.76,0:00:10.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DIAGNÓSTICO
+Dialogue: 0,0:00:10.32,0:00:10.95,Glow,,0,0,0,,{\blur14\fad(30,30)}MÁS PRECISO
+Dialogue: 1,0:00:10.32,0:00:10.95,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MÁS PRECISO
+Dialogue: 0,0:00:10.95,0:00:11.47,Glow,,0,0,0,,{\blur14\fad(30,30)}QUE CUALQUIER
+Dialogue: 1,0:00:10.95,0:00:11.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)}QUE CUALQUIER
+Dialogue: 0,0:00:11.47,0:00:12.22,Glow,,0,0,0,,{\blur14\fad(30,30)}ORDENADOR DE
+Dialogue: 1,0:00:11.47,0:00:12.22,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ORDENADOR DE
+Dialogue: 0,0:00:12.22,0:00:12.78,Glow,,0,0,0,,{\blur14\fad(30,30)}TELEMETRÍA
+Dialogue: 1,0:00:12.22,0:00:12.78,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TELEMETRÍA
+Dialogue: 0,0:00:13.75,0:00:14.66,Glow,,0,0,0,,{\blur14\fad(30,30)}ENTRE 1996
+Dialogue: 1,0:00:13.75,0:00:14.66,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ENTRE 1996
+Dialogue: 0,0:00:14.66,0:00:15.35,Glow,,0,0,0,,{\blur14\fad(30,30)}Y 1997
+Dialogue: 1,0:00:14.66,0:00:15.35,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y 1997
+Dialogue: 0,0:00:15.35,0:00:16.34,Glow,,0,0,0,,{\blur14\fad(30,30)}DEFENDIERON
+Dialogue: 1,0:00:15.35,0:00:16.34,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEFENDIERON
+Dialogue: 0,0:00:16.34,0:00:17.47,Glow,,0,0,0,,{\blur14\fad(30,30)}LOS COLORES
+Dialogue: 1,0:00:16.34,0:00:17.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LOS COLORES
+Dialogue: 0,0:00:17.47,0:00:18.16,Glow,,0,0,0,,{\blur14\fad(30,30)}DE FORD
+Dialogue: 1,0:00:17.47,0:00:18.16,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE FORD
+Dialogue: 0,0:00:18.16,0:00:18.85,Glow,,0,0,0,,{\blur14\fad(30,30)}CON EL
+Dialogue: 1,0:00:18.16,0:00:18.85,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CON EL
+Dialogue: 0,0:00:18.85,0:00:19.41,Glow,,0,0,0,,{\blur14\fad(30,30)}ESCORT
+Dialogue: 1,0:00:18.85,0:00:19.41,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ESCORT
+Dialogue: 0,0:00:19.59,0:00:20.03,Glow,,0,0,0,,{\blur14\fad(30,30)}SUMANDO
+Dialogue: 1,0:00:19.59,0:00:20.03,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SUMANDO
+Dialogue: 0,0:00:20.03,0:00:20.47,Glow,,0,0,0,,{\blur14\fad(30,30)}VICTORIAS
+Dialogue: 1,0:00:20.03,0:00:20.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)}VICTORIAS
+Dialogue: 0,0:00:20.47,0:00:21.23,Glow,,0,0,0,,{\blur14\fad(30,30)}ÉPICAS COMO
+Dialogue: 1,0:00:20.47,0:00:21.23,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ÉPICAS COMO
+Dialogue: 0,0:00:21.23,0:00:21.99,Glow,,0,0,0,,{\blur14\fad(30,30)}INDONESIA O
+Dialogue: 1,0:00:21.23,0:00:21.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INDONESIA O
+Dialogue: 0,0:00:21.99,0:00:22.74,Glow,,0,0,0,,{\blur14\fad(30,30)}EL ACRÓPOLIS
+Dialogue: 1,0:00:21.99,0:00:22.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL ACRÓPOLIS
+Dialogue: 0,0:00:22.74,0:00:23.50,Glow,,0,0,0,,{\blur14\fad(30,30)}Y MANTENIENDO
+Dialogue: 1,0:00:22.74,0:00:23.50,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y MANTENIENDO
+Dialogue: 0,0:00:23.50,0:00:23.82,Glow,,0,0,0,,{\blur14\fad(30,30)}SIEMPRE
+Dialogue: 1,0:00:23.50,0:00:23.82,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SIEMPRE
+Dialogue: 0,0:00:23.82,0:00:24.45,Glow,,0,0,0,,{\blur14\fad(30,30)}INTACTA SU
+Dialogue: 1,0:00:23.82,0:00:24.45,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INTACTA SU
+Dialogue: 0,0:00:24.45,0:00:25.26,Glow,,0,0,0,,{\blur14\fad(30,30)}COMPETITIVIDAD
+Dialogue: 1,0:00:24.45,0:00:25.26,Sub,,0,0,0,,{\blur0.6\fad(30,30)}COMPETITIVIDAD
+Dialogue: 0,0:00:34.63,0:00:35.24,Glow,,0,0,0,,{\blur14\fad(30,30)}PERO EL
+Dialogue: 1,0:00:34.63,0:00:35.24,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PERO EL
+Dialogue: 0,0:00:35.24,0:00:36.15,Glow,,0,0,0,,{\blur14\fad(30,30)}CAPÍTULO MÁS
+Dialogue: 1,0:00:35.24,0:00:36.15,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CAPÍTULO MÁS
+Dialogue: 0,0:00:36.15,0:00:37.05,Glow,,0,0,0,,{\blur14\fad(30,30)}DRAMÁTICO DE
+Dialogue: 1,0:00:36.15,0:00:37.05,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DRAMÁTICO DE
+Dialogue: 0,0:00:37.05,0:00:37.81,Glow,,0,0,0,,{\blur14\fad(30,30)}SU CARRERA
+Dialogue: 1,0:00:37.05,0:00:37.81,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SU CARRERA
+Dialogue: 0,0:00:37.81,0:00:38.71,Glow,,0,0,0,,{\blur14\fad(30,30)}JUNTOS ESTABA
+Dialogue: 1,0:00:37.81,0:00:38.71,Sub,,0,0,0,,{\blur0.6\fad(30,30)}JUNTOS ESTABA
+Dialogue: 0,0:00:38.71,0:00:39.62,Glow,,0,0,0,,{\blur14\fad(30,30)}ESCRITO PARA
+Dialogue: 1,0:00:38.71,0:00:39.62,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ESCRITO PARA
+Dialogue: 0,0:00:39.62,0:00:39.85,Glow,,0,0,0,,{\blur14\fad(30,30)}1998
+Dialogue: 1,0:00:39.62,0:00:39.85,Sub,,0,0,0,,{\blur0.6\fad(30,30)}1998
+Dialogue: 0,0:00:40.02,0:00:40.47,Glow,,0,0,0,,{\blur14\fad(30,30)}EN SU
+Dialogue: 1,0:00:40.02,0:00:40.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN SU
+Dialogue: 0,0:00:40.47,0:00:41.19,Glow,,0,0,0,,{\blur14\fad(30,30)}REGRESO A
+Dialogue: 1,0:00:40.47,0:00:41.19,Sub,,0,0,0,,{\blur0.6\fad(30,30)}REGRESO A
+Dialogue: 0,0:00:41.19,0:00:41.92,Glow,,0,0,0,,{\blur14\fad(30,30)}TOYOTA CON
+Dialogue: 1,0:00:41.19,0:00:41.92,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TOYOTA CON
+Dialogue: 0,0:00:41.92,0:00:42.65,Glow,,0,0,0,,{\blur14\fad(30,30)}EL COROLLA
+Dialogue: 1,0:00:41.92,0:00:42.65,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL COROLLA
+Dialogue: 0,0:00:42.65,0:00:42.87,Glow,,0,0,0,,{\blur14\fad(30,30)}WRC
+Dialogue: 1,0:00:42.65,0:00:42.87,Sub,,0,0,0,,{\blur0.6\fad(30,30)}WRC
+Dialogue: 0,0:00:43.23,0:00:43.87,Glow,,0,0,0,,{\blur14\fad(30,30)}LLEGARON AL
+Dialogue: 1,0:00:43.23,0:00:43.87,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LLEGARON AL
+Dialogue: 0,0:00:43.87,0:00:44.50,Glow,,0,0,0,,{\blur14\fad(30,30)}ÚLTIMO RALLY
+Dialogue: 1,0:00:43.87,0:00:44.50,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ÚLTIMO RALLY
+Dialogue: 0,0:00:44.50,0:00:44.90,Glow,,0,0,0,,{\blur14\fad(30,30)}DE LA
+Dialogue: 1,0:00:44.50,0:00:44.90,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE LA
+Dialogue: 0,0:00:44.90,0:00:45.46,Glow,,0,0,0,,{\blur14\fad(30,30)}TEMPORADA
+Dialogue: 1,0:00:44.90,0:00:45.46,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TEMPORADA
+Dialogue: 0,0:00:45.46,0:00:45.96,Glow,,0,0,0,,{\blur14\fad(30,30)}EN GRAN
+Dialogue: 1,0:00:45.46,0:00:45.96,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN GRAN
+Dialogue: 0,0:00:45.96,0:00:46.53,Glow,,0,0,0,,{\blur14\fad(30,30)}BRETAÑA
+Dialogue: 1,0:00:45.96,0:00:46.53,Sub,,0,0,0,,{\blur0.6\fad(30,30)}BRETAÑA
+Dialogue: 0,0:00:46.53,0:00:46.86,Glow,,0,0,0,,{\blur14\fad(30,30)}CON EL
+Dialogue: 1,0:00:46.53,0:00:46.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CON EL
+Dialogue: 0,0:00:46.86,0:00:47.51,Glow,,0,0,0,,{\blur14\fad(30,30)}TERCER TÍTULO
+Dialogue: 1,0:00:46.86,0:00:47.51,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TERCER TÍTULO
+Dialogue: 0,0:00:47.51,0:00:47.94,Glow,,0,0,0,,{\blur14\fad(30,30)}MUNDIAL EN
+Dialogue: 1,0:00:47.51,0:00:47.94,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MUNDIAL EN
+Dialogue: 0,0:00:47.94,0:00:48.38,Glow,,0,0,0,,{\blur14\fad(30,30)}LA MANO
+Dialogue: 1,0:00:47.94,0:00:48.38,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA MANO
+Dialogue: 0,0:00:48.70,0:00:49.05,Glow,,0,0,0,,{\blur14\fad(30,30)}SOLO
+Dialogue: 1,0:00:48.70,0:00:49.05,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SOLO
+Dialogue: 0,0:00:49.05,0:00:49.80,Glow,,0,0,0,,{\blur14\fad(30,30)}NECESITABAN
+Dialogue: 1,0:00:49.05,0:00:49.80,Sub,,0,0,0,,{\blur0.6\fad(30,30)}NECESITABAN
+Dialogue: 0,0:00:49.80,0:00:50.28,Glow,,0,0,0,,{\blur14\fad(30,30)}TERMINAR
+Dialogue: 1,0:00:49.80,0:00:50.28,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TERMINAR
+Dialogue: 0,0:00:50.28,0:00:50.63,Glow,,0,0,0,,{\blur14\fad(30,30)}CUARTOS
+Dialogue: 1,0:00:50.28,0:00:50.63,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CUARTOS
+Dialogue: 0,0:00:50.94,0:00:51.57,Glow,,0,0,0,,{\blur14\fad(30,30)}TOMMI MÄKINEN
+Dialogue: 1,0:00:50.94,0:00:51.57,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TOMMI MÄKINEN
+Dialogue: 0,0:00:51.57,0:00:51.89,Glow,,0,0,0,,{\blur14\fad(30,30)}HABÍA
+Dialogue: 1,0:00:51.57,0:00:51.89,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HABÍA
+Dialogue: 0,0:00:51.89,0:00:52.77,Glow,,0,0,0,,{\blur14\fad(30,30)}ABANDONADO EL
+Dialogue: 1,0:00:51.89,0:00:52.77,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ABANDONADO EL
+Dialogue: 0,0:00:52.77,0:00:53.28,Glow,,0,0,0,,{\blur14\fad(30,30)}PRIMER DÍA
+Dialogue: 1,0:00:52.77,0:00:53.28,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PRIMER DÍA
+Dialogue: 0,0:00:53.28,0:00:53.67,Glow,,0,0,0,,{\blur14\fad(30,30)}POR UN
+Dialogue: 1,0:00:53.28,0:00:53.67,Sub,,0,0,0,,{\blur0.6\fad(30,30)}POR UN
+Dialogue: 0,0:00:53.67,0:00:53.99,Glow,,0,0,0,,{\blur14\fad(30,30)}GOLPE
+Dialogue: 1,0:00:53.67,0:00:53.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}GOLPE
+Dialogue: 0,0:00:54.39,0:00:54.93,Glow,,0,0,0,,{\blur14\fad(30,30)}EL CAMINO
+Dialogue: 1,0:00:54.39,0:00:54.93,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL CAMINO
+Dialogue: 0,0:00:54.93,0:00:55.37,Glow,,0,0,0,,{\blur14\fad(30,30)}HACIA LA
+Dialogue: 1,0:00:54.93,0:00:55.37,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HACIA LA
+Dialogue: 0,0:00:55.37,0:00:56.01,Glow,,0,0,0,,{\blur14\fad(30,30)}GLORIA ESTABA
+Dialogue: 1,0:00:55.37,0:00:56.01,Sub,,0,0,0,,{\blur0.6\fad(30,30)}GLORIA ESTABA
+Dialogue: 0,0:00:56.01,0:00:56.49,Glow,,0,0,0,,{\blur14\fad(30,30)}DESPEJADO
+Dialogue: 1,0:00:56.01,0:00:56.49,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DESPEJADO
+Dialogue: 0,0:00:56.77,0:00:57.87,Glow,,0,0,0,,{\blur14\fad(30,30)}Y ENTONCES
+Dialogue: 1,0:00:56.77,0:00:57.87,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y ENTONCES
+Dialogue: 0,0:00:57.87,0:00:58.17,Glow,,0,0,0,,{\blur14\fad(30,30)}EN EL
+Dialogue: 1,0:00:57.87,0:00:58.17,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN EL
+Dialogue: 0,0:00:58.17,0:00:58.75,Glow,,0,0,0,,{\blur14\fad(30,30)}ÚLTIMO TRAMO
+Dialogue: 1,0:00:58.17,0:00:58.75,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ÚLTIMO TRAMO
+Dialogue: 0,0:00:58.75,0:00:58.90,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL
+Dialogue: 1,0:00:58.75,0:00:58.90,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL
+Dialogue: 0,0:00:58.90,0:00:59.33,Glow,,0,0,0,,{\blur14\fad(30,30)}CAMPEONATO
+Dialogue: 1,0:00:58.90,0:00:59.33,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CAMPEONATO
+Dialogue: 0,0:00:59.33,0:00:59.69,Glow,,0,0,0,,{\blur14\fad(30,30)}EN EL
+Dialogue: 1,0:00:59.33,0:00:59.69,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN EL
+Dialogue: 0,0:00:59.69,0:01:00.16,Glow,,0,0,0,,{\blur14\fad(30,30)}BOSQUE DE
+Dialogue: 1,0:00:59.69,0:01:00.16,Sub,,0,0,0,,{\blur0.6\fad(30,30)}BOSQUE DE
+Dialogue: 0,0:01:00.16,0:01:00.45,Glow,,0,0,0,,{\blur14\fad(30,30)}MARGAM
+Dialogue: 1,0:01:00.16,0:01:00.45,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MARGAM
+Dialogue: 0,0:01:00.45,0:01:01.13,Glow,,0,0,0,,{\blur14\fad(30,30)}A APENAS
+Dialogue: 1,0:01:00.45,0:01:01.13,Sub,,0,0,0,,{\blur0.6\fad(30,30)}A APENAS
+Dialogue: 0,0:01:01.13,0:01:01.61,Glow,,0,0,0,,{\blur14\fad(30,30)}TRESCIENTOS
+Dialogue: 1,0:01:01.13,0:01:01.61,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TRESCIENTOS
+Dialogue: 0,0:01:01.61,0:01:02.16,Glow,,0,0,0,,{\blur14\fad(30,30)}METROS DE
+Dialogue: 1,0:01:01.61,0:01:02.16,Sub,,0,0,0,,{\blur0.6\fad(30,30)}METROS DE
+Dialogue: 0,0:01:02.16,0:01:02.71,Glow,,0,0,0,,{\blur14\fad(30,30)}LA LÍNEA
+Dialogue: 1,0:01:02.16,0:01:02.71,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA LÍNEA
+Dialogue: 0,0:01:02.71,0:01:03.26,Glow,,0,0,0,,{\blur14\fad(30,30)}DE META
+Dialogue: 1,0:01:02.71,0:01:03.26,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE META
+Dialogue: 0,0:01:03.57,0:01:04.02,Glow,,0,0,0,,{\blur14\fad(30,30)}EL MOTOR
+Dialogue: 1,0:01:03.57,0:01:04.02,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL MOTOR
+Dialogue: 0,0:01:04.02,0:01:04.57,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL COROLLA
+Dialogue: 1,0:01:04.02,0:01:04.57,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL COROLLA
+Dialogue: 0,0:01:04.57,0:01:05.12,Glow,,0,0,0,,{\blur14\fad(30,30)}DIJO BASTA
+Dialogue: 1,0:01:04.57,0:01:05.12,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DIJO BASTA
+Dialogue: 0,0:01:05.12,0:01:05.46,Glow,,0,0,0,,{\blur14\fad(30,30)}Y SE
+Dialogue: 1,0:01:05.12,0:01:05.46,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y SE
+Dialogue: 0,0:01:05.46,0:01:05.84,Glow,,0,0,0,,{\blur14\fad(30,30)}INCENDIÓ
+Dialogue: 1,0:01:05.46,0:01:05.84,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INCENDIÓ
+Dialogue: 0,0:01:05.84,0:01:06.58,Glow,,0,0,0,,{\blur14\fad(30,30)}LA ESCENA
+Dialogue: 1,0:01:05.84,0:01:06.58,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA ESCENA
+Dialogue: 0,0:01:06.58,0:01:07.03,Glow,,0,0,0,,{\blur14\fad(30,30)}DIO LA
+Dialogue: 1,0:01:06.58,0:01:07.03,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DIO LA
+Dialogue: 0,0:01:07.03,0:01:07.63,Glow,,0,0,0,,{\blur14\fad(30,30)}VUELTA AL
+Dialogue: 1,0:01:07.03,0:01:07.63,Sub,,0,0,0,,{\blur0.6\fad(30,30)}VUELTA AL
+Dialogue: 0,0:01:07.63,0:01:08.00,Glow,,0,0,0,,{\blur14\fad(30,30)}MUNDO
+Dialogue: 1,0:01:07.63,0:01:08.00,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MUNDO
+Dialogue: 0,0:01:08.47,0:01:09.02,Glow,,0,0,0,,{\blur14\fad(30,30)}CARLOS QUIETO
+Dialogue: 1,0:01:08.47,0:01:09.02,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CARLOS QUIETO
+Dialogue: 0,0:01:09.02,0:01:09.47,Glow,,0,0,0,,{\blur14\fad(30,30)}DENTRO DEL
+Dialogue: 1,0:01:09.02,0:01:09.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DENTRO DEL
+Dialogue: 0,0:01:09.47,0:01:09.92,Glow,,0,0,0,,{\blur14\fad(30,30)}COCHE CON
+Dialogue: 1,0:01:09.47,0:01:09.92,Sub,,0,0,0,,{\blur0.6\fad(30,30)}COCHE CON
+Dialogue: 0,0:01:09.92,0:01:10.48,Glow,,0,0,0,,{\blur14\fad(30,30)}LA MIRADA
+Dialogue: 1,0:01:09.92,0:01:10.48,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA MIRADA
+Dialogue: 0,0:01:10.48,0:01:10.86,Glow,,0,0,0,,{\blur14\fad(30,30)}PERDIDA
+Dialogue: 1,0:01:10.48,0:01:10.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PERDIDA
+Dialogue: 0,0:01:10.86,0:01:11.32,Glow,,0,0,0,,{\blur14\fad(30,30)}Y LUIS
+Dialogue: 1,0:01:10.86,0:01:11.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y LUIS
+Dialogue: 0,0:01:11.32,0:01:12.21,Glow,,0,0,0,,{\blur14\fad(30,30)}MOYA GOLPEANDO
+Dialogue: 1,0:01:11.32,0:01:12.21,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MOYA GOLPEANDO
+Dialogue: 0,0:01:12.21,0:01:12.81,Glow,,0,0,0,,{\blur14\fad(30,30)}CON RABIA
+Dialogue: 1,0:01:12.21,0:01:12.81,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CON RABIA
+Dialogue: 0,0:01:12.81,0:01:13.04,Glow,,0,0,0,,{\blur14\fad(30,30)}Y
+Dialogue: 1,0:01:12.81,0:01:13.04,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y
+Dialogue: 0,0:01:13.04,0:01:13.84,Glow,,0,0,0,,{\blur14\fad(30,30)}DESESPERACIÓN
+Dialogue: 1,0:01:13.04,0:01:13.84,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DESESPERACIÓN
+Dialogue: 0,0:01:13.84,0:01:14.59,Glow,,0,0,0,,{\blur14\fad(30,30)}MIENTRAS NACÍA
+Dialogue: 1,0:01:13.84,0:01:14.59,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MIENTRAS NACÍA
+Dialogue: 0,0:01:14.59,0:01:15.19,Glow,,0,0,0,,{\blur14\fad(30,30)}LA FRASE
+Dialogue: 1,0:01:14.59,0:01:15.19,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA FRASE
+Dialogue: 0,0:01:15.19,0:01:15.94,Glow,,0,0,0,,{\blur14\fad(30,30)}MÁS FAMOSA
+Dialogue: 1,0:01:15.19,0:01:15.94,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MÁS FAMOSA
+Dialogue: 0,0:01:15.94,0:01:16.68,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL DEPORTE
+Dialogue: 1,0:01:15.94,0:01:16.68,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL DEPORTE
+Dialogue: 0,0:01:16.68,0:01:17.20,Glow,,0,0,0,,{\blur14\fad(30,30)}ESPAÑOL
+Dialogue: 1,0:01:16.68,0:01:17.20,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ESPAÑOL

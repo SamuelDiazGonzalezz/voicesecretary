@@ -10,6 +10,9 @@ Cuando el cliente pida «clipéalo» un vídeo largo, se hace así. El ejemplo c
   Black). Un gancho distinto por clip. **Solo los primeros 5 segundos**, luego se funde (`TITLE_S = 5.0`).
 - **Subtítulos abajo** grandes: blancos, mayúsculas, una o dos palabras a la vez, con un **resplandor tipo neón**,
   sincronizados con la locución (tiempos de `src/timeline.js`).
+- **Cierre con imagen** (desde Sainz-Moya): si el cliente da una imagen 9:16 («vídeo entero en el canal de YouTube»),
+  va al final de cada reel a pantalla completa, 3,8 s con un fundido de 0,4 s, sobre la cola de la música del
+  documental (`out/music.wav`, −5 dB). Ver `sainz-moya/scripts/make-reels.py` (`ENDCARD`, `END_S`).
 - Script: `scripts/make-reels.py` (cambiar `CLIPS`: inicio, fin y título de cada clip). La versión horizontal con
   encabezado y subtítulos está en `scripts/make-clips.py`, pero el cliente prefiere la vertical.
 
