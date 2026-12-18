@@ -2160,8 +2160,9 @@ function sRivals(t, s0, s1) {
   label(ctx, 'GRUPO A', M, 520, DIM, prog(t, at(121, 2.2), at(121, 2.6)), { size: 40, spacing: 4, weight: 800 });
   arrowPath([[M + 270, 506], [M + 270 + 360 * tp, 506]], tp, COLOR.yellow, 4, 16);
   label(ctx, 'WORLD RALLY CARS', M + 680, 520, COLOR.paper, prog(t, at(121, 3.55), at(121, 3.95)), { size: 40, spacing: 4, weight: 800 });
-  // Cada nombre, cuando la voz lo dice (medido en la toma: Kankkunen 391,9 s; Auriol 393,34; Mäkinen 394,46; McRae 394,9; Burns 395,22).
-  const names = [['Kankkunen', at(122, 1.78)], ['Auriol', at(123, 0)], ['Mäkinen', at(124, 0)], ['McRae', at(125, 0)], ['Burns', at(125, 0.32)]];
+  // Los nombres salen antes de que la voz los diga (petición del cliente): uno tras otro en cuanto empieza «enfrentándose a
+  // leyendas como…», de modo que los cinco ya están en pantalla cuando suena «Kankkunen» (a 1,78 s de la frase).
+  const names = [['Kankkunen', at(122, 0.1)], ['Auriol', at(122, 0.4)], ['Mäkinen', at(122, 0.7)], ['McRae', at(122, 1.0)], ['Burns', at(122, 1.3)]];
   names.forEach(([n, t0], i) => {
     revealText(ctx, n, M + (i % 3) * 560, 720 + Math.floor(i / 3) * 130, FONT.display(700, 76), COLOR.paper, prog(t, t0 - 0.1, t0 + 0.4), { stagger: 0.02 });
   });
