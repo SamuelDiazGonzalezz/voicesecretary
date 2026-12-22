@@ -22,7 +22,7 @@ const sCresto = kPhoto3({ img: 's4Asfalto', tag: 'EL ARMA DEFINITIVA DE CESARE F
 // Salida de curva lenta: el Grupo B espera al turbo; el S4 ya se ha ido.
 function sCannon(t, s0, s1) {
   bg();
-  const P = poly([[640, 1180], [640, 900], ...Array.from({ length: 17 }, (_, i) => { const a = Math.PI + (i / 16) * Math.PI / 2; return [900 + 260 * Math.cos(a), 900 + 260 * Math.sin(a)]; }), [1000, 640], [1900, 640]]);
+  const P = poly([[640, 1180], [640, 900], ...Array.from({ length: 17 }, (_, i) => { const a = Math.PI + (i / 16) * Math.PI / 2; return [900 + 260 * Math.cos(a), 900 + 260 * Math.sin(a)]; }), [1000, 640], [1990, 640]]);
   const d = ease.inOut(prog(t, s0 + 0.1, s0 + 1.2));
   ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(232,233,230,0.11)'; ctx.lineWidth = 230; trace(ctx, P, d); ctx.strokeStyle = 'rgba(232,233,230,0.4)'; ctx.lineWidth = 2; ctx.setLineDash([20, 18]); trace(ctx, P, d); ctx.restore();
   const go = at(62, 3.4), other = (x) => 0.03 + 0.26 * ease.inOut(prog(x, s0 + 0.8, go)) + 0.55 * clamp((x - go - 1.9) / 4.2) ** 2.1, me = (x) => 0.19 + 0.26 * ease.inOut(prog(x, s0 + 0.8, go)) + 0.72 * clamp((x - go) / 4.4) ** 1.7;
@@ -36,7 +36,7 @@ function sCannon(t, s0, s1) {
   tag(t, 'A LA SALIDA DE UNA CURVA LENTA', M, 150, s0 + 0.2);
   lines(t, ['Anticipar el golpe del turbo'], M, 246, 0, 76, at(62, 1.4), { maxW: 1200, exit: [at(63, -0.4), at(63, 0)] });
   const w = ease.out(prog(t, go + 0.2, go + 0.7)) * (1 - prog(t, go + 2.4, go + 2.8)), [ox, oy] = place(other(t), 58);
-  if (w > 0) { ctx.save(); ctx.globalAlpha = w; label(ctx, 'ESPERANDO AL TURBO', ox - 120, oy + 96, DIM, 1, { size: 26, spacing: 5, weight: 800 }); ctx.restore(); }
+  if (w > 0) { ctx.save(); ctx.globalAlpha = w; label(ctx, 'ESPERANDO AL TURBO', ox + 170, oy + 60, DIM, 1, { size: 26, spacing: 5, weight: 800 }); ctx.restore(); }
 }
 
 // Debut mundialista: doblete en Gran Bretaña.
@@ -118,7 +118,7 @@ const sSwitch = k3D({
 const sDrain = kSplit3({
   tag: 'DESACOPLARLO NO ES UN CAPRICHO', title: ['Absorbe potencia', 'del cigüeñal'], tt: at(78, 0.4), yl: 'LO QUE CUESTA MOVERLO',
   state: (t, s0) => ({ crank: integ(t, s0, (x) => lerp(0.8, 2.4, ease.inOut(prog(x, at(78, 1), at(80, 1)))) * RPS), clutch: 1, coil: 0.8, floor: false, vis: { tb: false, pipes: false, stand: false, cables: false }, hl: { belt: 0.8 * ease.out(prog(t, at(78, 1.0), at(78, 1.8))) }, cut: { vx: VX.x0 + 2.2 }, ap: 4 }),
-  cam: (t, s0, s1) => orbit([-33, -6, 14], lerp(-1.5, -1.2, ease.inOut(span(t, s0, s1))), 0.14, 122, 28, -0.21, 0.12),
+  cam: (t, s0, s1) => orbit([-33, -6, 14], lerp(-1.5, -1.2, ease.inOut(span(t, s0, s1))), 0.14, 172, 28, -0.2, 0.235),
   chart: (t, s0, s1, x, y, w, h) => {
     curve(x, y, w, h, (u) => 0.08 + 0.8 * u ** 2.3, ease.inOut(prog(t, at(78, 0.6), at(79, 0.6))), COLOR.yellow);
     curve(x, y, w, h, (u) => 0.16 + 0.76 * u ** 3.2, ease.inOut(prog(t, at(80, -0.4), at(80, 1.6))), COLOR.red);

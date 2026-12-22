@@ -151,7 +151,7 @@ export function revealText(ctx, str, x, y, font, color, p, { stagger = 0.04, spa
     const ex = ease.inExpo(clamp((exit - i * stagger * 0.5) / Math.max(1 - stagger * 0.5 * (n - 1), 0.0001)));
     if (ex >= 1) continue; // ya ha salido: no dejar restos de descendentes en la máscara
     const off = (1 - e) * size * lift - ex * size * 1.5;
-    const px = x0 + ctx.measureText(str.slice(0, i)).width;
+    const px = x0 + ctx.measureText(str.slice(0, i + 1)).width - ctx.measureText(ch).width; // con el kerning del par (T-o, V-o)
     ctx.fillText(ch, px, y + off);
   }
   ctx.restore();

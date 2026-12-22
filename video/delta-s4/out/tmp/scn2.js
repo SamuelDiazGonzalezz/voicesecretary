@@ -209,7 +209,7 @@ const sExhaust = k3D({
     clutch: 1, ap: 6, xray: { all: 0, tubeEx: 1 - 0.0 * t }, cut: { tb: lerp(60, TB.x, ease.inOut(prog(t, at(55, 2.8), at(55, 4.0)))) }, vis: { standTop: false, hide: t > at(55, 2.2) ? ['cout', 'tin', 'icout'] : [] }, flows: { ...Object.fromEntries([0, 1, 2, 3].map((i) => ['ex' + i, [t * 0.7 + i * 0.17, 1]])), tbin: [t * 0.66, 1], tbspin: [t * 1.1, 1], down: [t * 0.6, 1] }, heat: lerp(0.7, 1, prog(t, at(55, 4), at(55, 9))), flash: 0 }),
   cam: (t, s0) => camKeys(t, [
     ok(s0, [6, 4, -18], 2.75, 0.3, 125, 30), ok(at(55, 2.4), [26, 3, -20], 2.3, 0.36, 100, 30),
-    ok(at(55, 4.6), [TB.x, TB.y, -7], 1.62, 0.16, 66, 30, 0.12), ok(at(55, 10.8), [TB.x, TB.y, -7], 1.4, 0.12, 60, 30, 0.16),
+    ok(at(55, 4.6), [TB.x, TB.y, -7], 1.62, 0.16, 66, 30, 0.12), ok(at(55, 7.0), [TB.x, TB.y, -7], 1.52, 0.14, 74, 30, 0.2), ok(at(55, 10.8), [TB.x, TB.y, -7], 1.4, 0.12, 72, 30, 0.24),
   ]),
   over: (t, s0) => {
     tag(t, 'A SU VEZ', M, 150, s0 + 0.15, COLOR.fire);
@@ -218,7 +218,7 @@ const sExhaust = k3D({
     tag3(t, [TB.x, TB.y + 7, TB.zt], 190, -170, 'CARACOLA DE TURBINA', at(55, 4.6), COLOR.fire);
     lines(t, ['Soplado en la zona alta', 'del cuentavueltas'], M, 240, 82, 76, at(55, 7.0), { maxW: 1000 });
     const ap = ease.out(prog(t, at(55, 7.2), at(55, 7.8)));
-    if (ap > 0) arcGauge(t, 340, 800, 170, lerp(5, 8.6, ease.inOut(prog(t, at(55, 7.4), at(55, 10)))), 9, ap, 9, COLOR.fire);
+    if (ap > 0) arcGauge(t, 290, 850, 150, lerp(5, 8.6, ease.inOut(prog(t, at(55, 7.4), at(55, 10)))), 9, ap, 9, COLOR.fire);
   },
 });
 
