@@ -34,29 +34,28 @@ const voWav = r('out', 'tmp', 'vo.wav');
   const L = new Float32Array(NS), R = new Float32Array(NS);
   for (let k = 0; k * 2 + 1 < a.length; k++) {
     const x = k / SR;
-    if (inCut(x)) continue;   // la frase de Margam se sustituye por el momento original
+    if (inCut(x)) continue;
     const o = Math.round((x + VO_OFFSET + shiftRaw(x)) * SR);
     if (o < NS) { L[o] = a[k * 2]; R[o] = a[k * 2 + 1]; }
   }
   writeWav(voWav, L, R);
 }
 
-// Sonido real del coche en cada tramo de onboard: el mismo trozo y la misma cámara lenta que la imagen.
+// Sonido real del coche en cada tramo del vídeo del cliente: el mismo trozo y a la misma velocidad que la imagen.
 // (CLIP_USE: [ventana, ventana, tramo, inicio del plano, fin del plano, desde, velocidad])
 const uses = CLIP_USE.map(([, , seg, s0, s1, from, speed]) => ({ seg, s0, s1, from, speed }));
-// Ajuste por tramo (dB) sobre el nivel común: todos los tramos 4 dB más bajos para que la locución se oiga mejor,
-// y el arranque del 037 en la salida, que suena muy fuerte, otros 5 dB más.
+// Ajuste por tramo (dB) sobre el nivel común: todos los tramos 4 dB más bajos para que la locución se oiga mejor.
 const CLIP_ALL = -4;
 const CLIP_GAIN = {};
 const clipWav = r('out', 'tmp', 'clip.wav');
-// Cada tramo se procesa por separado (cámara lenta y recorte) y se coloca a mano, muestra a muestra, en el instante
+// Cada tramo se procesa por separado y se coloca a mano, muestra a muestra, en el instante
 // exacto en que empieza su imagen. (Antes se colocaba con adelay + amix y ffmpeg adelantaba todos los tramos lo que
 // medía el retraso del primero: el sonido entraba unos 5 s antes que el vídeo.)
 // Nivel: en las pausas, el coche solo y a buen volumen (BREAK_DB); bajo la voz, el nivel discreto de siempre.
 const BREAK_DB = -8;
 // En las pausas cada tramo se lleva a la misma sonoridad (BREAK_LUFS, unos 2 dB por encima de la voz antes de la
-// normalización final), midiendo su propio audio: el onboard viene de grabaciones de tele con niveles muy distintos.
-const BREAK_LUFS = -19;
+// normalización final), midiendo su propio audio.
+const BREAK_LUFS = -20;
 const lufsOf = (file) => { const o = execFileSync('bash', ['-c', `ffmpeg -nostdin -hide_banner -i "${file}" -af ebur128=framelog=quiet -f null - 2>&1`]).toString(); const m = [...o.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].at(-1); return m ? parseFloat(m[1]) : -16; };
 {
   const L = new Float32Array(NS), R = new Float32Array(NS);
@@ -129,6 +128,8 @@ if (process.env.AUDIO_ONLY) {
   process.exit(0);
 }
 ff(['-i', r('out', 'render-30fps.mp4'), '-i', mixFinal, '-map', '0:v', '-map', '1:a', '-pix_fmt', 'yuv420p',
+  // Los tramos salen de fotogramas JPEG (matriz BT.601): se convierten a BT.709 para que los rojos no viren a naranja.
+  '-vf', 'scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709',
   '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-profile:v', 'high', '-level', '4.2',
   '-x264-params', 'keyint=60:min-keyint=30', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
   '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', '-t', String(DURATION), final]);

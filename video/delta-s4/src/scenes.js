@@ -732,8 +732,8 @@ const kType = (o) => (t, s0, s1) => {
   const lead = size * 1.02;
   const y0 = o.y0 ?? (H / 2 + size * 0.35 - (n - 1) * lead / 2);
   titleBlock(t, { ...o, x: center ? W / 2 : M, y0, size, maxW: o.maxW ?? GRID.w, labelDy: o.stripes ? 140 : 74 }, s0);
+  if (o.stripes) stripesH(ctx, y0 + (n - 1) * lead + 56, 12, prog(t, (o.tt ?? s0) + 0.3, (o.tt ?? s0) + 1.1), 0, { x0: center ? W / 2 - 360 : M, x1: center ? W / 2 + 360 : M + 520 });
   ctx.restore();
-  if (o.stripes) stripesH(ctx, y0 + (n - 1) * lead + 48, 12, prog(t, s0 + 0.3, s0 + 1.1), 0, { x0: center ? W / 2 - 360 : M, x1: center ? W / 2 + 360 : M + 520 });
   o.extra?.(t, s0, s1);
 };
 
@@ -2927,7 +2927,7 @@ function sCorsica(t, s0, s1) {
 }
 const sBan = kType({ tag: 'HORAS DESPUÉS, LA FIA ANUNCIÓ', tagT: at(121, 0.2), title: ['La prohibición definitiva', 'del Grupo B'], tt: at(122, 1.0), size: 128, label: 'Al término de aquella temporada', labelT: at(122, 3.2), stripes: true });
 function sDuel(t, s0, s1) {
-  photo3D('s4Gravilla', t, s0, s1, { yaw: [-0.05, 0.04], zoom: [1.14, 1.04], dark: 0.42 }); scrimB(720, 0.95);
+  photo3D('s4Gravilla', t, s0, s1, { yaw: [-0.05, 0.04], zoom: [1.14, 1.04], dark: 0.12 }); scrimB(620, 0.9);
   tag(t, 'HASTA EL ÚLTIMO RALLY', M, 700, s0 + 0.2);
   const ex = [at(125, -0.4), at(125, 0)];
   lines(t, ['Alén contra Kankkunen'], M, 820, 0, 104, at(124, 0.4), { maxW: 1500, exit: ex });

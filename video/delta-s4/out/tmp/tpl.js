@@ -48,8 +48,8 @@ const kType = (o) => (t, s0, s1) => {
   const lead = size * 1.02;
   const y0 = o.y0 ?? (H / 2 + size * 0.35 - (n - 1) * lead / 2);
   titleBlock(t, { ...o, x: center ? W / 2 : M, y0, size, maxW: o.maxW ?? GRID.w, labelDy: o.stripes ? 140 : 74 }, s0);
+  if (o.stripes) stripesH(ctx, y0 + (n - 1) * lead + 56, 12, prog(t, (o.tt ?? s0) + 0.3, (o.tt ?? s0) + 1.1), 0, { x0: center ? W / 2 - 360 : M, x1: center ? W / 2 + 360 : M + 520 });
   ctx.restore();
-  if (o.stripes) stripesH(ctx, y0 + (n - 1) * lead + 48, 12, prog(t, s0 + 0.3, s0 + 1.1), 0, { x0: center ? W / 2 - 360 : M, x1: center ? W / 2 + 360 : M + 520 });
   o.extra?.(t, s0, s1);
 };
 

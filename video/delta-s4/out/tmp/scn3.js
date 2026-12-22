@@ -256,7 +256,7 @@ function sCorsica(t, s0, s1) {
 }
 const sBan = kType({ tag: 'HORAS DESPUÉS, LA FIA ANUNCIÓ', tagT: at(121, 0.2), title: ['La prohibición definitiva', 'del Grupo B'], tt: at(122, 1.0), size: 128, label: 'Al término de aquella temporada', labelT: at(122, 3.2), stripes: true });
 function sDuel(t, s0, s1) {
-  photo3D('s4Gravilla', t, s0, s1, { yaw: [-0.05, 0.04], zoom: [1.14, 1.04], dark: 0.42 }); scrimB(720, 0.95);
+  photo3D('s4Gravilla', t, s0, s1, { yaw: [-0.05, 0.04], zoom: [1.14, 1.04], dark: 0.12 }); scrimB(620, 0.9);
   tag(t, 'HASTA EL ÚLTIMO RALLY', M, 700, s0 + 0.2);
   const ex = [at(125, -0.4), at(125, 0)];
   lines(t, ['Alén contra Kankkunen'], M, 820, 0, 104, at(124, 0.4), { maxW: 1500, exit: ex });

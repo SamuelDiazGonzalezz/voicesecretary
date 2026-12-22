@@ -12,10 +12,12 @@ for f in assets/img/*; do
 done
 python3 -I - <<'PY'
 import json, subprocess, os
+# El original trae una dominante verde en estos dos planos (cielo 146/169/147): se neutraliza a medias.
+WB = {k: ',colorchannelmixer=rr=1.05:gg=0.93:bb=1.06' for k in ('paisaje', 'pradera')}
 for k, v in json.load(open('scripts/clips.json')).items():
     os.makedirs(f'build/clip/{k}', exist_ok=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(v['from']), '-t', str(v['dur']), '-i', 'assets/clip/lancia.mp4',
-                    '-vf', 'crop=3414:1920:213:0,scale=1600:900:flags=lanczos,fps=30,eq=contrast=1.04:saturation=1.03', '-q:v', '3', f'build/clip/{k}/f%03d.jpg'], check=True)
+                    '-vf', 'crop=3414:1920:213:0,scale=1600:900:flags=lanczos,fps=30,eq=contrast=1.04:saturation=1.03' + WB.get(k, ''), '-q:v', '3', f'build/clip/{k}/f%03d.jpg'], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(v['from']), '-t', str(v['dur']), '-i', 'assets/clip/lancia.mp4',
                     '-vn', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_f32le', f'build/clip/{k}.wav'], check=True)
     print(k, len(os.listdir(f'build/clip/{k}')))

@@ -57,6 +57,9 @@ También había un tema sobrante en el encargo («El secreto hidráulico… Citr
 5. Cotejo con las fotos: filtro, intercoolers, colector, silencioso y capuchones.
 6. Revisión plano a plano: títulos sobre el metal, rótulos cortados, la pieza resaltada que no era la que decía la voz y el plano de los intercoolers.
 7. Fotos de Alén y Toivonen enviadas por el cliente.
+8. Repaso del render completo: espaciado de letras en los títulos («Toivonen» salía con la «o» y la «i» pegadas), cuatro títulos o rótulos que pisaban el motor o el coche, foto del duelo final demasiado oscura.
+9. Color: dos planos del vídeo traían el cielo verdoso y se han neutralizado; la exportación convierte bien la matriz de color para que los rojos Martini no viren a naranja.
+10. Sonido: las pausas con el coche solo se bajaron para que no salten sobre la voz.
 
 ## Cómo se rehace
 
