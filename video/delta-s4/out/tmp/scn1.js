@@ -20,13 +20,13 @@ function sIdent(t, s0, s1) {
 // ---------------------------------------------------------------------------
 // El Delta S4 en el estudio: se encienden los faros y la cámara lo rodea.
 const sCar = k3D({
-  bloom: 0.3,
-  car: (t, s0) => { const on = ease.inOut(prog(t, s0 + 0.5, s0 + 1.1)); return { lights: on, expo: lerp(0.05, 0.66, ease.inOut(prog(t, s0 + 0.7, s0 + 2.4))), ap: 3 }; },
-  cam: (t, s0, s1) => camKeys(t, [ok(s0, [-46, -14, 12], -1.25, 0.06, 120, 30), ok(s0 + 2.2, [-20, -8, 6], -0.95, 0.12, 200, 30), ok(s1 + 0.4, [2, -3, 0], -0.55, 0.2, 285, 30)]),
+  bloom: 0.2, off: [0.05, 0.09],
+  car: (t, s0) => { const on = ease.inOut(prog(t, s0 + 0.5, s0 + 1.1)); return { lights: on, expo: lerp(0.05, 0.55, ease.inOut(prog(t, s0 + 0.7, s0 + 2.4))), ap: 3 }; },
+  cam: (t, s0, s1) => camKeys(t, [ok(s0, [-46, -14, 12], -1.25, 0.06, 120, 30), ok(s0 + 2.2, [-20, -8, 6], -0.95, 0.12, 200, 30), ok(s1 + 0.4, [2, -3, 0], -0.55, 0.2, 300, 30)]),
   over: (t, s0) => {
     tag(t, 'EN LA HISTORIA DEL MUNDIAL DE RALLYS', M, 150, s0 + 0.2);
     lines(t, ['Una contradicción física'], M, 246, 0, 84, at(3, 0.9), { maxW: 1200 });
-    label(ctx, 'Lancia Delta S4', M, 965, COLOR.paper, prog(t, at(3, 3.3), at(3, 3.8)), { size: 60, spacing: 0, weight: 800 });
+    label(ctx, 'Lancia Delta S4', W - M, 975, COLOR.paper, prog(t, at(3, 3.3), at(3, 3.8)), { size: 60, spacing: 0, weight: 800, align: 'right' });
   },
 });
 // La carrocería se vuelve transparente y la cámara entra hasta el motor, detrás de los asientos.
@@ -44,8 +44,8 @@ function sDisplacement(t, s0, s1) {
   tag(t, 'LOS INGENIEROS DE ABARTH Y LANCIA', M, 300, s0 + 0.15);
   lines(t, ['Un motor de', 'cilindrada contenida'], M, 410, 100, 92, s0 + 0.5, { maxW: 900 });
   const tv = at(6, 4.2);
-  ctx.globalAlpha = ease.out(prog(t, tv - 0.2, tv + 0.2));
-  ctx.save(); ctx.font = FONT.display(900, 230); ctx.fillStyle = COLOR.yellow; ctx.textAlign = 'left'; ctx.fillText(fmt(1759 * ease.outExpo(prog(t, tv, tv + 1.4))), M - 8, 840); const wN = ctx.measureText('1.759').width; ctx.restore();
+  ctx.globalAlpha = ease.out(prog(t, tv, tv + 0.2));
+  ctx.save(); ctx.font = FONT.display(900, 230); ctx.fillStyle = COLOR.yellow; ctx.textAlign = 'left'; ctx.fillText(fmt(lerp(1000, 1759, ease.outExpo(prog(t, tv, tv + 1.4)))), M - 8, 840); const wN = ctx.measureText('1.759').width; ctx.restore();
   ctx.globalAlpha = 1;
   label(ctx, 'cm³', M + wN + 30, 840, COLOR.paper, prog(t, tv + 0.9, tv + 1.4), { size: 72, spacing: 0, weight: 800 });
   label(ctx, 'APENAS', M, 590, DIM, prog(t, tv - 0.3, tv + 0.2), { size: 26, spacing: 6, weight: 700 });
@@ -172,7 +172,7 @@ const kSplit3 = (o) => (t, s0, s1) => {
 };
 const sLag = kSplit3({
   tag: 'UN TURBOCOMPRESOR GRANDE', title: ['Caudal arriba,', 'retardo abajo'], tt: at(10, 0.2),
-  state: (t, s0) => ({ tb: integ(t, s0, (x) => lerp(0.5, 16, prog(x, at(10, 1.5), at(10, 4.5)) ** 2)), heat: lerp(0.2, 1, prog(t, at(10, 1.5), at(10, 4.5))), vis: { eng: false, vx: false, pipes: false, stand: false }, floor: false, cut: { tb: lerp(60, TB.x, ease.inOut(prog(t, s0 + 1.2, s0 + 2.4))) } }),
+  state: (t, s0) => ({ tb: integ(t, s0, (x) => lerp(0.5, 16, prog(x, at(10, 1.5), at(10, 4.5)) ** 2)), heat: lerp(0.2, 1, prog(t, at(10, 1.5), at(10, 4.5))), vis: { eng: false, vx: false, pipes: false, stand: false, cables: false }, floor: false, cut: { tb: lerp(60, TB.x, ease.inOut(prog(t, s0 + 1.2, s0 + 2.4))) } }),
   cam: (t, s0, s1) => orbit([TB.x, TB.y - 1, (TB.zc + TB.zt) / 2], lerp(0.75, 1.35, ease.inOut(span(t, s0, s1))), 0.2, 82, 28, -0.23, 0.13),
   chart: (t, s0, s1, x, y, w, h) => {
     curve(x, y, w, h, BOOST.turbo, ease.inOut(prog(t, s0 + 1.0, at(10, 3.5))), COLOR.fire);
@@ -184,7 +184,7 @@ const sLag = kSplit3({
 const sRootsLag = kSplit3({
   tag: 'UN COMPRESOR VOLUMÉTRICO', title: ['Responde desde', 'el ralentí'], tt: at(11, 0.3),
   state: (t, s0) => ({ crank: integ(t, s0, () => 3.4), clutch: 1, cut: { vxr: lerp(4, VX.x1 - 2.5, ease.inOut(prog(t, s0 + 0.8, s0 + 1.8))) }, floor: false, flows: { rotor: [t * 0.5, prog(t, s0 + 1.6, s0 + 2.2)], rotor2: [t * 0.5 + 0.1, prog(t, s0 + 1.6, s0 + 2.2)] },
-    vis: { eng: false, tb: false, pipes: false, stand: false } }),
+    vis: { eng: false, tb: false, pipes: false, stand: false, cables: false } }),
   cam: (t, s0, s1) => orbit([-16, VX.cy, VX.cz], lerp(0.8, 1.35, ease.inOut(span(t, s0, s1))), 0.18, 78, 28, -0.23, 0.13),
   chart: (t, s0, s1, x, y, w, h) => {
     curve(x, y, w, h, BOOST.turbo, 1, 'rgba(238,122,30,0.3)', 4, [10, 10]);

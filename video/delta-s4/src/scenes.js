@@ -1523,7 +1523,7 @@ function buildVolumex() {
   X.coil = new THREE.Group(); X.coil.position.set(PX + 2.5, yU, VX.cz); grp.add(X.coil);
   mesh((() => { const c = new THREE.TorusGeometry(2.35, 0.72, 18, 56); c.rotateY(Math.PI / 2); return c; })(), G.M.coil, 0, 0, 0, X.coil);
   mesh(cylX(3.3, 0.7), G.M.steelD, 1.0, 0, 0, X.coil); mesh(cylX(1.5, 4.4), G.M.vxBody, 2.2, 0, 0, X.coil);
-  cable([[PX + 3, yU + 3, VX.cz], [PX + 4, yU + 7, VX.cz - 2], [PX + 9, yU + 9.5, VX.cz - 6], [-12, 11, 15.5]], 0.3, G.M.red, grp);
+  X.wire = cable([[PX + 3, yU + 3, VX.cz], [PX + 4, yU + 7, VX.cz - 2], [PX + 9, yU + 9.5, VX.cz - 6], [-12, 11, 15.5]], 0.3, G.M.red, grp);
   X.plate = new THREE.Group(); X.plate.position.set(PX - 2, yU, VX.cz); grp.add(X.plate);
   const tri = []; for (let i = 0; i < 72; i++) { const a = (i / 72) * 2 * Math.PI, r = 2.55 + 0.45 * Math.cos(3 * a); tri.push([r * Math.cos(a), r * Math.sin(a)]); }
   mesh((() => { const g = extr(shapeOf(tri, [circ(0, 0, 1.0)]), 0.45, 0.08); g.rotateY(Math.PI / 2); return g; })(), G.M.polish, 0, 0, 0, X.plate);
@@ -1626,8 +1626,8 @@ function buildTurbo() {
   shroud([[2.6, -4.4], [3.0, -4.2], [2.7, -2.2], [2.5, 0], [2.7, 2.2], [3.0, 4.0], [2.6, 4.2]], G.M.steelD, TB.x, TB.y, (TB.zc + TB.zt) / 2, grp);
   for (const z of [-8.6, -0.1]) { const tr = new THREE.TorusGeometry(3.5, 0.45, 12, 64); mesh(tr, G.M.steel, TB.x, TB.y, z + 0.2, grp); }
   mesh(roundBox(3.4, 2.4, 3.6, 0.5), G.M.steelD, TB.x, TB.y + 3.1, -4, grp); mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.6, 6), G.M.polish, TB.x, TB.y + 4.9, -4, grp);
-  cable([[TB.x, TB.y + 5.4, -4], [TB.x - 1, TB.y + 9, -4.5], [38, 13, -7], [30, 12, -9]], 0.42, G.M.steel, grp);
-  cable([[TB.x, TB.y - 3, -4], [TB.x - 1, TB.y - 9, -4], [38, -17, -3], [27, -19, -3]], 0.75, G.M.black, grp);
+  T.oil1 = cable([[TB.x, TB.y + 5.4, -4], [TB.x - 1, TB.y + 9, -4.5], [38, 13, -7], [30, 12, -9]], 0.42, G.M.steel, grp);
+  T.oil2 = cable([[TB.x, TB.y - 3, -4], [TB.x - 1, TB.y - 9, -4], [38, -17, -3], [27, -19, -3]], 0.75, G.M.black, grp);
   mesh(cylZ(0.55, 17), G.M.polish, TB.x, TB.y, (TB.zc + TB.zt) / 2, grp);
   T.cw = wheel({ n: 6, R: 5.0, eye: 3.4, hub: 1.0, L: 4.2, wrap: 1.0, exitH: 0.75, m: G.M.wheel }); T.cw.position.set(TB.x, TB.y, TB.zc - 0.6); grp.add(T.cw);
   T.tw = wheel({ n: 11, R: 4.8, eye: 3.7, hub: 1.15, L: 3.6, wrap: -0.8, exitH: 0.9, m: G.M.wheelHot, split: false }); T.tw.rotation.y = Math.PI; T.twSpin = new THREE.Group(); T.twSpin.position.set(TB.x, TB.y, TB.zt + 0.6); T.twSpin.add(T.tw); grp.add(T.twSpin);
@@ -1847,6 +1847,7 @@ function rig(st) {
   X.grp.visible = vis.vx ?? true; T.grp.visible = vis.tb ?? true; E.grp.visible = vis.eng ?? true; G.stand.visible = vis.stand ?? true; G.stand.userData.top.visible = (vis.standTop ?? true) && pipesOn;
   for (const o of G.root.children) if (o.isInstancedMesh && !Object.values(FLOWS).some((f) => f.im === o)) o.visible = pipesOn;
   E.covers.forEach((c) => (c.visible = vis.covers ?? true));
+  T.oil1.visible = T.oil2.visible = X.wire.visible = vis.cables ?? true;
   for (const p of Object.values(PIPES)) { p.mesh.visible = (pipesOn || (vis.only?.includes(p.id) ?? false)) && p.grown > 0.002 && !(vis.hide?.includes(p.id)); p.couplers.forEach((c) => (c.visible = p.mesh.visible && p.grown > 0.97)); }
   if (vis.ic === false) I.ic.visible = false;
   if (vis.hide?.includes('ic')) I.ic.visible = false;
@@ -2193,13 +2194,13 @@ function sIdent(t, s0, s1) {
 // ---------------------------------------------------------------------------
 // El Delta S4 en el estudio: se encienden los faros y la cámara lo rodea.
 const sCar = k3D({
-  bloom: 0.3,
-  car: (t, s0) => { const on = ease.inOut(prog(t, s0 + 0.5, s0 + 1.1)); return { lights: on, expo: lerp(0.05, 0.66, ease.inOut(prog(t, s0 + 0.7, s0 + 2.4))), ap: 3 }; },
-  cam: (t, s0, s1) => camKeys(t, [ok(s0, [-46, -14, 12], -1.25, 0.06, 120, 30), ok(s0 + 2.2, [-20, -8, 6], -0.95, 0.12, 200, 30), ok(s1 + 0.4, [2, -3, 0], -0.55, 0.2, 285, 30)]),
+  bloom: 0.2, off: [0.05, 0.09],
+  car: (t, s0) => { const on = ease.inOut(prog(t, s0 + 0.5, s0 + 1.1)); return { lights: on, expo: lerp(0.05, 0.55, ease.inOut(prog(t, s0 + 0.7, s0 + 2.4))), ap: 3 }; },
+  cam: (t, s0, s1) => camKeys(t, [ok(s0, [-46, -14, 12], -1.25, 0.06, 120, 30), ok(s0 + 2.2, [-20, -8, 6], -0.95, 0.12, 200, 30), ok(s1 + 0.4, [2, -3, 0], -0.55, 0.2, 300, 30)]),
   over: (t, s0) => {
     tag(t, 'EN LA HISTORIA DEL MUNDIAL DE RALLYS', M, 150, s0 + 0.2);
     lines(t, ['Una contradicción física'], M, 246, 0, 84, at(3, 0.9), { maxW: 1200 });
-    label(ctx, 'Lancia Delta S4', M, 965, COLOR.paper, prog(t, at(3, 3.3), at(3, 3.8)), { size: 60, spacing: 0, weight: 800 });
+    label(ctx, 'Lancia Delta S4', W - M, 975, COLOR.paper, prog(t, at(3, 3.3), at(3, 3.8)), { size: 60, spacing: 0, weight: 800, align: 'right' });
   },
 });
 // La carrocería se vuelve transparente y la cámara entra hasta el motor, detrás de los asientos.
@@ -2217,8 +2218,8 @@ function sDisplacement(t, s0, s1) {
   tag(t, 'LOS INGENIEROS DE ABARTH Y LANCIA', M, 300, s0 + 0.15);
   lines(t, ['Un motor de', 'cilindrada contenida'], M, 410, 100, 92, s0 + 0.5, { maxW: 900 });
   const tv = at(6, 4.2);
-  ctx.globalAlpha = ease.out(prog(t, tv - 0.2, tv + 0.2));
-  ctx.save(); ctx.font = FONT.display(900, 230); ctx.fillStyle = COLOR.yellow; ctx.textAlign = 'left'; ctx.fillText(fmt(1759 * ease.outExpo(prog(t, tv, tv + 1.4))), M - 8, 840); const wN = ctx.measureText('1.759').width; ctx.restore();
+  ctx.globalAlpha = ease.out(prog(t, tv, tv + 0.2));
+  ctx.save(); ctx.font = FONT.display(900, 230); ctx.fillStyle = COLOR.yellow; ctx.textAlign = 'left'; ctx.fillText(fmt(lerp(1000, 1759, ease.outExpo(prog(t, tv, tv + 1.4)))), M - 8, 840); const wN = ctx.measureText('1.759').width; ctx.restore();
   ctx.globalAlpha = 1;
   label(ctx, 'cm³', M + wN + 30, 840, COLOR.paper, prog(t, tv + 0.9, tv + 1.4), { size: 72, spacing: 0, weight: 800 });
   label(ctx, 'APENAS', M, 590, DIM, prog(t, tv - 0.3, tv + 0.2), { size: 26, spacing: 6, weight: 700 });
@@ -2345,7 +2346,7 @@ const kSplit3 = (o) => (t, s0, s1) => {
 };
 const sLag = kSplit3({
   tag: 'UN TURBOCOMPRESOR GRANDE', title: ['Caudal arriba,', 'retardo abajo'], tt: at(10, 0.2),
-  state: (t, s0) => ({ tb: integ(t, s0, (x) => lerp(0.5, 16, prog(x, at(10, 1.5), at(10, 4.5)) ** 2)), heat: lerp(0.2, 1, prog(t, at(10, 1.5), at(10, 4.5))), vis: { eng: false, vx: false, pipes: false, stand: false }, floor: false, cut: { tb: lerp(60, TB.x, ease.inOut(prog(t, s0 + 1.2, s0 + 2.4))) } }),
+  state: (t, s0) => ({ tb: integ(t, s0, (x) => lerp(0.5, 16, prog(x, at(10, 1.5), at(10, 4.5)) ** 2)), heat: lerp(0.2, 1, prog(t, at(10, 1.5), at(10, 4.5))), vis: { eng: false, vx: false, pipes: false, stand: false, cables: false }, floor: false, cut: { tb: lerp(60, TB.x, ease.inOut(prog(t, s0 + 1.2, s0 + 2.4))) } }),
   cam: (t, s0, s1) => orbit([TB.x, TB.y - 1, (TB.zc + TB.zt) / 2], lerp(0.75, 1.35, ease.inOut(span(t, s0, s1))), 0.2, 82, 28, -0.23, 0.13),
   chart: (t, s0, s1, x, y, w, h) => {
     curve(x, y, w, h, BOOST.turbo, ease.inOut(prog(t, s0 + 1.0, at(10, 3.5))), COLOR.fire);
@@ -2357,7 +2358,7 @@ const sLag = kSplit3({
 const sRootsLag = kSplit3({
   tag: 'UN COMPRESOR VOLUMÉTRICO', title: ['Responde desde', 'el ralentí'], tt: at(11, 0.3),
   state: (t, s0) => ({ crank: integ(t, s0, () => 3.4), clutch: 1, cut: { vxr: lerp(4, VX.x1 - 2.5, ease.inOut(prog(t, s0 + 0.8, s0 + 1.8))) }, floor: false, flows: { rotor: [t * 0.5, prog(t, s0 + 1.6, s0 + 2.2)], rotor2: [t * 0.5 + 0.1, prog(t, s0 + 1.6, s0 + 2.2)] },
-    vis: { eng: false, tb: false, pipes: false, stand: false } }),
+    vis: { eng: false, tb: false, pipes: false, stand: false, cables: false } }),
   cam: (t, s0, s1) => orbit([-16, VX.cy, VX.cz], lerp(0.8, 1.35, ease.inOut(span(t, s0, s1))), 0.18, 78, 28, -0.23, 0.13),
   chart: (t, s0, s1, x, y, w, h) => {
     curve(x, y, w, h, BOOST.turbo, 1, 'rgba(238,122,30,0.3)', 4, [10, 10]);
@@ -2785,7 +2786,7 @@ const sSwitch = k3D({
 // --- Por qué desacoplarlo: potencia absorbida y aire caliente. --------------------------------------------------
 const sDrain = kSplit3({
   tag: 'DESACOPLARLO NO ES UN CAPRICHO', title: ['Absorbe potencia', 'del cigüeñal'], tt: at(78, 0.4), yl: 'LO QUE CUESTA MOVERLO',
-  state: (t, s0) => ({ crank: integ(t, s0, (x) => lerp(0.8, 2.4, ease.inOut(prog(x, at(78, 1), at(80, 1)))) * RPS), clutch: 1, coil: 0.8, floor: false, vis: { tb: false, pipes: false, stand: false }, hl: { belt: 0.8 * ease.out(prog(t, at(78, 1.0), at(78, 1.8))) }, cut: { vx: VX.x0 + 2.2 }, ap: 4 }),
+  state: (t, s0) => ({ crank: integ(t, s0, (x) => lerp(0.8, 2.4, ease.inOut(prog(x, at(78, 1), at(80, 1)))) * RPS), clutch: 1, coil: 0.8, floor: false, vis: { tb: false, pipes: false, stand: false, cables: false }, hl: { belt: 0.8 * ease.out(prog(t, at(78, 1.0), at(78, 1.8))) }, cut: { vx: VX.x0 + 2.2 }, ap: 4 }),
   cam: (t, s0, s1) => orbit([-33, -6, 14], lerp(-1.5, -1.2, ease.inOut(span(t, s0, s1))), 0.14, 122, 28, -0.21, 0.12),
   chart: (t, s0, s1, x, y, w, h) => {
     curve(x, y, w, h, (u) => 0.08 + 0.8 * u ** 2.3, ease.inOut(prog(t, at(78, 0.6), at(79, 0.6))), COLOR.yellow);

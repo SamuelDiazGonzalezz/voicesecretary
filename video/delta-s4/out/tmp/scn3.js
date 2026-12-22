@@ -117,7 +117,7 @@ const sSwitch = k3D({
 // --- Por qué desacoplarlo: potencia absorbida y aire caliente. --------------------------------------------------
 const sDrain = kSplit3({
   tag: 'DESACOPLARLO NO ES UN CAPRICHO', title: ['Absorbe potencia', 'del cigüeñal'], tt: at(78, 0.4), yl: 'LO QUE CUESTA MOVERLO',
-  state: (t, s0) => ({ crank: integ(t, s0, (x) => lerp(0.8, 2.4, ease.inOut(prog(x, at(78, 1), at(80, 1)))) * RPS), clutch: 1, coil: 0.8, floor: false, vis: { tb: false, pipes: false, stand: false }, hl: { belt: 0.8 * ease.out(prog(t, at(78, 1.0), at(78, 1.8))) }, cut: { vx: VX.x0 + 2.2 }, ap: 4 }),
+  state: (t, s0) => ({ crank: integ(t, s0, (x) => lerp(0.8, 2.4, ease.inOut(prog(x, at(78, 1), at(80, 1)))) * RPS), clutch: 1, coil: 0.8, floor: false, vis: { tb: false, pipes: false, stand: false, cables: false }, hl: { belt: 0.8 * ease.out(prog(t, at(78, 1.0), at(78, 1.8))) }, cut: { vx: VX.x0 + 2.2 }, ap: 4 }),
   cam: (t, s0, s1) => orbit([-33, -6, 14], lerp(-1.5, -1.2, ease.inOut(span(t, s0, s1))), 0.14, 122, 28, -0.21, 0.12),
   chart: (t, s0, s1, x, y, w, h) => {
     curve(x, y, w, h, (u) => 0.08 + 0.8 * u ** 2.3, ease.inOut(prog(t, at(78, 0.6), at(79, 0.6))), COLOR.yellow);

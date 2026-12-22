@@ -539,7 +539,7 @@ function buildVolumex() {
   X.coil = new THREE.Group(); X.coil.position.set(PX + 2.5, yU, VX.cz); grp.add(X.coil);
   mesh((() => { const c = new THREE.TorusGeometry(2.35, 0.72, 18, 56); c.rotateY(Math.PI / 2); return c; })(), G.M.coil, 0, 0, 0, X.coil);
   mesh(cylX(3.3, 0.7), G.M.steelD, 1.0, 0, 0, X.coil); mesh(cylX(1.5, 4.4), G.M.vxBody, 2.2, 0, 0, X.coil);
-  cable([[PX + 3, yU + 3, VX.cz], [PX + 4, yU + 7, VX.cz - 2], [PX + 9, yU + 9.5, VX.cz - 6], [-12, 11, 15.5]], 0.3, G.M.red, grp);
+  X.wire = cable([[PX + 3, yU + 3, VX.cz], [PX + 4, yU + 7, VX.cz - 2], [PX + 9, yU + 9.5, VX.cz - 6], [-12, 11, 15.5]], 0.3, G.M.red, grp);
   X.plate = new THREE.Group(); X.plate.position.set(PX - 2, yU, VX.cz); grp.add(X.plate);
   const tri = []; for (let i = 0; i < 72; i++) { const a = (i / 72) * 2 * Math.PI, r = 2.55 + 0.45 * Math.cos(3 * a); tri.push([r * Math.cos(a), r * Math.sin(a)]); }
   mesh((() => { const g = extr(shapeOf(tri, [circ(0, 0, 1.0)]), 0.45, 0.08); g.rotateY(Math.PI / 2); return g; })(), G.M.polish, 0, 0, 0, X.plate);
@@ -642,8 +642,8 @@ function buildTurbo() {
   shroud([[2.6, -4.4], [3.0, -4.2], [2.7, -2.2], [2.5, 0], [2.7, 2.2], [3.0, 4.0], [2.6, 4.2]], G.M.steelD, TB.x, TB.y, (TB.zc + TB.zt) / 2, grp);
   for (const z of [-8.6, -0.1]) { const tr = new THREE.TorusGeometry(3.5, 0.45, 12, 64); mesh(tr, G.M.steel, TB.x, TB.y, z + 0.2, grp); }
   mesh(roundBox(3.4, 2.4, 3.6, 0.5), G.M.steelD, TB.x, TB.y + 3.1, -4, grp); mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.6, 6), G.M.polish, TB.x, TB.y + 4.9, -4, grp);
-  cable([[TB.x, TB.y + 5.4, -4], [TB.x - 1, TB.y + 9, -4.5], [38, 13, -7], [30, 12, -9]], 0.42, G.M.steel, grp);
-  cable([[TB.x, TB.y - 3, -4], [TB.x - 1, TB.y - 9, -4], [38, -17, -3], [27, -19, -3]], 0.75, G.M.black, grp);
+  T.oil1 = cable([[TB.x, TB.y + 5.4, -4], [TB.x - 1, TB.y + 9, -4.5], [38, 13, -7], [30, 12, -9]], 0.42, G.M.steel, grp);
+  T.oil2 = cable([[TB.x, TB.y - 3, -4], [TB.x - 1, TB.y - 9, -4], [38, -17, -3], [27, -19, -3]], 0.75, G.M.black, grp);
   mesh(cylZ(0.55, 17), G.M.polish, TB.x, TB.y, (TB.zc + TB.zt) / 2, grp);
   T.cw = wheel({ n: 6, R: 5.0, eye: 3.4, hub: 1.0, L: 4.2, wrap: 1.0, exitH: 0.75, m: G.M.wheel }); T.cw.position.set(TB.x, TB.y, TB.zc - 0.6); grp.add(T.cw);
   T.tw = wheel({ n: 11, R: 4.8, eye: 3.7, hub: 1.15, L: 3.6, wrap: -0.8, exitH: 0.9, m: G.M.wheelHot, split: false }); T.tw.rotation.y = Math.PI; T.twSpin = new THREE.Group(); T.twSpin.position.set(TB.x, TB.y, TB.zt + 0.6); T.twSpin.add(T.tw); grp.add(T.twSpin);
@@ -863,6 +863,7 @@ function rig(st) {
   X.grp.visible = vis.vx ?? true; T.grp.visible = vis.tb ?? true; E.grp.visible = vis.eng ?? true; G.stand.visible = vis.stand ?? true; G.stand.userData.top.visible = (vis.standTop ?? true) && pipesOn;
   for (const o of G.root.children) if (o.isInstancedMesh && !Object.values(FLOWS).some((f) => f.im === o)) o.visible = pipesOn;
   E.covers.forEach((c) => (c.visible = vis.covers ?? true));
+  T.oil1.visible = T.oil2.visible = X.wire.visible = vis.cables ?? true;
   for (const p of Object.values(PIPES)) { p.mesh.visible = (pipesOn || (vis.only?.includes(p.id) ?? false)) && p.grown > 0.002 && !(vis.hide?.includes(p.id)); p.couplers.forEach((c) => (c.visible = p.mesh.visible && p.grown > 0.97)); }
   if (vis.ic === false) I.ic.visible = false;
   if (vis.hide?.includes('ic')) I.ic.visible = false;
