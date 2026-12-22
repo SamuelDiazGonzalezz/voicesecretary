@@ -78,4 +78,4 @@ Todo depende de `seek(t)`: el mismo instante da siempre el mismo fotograma.
 
 ## Tiempo total
 
-Unas 5 h 40 min, de las 14:12 a las 19:50 (22 de diciembre de 2026). La mayor parte es render 3D fotograma a fotograma sin tarjeta gráfica: un tramo de 20 s con el motor completo tarda entre 10 y 18 minutos.
+Unas 5 h 45 min, de las 14:12 a las 19:58 (22 de diciembre de 2026). La mayor parte es render 3D fotograma a fotograma sin tarjeta gráfica: un tramo de 20 s con el motor completo tarda entre 10 y 18 minutos.
