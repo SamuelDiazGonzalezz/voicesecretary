@@ -70,10 +70,12 @@ bash build.sh
 node audio/music.mjs
 bash scripts/chunks.sh             # render por tramos de 20 s, reanudable
 node scripts/mix.mjs && node scripts/contact-sheet.mjs
+bash scripts/alta.sh               # máxima calidad: out/delta-s4-alta.mp4 (no va a git por tamaño)
+bash scripts/ligera.sh             # versión ligera: out/delta-s4.mp4 (menos de 100 MB)
 ```
 
 Todo depende de `seek(t)`: el mismo instante da siempre el mismo fotograma.
 
 ## Tiempo total
 
-TIEMPO_TOTAL
+Unas 5 h 40 min, de las 14:12 a las 19:50 (22 de diciembre de 2026). La mayor parte es render 3D fotograma a fotograma sin tarjeta gráfica: un tramo de 20 s con el motor completo tarda entre 10 y 18 minutos.
