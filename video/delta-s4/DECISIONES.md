@@ -1,0 +1,76 @@
+# El motor más loco del Grupo B: así funcionaba el twincharger del Lancia Delta S4
+
+Documental 16:9, 1920 × 1080 a 30 fps, 9:52. Todo es código: three.js (WebGL) para el 3D, Canvas 2D para la composición y síntesis propia para la música. No hay modelos de generación de imagen, vídeo ni audio.
+
+## Aviso importante: el orden de los compresores
+
+El esquema de fábrica que venía en el ZIP enseña este recorrido en el coche real:
+
+**filtro → turbo KKK → 1.er intercooler → Volumex → 2.º intercooler → motor**
+
+La locución dice lo contrario: que el aire va «primero hacia el compresor volumétrico» y que «justo detrás» está el turbo. El audio es del cliente y no se puede cambiar, así que **el vídeo sigue el orden que cuenta la voz**: una imagen que la contradijera parecería un error. Los componentes sí son los reales. Para corregir el orden habría que regrabar los párrafos «El aire entra por el filtro…» y «Justo detrás del compresor volumétrico…»; el modelo 3D se puede reordenar.
+
+También había un tema sobrante en el encargo («El secreto hidráulico… Citroën Xsara WRC»). Se ha tomado como resto de una petición anterior: el título, el audio y el material son del Delta S4.
+
+## Qué se decidió y por qué
+
+- **3D de verdad.** Los vídeos anteriores fingían la profundidad con planos 2D. Aquí cada pieza es un modelo con luz de estudio, sombras, oclusión ambiental, desenfoque óptico y metal con grano de fundición.
+- **El coche sale del plano de cuatro vistas del cliente**, a escala (batalla de 2440 mm). Lleva los arcos ensanchados, las tomas del montante trasero, el alerón, las llantas blancas y la librea Martini.
+- **Los componentes se cotejaron con las fotos del vano:**
+  - tapas de levas con «ABARTH» fundido, una al derecho y otra al revés, y capuchones naranjas;
+  - dos intercoolers de aletas en la zaga, con bocas hacia abajo y manguitos azules con doble abrazadera;
+  - filtro de bote negro, wastegate con su cápsula y silencioso transversal.
+- **La mecánica se mueve como debe** y se comprueba con `node scripts/check-mech.mjs`:
+  - orden de encendido 1-3-4-2, con cada pistón en su punto muerto superior;
+  - 16 válvulas que siguen la misma ley que dibuja la leva, sin tocar el pistón;
+  - rotores Roots de perfil cicloidal que engranan sin interferir;
+  - la correa impone el giro del rotor (1,39 vueltas por vuelta de cigüeñal), que se detiene al soltar el embrague;
+  - los dos rodetes del turbo comparten eje y sentido.
+- **El aire se lee por color:** azul claro (ambiente), amarillo (tras el Volumex), naranja (tras el turbo), azul (tras el intercooler) y rojo (escape).
+- **Gráficas sin cifras inventadas.** La presión, la temperatura y la potencia absorbida son cualitativas. La única cifra técnica es la del guion: 1.759 cm³.
+- **Cinco pausas con el coche solo**, sin voz ni música: tras el título, antes del motor, antes de los pilotos, antes del tramo y antes del cierre.
+- **Marca de agua.** El vídeo solo la lleva en el último plano (desde 3:15), que no se usa.
+- **Córcega** va en negro, con los dos nombres y una nota de piano.
+- **Música** nueva, en Mi menor: una voz grave (Volumex) y otra aguda que llega tarde y toma el relevo (turbo).
+
+## Qué se simplificó
+
+- Las piezas están separadas para que se entiendan; en el coche van mucho más apretadas.
+- Los dos intercoolers van seguidos tras el turbo, porque la voz habla de una sola refrigeración antes de los cilindros. En el coche real hay uno después de cada compresor.
+- Los rotores del Volumex se han dibujado con dos lóbulos. Las fotos no enseñan el interior, así que este detalle no está confirmado.
+- En la salida de curva, el rival es una silueta gris neutra: el guion no nombra ningún modelo.
+
+## Qué se descartó
+
+- Un perfil 2D del coche, calcado del vídeo: el plano permitía hacerlo en 3D.
+- Un filtro cónico rojo: el S4 lleva un bote negro.
+- Seccionar el Volumex por delante: la polea tapaba los rotores.
+- Ralentizar los clips: el sonido del motor sale grave y raro.
+- Rotular la foto en blanco y negro con un nombre: no consta quién es.
+
+## Iteraciones
+
+1. Primer modelo 3D: funcionaba, pero parecía de plástico.
+2. Motor de render nuevo: luz de estudio, sombras, oclusión, desenfoque y tornillería.
+3. Corrección de dos errores mecánicos: rotores desfasados y válvulas que no seguían a la leva.
+4. Coche 3D a partir del plano del cliente.
+5. Cotejo con las fotos: filtro, intercoolers, colector, silencioso y capuchones.
+6. Revisión plano a plano: títulos sobre el metal, rótulos cortados, la pieza resaltada que no era la que decía la voz y el plano de los intercoolers.
+7. Fotos de Alén y Toivonen enviadas por el cliente.
+
+## Cómo se rehace
+
+```
+npm install
+bash scripts/prepare-images.sh     # necesita assets/clip/lancia.mp4 (no está en git)
+bash build.sh
+node audio/music.mjs
+bash scripts/chunks.sh             # render por tramos de 20 s, reanudable
+node scripts/mix.mjs && node scripts/contact-sheet.mjs
+```
+
+Todo depende de `seek(t)`: el mismo instante da siempre el mismo fotograma.
+
+## Tiempo total
+
+TIEMPO_TOTAL

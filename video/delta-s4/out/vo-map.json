@@ -1,0 +1,996 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "end": 2.01,
+  "syl": 10,
+  "text": "El motor más loco del Grupo B:"
+ },
+ {
+  "i": 1,
+  "start": 2.46,
+  "end": 5.77,
+  "syl": 19,
+  "text": "así funcionaba el twincharger del Lancia Delta S4."
+ },
+ {
+  "i": 2,
+  "start": 6.56,
+  "end": 8.25,
+  "syl": 11,
+  "text": "En la historia del Mundial de Rallys,"
+ },
+ {
+  "i": 3,
+  "start": 8.46,
+  "end": 13.07,
+  "syl": 31,
+  "text": "pocos coches nacieron de una contradicción física tan violenta como el Lancia Delta S4."
+ },
+ {
+  "i": 4,
+  "start": 13.07,
+  "end": 15.37,
+  "syl": 11,
+  "text": "Para sobrevivir en el Grupo B,"
+ },
+ {
+  "i": 5,
+  "start": 15.37,
+  "end": 18.94,
+  "syl": 21,
+  "text": "la era más salvaje que haya conocido el automovilismo,"
+ },
+ {
+  "i": 6,
+  "start": 19.17,
+  "end": 31.64,
+  "syl": 78,
+  "text": "los ingenieros de Abarth y Lancia necesitaban un motor de cilindrada contenida —apenas 1.759 centímetros cúbicos— capaz de entregar una respuesta instantánea a la salida de una horquilla en Montecarlo y,"
+ },
+ {
+  "i": 7,
+  "start": 31.84,
+  "end": 32.68,
+  "syl": 6,
+  "text": "tres segundos después,"
+ },
+ {
+  "i": 8,
+  "start": 32.68,
+  "end": 36.23,
+  "syl": 19,
+  "text": "desatar una avalancha de caballos en una recta a fondo."
+ },
+ {
+  "i": 9,
+  "start": 36.97,
+  "end": 40.28,
+  "syl": 24,
+  "text": "Un turbocompresor grande ofrecía el caudal de aire necesario arriba,"
+ },
+ {
+  "i": 10,
+  "start": 40.28,
+  "end": 45.32,
+  "syl": 29,
+  "text": "pero tardaba en despertar y condenaba al coche a un retardo insoportable en baja."
+ },
+ {
+  "i": 11,
+  "start": 46.02,
+  "end": 48.41,
+  "syl": 18,
+  "text": "Un compresor volumétrico respondía desde el ralentí,"
+ },
+ {
+  "i": 12,
+  "start": 48.41,
+  "end": 52.92,
+  "syl": 26,
+  "text": "pero se convertía en un lastre térmico y mecánico a altas revoluciones."
+ },
+ {
+  "i": 13,
+  "start": 53.84,
+  "end": 56.45,
+  "syl": 16,
+  "text": "La solución de Turín fue no renunciar a ninguno:"
+ },
+ {
+  "i": 14,
+  "start": 56.95,
+  "end": 59.57,
+  "syl": 9,
+  "text": "construir un sistema twincharger,"
+ },
+ {
+  "i": 15,
+  "start": 59.57,
+  "end": 66.76,
+  "syl": 47,
+  "text": "una arquitectura de doble sobrealimentación donde un compresor volumétrico y un turbocompresor trabajan en serie sobre el mismo motor."
+ },
+ {
+  "i": 16,
+  "start": 67.73,
+  "end": 73.22,
+  "syl": 36,
+  "text": "Detrás de aquella locura había dos nombres propios que entendieron antes que nadie hacia dónde iba la competición:"
+ },
+ {
+  "i": 17,
+  "start": 73.22,
+  "end": 75.12,
+  "syl": 5,
+  "text": "Cesare Fiorio,"
+ },
+ {
+  "i": 18,
+  "start": 75.35,
+  "end": 78.4,
+  "syl": 19,
+  "text": "el carismático y implacable director del equipo Lancia,"
+ },
+ {
+  "i": 19,
+  "start": 78.61,
+  "end": 79.73,
+  "syl": 6,
+  "text": "y Claudio Lombardi,"
+ },
+ {
+  "i": 20,
+  "start": 80.0,
+  "end": 81.54,
+  "syl": 10,
+  "text": "el director técnico de Abarth."
+ },
+ {
+  "i": 21,
+  "start": 82.42,
+  "end": 95.35,
+  "syl": 76,
+  "text": "Fiorio había sufrido en 1984 y 1985 viendo cómo el Peugeot 205 T16 de Jean Todt aplastaba a su precioso Lancia 037 de tracción trasera."
+ },
+ {
+  "i": 22,
+  "start": 95.35,
+  "end": 98.29,
+  "syl": 15,
+  "text": "Sabía que la tracción integral ya no era una opción,"
+ },
+ {
+  "i": 23,
+  "start": 98.29,
+  "end": 99.91,
+  "syl": 11,
+  "text": "sino una cuestión de supervivencia."
+ },
+ {
+  "i": 24,
+  "start": 100.3,
+  "end": 103.76,
+  "syl": 19,
+  "text": "Así que le dio carta blanca a Lombardi con una única orden:"
+ },
+ {
+  "i": 25,
+  "start": 104.26,
+  "end": 108.61,
+  "syl": 24,
+  "text": "construir un coche capaz de recuperar el trono para Italia a cualquier precio."
+ },
+ {
+  "i": 26,
+  "start": 109.53,
+  "end": 110.1,
+  "syl": 3,
+  "text": "Lombardi,"
+ },
+ {
+  "i": 27,
+  "start": 110.3,
+  "end": 115.24,
+  "syl": 36,
+  "text": "un genio de la termodinámica que más tarde acabaría diseñando motores de Fórmula 1 para Ferrari,"
+ },
+ {
+  "i": 28,
+  "start": 115.5,
+  "end": 118.79,
+  "syl": 22,
+  "text": "decidió que no bastaba con copiar el esquema de Peugeot o Audi."
+ },
+ {
+  "i": 29,
+  "start": 119.2,
+  "end": 123.17,
+  "syl": 24,
+  "text": "Tenían que ir un paso más allá en la gestión del aire y la entrega de par."
+ },
+ {
+  "i": 30,
+  "start": 124.11,
+  "end": 127.87,
+  "syl": 24,
+  "text": "El corazón del conjunto es el bloque motor de cuatro cilindros en línea,"
+ },
+ {
+  "i": 31,
+  "start": 127.87,
+  "end": 131.95,
+  "syl": 24,
+  "text": "con culata multiválvula de dieciséis válvulas y doble árbol de levas,"
+ },
+ {
+  "i": 32,
+  "start": 131.95,
+  "end": 138.16,
+  "syl": 39,
+  "text": "diseñado para soportar presiones de soplado brutales sin levantar culata ni comprometer la rigidez del cigüeñal."
+ },
+ {
+  "i": 33,
+  "start": 138.9,
+  "end": 143.26,
+  "syl": 31,
+  "text": "Sobre ese bloque se articula una cadena de admisión que no funciona como un tubo recto,"
+ },
+ {
+  "i": 34,
+  "start": 143.26,
+  "end": 146.16,
+  "syl": 16,
+  "text": "sino como un circuito de transición controlada."
+ },
+ {
+  "i": 35,
+  "start": 146.38,
+  "end": 151.34,
+  "syl": 31,
+  "text": "El aire entra por el filtro y se dirige primero hacia el compresor volumétrico tipo Roots,"
+ },
+ {
+  "i": 36,
+  "start": 151.67,
+  "end": 154.82,
+  "syl": 21,
+  "text": "un Volumex de origen Lancia modificado para competición."
+ },
+ {
+  "i": 37,
+  "start": 155.26,
+  "end": 159.18,
+  "syl": 27,
+  "text": "Este compresor está acoplado mecánicamente al cigüeñal mediante correa,"
+ },
+ {
+  "i": 38,
+  "start": 159.55,
+  "end": 163.54,
+  "syl": 26,
+  "text": "lo que significa que su rotor gira en proporción directa al régimen del motor."
+ },
+ {
+  "i": 39,
+  "start": 163.91,
+  "end": 165.2,
+  "syl": 8,
+  "text": "Desde las primeras vueltas,"
+ },
+ {
+  "i": 40,
+  "start": 165.33,
+  "end": 169.65,
+  "syl": 29,
+  "text": "empuja aire hacia la admisión sin esperar a que los gases de escape cobren energía."
+ },
+ {
+  "i": 41,
+  "start": 170.16,
+  "end": 172.16,
+  "syl": 13,
+  "text": "Justo detrás del compresor volumétrico,"
+ },
+ {
+  "i": 42,
+  "start": 172.31,
+  "end": 174.43,
+  "syl": 10,
+  "text": "en serie y no en paralelo,"
+ },
+ {
+  "i": 43,
+  "start": 174.43,
+  "end": 176.63,
+  "syl": 12,
+  "text": "se sitúa el turbocompresor KKK."
+ },
+ {
+  "i": 44,
+  "start": 177.12,
+  "end": 179.69,
+  "syl": 18,
+  "text": "Que estén en serie es un detalle crítico de ingeniería:"
+ },
+ {
+  "i": 45,
+  "start": 179.69,
+  "end": 182.9,
+  "syl": 19,
+  "text": "el Volumex no solo llena los cilindros a bajo régimen,"
+ },
+ {
+  "i": 46,
+  "start": 182.9,
+  "end": 186.08,
+  "syl": 18,
+  "text": "sino que precomprime el aire que alimenta al turbo,"
+ },
+ {
+  "i": 47,
+  "start": 186.08,
+  "end": 190.68,
+  "syl": 28,
+  "text": "ayudando a que la turbina arranque antes y reduciendo el escalón de entrega."
+ },
+ {
+  "i": 48,
+  "start": 191.07,
+  "end": 198.07,
+  "syl": 42,
+  "text": "El compresor del turbo comprime aún más ese flujo y lo envía hacia el sistema de refrigeración antes de entrar en los cilindros."
+ },
+ {
+  "i": 49,
+  "start": 198.52,
+  "end": 201.85,
+  "syl": 22,
+  "text": "Para que esa doble compresión no destruya el motor por detonación,"
+ },
+ {
+  "i": 50,
+  "start": 202.16,
+  "end": 204.35,
+  "syl": 14,
+  "text": "el intercooler cumple un papel decisivo."
+ },
+ {
+  "i": 51,
+  "start": 204.79,
+  "end": 205.99,
+  "syl": 9,
+  "text": "Al comprimir aire dos veces,"
+ },
+ {
+  "i": 52,
+  "start": 205.99,
+  "end": 207.73,
+  "syl": 10,
+  "text": "la temperatura se dispara;"
+ },
+ {
+  "i": 53,
+  "start": 208.25,
+  "end": 215.74,
+  "syl": 46,
+  "text": "enfriarlo antes del colector de admisión aumenta la densidad de la carga y permite mantener presiones elevadas con mayor margen térmico."
+ },
+ {
+  "i": 54,
+  "start": 216.15,
+  "end": 216.66,
+  "syl": 3,
+  "text": "A su vez,"
+ },
+ {
+  "i": 55,
+  "start": 216.85,
+  "end": 227.72,
+  "syl": 71,
+  "text": "el circuito de escape alimenta la caracola de turbina del KKK mediante colectores de diseño ajustado para evacuar los gases con rapidez y sostener el soplado en la zona alta del cuentavueltas."
+ },
+ {
+  "i": 56,
+  "start": 228.14,
+  "end": 231.33,
+  "syl": 23,
+  "text": "Cuando los primeros prototipos salieron a rodar en los tramos de prueba,"
+ },
+ {
+  "i": 57,
+  "start": 231.67,
+  "end": 234.78,
+  "syl": 18,
+  "text": "incluso los pilotos más curtidos se quedaron sin palabras."
+ },
+ {
+  "i": 58,
+  "start": 235.16,
+  "end": 236.01,
+  "syl": 4,
+  "text": "Markku Alén,"
+ },
+ {
+  "i": 59,
+  "start": 236.19,
+  "end": 243.3,
+  "syl": 49,
+  "text": "el veterano finlandés que llevaba años defendiendo los colores de Lancia y que conocía de memoria el carácter nervioso del 037,"
+ },
+ {
+  "i": 60,
+  "start": 243.7,
+  "end": 246.15,
+  "syl": 15,
+  "text": "fue uno de los primeros en probar aquella bestia."
+ },
+ {
+  "i": 61,
+  "start": 246.61,
+  "end": 247.66,
+  "syl": 7,
+  "text": "Alén recordaba que,"
+ },
+ {
+  "i": 62,
+  "start": 247.66,
+  "end": 254.9,
+  "syl": 46,
+  "text": "mientras los demás coches del Grupo B te obligaban a anticipar el golpe del turbo y frenar con antelación para cargar el eje delantero,"
+ },
+ {
+  "i": 63,
+  "start": 255.3,
+  "end": 260.3,
+  "syl": 31,
+  "text": "el Delta S4 salía de las curvas lentas como si le hubieran disparado desde un cañón."
+ },
+ {
+  "i": 64,
+  "start": 260.77,
+  "end": 266.27,
+  "syl": 34,
+  "text": "Pero si hubo un piloto que realmente entendió y llevó al límite la arquitectura de Lombardi,"
+ },
+ {
+  "i": 65,
+  "start": 266.4,
+  "end": 268.02,
+  "syl": 8,
+  "text": "ese fue Henri Toivonen."
+ },
+ {
+  "i": 66,
+  "start": 268.02,
+  "end": 268.5,
+  "syl": 2,
+  "text": "Joven,"
+ },
+ {
+  "i": 67,
+  "start": 268.5,
+  "end": 271.61,
+  "syl": 22,
+  "text": "agresivo y con una sensibilidad mecánica extraordinaria,"
+ },
+ {
+  "i": 68,
+  "start": 271.9,
+  "end": 276.69,
+  "syl": 31,
+  "text": "Toivonen formó junto a su copiloto Sergio Cresto el arma definitiva de Cesare Fiorio."
+ },
+ {
+  "i": 69,
+  "start": 276.69,
+  "end": 278.47,
+  "syl": 11,
+  "text": "En el debut mundialista del coche,"
+ },
+ {
+  "i": 70,
+  "start": 278.47,
+  "end": 281.44,
+  "syl": 21,
+  "text": "en el Rally de Gran Bretaña de 1985,"
+ },
+ {
+  "i": 71,
+  "start": 281.44,
+  "end": 286.82,
+  "syl": 29,
+  "text": "Toivonen y Alén firmaron un doblete histórico que dejó helada a la competencia."
+ },
+ {
+  "i": 72,
+  "start": 287.03,
+  "end": 293.49,
+  "syl": 38,
+  "text": "La pieza que separa una ocurrencia de taller de una obra maestra de ingeniería es el sistema de transición y bypass."
+ },
+ {
+  "i": 73,
+  "start": 294.2,
+  "end": 295.98,
+  "syl": 11,
+  "text": "A bajas y medias revoluciones,"
+ },
+ {
+  "i": 74,
+  "start": 296.16,
+  "end": 307.36,
+  "syl": 72,
+  "text": "una válvula de derivación y un embrague electromagnético —junto con trampillas de control de flujo— mantienen el circuito trabajando con el protagonismo del compresor volumétrico y el apoyo progresivo del turbo."
+ },
+ {
+  "i": 75,
+  "start": 308.25,
+  "end": 314.56,
+  "syl": 41,
+  "text": "A medida que suben las revoluciones y la presión de escape alcanza el umbral donde el turbocompresor es autosuficiente,"
+ },
+ {
+  "i": 76,
+  "start": 314.7,
+  "end": 319.47,
+  "syl": 33,
+  "text": "el sistema abre el paso directo y desacopla el compresor volumétrico mediante su embrague."
+ },
+ {
+  "i": 77,
+  "start": 320.0,
+  "end": 322.36,
+  "syl": 14,
+  "text": "Desacoplar el Volumex no es un capricho:"
+ },
+ {
+  "i": 78,
+  "start": 322.88,
+  "end": 326.3,
+  "syl": 22,
+  "text": "un compresor movido por correa absorbe potencia del cigüeñal y,"
+ },
+ {
+  "i": 79,
+  "start": 326.49,
+  "end": 327.91,
+  "syl": 10,
+  "text": "a altísimas revoluciones,"
+ },
+ {
+  "i": 80,
+  "start": 327.91,
+  "end": 330.41,
+  "syl": 13,
+  "text": "calienta el aire más de lo que conviene."
+ },
+ {
+  "i": 81,
+  "start": 331.08,
+  "end": 333.32,
+  "syl": 16,
+  "text": "Al desconectarlo cuando el turbo toma el mando,"
+ },
+ {
+  "i": 82,
+  "start": 333.63,
+  "end": 339.01,
+  "syl": 37,
+  "text": "el motor recupera par útil y evita que el compresor actúe como un tapón aerodinámico en la admisión."
+ },
+ {
+  "i": 83,
+  "start": 339.72,
+  "end": 340.35,
+  "syl": 4,
+  "text": "Sin embargo,"
+ },
+ {
+  "i": 84,
+  "start": 340.61,
+  "end": 350.72,
+  "syl": 65,
+  "text": "esa transición exige válvulas de retención y antirretorno muy rápidas para que la presión del turbo no retroceda hacia el compresor desconectado ni genere golpes de ariete en los conductos."
+ },
+ {
+  "i": 85,
+  "start": 351.58,
+  "end": 357.37,
+  "syl": 36,
+  "text": "La regulación final de la presión recae sobre las válvulas de descarga o wastegate y las válvulas de alivio."
+ },
+ {
+  "i": 86,
+  "start": 358.11,
+  "end": 359.34,
+  "syl": 10,
+  "text": "En un sistema escalonado,"
+ },
+ {
+  "i": 87,
+  "start": 359.5,
+  "end": 361.77,
+  "syl": 14,
+  "text": "el control de picos de presión es delicado:"
+ },
+ {
+  "i": 88,
+  "start": 362.27,
+  "end": 363.66,
+  "syl": 9,
+  "text": "si la compuerta abre tarde,"
+ },
+ {
+  "i": 89,
+  "start": 363.91,
+  "end": 365.09,
+  "syl": 10,
+  "text": "la sobrepresión castiga juntas,"
+ },
+ {
+  "i": 90,
+  "start": 365.09,
+  "end": 366.49,
+  "syl": 6,
+  "text": "pistones y bielas;"
+ },
+ {
+  "i": 91,
+  "start": 366.61,
+  "end": 368.38,
+  "syl": 8,
+  "text": "si abre pronto o fuga,"
+ },
+ {
+  "i": 92,
+  "start": 368.38,
+  "end": 370.6,
+  "syl": 13,
+  "text": "se pierde empuje en mitad de la marcha."
+ },
+ {
+  "i": 93,
+  "start": 370.6,
+  "end": 371.3,
+  "syl": 5,
+  "text": "En la práctica,"
+ },
+ {
+  "i": 94,
+  "start": 372.26,
+  "end": 374.44,
+  "syl": 13,
+  "text": "los mecánicos debían vigilar manguitos,"
+ },
+ {
+  "i": 95,
+  "start": 374.44,
+  "end": 375.38,
+  "syl": 5,
+  "text": "abrazaderas,"
+ },
+ {
+  "i": 96,
+  "start": 375.38,
+  "end": 378.51,
+  "syl": 18,
+  "text": "juntas y tolerancias térmicas con una frecuencia implacable,"
+ },
+ {
+  "i": 97,
+  "start": 378.51,
+  "end": 384.88,
+  "syl": 33,
+  "text": "porque el calor acumulado bajo el capó del Delta S4 ponía a prueba cada componente."
+ },
+ {
+  "i": 98,
+  "start": 385.82,
+  "end": 386.41,
+  "syl": 4,
+  "text": "En el tramo,"
+ },
+ {
+  "i": 99,
+  "start": 386.6,
+  "end": 388.83,
+  "syl": 18,
+  "text": "el comportamiento del coche reflejaba esa dualidad."
+ },
+ {
+  "i": 100,
+  "start": 388.83,
+  "end": 389.21,
+  "syl": 3,
+  "text": "Abajo,"
+ },
+ {
+  "i": 101,
+  "start": 389.91,
+  "end": 396.21,
+  "syl": 43,
+  "text": "el empuje era inmediato y permitía salir catapultado de curvas lentas donde otros motores de rally aún estaban despertando."
+ },
+ {
+  "i": 102,
+  "start": 396.21,
+  "end": 397.34,
+  "syl": 6,
+  "text": "En la zona media,"
+ },
+ {
+  "i": 103,
+  "start": 398.06,
+  "end": 403.99,
+  "syl": 38,
+  "text": "la transición entre el soplado mecánico y el turbo exigía manos firmes y sensibilidad en el pedal derecho,"
+ },
+ {
+  "i": 104,
+  "start": 403.99,
+  "end": 407.27,
+  "syl": 18,
+  "text": "porque el cambio de carácter no siempre era imperceptible."
+ },
+ {
+  "i": 105,
+  "start": 407.27,
+  "end": 408.12,
+  "syl": 4,
+  "text": "Y arriba,"
+ },
+ {
+  "i": 106,
+  "start": 408.79,
+  "end": 411.56,
+  "syl": 15,
+  "text": "cuando el KKK respiraba a pleno pulmón,"
+ },
+ {
+  "i": 107,
+  "start": 411.56,
+  "end": 415.86,
+  "syl": 22,
+  "text": "el Delta S4 entraba en otra dimensión de aceleración,"
+ },
+ {
+  "i": 108,
+  "start": 415.86,
+  "end": 419.87,
+  "syl": 25,
+  "text": "obligando al piloto a anticipar cada frenada con un margen mínimo."
+ },
+ {
+  "i": 109,
+  "start": 419.87,
+  "end": 424.15,
+  "syl": 29,
+  "text": "A la estructura oficial se sumó también un joven italiano que venía empujando fuerte:"
+ },
+ {
+  "i": 110,
+  "start": 424.65,
+  "end": 425.7,
+  "syl": 4,
+  "text": "Miki Biasion,"
+ },
+ {
+  "i": 111,
+  "start": 426.03,
+  "end": 435.62,
+  "syl": 60,
+  "text": "que con el Delta S4 de la estructura privada Jolly Club y luego con el equipo oficial demostró que el coche también podía ser terriblemente eficaz en asfalto y tierra rota,"
+ },
+ {
+  "i": 112,
+  "start": 435.62,
+  "end": 440.64,
+  "syl": 30,
+  "text": "logrando su primera victoria mundialista en Argentina en 1986."
+ },
+ {
+  "i": 113,
+  "start": 441.33,
+  "end": 444.66,
+  "syl": 18,
+  "text": "Biasion y Alén coincidían en algo que hoy cuesta imaginar:"
+ },
+ {
+  "i": 114,
+  "start": 445.18,
+  "end": 448.4,
+  "syl": 20,
+  "text": "el Delta S4 no perdonaba un segundo de distracción."
+ },
+ {
+  "i": 115,
+  "start": 448.4,
+  "end": 455.71,
+  "syl": 43,
+  "text": "Si el piloto dudaba en una curva rápida o soltaba el acelerador a mitad de la transición entre el Volumex y el turbo,"
+ },
+ {
+  "i": 116,
+  "start": 455.71,
+  "end": 458.64,
+  "syl": 20,
+  "text": "el coche podía desestabilizarse en cuestión de milésimas."
+ },
+ {
+  "i": 117,
+  "start": 459.5,
+  "end": 467.23,
+  "syl": 53,
+  "text": "Y esa misma capacidad de acelerar más rápido de lo que el ojo humano podía procesar acabó convirtiéndose en el detonante del final del Grupo B."
+ },
+ {
+  "i": 118,
+  "start": 468.1,
+  "end": 469.9,
+  "syl": 14,
+  "text": "En mayo de 1986,"
+ },
+ {
+  "i": 119,
+  "start": 469.9,
+  "end": 471.7,
+  "syl": 10,
+  "text": "durante el Rally de Córcega,"
+ },
+ {
+  "i": 120,
+  "start": 472.02,
+  "end": 477.56,
+  "syl": 36,
+  "text": "Henri Toivonen y Sergio Cresto perdieron la vida en un trágico accidente que conmocionó al mundo del motor."
+ },
+ {
+  "i": 121,
+  "start": 478.55,
+  "end": 479.26,
+  "syl": 4,
+  "text": "Horas después,"
+ },
+ {
+  "i": 122,
+  "start": 479.61,
+  "end": 484.1,
+  "syl": 31,
+  "text": "la fía anunció la prohibición definitiva del Grupo B al término de aquella temporada."
+ },
+ {
+  "i": 123,
+  "start": 485.14,
+  "end": 486.22,
+  "syl": 7,
+  "text": "Hasta el último rally,"
+ },
+ {
+  "i": 124,
+  "start": 486.45,
+  "end": 493.58,
+  "syl": 43,
+  "text": "Markku Alén peleó contra el Peugeot de Juha Kankkunen en una batalla agónica que incluso tuvo un giro de guion en los despachos,"
+ },
+ {
+  "i": 125,
+  "start": 493.58,
+  "end": 496.54,
+  "syl": 17,
+  "text": "dejando claro que el Delta S4 seguía siendo,"
+ },
+ {
+  "i": 126,
+  "start": 496.54,
+  "end": 498.31,
+  "syl": 11,
+  "text": "desde el punto de vista técnico,"
+ },
+ {
+  "i": 127,
+  "start": 498.31,
+  "end": 500.87,
+  "syl": 16,
+  "text": "una máquina capaz de ganar en cualquier superficie."
+ },
+ {
+  "i": 128,
+  "start": 501.86,
+  "end": 504.64,
+  "syl": 18,
+  "text": "Esa complejidad también explica su talón de Aquiles."
+ },
+ {
+  "i": 129,
+  "start": 505.16,
+  "end": 506.31,
+  "syl": 6,
+  "text": "Más piezas móviles,"
+ },
+ {
+  "i": 130,
+  "start": 506.46,
+  "end": 507.55,
+  "syl": 6,
+  "text": "más acoplamientos,"
+ },
+ {
+  "i": 131,
+  "start": 507.68,
+  "end": 511.46,
+  "syl": 20,
+  "text": "más tuberías y más puntos de fuga significaban mayor masa,"
+ },
+ {
+  "i": 132,
+  "start": 511.75,
+  "end": 516.29,
+  "syl": 28,
+  "text": "mayor volumen en el vano motor y un mantenimiento extenuante entre asistencias."
+ },
+ {
+  "i": 133,
+  "start": 517.13,
+  "end": 517.69,
+  "syl": 3,
+  "text": "Aun así,"
+ },
+ {
+  "i": 134,
+  "start": 517.89,
+  "end": 520.98,
+  "syl": 17,
+  "text": "el twincharger del Lancia Delta S4 demostró que,"
+ },
+ {
+  "i": 135,
+  "start": 521.11,
+  "end": 523.54,
+  "syl": 17,
+  "text": "cuando la fía impone límites estrictos de cilindrada,"
+ },
+ {
+  "i": 136,
+  "start": 523.54,
+  "end": 530.43,
+  "syl": 42,
+  "text": "la ingeniería puede resolver el dilema del retardo combinando mecánica directa y recuperación de energía de escape."
+ },
+ {
+  "i": 137,
+  "start": 531.37,
+  "end": 534.88,
+  "syl": 26,
+  "text": "Si te ha gustado este recorrido por la arquitectura del Delta S4,"
+ },
+ {
+  "i": 138,
+  "start": 535.04,
+  "end": 537.77,
+  "syl": 18,
+  "text": "sus ingenieros y los pilotos que lo llevaron al límite,"
+ },
+ {
+  "i": 139,
+  "start": 538.03,
+  "end": 539.11,
+  "syl": 7,
+  "text": "suscríbete al canal,"
+ },
+ {
+  "i": 140,
+  "start": 539.38,
+  "end": 545.53,
+  "syl": 37,
+  "text": "deja tu like y cuéntame en los comentarios qué otro sistema de competición quieres ver desmontado pieza a pieza."
+ },
+ {
+  "i": 141,
+  "start": 545.83,
+  "end": 547.71,
+  "syl": 10,
+  "text": "¡Nos vemos en el próximo tramo!"
+ }
+]
