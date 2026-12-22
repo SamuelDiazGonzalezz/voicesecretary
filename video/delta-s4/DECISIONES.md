@@ -61,6 +61,17 @@ También había un tema sobrante en el encargo («El secreto hidráulico… Citr
 9. Color: dos planos del vídeo traían el cielo verdoso y se han neutralizado; la exportación convierte bien la matriz de color para que los rojos Martini no viren a naranja.
 10. Sonido: las pausas con el coche solo se bajaron para que no salten sobre la voz.
 
+## Tráiler vertical de 20 s (`trailer/`)
+
+- **Qué es:** 1080×1920, 16,1 s de renders 3D del documental y 3,9 s con la imagen del cliente a pantalla completa.
+- **Por qué se vuelve a renderizar en vertical** en vez de recortar el vídeo horizontal: el recorte dejaba el motor cortado, perdía dos tercios de la imagen y arrastraba los rótulos. Son los mismos modelos 3D con cámaras nuevas.
+- **Guion:** cuatro frases de la locución original (el motor más loco, la contradicción física, la solución de Turín y «disparado desde un cañón»). La última cae sobre el coche que se echa encima de la cámara.
+- **Planos:** motor abierto, coche encendiendo faros, carrocería transparente, Volumex, turbo KKK, circuito completo, escape sobre la turbina y salida del coche.
+- **Sonido:** motor y pasada reales del S4, con el pico de la pasada en el corte a la imagen final. Música nueva con el motivo del documental.
+- **Se descartó:** usar los clips de película (el cliente pidió renders 3D) y partir en dos los subtítulos «Grupo B» y «Delta S4».
+- **Se corrigió:** el coche salía cortado, los faros parecían apagados, la sombra partía el parabrisas al moverse el coche (ahora se mueve la cámara) y la mezcla iba 0,27 s adelantada.
+- **Cómo se rehace:** `trailer/render.sh`.
+
 ## Cómo se rehace
 
 ```

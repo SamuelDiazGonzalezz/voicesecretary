@@ -5,11 +5,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
-import { W, H, DURATION } from '../src/timeline.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const SRC = arg('--src', 'src');   // carpeta con index.html: 'src' (documental) o 'trailer' (vertical)
+const { W, H, DURATION } = await import(`../${SRC}/timeline.js`);
 const fps = Number(arg('--fps', 30));
 const out = path.resolve(root, arg('--out', 'out/render-30fps.mp4'));
 const from = Number(arg('--from', 0));
@@ -25,7 +26,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
-const url = `http://127.0.0.1:${server.address().port}/src/index.html?still`;
+const url = `http://127.0.0.1:${server.address().port}/${SRC}/index.html?still`;
 
 const browser = await chromium.launch({
   args: ['--disable-gpu-vsync', '--force-color-profile=srgb', '--font-render-hinting=none', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],

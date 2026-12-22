@@ -9,3 +9,7 @@ out/*
 out/tmp/*
 !out/tmp/*.js
 assets/clip/
+
+# Tráiler vertical
+trailer/*.wav
+trailer/tmp/
