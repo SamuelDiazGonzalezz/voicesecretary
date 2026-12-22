@@ -109,10 +109,14 @@ const SPLIT = {
   0: 'El motor|más loco|del Grupo B', 3: 'Pocos coches|nacieron de|una contradicción|física|tan violenta|como el|Lancia Delta S4',
   13: 'La solución|de Turín|fue no|renunciar|a ninguno', 63: 'El Delta S4|salía de las|curvas lentas|como si le|hubieran|disparado|desde|un cañón',
 };
+// Arranques medidos en la onda de la voz donde el reparto por sílabas se adelantaba (índice de grupo: segundos).
+const ONSET = { 3: { 3: 2.05, 4: 2.52, 5: 3.3, 6: 3.65 }, 63: { 1: 1.25, 2: 1.93, 3: 2.75, 4: 3.15, 5: 3.5 } };
 const syl = (w) => Math.max(1, (w.toLowerCase().replace('s4', 'esecuatro').match(/[aeiouáéíóúü]+/g) ?? []).length) + 0.4 * w.split(' ').length;
 const SUBS = VO.flatMap((c) => {
   const g = SPLIT[c.i].split('|'), k = g.map(syl), tot = k.reduce((a, b) => a + b, 0);
-  let t = c.start; return g.map((w, i) => { const d = (c.end - c.start) * k[i] / tot, r = [t, t + d, w]; t += d; return r; });
+  let t = c.start;
+  const st = g.map((w, i) => { const r = c.start + (ONSET[c.i]?.[i] ?? t - c.start); t += (c.end - c.start) * k[i] / tot; return r; });
+  return g.map((w, i) => [st[i], st[i + 1] ?? c.end, w]);
 });
 function subtitles(t) {
   const s = SUBS.find(([a, b]) => t >= a && t < b); if (!s || t >= END) return;
