@@ -178,7 +178,7 @@ const sIntercooler = k3D({
   state: (t, s0) => {
     const cutc = ease.inOut(prog(t, at(50, 0.2), at(50, 1.4)));
     return { crank: integ(t, s0, () => 1.3 * RPS), tb: integ(t, s0, () => 5 * RPS),
-      clutch: 1, ap: lerp(3, 5, cutc), xray: { all: 1 - 0.0 * cutc, icTank: 1 - cutc, icCore: 1 - cutc, icFin: 1 - cutc, stand: 1, tube: 1, hose: lerp(1, 0.5, cutc) }, cut: { ic: lerp(60, 34.1, cutc) }, vis: { covers: true }, flows: circuit(t, { amt: 1, speed: 0.5, exh: 0.85, onlyIntake: false }), heat: 0.75 };
+      clutch: 1, ap: lerp(3, 5, cutc), expo: lerp(0.95, 0.68, cutc), xray: { all: 1 - 0.0 * cutc, icTank: 1 - cutc, icCore: 1 - cutc, icFin: 1 - cutc, stand: 1, tube: 1, hose: lerp(1, 0.5, cutc) }, cut: { ic: lerp(60, 34.1, cutc) }, vis: { covers: true }, flows: circuit(t, { amt: 1, speed: 0.5, exh: 0.85, onlyIntake: false }), heat: 0.75 };
   },
   cam: (t, s0) => camKeys(t, [
     ok(s0, [TB.x + 4, 4, 0], 1.15, 0.22, 88, 30, 0.05), ok(at(48, 4.0), [TB.x + 6, 22, 0], 1.2, 0.32, 104, 30, 0.08),
