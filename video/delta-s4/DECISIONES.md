@@ -10,7 +10,7 @@ El esquema de fábrica que venía en el ZIP enseña este recorrido en el coche r
 
 La locución dice lo contrario: que el aire va «primero hacia el compresor volumétrico» y que «justo detrás» está el turbo. El audio es del cliente y no se puede cambiar, así que **el vídeo sigue el orden que cuenta la voz**: una imagen que la contradijera parecería un error. Los componentes sí son los reales. Para corregir el orden habría que regrabar los párrafos «El aire entra por el filtro…» y «Justo detrás del compresor volumétrico…»; el modelo 3D se puede reordenar.
 
-También había un tema sobrante en el encargo («El secreto hidráulico… Citroën Xsara WRC»). Se ha tomado como resto de una petición anterior: el título, el audio y el material son del Delta S4.
+También había un tema sobrante en el encargo («El secreto hidráulico… Citroën Xsara WRC»). Era un error, confirmado por el cliente: el vídeo trata solo del Delta S4.
 
 ## Qué se decidió y por qué
 
