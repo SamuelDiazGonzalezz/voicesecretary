@@ -72,6 +72,14 @@ También había un tema sobrante en el encargo («El secreto hidráulico… Citr
 - **Se corrigió:** el coche salía cortado, los faros parecían apagados, la sombra partía el parabrisas al moverse el coche (ahora se mueve la cámara) y la mezcla iba 0,27 s adelantada.
 - **Cómo se rehace:** `trailer/render.sh`.
 
+## Reels verticales (`reels/`)
+
+- Siete reels de 1:20 a 1:29, uno por bloque del documental, con el formato del canal y la imagen del cliente al final. Ninguno pasa de 90 s, el límite de los Reels de Facebook.
+- **Subtítulos:** se reparten sobre el tiempo hablado real, medido en la onda, y las comas se anclan a los silencios. «La fía» del guion se escribe «la FIA».
+- **Fondo:** más desenfocado que en los reels anteriores, porque se adivinaban letras de los rótulos.
+- **Se dejaron fuera** la frase de enlace «Biasion y Alén coincidían en algo…», las palabras «A su vez» y la despedida, para que cada reel arranque con fuerza.
+- **Programación:** desde el 23 de diciembre de 2026 a las 9:00 de Madrid, uno cada 4 horas, en YouTube, Facebook y TikTok (`reels/scheduled.json`).
+
 ## Cómo se rehace
 
 ```

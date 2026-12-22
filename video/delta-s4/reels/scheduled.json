@@ -1,0 +1,51 @@
+[
+ {
+  "clip": 1,
+  "when": "2026-12-23T08:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1797975601589_3fa0d57e65ebdb6a_delta-s4-reel1.mp4",
+  "postId": "6b2aee334cf70480a31b7f69",
+  "tiktokPostId": "6b2aee350c9990fdd66055fd"
+ },
+ {
+  "clip": 2,
+  "when": "2026-12-23T12:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1797975607768_4aeb35f6ca63f377_delta-s4-reel2.mp4",
+  "postId": "6b2aee39893c66572550d67a",
+  "tiktokPostId": "6b2aee3b96cf52f036451cba"
+ },
+ {
+  "clip": 3,
+  "when": "2026-12-23T16:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1797975612377_558a44f56beaf649_delta-s4-reel3.mp4",
+  "postId": "6b2aee3e0c9990fdd6605625",
+  "tiktokPostId": "6b2aee424cf70480a31b7fd4"
+ },
+ {
+  "clip": 4,
+  "when": "2026-12-23T20:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1797975619751_b78272ffd02ec261_delta-s4-reel4.mp4",
+  "postId": "6b2aee450c9990fdd6605640",
+  "tiktokPostId": "6b2aee460c9990fdd6605656"
+ },
+ {
+  "clip": 5,
+  "when": "2026-12-24T00:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1797975624314_bdb8d8800cb6c626_delta-s4-reel5.mp4",
+  "postId": "6b2aee4a2bd83c6a03e3d3b2",
+  "tiktokPostId": "6b2aee4d550281c2827408f3"
+ },
+ {
+  "clip": 6,
+  "when": "2026-12-24T04:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1797975630828_535283b37cfd5edd_delta-s4-reel6.mp4",
+  "postId": "6b2aee50550281c28274090f",
+  "tiktokPostId": "6b2aee52550281c28274091b"
+ },
+ {
+  "clip": 7,
+  "when": "2026-12-24T08:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1797975635107_b99e5e88fc168422_delta-s4-reel7.mp4",
+  "postId": "6b2aee54550281c282740933",
+  "tiktokPostId": "6b2aee572bd83c6a03e3d403"
+ }
+]
