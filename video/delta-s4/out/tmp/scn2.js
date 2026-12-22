@@ -27,6 +27,7 @@ function circuit(t, { mode = 'vx', amt = 1, speed = 0.5, exh = 1, hot = false, o
 
 // --- El bloque: cuatro cilindros, 16 válvulas, doble árbol, cigüeñal. -------------------------------
 const sBlock = k3D({
+  off: [0.05, 0.115],
   state: (t, s0) => {
     const c = prog(t, at(31, 0.2), at(31, 1.4));
     return { crank: integ(t, s0, () => 1.1 * RPS), flash: c, cut: { eng: lerp(17, 0, ease.inOut(c)) }, vis: { vx: false, tb: false, pipes: false, covers: c < 0.02 }, ap: 5, heat: 0 };
@@ -34,7 +35,7 @@ const sBlock = k3D({
   cam: (t, s0) => camKeys(t, [
     ok(s0, [0, 2, 0], 0.62, 0.3, 175, 30), ok(at(31, 0.0), [0, 2, 0], 0.42, 0.26, 150, 30),
     ok(at(31, 1.6), [0, 12, 0], 0.22, 0.42, 108, 30), ok(at(32, 0.2), [0, 10, 0], 0.12, 0.36, 104, 30),
-    ok(at(32, 2.4), [0, -4, 0], -0.1, 0.14, 120, 30), ok(at(32, 6.6), [0, -4, 0], -0.22, 0.1, 128, 30),
+    ok(at(32, 2.4), [0, 1, 0], -0.1, 0.14, 132, 30), ok(at(32, 6.6), [0, 1, 0], -0.22, 0.1, 138, 30),
   ]),
   over: (t, s0) => {
     tag(t, 'EL CORAZÓN DEL CONJUNTO', M, 150, s0 + 0.15, COLOR.yellow, { exit: null });
@@ -233,6 +234,6 @@ const sTwin = k3D({
     if (0) label(ctx, '', M, 340, DIM, prog(t, at(15, 0.6), at(15, 1.2)), { size: 40, spacing: 0, weight: 600 });
     tag3(t, [-20, VX.cy - 3, VX.cz + 4], -90, 230, 'COMPRESOR VOLUMÉTRICO', at(15, 3.0), COLOR.yellow);
     tag3(t, [TB.x, TB.y - 5, TB.zc + 3], 130, 190, 'TURBOCOMPRESOR', at(15, 4.6), COLOR.fire);
-    label(ctx, 'EN SERIE SOBRE EL MISMO MOTOR', M, 980, COLOR.paper, prog(t, at(15, 5.6), at(15, 6.2)), { size: 28, spacing: 6, weight: 800 });
+    label(ctx, 'EN SERIE SOBRE EL MISMO MOTOR', M, 402, COLOR.paper, prog(t, at(15, 5.6), at(15, 6.2)), { size: 28, spacing: 6, weight: 800 });
   },
 });

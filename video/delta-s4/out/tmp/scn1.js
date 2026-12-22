@@ -243,7 +243,8 @@ function sBeyond(t, s0, s1) {
   bg();
   const u = span(t, s0, s1);
   ctx.save(); zoomAbout(lerp(1.0, 1.03, ease.inOut(u)));
-  tag(t, 'NO BASTABA CON COPIAR A PEUGEOT O AUDI', M, 300, s0 + 0.2);
+  tag(t, 'EL ESQUEMA DE PEUGEOT O AUDI', M, 300, s0 + 0.2);
+  lines(t, ['No bastaba con copiar'], M, 410, 0, 104, at(28, 0.5), { exit: [at(29, -0.4), at(29, -0.05)] });
   lines(t, ['Un paso más allá'], M, 410, 0, 104, at(29, 0.0));
   const col = (x, a, b, t0) => {
     const p = ease.outExpo(prog(t, t0, t0 + 0.7));
