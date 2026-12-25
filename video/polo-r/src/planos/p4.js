@@ -2,7 +2,7 @@
 import { T, mm, I, S, RX, RY, RZ, ap, caja as luzCaja, defMat, MAT, hex, PLATO, V as Ve, entre, suave, tramo } from '../motor3.js';
 import { V, F, P, pausa } from '../linea.js'; import { sat, mez, pr, cur, pe, ida, via, camara, azar, rui } from '../curvas.js'; import { plano, estudio, CORTE, plan } from './base.js';
 import { todo, MOTOR, CAJA, DIFD, DIFT, transmision } from '../conjunto.js'; import { motor } from '../propulsor.js'; import { caja, estado, diferencial, embragueFM, conico, semieje, arbolLong, YG, YA, SEC, DIF, BAR } from '../transmision.js';
-import { interior, volante, LUG } from '../interior.js'; import { actuador, actEnCaja } from '../extras.js'; import { coche } from '../coche.js';
+import { interior, volante, LUG } from '../interior.js'; import { actuador, actEnCaja, flecha } from '../extras.js'; import { coche } from '../coche.js';
 const cc = (p) => ap(CAJA, p);
 
 // ───── la caja, unida al motor, se abre
@@ -44,5 +44,19 @@ plano('lsdTrabajo', TR, V(73) - 0.12, { tres: (u, D) => { const e = estudio('gra
 export const RC_ = 15; const CUR = [1.24, RC_];
 export function pose(u) { const v = 5.2, s = v * u - 5; const f = Math.max(0, s) / RC_, x0 = -Math.min(0, s); const b = (9 * Math.PI / 180) * pe(u, V(75) - V(74) - 0.4, V(75) - V(74) + 2.6, cur.sin); const c = Math.cos(-f), n = Math.sin(-f); const px = CUR[0] + RC_ * Math.sin(-f) + x0, py = CUR[1] - RC_ * Math.cos(f); const M = mm(T(px, py, 0), RZ((-(f + b) * 180) / Math.PI), T(-1.24, 0, 0)); return { M, f, b, s, p: [px, py] }; }
 const huella = (u, X, Y) => { const P_ = []; for (let i = 0; i <= 46; i++) { const t = u - (i / 46) * 2.4; const q = pose(t); P_.push(ap(q.M, [X, Y, 0.004])); } return P_; };
-defMat('huella', { type: 0, col: '#8f9296', rough: 0.85 });
-plano('par', V(74) - 0.42, pausa(76).t0, { tres: (u, D) => { const t = u + 0.35; const q = pose(t); const c = q.p; const e = estudio('claro', [c[0], c[1], 0.4], 2.6, 1, { pos: { ao: 0.7 } }); coche(e, { m: q.M, vira: 13 * pr(q.s, -1.5, 3) * (1 - 0.55 * pr(q.b, 0, 0.16)), giro: (u * 5.2 / 0.325) * 57.3 }); for (const X of [0, 2.48]) for (const Y of [-0.79, 0.79]) { const h = huella(t, X, Y).map((p) => [p[0], p[1], 0]); e.tubo(h, 0.105, 'huella', mm(S(1, 1, 0.018)), { seg: 10, rr: h.map((_, i) => 1 - i / (h.length - 1) * 0.6) }); } const g = pe(u, 0, D, cur.sin); return camara(e, [[0, c[0] - 0.9 * 1, c[1] - 0.6, 8.6, c[0] - 0.5, c[1] + 0.35, 0, 33]], 0, { roll: 0 }); } });
+defMat('huella', { type: 0, col: '#0b0d11', rough: 0.9, spec: 0.3 }); defMat('firme', { type: 0, col: '#39414d', rough: 0.86, spec: 0.35 }); defMat('linde', { type: 0, col: '#dfe4ea', rough: 0.7, spec: 0.4 }); defMat('fantasma', { type: 0, col: '#aeb8c4', rough: 0.7, spec: 0.3 }); defMat('tiroAz', { type: 0, col: '#1f8df0', rough: 0.42, spec: 0.6, coat: 0.4, coatR: 0.2 });
+// arco de la trazada por la que se saldría un tren delantero que no traccionara
+const PAR0 = V(74) - 0.42, tTr = P(74, 'traccionara') - PAR0, tSu = P(74, 'provocar') - PAR0, tRo = P(75, 'rotar') - PAR0; const anillo = (r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const q = mez(a, b, i / n); return [CUR[0] + r * Math.sin(-q), CUR[1] - r * Math.cos(q), 0]; });
+const recta = (x) => [[x, CUR[1] - RC_, 0]];
+export const tiempoPar = { tTr, tSu, tRo };
+plano('par', PAR0, pausa(76).t0, { tres: (u, D) => { const t = u + 0.35, q = pose(t), c = q.p; const e = estudio('grafito', [c[0], c[1], 0.4], 2.9, 1.1, { pos: { ao: 0.6 } }); const vira = 13 * pr(q.s, -1.5, 3) * (1 - 0.55 * pr(q.b, 0, 0.16)); coche(e, { m: q.M, vira, giro: (u * 5.2 / 0.325) * 57.3 });
+  // calzada: una recta que entra en la curva, con sus dos lindes
+  const via_ = (r) => [[CUR[0] + 14, CUR[1] - r, 0], [CUR[0] + 7, CUR[1] - r, 0], ...anillo(r, 0, 3.6, 90)]; e.tubo(via_(RC_), 2.9, 'firme', S(1, 1, 0.0012), { seg: 24 }); for (const r of [RC_ - 2.72, RC_ + 2.72]) e.tubo(via_(r), 0.052, 'linde', mm(T(0, 0, 0.004), S(1, 1, 0.03)), { seg: 10 });
+  for (const X of [0, 2.48]) for (const Y of [-0.79, 0.79]) { const h = huella(t, X, Y).map((p) => [p[0], p[1], 0]); e.tubo(h, 0.108, 'huella', mm(T(0, 0, 0.0045), S(1, 1, 0.018)), { seg: 10, rr: h.map((_, i) => 1 - i / (h.length - 1) * 0.6) }); }
+  // tracción de cada rueda delantera
+  const kt = pe(u, tTr - 0.15, tTr + 0.55, cur.sal) * (1 - pe(u, tRo - 1.35, tRo - 0.85)); if (kt > 0.02) for (const Y of [-0.79, 0.79]) { const a = vira * Math.PI / 180, dir = [-Math.cos(a), Math.sin(a)]; const A_ = ap(q.M, [dir[0] * 0.42, Y + dir[1] * 0.42, 0.10]), B_ = ap(q.M, [dir[0] * 2.15, Y + dir[1] * 2.15, 0.10]); flecha(e, A_, B_, 0.068, 'tiroAz', kt); }
+  // trazada de subviraje: a trazos, abriéndose hacia fuera
+  const f0 = pose(tSu + 0.35 - 0.35).f, kf = pe(u, tSu - 0.05, tSu + 0.85, cur.sal), kfs = 1 - pe(u, tRo - 1.2, tRo - 0.6); if (kf > 0.01 && kfs > 0.01) { const o = [CUR[0] + RC_ * Math.sin(-f0), CUR[1] - RC_ * Math.cos(f0)], R2 = 46; for (let i = 0; i < 26; i++) { const l0 = 2.4 + i * 0.62, l1 = l0 + 0.36; const kk = sat(kf * 26 - i); if (kk <= 0) continue; const p = [l0, mez(l0, l1, 0.5), mez(l0, l1, kk)].map((l) => { const g = f0 + l / R2; return [o[0] - R2 * (Math.sin(g) - Math.sin(f0)), o[1] + R2 * (Math.cos(f0) - Math.cos(g)), 0]; }); e.tubo(p, 0.062 * kfs, 'fantasma', mm(T(0, 0, 0.006), S(1, 1, 0.05)), { seg: 10 }); } }
+  // rotación del eje trasero
+  const kr = pe(u, tRo - 0.1, tRo + 0.8, cur.sal) * (1 - pe(u, D - 1.0, D - 0.5)); if (kr > 0.02) { const R3 = 3.95, a0 = 0.30, a1 = mez(a0, -0.40, kr), n = 26, P_ = Array.from({ length: n + 1 }, (_, i) => { const a = mez(a0, a1, i / n); return ap(q.M, [0.55 + R3 * Math.cos(a), R3 * Math.sin(a), 0.10]); }); const L = R3 * Math.abs(a0 - a1), h = Math.min(0.5, 0.32 / Math.max(L, 0.01)); e.tubo(P_, 0.068, 'tiroAz', I, { seg: 24, rr: P_.map((_, i) => { const s = i / n; return s < 1 - h ? 1 : mez(2.6, 0.03, (s - (1 - h)) / h); }) }); }
+  const g = pe(u, 0, D, cur.sin); return camara(e, [[0, c[0] + mez(4.4, 2.6, g), c[1] - mez(3.6, 4.6, g), mez(7.4, 6.6, g), c[0] - 0.55, c[1] + mez(0.35, 0.55, g), 0, 34]], 0, { roll: 0 }); } });

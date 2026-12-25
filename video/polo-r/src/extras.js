@@ -2,7 +2,7 @@
 import { defMat, V, I, mm, T, RX, RY, RZ, S, ap, suave } from './motor3.js';
 defMat('robot', { type: 0, col: '#e3e5e6', rough: 0.40, coat: 0.7, coatR: 0.12 }); defMat('robotOsc', { type: 0, col: '#2b2e33', rough: 0.45, coat: 0.3, coatR: 0.2 });
 defMat('acLinea', { type: 0, col: '#5b626a', rough: 0.45, metal: 0.6 }); defMat('fieltro', { type: 5, col: '#3a3b3d', rough: 0.95, spec: 0.25, bump: 0.5, scale: 900 });
-defMat('telaFunda', { type: 0, col: '#1d2634', rough: 0.47, spec: 1, coat: 0.25, coatR: 0.45 }); defMat('aceite', { type: 0, col: '#c98a1c', rough: 0.10, spec: 1, coat: 0.6, coatR: 0.04, par: [0, 0, 0, 0, 0, 0, 0, 1] }); defMat('aceiteB', { type: 0, col: '#7b5a26', rough: 0.16, spec: 0.8, coat: 0.3, coatR: 0.08, par: [0, 0, 0, 0, 0, 0, 0, 1] });
+defMat('telaFunda', { type: 0, col: '#4b5a72', rough: 0.44, spec: 1, coat: 0.35, coatR: 0.38 }); defMat('aceite', { type: 0, col: '#c98a1c', rough: 0.10, spec: 1, coat: 0.6, coatR: 0.04, par: [0, 0, 0, 0, 0, 0, 0, 1] }); defMat('aceiteB', { type: 0, col: '#7b5a26', rough: 0.16, spec: 0.8, coat: 0.3, coatR: 0.08, par: [0, 0, 0, 0, 0, 0, 0, 1] });
 defMat('q_juntaN', { type: 0, col: '#101112', rough: 0.5 }); defMat('anodNegro', { type: 0, col: '#1d1f23', rough: 0.30, metal: 0.5, coat: 0.2, coatR: 0.2 });
 const D = Math.PI / 180, k = 0.001;
 // ───── robot: tip = punta del electrodo en el mundo, g = inclinación de la pinza (° sobre la horizontal), pie = base
