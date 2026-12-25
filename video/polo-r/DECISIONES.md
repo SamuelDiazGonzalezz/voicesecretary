@@ -31,7 +31,8 @@ Lo que se mueve se calcula; no está animado a ojo.
 - **Jaula:** barras calculadas por elementos finitos (854 nudos) para la torsión y para el impacto lateral. Los colores son la tensión que da ese cálculo; la deformación está exagerada para que se vea.
 - **Caja secuencial:** seis pares de engranajes con su dentado. La palanca gira el barril, el barril mueve la horquilla y la horquilla, el anillo.
 - **Diferenciales:** rampas, discos de fricción y satélites que trabajan cuando una rueda se adelanta a la otra.
-- **Suspensión:** la geometría McPherson se resuelve en cada fotograma. Los 275 mm de recorrido, la caída y la convergencia salen de ahí.
+- **Suspensión:** la geometría McPherson se resuelve en cada fotograma, en tres dimensiones. Los 275 mm de recorrido, la caída y la convergencia salen de ahí. La inclinación del amortiguador (17,7° hacia delante) está medida en dos fotos distintas, la del paso de rueda y la del vano motor, y las dos dan lo mismo.
+- **Paso de rueda y freno:** la chapa, las guardas, el conducto de aire, la pinza, el disco ranurado, la campana y el latiguillo se modelaron con la foto al lado, pieza por pieza.
 - **Aterrizaje:** el mismo salto con y sin amortiguación, para ver el rebote que se evita.
 - **Aerodinámica:** túnel de viento propio (3,6 millones de celdas) con el coche recto y cruzado 18°, suelo en movimiento y ruedas girando. Las líneas de aire son el resultado, no un dibujo.
 
@@ -68,6 +69,9 @@ Lo que se mueve se calcula; no está animado a ojo.
 10. Música: en la primera versión el bajo tapaba la marimba. Se reequilibró.
 11. Rótulos y encuadres revisados cada segundo y medio en todo el vídeo. Se movieron los que caían sobre la carrocería blanca o sobre el metal, se corrigió una cota que medía desde un punto equivocado y se quitó el brillo excesivo del carbono de los asientos.
 12. Comprobaciones con programa sobre el vídeo ya montado: sonido e imagen de cada trozo (0 ms de desfase), y búsqueda de saltos, parpadeos y fotogramas repetidos.
+13. Lectura de los rótulos comprobada con programa: solapes, márgenes, tamaño mínimo y tiempo en pantalla. Se alargaron unos treinta.
+14. Revisión de cada plano a calidad final. Se quitaron las rayas de algunos cortes, se afinaron 36 piezas y se corrigieron puntos claros en la chapa fina y un hueco en la pinza.
+15. Esquina delantera rehecha: el amortiguador estaba vertical y en las fotos va inclinado. Cambiaron la torreta, la mangueta, la dirección y la estabilizadora, y se volvieron a calcular todos los planos donde aparecen.
 
 ## Estructura del código
 
@@ -77,4 +81,4 @@ Lo que se mueve se calcula; no está animado a ojo.
 - `src/rotulos.js` y `src/graficas.js`: textos, llamadas y gráficas.
 - `motor/`: el trazador, el generador de piezas y el túnel de viento.
 - `audio/`: música y efectos.
-- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py`, `saltos.py`).
+- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` para los cortes, `legible.mjs` para los rótulos, `agujeros.py` y `normales.py` para las piezas).
