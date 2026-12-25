@@ -124,4 +124,5 @@ PIEZA(c_tina) { return par([](V p) { V q = A(p); float b = cuerpo()(p); float s 
 PIEZA(c_escapeT) { return mueve(aX(torno({ V2(0, 0), V2(47, 0), V2(47, 4), V2(0, 4) }, 40)), V(2900, -395, 222)); }
 PIEZA(c_bajos) { return par([](V p) { V q = A(p); float b = cuerpo()(p); float d = std::max(std::fabs(q.z - 168) - 3.5f, b + 14); d = std::max(d, -std::max(std::hypot(q.x - AXT, q.z - AZT) - ART - 12, 470 - q.y)); d = std::max(d, -std::max(std::hypot(q.x - AXF, q.z - AZF) - ARF - 12, 470 - q.y)); return std::max(d, std::max(-812 - q.x, q.x - 2840)); }, V(-830, -900, 158), V(2850, 900, 178), 3.6f); }
 
+#include "pase.inc"
 #include "monocasco.inc"

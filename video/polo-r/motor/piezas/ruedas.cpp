@@ -25,7 +25,7 @@ static float goma(V p, float Ra, float W, bool tierra) {
     else { const int N = 46; float ps = 2 * PI * Re / N; g = std::min(g, std::fabs(z - 30) - 4.8f); g = std::min(g, std::fabs(z - 68) - 3.6f); float s = p.z > 0 ? 1.f : -1.f; float uu = u + s * z * 0.62f; g = std::min(g, std::max(std::fabs(rp(uu, ps)) - 2.0f, 34 - z)); g = std::min(g, std::max(std::fabs(rp(u + p.z * 0.9f, ps)) - 1.4f, std::max(z - 24, 8 - z))); }
     d = re(d, std::max(g, (Re - 5 * (z / W) * (z / W) - prof) - r), 0.9f); }
   // Nervios concéntricos del flanco, entre la banda publicitaria y el hombro
-  if (z > W * 0.6f) { float nv = 1e3; if (tierra) for (int i = 0; i < 4; i++) nv = std::min(nv, std::fabs(r - (258.5f + i * 8)) - 1.9f); else for (int i = 0; i < 2; i++) nv = std::min(nv, std::fabs(r - (286.0f + i * 8)) - 1.9f); d = std::min(d, std::max(nv, z - ab - 1.3f)); } return d;
+  if (z > W * 0.6f) { float nv = 1e3; if (tierra) for (int i = 0; i < 4; i++) nv = std::min(nv, std::fabs(r - (258.5f + i * 8)) - 1.9f); else for (int i = 0; i < 2; i++) nv = std::min(nv, std::fabs(r - (286.0f + i * 8)) - 1.9f); d = std::min(d, std::max(std::max(nv, z - ab - 1.3f), ab - 6 - z)); } return d;
 }
 PIEZA(r_goma18) { return mallar([](V p) { return goma(p, 229, 112, false); }, V(-332, -332, -126), V(332, 332, 126), 2.1f, 2.4f); }
 PIEZA(r_goma15) { return mallar([](V p) { return goma(p, 191, 100, true); }, V(-332, -332, -114), V(332, 332, 114), 2.1f); }

@@ -4,7 +4,7 @@ for (const [n, f] of [['lizq', 'librea_izq'], ['lder', 'librea_der'], ['lsup', '
 defMat('librea', { type: 6, col: '#e6e9eb', tex: ['lizq', 'lder', 'lsup', 'lft'], rough: 0.42, coat: 1, coatR: 0.028, par: [-0.95, 4.2, 1.5, 1.5, 0, 1, 0, 0] });
 defMat('blancoCoche', { type: 0, col: '#e6e9eb', rough: 0.42, coat: 1, coatR: 0.03 });
 defMat('negroBrillo', { type: 0, col: '#0c0d0f', rough: 0.35, coat: 1, coatR: 0.03 });
-defMat('cromo', { type: 0, col: '#d5d8da', rough: 0.06, metal: 1 });
+defMat('chapaPase', { type: 0, col: '#d9dbda', rough: 0.48, coat: 0.35, coatR: 0.16 }); defMat('cromo', { type: 0, col: '#d5d8da', rough: 0.06, metal: 1 });
 defMat('reflector', { type: 0, col: '#c9ccd0', rough: 0.16, metal: 1 });
 defMat('tulipa', { type: 8, col: [0.96, 0.97, 0.98], rough: 0.02 });
 defMat('tulipaRoja', { type: 8, col: [0.78, 0.03, 0.03], rough: 0.03 });
