@@ -89,7 +89,7 @@ export class Escena {
   morfo(a, b, k, mat, M = I, o = {}) { const n = `~g${this.geo.length}`; this.geo.push(`W ${n} ${a} ${b} ${n5(k)}`); return this.pon(n, mat, M, o); }
   camara(p, t, fov = 28, o = {}) { this.cam = { p, t, fov, roll: o.roll ?? 0, sx: o.sx ?? 0, sy: o.sy ?? 0, ap: o.ap ?? 0, fd: o.fd ?? V.len(V.sub(t, p)) }; return this; }
   // Región que se retira para enseñar la sección: planos [nx, ny, nz, d] con n·p + d > 0 dentro de lo retirado
-  region(planos, o = {}) { this.reg.push({ p: planos, col: o.col ?? [0.62, 0.64, 0.66], rough: o.rough ?? 0.30, metal: o.metal ?? 0.9, mezcla: o.mezcla ?? 0.65, trama: o.trama ?? 0 }); return this; }
+  region(planos, o = {}) { this.reg.push({ p: planos, col: o.col ?? [0.62, 0.64, 0.66], rough: o.rough ?? 0.30, metal: o.metal ?? 0.9, mezcla: o.mezcla ?? 0.65, trama: o.trama ?? 0, term: o.term ?? [0, 0, 0, 0, 0, 0] }); return this; }
 }
 export const baseCam = (c) => { const f = V.norm(V.sub(c.t, c.p)); let r = V.norm(V.cross(f, [0, 0, 1])); if (Math.abs(f[2]) > 0.9999) r = [1, 0, 0]; let u = V.cross(r, f); if (c.roll) { const a = c.roll * D, r2 = V.add(V.mul(r, Math.cos(a)), V.mul(u, Math.sin(a))); u = V.cross(r2, f); r = r2; } return { p: c.p, r, u, f }; };
 // Proyección de un punto del mundo a píxeles, igual que la del trazador
@@ -104,7 +104,7 @@ export function cuadro(e0, e1, { out, w = 1920, h = 1080, spp = 6, frame = 0, t 
   s += `C ${js([...a.p, ...a.r, ...a.u, ...a.f, ...b.p, ...b.r, ...b.u, ...b.f])} ${js([(ty * w) / h, ty, e0.cam.sx, e0.cam.sy, e0.cam.ap, e0.cam.fd])}\n`;
   s += `L ${L.length}\n` + L.map((l) => js([...l.c, ...l.u, ...l.v, l.hu, l.hv, ...l.e, l.soft])).join('\n') + '\n';
   s += `D ${js([...B.dz, ...B.dh, ...B.dn])}\nB ${js([...B.bgA, ...B.bgB, ...B.bgC, ...B.bgp])}\nG ${G ? `1 ${js([G.z, G.rough, G.refl, G.sombra, ...G.rebote])}` : '0 0 0 0 0 0 0 0'}\n`;
-  s += `R ${e0.reg.length}\n` + e0.reg.map((r) => `${r.p.length} ${r.p.map(js).join(' ')} ${js([...r.col, r.rough, r.metal, r.mezcla, r.trama])}`).join('\n') + '\n';
+  s += `R ${e0.reg.length}\n` + e0.reg.map((r) => `${r.p.length} ${r.p.map(js).join(' ')} ${js([...r.col, r.rough, r.metal, r.mezcla, r.trama, ...r.term])}`).join('\n') + '\n';
   s += `P ${js([P.expo, P.bloom, P.vin, P.sat, P.contr, P.ao, P.clamp, P.capas, 0])} ${js(P.niebla)} ${n5(P.nieblaD)} ${P.filtro}\n`;
   if (e0.geo.length) s += e0.geo.join('\n') + '\n';
   s += `I ${e0.inst.length}\n`;

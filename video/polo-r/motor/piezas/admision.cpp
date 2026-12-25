@@ -25,6 +25,7 @@ PIEZA(t_abrazadera) { Malla m = torno(redondea({ V2(46, -92.5f), V2(49, -92.5f),
 static const std::vector<V2> BRIDA{ { 30, 66 }, { 30, 74 }, { 40, 74 }, { 40, 82 }, { 29, 86 }, { 24, 85 }, { 18.6f, 76 }, { 16.5f, 66 }, { 16.5f, 62 }, { 19, 50 }, { 23.5f, 37 }, { 24.8f, 34 }, { 24.8f, 66 } };
 PIEZA(t_brida) { return torno(redondea({ V2(24.6f, 36), V2(24.6f, 70), V2(38, 70), V2(38, 80), V2(30, 88), V2(26, 88), V2(18.4f, 74), V2(16.5f, 66), V2(16.5f, 61), V2(23.8f, 36) }, { 0, 2, 1.5f, 2, 3, 3, 10, 6, 6, 0 }, true, 8), 128, true); }
 PIEZA(t_tubo) { return tuboHueco(curva({ V(0, 0, 80), V(0, 0, 130), V(-6, 4, 180), V(-40, 30, 236), V(-110, 78, 262) }, 16), 36, 33, 48); }
+PIEZA(t_recto) { return torno(redondea({ V2(36, 80), V2(36, 420), V2(33, 420), V2(33, 80) }, { 0.4f, 0, 0, 0.4f }, true, 4), 128, true); }
 // ───── Colector 4 en 1 con ramales de igual longitud
 static const float XT = 252, YT = -108, ZTT = 236; // centro del turbo en ejes del motor
 static std::vector<V> ramal(int i, float b) { const float py[4] = { 132, 44, -44, -132 }; V a(99, py[i], 255); const V2 off[4] = { { 15.5f, 15.5f }, { 15.5f, -15.5f }, { -15.5f, 15.5f }, { -15.5f, -15.5f } }; V f(XT - 128, YT - ZT * -1.f * 0 + 34 + off[i].x, ZTT - 55.8f + off[i].y); f = V(XT - 126, YT + 34 + off[i].x, ZTT - 55.8f + off[i].y); // boca del colector mirando a +x

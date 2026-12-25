@@ -9,7 +9,7 @@ typedef float<2> vec2;
 #define PI 3.14159265f
 
 struct Rect { float c[3], u[3], v[3], n[3]; float hu, hv; float e[3]; float soft; };
-struct Region { int n; float p[6][4]; float col[3]; float rough, metal, mezcla, trama; };
+struct Region { int n; float p[6][4]; float col[3]; float rough, metal, mezcla, trama; float term[6]; };
 struct Mat { int type; int tex[4]; float col[3]; float rough, metal, spec, coat, coatR, bump, scale; float col2[3]; float axis[3]; float org[3]; float par[8]; };
 struct Inst { float o2w[12]; float w2o[12]; int mesh, mat, mask, tint; float col[3], emis; float par[4]; float m0[12], m1[12]; };
 struct MeshS { const uniform float* uniform pos; const uniform float* uniform nrm; const uniform float* uniform uv; const uniform float* uniform val; const uniform int* uniform idx; int nt; int pad; };
@@ -256,6 +256,9 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
       const Region* uniform R = &sc->reg[r - 1];
       s.alb = mix3(s.alb, U3(R->col), R->mezcla); s.rough = R->rough; s.metal = R->metal; s.spec = 1; s.coat = 0;
       if (R->trama > 0) { vec3 a, b; basis(h.cn, a, b); float q = dot(p, a) * 0.8f + dot(p, b) * 0.6f; float w = R->trama; float l = abs(fr(q / w) - 0.5f) * w; s.alb = s.alb * (1 - 0.32f * (1 - sstep(w * 0.06f, w * 0.06f + fp, l))); }
+      if (R->term[5] > 0) { // reparto de temperatura en el corte: foco en cada cámara y en su conducto de escape
+        float fr0 = 1; for (uniform int k = 0; k < 4; k++) { vec3 c0 = p - V3(R->term[0], R->term[1] + (k - 1.5f) * R->term[3], R->term[2]); float a = 0.97f * ex(-pow(len(c0) / R->term[4], 1.25f)); vec3 c1 = c0 - V3(0.052f, 0, 0.022f); float b = 0.72f * ex(-pow(len(c1) / (R->term[4] * 0.8f), 1.3f)); fr0 *= (1 - a) * (1 - b); }
+        vec3 c = calor(sat(1.06f * (1 - fr0))); s.alb = mix3(s.alb, c, R->term[5]); s.em = c * (0.12f * R->term[5]); }
     }
     s.eps = 2e-5f + 2e-6f * h.t; return;
   }
@@ -328,6 +331,9 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
       foreach_unique (k in tk) { float al; vec3 c = sampleTex(sc, k, tu, tv, tl, al);
         if (type == 6) { s.alb = c; if (al < 0.75f) { s.coat = sat((al - 0.25f) * 2) * s.coat; s.rough = mixf(0.55f, s.rough, sat((al - 0.25f) * 2)); } }
         else { s.alb = mix3(s.alb, c, al); s.metal = s.metal * (1 - al * M->par[4]); s.rough = mixf(s.rough, 0.4f, al * M->par[4]); s.em = c * (al * ins->emis); } }
+    }
+    if (type == 6) { // cara interior de los paneles: tejido visto, sin librea
+      vec3 q6 = po - V3(clamp(po.x, 0.15f, 2.25f), 0, 0.62f); if (dot(no, q6) < -0.30f * len(q6)) { float a6 = (po.x + po.z * 0.7f) * 210.0f, b6 = (po.y + po.z * 0.7f) * 210.0f; float w6 = sin(a6 * 3.14159f) * sin(b6 * 3.14159f) > 0 ? 1.0f : 0.0f; w6 = mixf(w6, 0.5f, sstep(0.0008f, 0.0030f, fp)); s.alb = mix3(V3(0.030f, 0.032f, 0.036f), V3(0.062f, 0.066f, 0.072f), w6); s.rough = 0.42f; s.coat = 0.35f; }
     }
   }
   cif (type == 9) { s.em = s.alb * ins->emis; }

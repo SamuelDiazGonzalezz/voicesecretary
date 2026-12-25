@@ -50,7 +50,7 @@ export function motor(e, th, o = {}) {
   if (ve('valvulas')) for (let i = 0; i < 4; i++) { if (o.cil && !o.cil.includes(i)) continue; for (const [x0, y0, inc, k] of VALV) for (const s of [-1, 1]) { const lv = k === 'A' ? lvA(i, th) : lvE(i, th); const d = off(k === 'A' ? 'valvA' : 'valvE', i) ?? [0, 0, 0]; const b = mm(M0, T(d[0], d[1], d[2]), T(x0, yCil(i) + s * y0, 0.2185), RY(inc)); const P = (n, mat, dz, sz = 1) => e.pon(n, mat, mm(b, T(0, 0, dz), sz === 1 ? I : S(1, 1, sz)), o.op?.('valvulas', n) ?? {});
     const Lm = 0.0372; P(k === 'A' ? 'e_valvA' : 'e_valvE', k === 'A' ? 'aceroPul' : 'aceroOsc', -lv); P('e_guia', 'laton', 0); P('e_muelleV', 'aceroOsc', 0.0565, (Lm - lv) / 0.036 ); P('e_platillo', 'aceroPul', 0.0565 + Lm - lv); P('e_taque', 'aceroPul', -lv); } }
   // Encendido e inyección
-  for (let i = 0; i < 4; i++) { if (o.cil && !o.cil.includes(i)) continue; pon('bujias', 'e_bujia', 'blanco', T(0, yCil(i), 0.2235)); pon('bobinas', 'e_bobina', 'negro', T(0, yCil(i), 0.315)); pon('inyectores', 'e_inyector', 'acero', mm(T(-0.033, yCil(i), 0.221), RY(-64))); }
+  for (let i = 0; i < 4; i++) { if (o.cil && !o.cil.includes(i)) continue; pon('bujias', 'e_bujia', 'aceroPul', T(0, yCil(i), 0.2235)); pon('bujias', 'e_bujiaCer', 'blanco', T(0, yCil(i), 0.2235)); pon('bobinas', 'e_bobina', 'negro', T(0, yCil(i), 0.315)); pon('inyectores', 'e_inyector', 'acero', mm(T(-0.033, yCil(i), 0.221), RY(-64))); }
   pon('rampa', 'e_rampa', 'aluMec', mm(T(-0.033 - 0.103 * Math.cos(26 * D), 0, 0.221 + 0.103 * Math.sin(26 * D))));
   pon('dist', 'e_dist', 'aluFund', I); pon('polea', 'e_polea', 'aluMec', mm(T(0, 0.272, 0), RY(th)));
   // Admisión y escape
