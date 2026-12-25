@@ -53,7 +53,7 @@ static Malla tuboM(const vector<float>& q, const vector<float>& r, const vector<
   if (!cer) for (int e = 0; e < 2; e++) { int i = e ? n - 1 : 0; auto a = P(e ? n - 2 : 0), b = P(e ? n - 1 : 1); auto t = no({ b[0] - a[0], b[1] - a[1], b[2] - a[2] }); float g = e ? 1.f : -1.f; int b0 = i * (sg + 1), c0 = m.nv(); auto pon = [&](float x, float y, float z) { m.pos.push_back(x); m.pos.push_back(y); m.pos.push_back(z); for (int c = 0; c < 3; c++) m.nrm.push_back(t[c] * g); m.uv.push_back(e ? s : 0.f); m.uv.push_back(0); if (cv) m.val.push_back(v[i]); }; pon(q[i * 3], q[i * 3 + 1], q[i * 3 + 2]); for (int k = 0; k <= sg; k++) pon(m.pos[(b0 + k) * 3], m.pos[(b0 + k) * 3 + 1], m.pos[(b0 + k) * 3 + 2]); for (int k = 0; k < sg; k++) { m.idx.push_back(c0); m.idx.push_back(c0 + 1 + (e ? k : k + 1)); m.idx.push_back(c0 + 1 + (e ? k + 1 : k)); } }
   return m; }
 int main(int argc, char** argv) {
-  string mallas = argc > 1 ? argv[1] : "build/mallas/", cache = argc > 2 ? argv[2] : "build/"; if (argc > 3) NT = atoi(argv[3]);
+  string mallas = argc > 1 ? argv[1] : "build/mallas/", cache = argc > 2 ? argv[2] : "build/"; if (argc > 3) NT = atoi(argv[3]); if (const char* b = getenv("BORDE")) ispc::ajusta(atoi(b));
   auto bn = ruidoAzul(cache + "ruido-azul.bin"); vector<float> lut(256); for (int i = 0; i < 256; i++) { float x = i / 255.f; lut[i] = x <= 0.04045f ? x / 12.92f : pow((x + 0.055f) / 1.055f, 2.4f); }
   RTCDevice dev = rtcNewDevice("threads=4"); rtcSetDeviceErrorFunction(dev, [](void*, RTCError e, const char* s) { fprintf(stderr, "embree %d %s\n", (int)e, s); }, nullptr);
   deque<Malla> M; vector<ispc::MeshS> ms; vector<RTCScene> bl; map<string, int> mid; vector<ispc::Mat> mats(256); memset(mats.data(), 0, mats.size() * sizeof(ispc::Mat)); vector<Img> tim(64); vector<ispc::Tex> tex(64); map<int, string> tnom;
@@ -99,10 +99,10 @@ int main(int argc, char** argv) {
       par(tx * ty, [&](int k) { int x = (k % tx) * TS, y = (k / tx) * TS; ispc::render_tile(&sc, x, y, min(x + TS, w), min(y + TS, h), spp, AU.data(), AD.data(), SU.data(), SH.data(), EM.data(), NZ.data(), SM->data(), VB.data()); });
       double tr = seg(t0); int rows = (h + 15) / 16; auto filas = [&](auto f) { par(rows, [&](int r) { f(r * 16, min(h, r * 16 + 16)); }); };
       float* A = AD.data(); float* B = T1.data(); float sl[5] = { 1.2f, 2.2f, 4.f, 7.f, 11.f };
-      for (int i = 0; i < iters; i++) { filas([&](int a, int b) { ispc::atrous(w, h, a, b, 1 << i, sl[i], 0, A, B, NZ.data(), SH.data()); }); swap(A, B); }
+      for (int i = 0; i < iters; i++) { filas([&](int a, int b) { ispc::atrous(w, h, a, b, 1 << i, sl[i], 0, A, B, NZ.data(), SH.data(), AU.data()); }); swap(A, B); }
       // Reflejos: radiancia de choque (3 canales) y visibilidad (1 canal), filtradas según la rugosidad
       if (iters > 0) { static vector<float> X; if (X.size() != N * 4) X.assign(N * 4, 0.f); for (size_t i = 0; i < N; i++) { X[i * 4] = SH[i * 4]; X[i * 4 + 1] = SH[i * 4 + 1]; X[i * 4 + 2] = SH[i * 4 + 2]; X[i * 4 + 3] = SU[i * 4 + 3]; } float* U = X.data(); float* V = T2.data();
-        for (int i = 0; i < min(iters, 4); i++) { filas([&](int a, int b) { ispc::atrous(w, h, a, b, 1 << i, 0.8f + i, 1, U, V, NZ.data(), SH.data()); }); swap(U, V); }
+        for (int i = 0; i < min(iters, 4); i++) { filas([&](int a, int b) { ispc::atrous(w, h, a, b, 1 << i, 0.8f + i, 1, U, V, NZ.data(), SH.data(), AU.data()); }); swap(U, V); }
         filas([&](int a, int b) { for (size_t i = (size_t)a * w; i < (size_t)b * w; i++) for (int c = 0; c < 3; c++) HDR[i * 4 + c] = AU[i * 4 + c] * A[i * 4 + c] + SU[i * 4 + c] * U[i * 4 + 3] + max(U[i * 4 + c], -10.f) + EM[i * 4 + c]; }); }
       else filas([&](int a, int b) { for (size_t i = (size_t)a * w; i < (size_t)b * w; i++) for (int c = 0; c < 3; c++) HDR[i * 4 + c] = AU[i * 4 + c] * A[i * 4 + c] + SU[i * 4 + c] * SU[i * 4 + 3] + SH[i * 4 + c] + EM[i * 4 + c]; });
       for (size_t i = 0; i < N * 4; i++) if (!(HDR[i] > 0)) HDR[i] = 0;

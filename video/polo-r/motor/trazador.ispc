@@ -346,14 +346,15 @@ static vec3 sueloRad(const Scene* uniform sc, vec3 o, vec3 d, float time, float 
 }
 
 // Color aproximado de lo que ve un rayo secundario.
-static vec3 secund(const Scene* uniform sc, const Hit &h, vec3 o, vec3 d, float time, float r1, float r2) {
+static vec3 secund(const Scene* uniform sc, const Hit &h, vec3 o, vec3 d, float time, float r1, float r2, uniform bool sombra) {
   Surf s; vec3 p = o + d * h.t; material(sc, h, p, d, 0.004f, false, s);
   vec3 E = domeE(sc, s.ns.z) * 0.62f; vec3 F0 = mix3(V3(0.04f, 0.04f, 0.04f) * s.spec, s.alb, s.metal);
   vec3 r = d - s.ns * (2 * dot(d, s.ns)); float ro = max(s.rough, 0.22f);
   vec3 S = rectS(sc, p, r, ro * ro * 1.3f) + domeS(sc, r, ro) * 0.7f;
   for (uniform int i = 0; i < sc->nl; i++) {
     float e = rectE(&sc->L[i], p, s.ns);
-    if (i == 0 && e > 0.002f) { const Rect* uniform L = &sc->L[0]; vec3 q = U3(L->c) + U3(L->u) * ((r1 * 2 - 1) * L->hu) + U3(L->v) * ((r2 * 2 - 1) * L->hv); vec3 l = q - p; if (tapado(sc, p + s.ng * s.eps, l, 1e-4f, 0.999f, time)) { e *= 0.12f; S = S * 0.55f; } }
+    if (i == 0 && !sombra) e *= mixf(0.30f, 0.80f, sat(h.t * 2.2f));
+    else if (i == 0 && e > 0.002f) { const Rect* uniform L = &sc->L[0]; vec3 q = U3(L->c) + U3(L->u) * ((r1 * 2 - 1) * L->hu) + U3(L->v) * ((r2 * 2 - 1) * L->hv); vec3 l = q - p; if (tapado(sc, p + s.ng * s.eps, l, 1e-4f, 0.999f, time)) { e *= 0.12f; S = S * 0.55f; } }
     else e *= 0.7f;
     E = E + U3(sc->L[i].e) * (e * PI);
   }
@@ -392,7 +393,7 @@ static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px
     vec3 wd = norm(t1 * (r * cos(ph)) + t2 * (r * sin(ph)) + s.nb * sqrt(max(1 - b, 0.0f))); if (dot(wd, s.ng) < 0.01f) wd = norm(wd + s.ng * (0.02f - dot(wd, s.ng)));
     Hit h; traza(sc, po, wd, 0.0f, sc->aoDist, time, h, false);
     float gt = 1e30f; if (sc->ground && wd.z < -1e-3f) gt = (sc->gz - po.z) / wd.z;
-    if (h.inst >= 0 && h.t < gt) D = D + secund(sc, h, po, wd, time, rnd(sc, px, py, smp, 12), rnd(sc, px, py, smp, 13)) * (PI * s.cav * 0.85f);
+    if (h.inst >= 0 && h.t < gt) D = D + secund(sc, h, po, wd, time, 0.5f, 0.5f, false) * (PI * s.cav * 0.85f);
     else if (gt < 1e29f) D = D + sueloRad(sc, po, wd, time, rnd(sc, px, py, smp, 12), rnd(sc, px, py, smp, 13)) * (PI * s.cav * 0.8f);
     else D = D + Ea * 0.5f + dome(sc, wd.z) * (PI * 0.5f * s.cav);
   }
@@ -409,7 +410,7 @@ static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px
   Hit h; traza(sc, po, r, 0.0f, 50.0f, time, h, true);
   float gt = 1e30f; if (sc->ground && r.z < -1e-3f) gt = (sc->gz - po.z) / r.z;
   o.sh = V3(0, 0, 0); o.sv = 1;
-  if (h.inst >= 0 && h.t < gt) { o.sv = 0; o.sh = Ft * secund(sc, h, po, r, time, rnd(sc, px, py, smp, 16), rnd(sc, px, py, smp, 17)) * s.cav; }
+  if (h.inst >= 0 && h.t < gt) { o.sv = 0; o.sh = Ft * secund(sc, h, po, r, time, rnd(sc, px, py, smp, 16), rnd(sc, px, py, smp, 17), true) * s.cav; }
   else if (gt < 1e29f) { o.sv = 0; o.sh = Ft * sueloRad(sc, po, r, time, rnd(sc, px, py, smp, 16), rnd(sc, px, py, smp, 17)) * s.cav; }
   float kd = (1 - fc) / PI; o.au = dif * U * kd; o.ad = dif * D * kd; o.su = Su; o.em = s.em;
 }
@@ -457,13 +458,10 @@ static inline vec2 pant(const Scene* uniform sc, vec3 q, uniform bool fin) {
   vec3 d = q - P; float z = max(dot(d, F), 1e-3f); vec2 r; r.x = (dot(d, R) / (z * C->tx) - C->sx) * 0.5f * sc->w; r.y = -(dot(d, Up) / (z * C->ty) - C->sy) * 0.5f * sc->h; return r;
 }
 static inline vec3 xfm(const uniform float* varying m, vec3 p) { return V3(m[0] * p.x + m[1] * p.y + m[2] * p.z + m[3], m[4] * p.x + m[5] * p.y + m[6] * p.z + m[7], m[8] * p.x + m[9] * p.y + m[10] * p.z + m[11]); }
-// ───── bucle de píxeles
-export void render_tile(const Scene* uniform sc, uniform int x0, uniform int y0, uniform int x1, uniform int y1, uniform int spp,
-                        uniform float* uniform AU, uniform float* uniform AD, uniform float* uniform SU, uniform float* uniform SH, uniform float* uniform EM, uniform float* uniform NZ, uniform float* uniform MA, uniform float* uniform VB) {
-  const Cam* uniform C = &sc->cam; uniform float inv = 1.0f / spp;
-  for (uniform int y = y0; y < y1; y++) foreach (x = x0 ... x1) {
-    vec3 au = V3(0, 0, 0), ad = V3(0, 0, 0), su = V3(0, 0, 0), sh = V3(0, 0, 0), em = V3(0, 0, 0), nn = V3(0, 0, 0); float svw = 0, sw = 0, zz = 0, rr = 0, cov = 0, vx = 0, vy = 0, co = 0;
-    for (uniform int s = 0; s < spp; s++) {
+// ───── una muestra de un píxel, acumulada con peso perceptual (los bordes muy brillantes no hacen sierra)
+struct Acc { vec3 au, ad, su, sh, em, nn; float svw, sw, zz, rr, cov, vx, vy, co, w, n, lmin, lmax; int id; bool mix; };
+static void muestra(const Scene* uniform sc, int x, int y, uniform int s, Acc &A) {
+  const Cam* uniform C = &sc->cam;
       uniform float jx = (s + 0.5f) * 0.75487767f, jy = (s + 0.5f) * 0.56984029f; jx -= floor(jx); jy -= floor(jy);
       uniform float gx = jx < 0.5f ? sqrt(2 * jx) - 1 : 1 - sqrt(2 - 2 * jx), gy = jy < 0.5f ? sqrt(2 * jy) - 1 : 1 - sqrt(2 - 2 * jy); // filtro en tienda
       float sx = (x + 0.5f + gx * 0.85f) / sc->w * 2 - 1, sy = 1 - (y + 0.5f + gy * 0.85f) / sc->h * 2;
@@ -487,39 +485,58 @@ export void render_tile(const Scene* uniform sc, uniform int x0, uniform int y0,
         float far = ex(-gt * 0.035f); vec3 di = mix3(U, D, sc->gshadow * far); q.au = bg; q.ad = bg * V3(di.x / U.x, di.y / U.y, di.z / U.z); n = up; z = gt; ro = sc->grough;
         if (sc->grefl > 0) {
           float al = sc->grough * sc->grough; float a = rnd(sc, x, y, s, 14), b = rnd(sc, x, y, s, 15); float ph = 2 * PI * a, tn = al * sqrt(b / max(1 - b * 0.9f, 0.05f)); vec3 hv = norm(V3(cos(ph) * tn, sin(ph) * tn, 1)); vec3 r = d - hv * (2 * dot(d, hv)); if (r.z < 0.01f) r.z = 0.01f;
-          Hit g; traza(sc, po, r, 0.0f, 20.0f, tm, g, true); if (g.inst >= 0) { float F = sc->grefl * (0.25f + 0.75f * pow(1 - sat(-d.z), 3.0f)) * far * ex(-g.t * 0.9f); vec3 c = secund(sc, g, po, r, tm, rnd(sc, x, y, s, 16), rnd(sc, x, y, s, 17)); q.sh = (c - bg * 0.92f) * F; }
+          Hit g; traza(sc, po, r, 0.0f, 20.0f, tm, g, true); if (g.inst >= 0) { float F = sc->grefl * (0.25f + 0.75f * pow(1 - sat(-d.z), 3.0f)) * far * ex(-g.t * 0.9f); vec3 c = secund(sc, g, po, r, tm, rnd(sc, x, y, s, 16), rnd(sc, x, y, s, 17), true); q.sh = (c - bg * 0.92f) * F; }
         }
       } else { q.em = bg; }
       if (sc->layers > 0) { vec3 T; float lim = min(tl, 100.0f); vec3 c = capas(sc, o, d, 0.0f, lim, tm, pxA, rnd(sc, x, y, s, 3), T); q.au = q.au * T; q.ad = q.ad * T; q.su = q.su * T; q.sh = q.sh * T; q.em = q.em * T + c; lv = max(lv, 1 - min(T.x, min(T.y, T.z))); }
-      { vec2 a = pant(sc, q0, false), b = pant(sc, q1, true); vx += clamp(b.x - a.x, -160.0f, 160.0f); vy += clamp(b.y - a.y, -160.0f, 160.0f); float zf = max(dot(q0 - P, Fw), 1e-3f); co += C->ap * abs(C->fd - zf) / (zf * C->fd * C->ty) * 0.5f * sc->h; }
-      float cl = sc->clampL; q.su = min3(q.su, cl); q.sh = min3(q.sh, cl * 0.5f);
-      au = au + q.au; ad = ad + q.ad; su = su + q.su; sh = sh + q.sh; em = em + min3(q.em, cl); float ls = lum(q.su) + 1e-5f; svw += q.sv * ls; sw += ls; nn = nn + n; zz += z; rr += ro; cov += lv;
-    }
-    int i = y * sc->w + x;
-    AU[i * 4] = au.x * inv; AU[i * 4 + 1] = au.y * inv; AU[i * 4 + 2] = au.z * inv; AU[i * 4 + 3] = 1;
-    AD[i * 4] = ad.x / max(au.x, 1e-6f); AD[i * 4 + 1] = ad.y / max(au.y, 1e-6f); AD[i * 4 + 2] = ad.z / max(au.z, 1e-6f); AD[i * 4 + 3] = lum(au) * inv;
-    SU[i * 4] = su.x * inv; SU[i * 4 + 1] = su.y * inv; SU[i * 4 + 2] = su.z * inv; SU[i * 4 + 3] = svw / max(sw, 1e-6f);
-    SH[i * 4] = sh.x * inv; SH[i * 4 + 1] = sh.y * inv; SH[i * 4 + 2] = sh.z * inv; SH[i * 4 + 3] = rr * inv;
-    EM[i * 4] = em.x * inv; EM[i * 4 + 1] = em.y * inv; EM[i * 4 + 2] = em.z * inv; EM[i * 4 + 3] = 0;
-    NZ[i * 4] = nn.x * inv; NZ[i * 4 + 1] = nn.y * inv; NZ[i * 4 + 2] = nn.z * inv; NZ[i * 4 + 3] = zz * inv; MA[i] = cov * inv; VB[i * 4] = vx * inv; VB[i * 4 + 1] = vy * inv; VB[i * 4 + 2] = min(co * inv, 40.0f); VB[i * 4 + 3] = 0;
+      { vec2 a = pant(sc, q0, false), b = pant(sc, q1, true); A.vx += clamp(b.x - a.x, -160.0f, 160.0f); A.vy += clamp(b.y - a.y, -160.0f, 160.0f); float zf = max(dot(q0 - P, Fw), 1e-3f); A.co += C->ap * abs(C->fd - zf) / (zf * C->fd * C->ty) * 0.5f * sc->h; }
+      float cl = sc->clampL; q.su = min3(q.su, cl); q.sh = min3(q.sh, cl * 0.5f); q.em = min3(q.em, cl);
+      float L = lum(q.ad) + lum(q.su) * q.sv + max(lum(q.sh), 0.0f) + lum(q.em); float w = 1.0f / (1.0f + 1.3f * L); float lt = L / (L + 0.45f); int id = lv > 0 && h.inst >= 0 && h.t < gt ? h.inst : -1;
+      if (A.n == 0) A.id = id; else if (id != A.id) A.mix = true; A.lmin = min(A.lmin, lt); A.lmax = max(A.lmax, lt);
+      A.au = A.au + q.au * w; A.ad = A.ad + q.ad * w; A.su = A.su + q.su * w; A.sh = A.sh + q.sh * w; A.em = A.em + q.em * w; float ls = (lum(q.su) + 1e-5f) * w; A.svw += q.sv * ls; A.sw += ls; A.nn = A.nn + n * w; A.zz += z * w; A.rr += ro * w; A.cov += lv; A.w += w; A.n += 1;
+}
+static inline void cero(Acc &A) { A.au = V3(0, 0, 0); A.ad = A.au; A.su = A.au; A.sh = A.au; A.em = A.au; A.nn = A.au; A.svw = 0; A.sw = 0; A.zz = 0; A.rr = 0; A.cov = 0; A.vx = 0; A.vy = 0; A.co = 0; A.w = 0; A.n = 0; A.lmin = 10; A.lmax = 0; A.id = -1; A.mix = false; }
+static uniform int BORDE = 5; // muestras de más en contornos, rótulos y brillos cortados
+export void ajusta(uniform int borde) { BORDE = borde; }
+export void render_tile(const Scene* uniform sc, uniform int x0, uniform int y0, uniform int x1, uniform int y1, uniform int spp,
+                        uniform float* uniform AU, uniform float* uniform AD, uniform float* uniform SU, uniform float* uniform SH, uniform float* uniform EM, uniform float* uniform NZ, uniform float* uniform MA, uniform float* uniform VB) {
+  uniform int lista[1024]; uniform int8 marca[1024]; uniform int nl = 0; uniform int tw = x1 - x0;
+  foreach (y = y0 ... y1, x = x0 ... x1) {
+    Acc A; cero(A); for (uniform int s = 0; s < spp; s++) muestra(sc, x, y, s, A);
+    int i = y * sc->w + x; float n2 = dot(A.nn, A.nn) / max(A.w * A.w, 1e-8f); bool geo = A.mix || (A.id >= 0 && n2 < 0.93f); marca[(y - y0) * tw + x - x0] = geo || (A.lmax - A.lmin) > 0.13f ? 1 : 0;
+    AU[i * 4] = A.au.x; AU[i * 4 + 1] = A.au.y; AU[i * 4 + 2] = A.au.z; AU[i * 4 + 3] = A.w; AD[i * 4] = A.ad.x; AD[i * 4 + 1] = A.ad.y; AD[i * 4 + 2] = A.ad.z; AD[i * 4 + 3] = A.n; SU[i * 4] = A.su.x; SU[i * 4 + 1] = A.su.y; SU[i * 4 + 2] = A.su.z; SU[i * 4 + 3] = A.svw;
+    SH[i * 4] = A.sh.x; SH[i * 4 + 1] = A.sh.y; SH[i * 4 + 2] = A.sh.z; SH[i * 4 + 3] = A.rr; EM[i * 4] = A.em.x; EM[i * 4 + 1] = A.em.y; EM[i * 4 + 2] = A.em.z; EM[i * 4 + 3] = A.sw; NZ[i * 4] = A.nn.x; NZ[i * 4 + 1] = A.nn.y; NZ[i * 4 + 2] = A.nn.z; NZ[i * 4 + 3] = A.zz; MA[i] = A.cov; VB[i * 4] = A.vx; VB[i * 4 + 1] = A.vy; VB[i * 4 + 2] = A.co; VB[i * 4 + 3] = geo ? 1 : 0;
+  }
+  for (uniform int k = 0; k < tw * (y1 - y0); k++) if (marca[k] != 0) lista[nl++] = k;
+  if (BORDE > 0) foreach (k = 0 ... nl) {
+    int g = lista[k]; int x = x0 + g % tw, y = y0 + g / tw; int i = y * sc->w + x; Acc A; cero(A); for (uniform int s = spp; s < spp + BORDE; s++) muestra(sc, x, y, s, A);
+    AU[i * 4] += A.au.x; AU[i * 4 + 1] += A.au.y; AU[i * 4 + 2] += A.au.z; AU[i * 4 + 3] += A.w; AD[i * 4] += A.ad.x; AD[i * 4 + 1] += A.ad.y; AD[i * 4 + 2] += A.ad.z; AD[i * 4 + 3] += A.n; SU[i * 4] += A.su.x; SU[i * 4 + 1] += A.su.y; SU[i * 4 + 2] += A.su.z; SU[i * 4 + 3] += A.svw;
+    SH[i * 4] += A.sh.x; SH[i * 4 + 1] += A.sh.y; SH[i * 4 + 2] += A.sh.z; SH[i * 4 + 3] += A.rr; EM[i * 4] += A.em.x; EM[i * 4 + 1] += A.em.y; EM[i * 4 + 2] += A.em.z; EM[i * 4 + 3] += A.sw; NZ[i * 4] += A.nn.x; NZ[i * 4 + 1] += A.nn.y; NZ[i * 4 + 2] += A.nn.z; NZ[i * 4 + 3] += A.zz; MA[i] += A.cov; VB[i * 4] += A.vx; VB[i * 4 + 1] += A.vy; VB[i * 4 + 2] += A.co;
+  }
+  foreach (y = y0 ... y1, x = x0 ... x1) {
+    int i = y * sc->w + x; float inv = 1.0f / max(AU[i * 4 + 3], 1e-8f), in1 = 1.0f / max(AD[i * 4 + 3], 1.0f); vec3 au = V3(AU[i * 4], AU[i * 4 + 1], AU[i * 4 + 2]);
+    AU[i * 4] = au.x * inv; AU[i * 4 + 1] = au.y * inv; AU[i * 4 + 2] = au.z * inv; AU[i * 4 + 3] = VB[i * 4 + 3] > 0.5f ? 0.0f : 1.0f; VB[i * 4 + 3] = 0; // 0: contorno, se deja sin filtrar
+    AD[i * 4] /= max(au.x, 1e-6f); AD[i * 4 + 1] /= max(au.y, 1e-6f); AD[i * 4 + 2] /= max(au.z, 1e-6f); AD[i * 4 + 3] = lum(au) * inv;
+    for (uniform int c = 0; c < 3; c++) { SU[i * 4 + c] *= inv; SH[i * 4 + c] *= inv; EM[i * 4 + c] *= inv; NZ[i * 4 + c] *= inv; }
+    SU[i * 4 + 3] /= max(EM[i * 4 + 3], 1e-9f); SH[i * 4 + 3] *= inv; EM[i * 4 + 3] = 0; NZ[i * 4 + 3] *= inv; MA[i] *= in1; VB[i * 4] *= in1; VB[i * 4 + 1] *= in1; VB[i * 4 + 2] = min(VB[i * 4 + 2] * in1, 40.0f);
   }
 }
 
 // ───── filtrado de la visibilidad (wavelet à trous guiado por normal, distancia y rugosidad)
 export void atrous(uniform int w, uniform int h, uniform int y0, uniform int y1, uniform int st, uniform float sigL, uniform int modo,
-                   const uniform float* uniform IN, uniform float* uniform OUT, const uniform float* uniform NZ, const uniform float* uniform RO) {
+                   const uniform float* uniform IN, uniform float* uniform OUT, const uniform float* uniform NZ, const uniform float* uniform RO, const uniform float* uniform MK) {
   static const uniform float K[3] = { 0.375f, 0.25f, 0.0625f };
   for (uniform int y = y0; y < y1; y++) foreach (x = 0 ... w) {
     int i = y * w + x; vec3 n = V3(NZ[i * 4], NZ[i * 4 + 1], NZ[i * 4 + 2]); float z = NZ[i * 4 + 3]; float ro = RO[i * 4 + 3]; float c0 = IN[i * 4], c1 = IN[i * 4 + 1], c2 = IN[i * 4 + 2], c3 = IN[i * 4 + 3];
     float s0 = 0, s1 = 0, s2 = 0, s3 = 0, sw = 0; float ln = dot(n, n); float l0 = modo == 0 ? (c0 + c1 + c2) * 0.3333f : c3;
     float gx = abs(NZ[(y * w + min(x + 1, w - 1)) * 4 + 3] - NZ[(y * w + max(x - 1, 0)) * 4 + 3]) * 0.5f; int yu = max(y - 1, 0), yd = min(y + 1, h - 1); float gy = abs(NZ[(yd * w + x) * 4 + 3] - NZ[(yu * w + x) * 4 + 3]) * 0.5f;
     float gr = min(max(gx, gy), z * 0.02f) + z * 0.0006f; float lim = modo == 0 ? 1.0f : sat((ro - 0.10f) * 5.0f);
-    if (modo == 1 && lim <= 0) { OUT[i * 4] = c0; OUT[i * 4 + 1] = c1; OUT[i * 4 + 2] = c2; OUT[i * 4 + 3] = c3; }
+    if ((modo == 1 && lim <= 0) || MK[i * 4 + 3] < 0.5f) { OUT[i * 4] = c0; OUT[i * 4 + 1] = c1; OUT[i * 4 + 2] = c2; OUT[i * 4 + 3] = c3; }
     else {
       for (uniform int dy = -2; dy <= 2; dy++) { uniform int yy = y + dy * st; if (yy < 0 || yy >= h) continue;
         for (uniform int dx = -2; dx <= 2; dx++) {
           int xx = x + dx * st; if (xx < 0 || xx >= w) continue; int j = yy * w + xx; vec3 m = V3(NZ[j * 4], NZ[j * 4 + 1], NZ[j * 4 + 2]); float zj = NZ[j * 4 + 3];
-          float dd = dot(n, m); float ww = K[abs(dx)] * K[abs(dy)]; float e = max(dd, 0.0f) / max(max(ln, dot(m, m)), 1e-4f); e = e * e; e = e * e; e = e * e; e = e * e; if (modo == 1 || ln > 0.9f) e = e * e; ww *= ln < 0.01f && dot(m, m) < 0.01f ? 1.0f : e;
+          float dd = dot(n, m); float ww = K[abs(dx)] * K[abs(dy)] * MK[j * 4 + 3]; float e = max(dd, 0.0f) / max(max(ln, dot(m, m)), 1e-4f); e = e * e; e = e * e; e = e * e; e = e * e; if (modo == 1 || ln > 0.9f) e = e * e; ww *= ln < 0.01f && dot(m, m) < 0.01f ? 1.0f : e;
           ww *= ex(-abs(z - zj) / (gr * (st * (abs(dx) + abs(dy)) + 1))); float a = IN[j * 4], b = IN[j * 4 + 1], c = IN[j * 4 + 2], q = IN[j * 4 + 3];
           float l1 = modo == 0 ? (a + b + c) * 0.3333f : q; ww *= ex(-abs(l1 - l0) * sigL);
           if (modo == 1) { ww *= ex(-abs(RO[j * 4 + 3] - ro) * 12.0f); if (dx != 0 || dy != 0) ww *= lim * ex(-st * (1.0f - min(ro * 1.6f, 1.0f)) * 0.55f); }
