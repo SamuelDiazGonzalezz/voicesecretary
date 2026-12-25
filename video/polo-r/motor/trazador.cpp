@@ -106,6 +106,7 @@ int main(int argc, char** argv) {
       size_t N = (size_t)w * h; static vector<float> AU, AD, SU, SH, EM, NZ, T1, T2, HDR, BL, VB, H2; auto SM = make_shared<vector<float>>(N); for (auto* v : { &AU, &AD, &SU, &SH, &EM, &NZ, &T1, &T2, &HDR, &VB, &H2 }) if (v->size() != N * 4) v->assign(N * 4, 0.f);
       const int TS = 32; int tx = (w + TS - 1) / TS, ty = (h + TS - 1) / TS; double tc = seg(t0);
       par(tx * ty, [&](int k) { int x = (k % tx) * TS, y = (k / tx) * TS; ispc::render_tile(&sc, x, y, min(x + TS, w), min(y + TS, h), spp, AU.data(), AD.data(), SU.data(), SH.data(), EM.data(), NZ.data(), SM->data(), VB.data()); });
+      if (getenv("GEOM")) { FILE* fg = fopen((out + ".geo").c_str(), "wb"); fwrite(NZ.data(), 4, N * 4, fg); fclose(fg); } // normal y distancia de cada píxel, para los dibujos de línea
       double tr = seg(t0); int rows = (h + 15) / 16; auto filas = [&](auto f) { par(rows, [&](int r) { f(r * 16, min(h, r * 16 + 16)); }); };
       float* A = AD.data(); float* B = T1.data(); float sl[5] = { 1.2f, 2.2f, 4.f, 7.f, 11.f };
       for (int i = 0; i < iters; i++) { filas([&](int a, int b) { ispc::atrous(w, h, a, b, 1 << i, sl[i], 0, A, B, NZ.data(), SH.data(), AU.data()); }); swap(A, B); }

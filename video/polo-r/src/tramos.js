@@ -1,0 +1,15 @@
+// Tramos del vídeo del cliente (fotogramas de la fuente, a 25 fps y a velocidad real). La imagen y el sonido salen de aquí, así que siempre van juntos.
+// f: primer fotograma, n: cuántos, cola: los que sigue durante la transición de salida, g: retoque de color de ese plano [brillo, contraste, saturación, r, g, b] y `zoom` si hay que recortar un borde.
+export const TRAMOS = {
+  A1: { f: 723, n: 197 }, A2: { f: 2232, n: 124 }, A3: { f: 2546, n: 80 }, A4: { f: 206, n: 75 },
+  P1: { f: 1143, n: 175, cola: 18 },
+  C1: { f: 3065, n: 77, zoom: [1.16, 0.5, 0.0] },
+  P2a: { f: 3264, n: 70 }, P2b: { f: 1710, n: 70 }, P2c: { f: 1828, n: 35, cola: 15 },
+  H1: { f: 3737, n: 63 }, H2: { f: 2025, n: 50 },
+  D1: { f: 1396, n: 119 }, D2: { f: 3174, n: 76 }, D3: { f: 2398, n: 62 }, D4: { f: 4300, n: 36 },
+  P3a: { f: 2843, n: 75 }, P3b: { f: 1904, n: 51 }, P3c: { f: 1056, n: 49 },
+  P4a: { f: 25, n: 72 }, P4b: { f: 1573, n: 54 }, P4c: { f: 3651, n: 56 },
+  E1: { f: 2732, n: 100 }, F1: { f: 374, n: 73, cola: 16 }, G1: { f: 583, n: 91 }, P5: { f: 3855, n: 180, cola: 18 },
+  J1: { f: 920, n: 98, cola: 10 },
+  Z1: { f: 2510, n: 36 }, Z2: { f: 2629, n: 26 }, Z3: { f: 3412, n: 213, cola: 14 },
+};
