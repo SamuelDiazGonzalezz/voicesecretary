@@ -4,14 +4,14 @@ import { V, F, P, pausa } from '../linea.js'; import { sat, mez, pr, cur, pe, id
 import { todo } from '../conjunto.js'; import { coche, rueda } from '../coche.js'; import { esquina, ejeSusp, cinematica, matLado, cortaDep, W0, B0, T0 } from '../suspension.js'; import { flecha } from '../extras.js'; import { AZULC } from './p2.js';
 // ───── la foto del paso de rueda se convierte en el modelo; la chapa pasa a rayos X y se ven los cuatro McPherson
 const iFoto = V(76) + 1.2; export const FOTO = { ini: V(76) - 0.02, fin: V(76) + 2.3 };
-const CAM0 = [-0.142, -5.0, 0.4137, -0.142, 0, 0.4137, 9.26];
+export const AMPLIA = 1.12; const CAM0 = [-0.142, -5.0, 0.4137, -0.142, 0, 0.4137, (2 * Math.atan(Math.tan((9.26 * Math.PI) / 360) / AMPLIA) * 180) / Math.PI]; // la foto se amplía un poco sobre el cuadro y la cámara se estrecha lo mismo
 plano('mcpherson', iFoto, V(78) - 0.12, { tres: (u, D) => { const e = estudio('claro', [1.1, 0, 0.5], 1.9, 1, { pos: { ao: 0.45 }, suelo: { ...PLATO.claro.suelo, z: -0.17 } }); const b = pe(u, 1.4, 3.4, cur.es), x = mez(-0.9, 3.9, pe(u, 2.6, 5.2, cur.es)), osc = pe(u, 3.8, 4.9);
   const dz = (eje, l) => mez(-0.09, -0.02, b) + osc * 0.050 * Math.sin((eje === 'del' ? 5.1 : 4.6) * u + (l === 'I' ? 0 : 2.2) + (eje === 'del' ? 0 : 1.1)); const g = 200 * Math.max(0, u - 3.4) ** 2 / (1 + Math.max(0, u - 3.4)) * 0.9; const mr = 1 - pe(u, 1.35, 2.75, cur.es);
   e.region([plan([-1, 0, 0], [x, 0, 0])], CORTE); const cub = u < 5.2, op = pe(u, 2.6, 3.6);
   todo(e, { sin: ['interior', 'jaula', 'motor', 'refrig', 'escape', 'transmision', ...(cub ? [] : ['cuerpo', 'casco'])], dz, rueda: g, op: (q) => (q === 'cuerpo' || q === 'casco' ? { corte: 1 } : {}), sinSusp: ['rueda'] });
   for (const eje of ['del', 'tras']) for (const lado of ['I', 'D']) { const f = eje === 'del' && lado === 'I'; if (f && u < 1.3) continue; esquina(e, { eje, lado, dz: dz(eje, lado), gira: f ? g - 70 * mr : g, solo: ['rueda'], off: () => (f ? [-1.15 * mr ** 1.4, 0.95 * mr ** 0.8, -0.10 * mr] : [0, 0, 0]) }); }
   if (op > 0.01) coche(e, { pintura: 'pielClara', vidrio: 'pielClara', ruedas: false, sin: ['interior'], op: { par: [0, 0, 0, op] }, sinPieza: ['c_bajos', 'c_pasos', 'c_tina'] });
-  return camara(e, [[0, ...CAM0], [1.3, ...CAM0], [4.6, -2.3, -4.2, 1.5, 0.95, 0, 0.42, 25], [D, 0.2, -4.7, 2.3, 1.22, 0, 0.40, 26]], u, { v0: 0, v1: 0.6 }); } });
+  return camara(e, [[0, ...CAM0], [1.3, ...CAM0], [4.6, -2.75, -4.9, 1.65, 0.98, 0, 0.42, 25], [D, -0.05, -6.1, 2.90, 1.22, 0, 0.40, 26]], u, { v0: 0, v1: 0.6, sy: -0.19 * pe(u, 2.6, 5.4, cur.es) }); } });
 // ───── amortiguador puesto en vertical, con el anclaje superior fijo en (0, 0, H)
 const UN = Ve.norm([-36, 106, -520]); const VERT = (() => { const z = Ve.mul(UN, -1), x = Ve.norm(Ve.sub([1, 0, 0], Ve.mul(z, z[0]))), y = Ve.cross(z, x); return [x[0], x[1], x[2], 0, y[0], y[1], y[2], 0, z[0], z[1], z[2], 0]; })(); export const pie = (H, g = 0) => mm(T(0, 0, H), RZ(g), VERT, T(...Ve.mul(T0, -1)));
 defMat('trazo', { type: 9, col: '#3c9be8' }); defMat('trazoG', { type: 9, col: '#9aa4b0' }); defMat('aceiteF', { type: 16, col: '#f0a52c', par: [0.6, 1.0, 0, 0.12, 0, 0, 0, 0] });
@@ -24,7 +24,7 @@ const interiorAm = (e, M, dz, o = {}) => { esquina(e, { lado: 'D', solo: o.solo 
 const abreDep = (e, M, dz, q = 0) => { const p = cortaDep(M, cinematica(dz, 0), [0, -1, 0]); e.region([[p[0], p[1], p[2], p[3] - q]], CORTE); };
 plano('amortiguador', V(78) - 0.12, F(78) + 0.30, { cola: 0.34, tres: (u, D) => { const e = estudio('grafito', [0, 0, 0.30], 0.42, 1.1, { pos: { ao: 0.12 } }); e.suelo = null; const dz = BACHE(u); const M = pie(0.66, 0); const ab = pe(u, 0.7, 1.9, cur.es);
   e.region([plan([0, -1, 0], [0, -mez(0.075, 0, ab), 0])], CORTE); abreDep(e, M, dz, mez(0.05, 0, ab)); const c = interiorAm(e, M, dz); if (ab > 0.98) corriente(e, M, c, 1, pe(u, 1.9, 2.3));
-  return camara(e, [[0, -0.62, -1.50, 0.62, -0.02, 0, 0.36, 24], [2.5, -0.20, -1.02, 0.34, 0.0, 0, 0.24, 21], [D, 0.10, -0.62, 0.25, 0.0, 0, 0.19, 19]], u, { v0: 0.6, v1: 0.6 }); } });
+  return camara(e, [[0, -0.62, -1.50, 0.62, -0.02, 0, 0.36, 24], [2.5, -0.20, -1.02, 0.34, 0.0, 0, 0.24, 21], [D, 0.10, -0.62, 0.25, 0.0, 0, 0.19, 19]], u, { v0: 0.6, v1: 0.6, sx: 0.10 }); } });
 
 // ───── recorrido: 275 mm en tierra (de extensión a compresión) y asfalto, más bajo y duro
 export const RT = 0.275; const REC = (u) => -RT / 2 + RT * pe(u, 0.9, 1.9, cur.es) - RT * pe(u, 2.5, 3.5, cur.es) + RT * 0.62 * pe(u, 3.9, 4.8, cur.es);
@@ -37,7 +37,7 @@ plano('asfalto', V(81) - 0.12, V(82) - 0.12, { tres: (u, D) => { const e = estud
 
 // ───── muelles fuera: depósito externo y tope hidráulico interno
 export const tMu = P(82, 'muelles') - V(82) + 0.12, tDe = P(83, 'depósitos') - V(82) + 0.12, tTo = P(83, 'topes') - V(82) + 0.12;
-const GOLPE = (u) => 0.030 * Math.sin(u * 2.6) * (1 - pe(u, tTo - 0.8, tTo)) + 0.052 * ida(u, tDe - 0.1, tDe + 0.7, tDe + 0.9, tDe + 1.7, cur.es) + 0.112 * pe(u, tTo - 0.1, tTo + 1.5, cur.sal);
+export const GOLPE = (u) => 0.030 * Math.sin(u * 2.6) * (1 - pe(u, tTo - 0.8, tTo)) + 0.052 * ida(u, tDe - 0.1, tDe + 0.7, tDe + 0.9, tDe + 1.7, cur.es) + 0.112 * pe(u, tTo - 0.1, tTo + 1.5, cur.sal);
 plano('topes', V(82) - 0.12, V(84) - 0.06, { tres: (u, D) => { const e = estudio('grafito', [0, 0, 0.30], 0.42, 1.1, { pos: { ao: 0.12 } }); e.suelo = null; const dz = GOLPE(u), M = pie(0.66, 0); const s = pe(u, tMu - 0.15, tMu + 1.0, cur.ent), ab = pe(u, tDe - 0.9, tDe - 0.1, cur.es), ac = pe(u, tTo - 1.0, tTo - 0.2, cur.es);
   e.region([plan([0, -1, 0], [0, -mez(0.075, 0, ac), 0])], CORTE); abreDep(e, M, dz, mez(0.05, 0, ab)); interiorAm(e, M, dz, { off: (g) => (g === 'muelles' ? [Ve.mul(UN, -0.62 * s)[0], Ve.mul(UN, -0.62 * s)[1], Ve.mul(UN, -0.62 * s)[2]] : g === 'anclaje' ? Ve.mul(UN, -0.62 * s) : [0, 0, 0]) });
   return camara(e, [[0, -0.75, -1.35, 0.62, -0.02, 0, 0.34, 25], [tMu + 0.4, -0.50, -1.12, 0.50, -0.04, 0, 0.25, 24], [tDe, -0.50, -0.80, 0.34, -0.09, -0.04, 0.16, 20], [tDe + 0.8, -0.46, -0.78, 0.33, -0.09, -0.04, 0.16, 20], [tTo + 0.1, -0.10, -0.62, 0.26, 0, 0, 0.165, 17], [D, 0.02, -0.60, 0.25, -0.004, 0, 0.170, 15]], u, { v0: 0.6, v1: 0.6 }); } });
@@ -71,4 +71,4 @@ const tCo = P(86, 'convergencia') - FCAR;
 plano('geometria', FCAR, V(87) - 0.12, { cola: 0.8, tres: (u, D) => { const e = estudio('claro', [0, -0.75, 0.4], 0.7, 1, { pos: { ao: 0.25 }, suelo: { ...PLATO.claro.suelo, z: -0.16 } }); const dz = 0.040 - 0.075 * Math.cos((u / 1.75) * Math.PI); const c = esquina(e, { lado: 'I', dz, sin: ['conducto'] }); e.pon('s_cuna', 'negroMate', I); const E_ = matLado('del', 'I'); const w = (p) => ap(mm(E_, c.M), p); const q = pe(u, tCo - 0.75, tCo + 0.25, cur.es);
   const x = -0.42, ar = pe(u, 0.15, 0.7, cur.sal) * (1 - pe(u, tCo - 0.7, tCo - 0.35)); if (ar > 0.02) { e.tubo([w([W0[0] + x, W0[1], W0[2] - 0.46 * ar]), w([W0[0] + x, W0[1], W0[2] + 0.46 * ar])], 0.0040, 'trazo', I, { seg: 14, emis: 1 }); }
   const ac = pe(u, tCo - 0.1, tCo + 0.5, cur.sal); if (ac > 0.02) e.tubo([w([W0[0] - 0.62 * ac, W0[1], W0[2] + 0.38]), w([W0[0] + 0.62 * ac, W0[1], W0[2] + 0.38])], 0.0040, 'trazo', I, { seg: 14, emis: 1 });
-  return camara(e, [[0, -2.75, -0.92, 0.42, 0, -0.66, 0.38, 24], [tCo - 0.75, -2.7, -0.80, 0.40, 0, -0.68, 0.38, 24], [tCo + 0.25, -0.55, -0.62, 3.0, 0.02, -0.62, 0.35, 25], [D, -0.50, -0.62, 3.0, 0.02, -0.62, 0.35, 24]], u, { v0: 0.6, v1: 0.6 }); } });
+  return camara(e, [[0, -2.75, -0.92, 0.42, 0, -0.66, 0.38, 24], [tCo - 0.70, -2.7, -0.80, 0.40, 0, -0.68, 0.38, 24], [tCo + 0.65, -0.95, -0.62, 2.90, 0.02, -0.62, 0.35, 25], [D, -0.72, -0.62, 2.98, 0.02, -0.62, 0.35, 24]], u, { v0: 0.6, v1: 0.6, mono: true, sy: -0.06 }); } });
