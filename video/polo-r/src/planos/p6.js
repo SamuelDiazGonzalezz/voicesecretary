@@ -4,7 +4,7 @@ import { todo } from '../conjunto.js'; import { coche } from '../coche.js'; impo
 // ───── 1.200 kg sin tripulación: el techo se retira y los asientos quedan vacíos
 const tSin = P(88, 'sin') - V(87) + 0.12;
 plano('masa', V(87) - 0.12, V(89) - 0.10, { tres: (u, D) => { const e = estudio('claro', [1.25, 0, 0.6], 1.9, 1, { pos: { ao: 0.7 } }); const k = pe(u, tSin - 1.5, tSin - 0.1, cur.es); e.region([plan([0, 0, 1], [0, 0, mez(1.5, 0.80, k)])], CORTE);
-  todo(e, { sin: ['motor', 'refrig', 'escape', 'transmision'], sinInterior: ['deposito'], sinSusp: ['conducto', 'direccion'], op: (q) => (q === 'cuerpo' || q === 'casco' || q === 'jaula' ? { corte: 1 } : {}), matJaula: 'tuboBlanco' });
+  todo(e, { sinInterior: ['deposito'], sinSusp: ['conducto'], op: (q) => (q === 'cuerpo' || q === 'casco' || q === 'jaula' ? { corte: 1 } : {}), matJaula: 'tuboBlanco' });
   return camara(e, [[0, -3.3, -4.3, 1.35, 1.2, 0, 0.66, 27], [tSin - 1.55, -3.0, -4.2, 1.55, 1.2, 0, 0.66, 26], [tSin + 0.1, -1.2, -3.3, 2.45, 1.32, -0.02, 0.62, 23], [D, -1.05, -3.2, 2.48, 1.33, -0.02, 0.62, 22]], u, { v0: 0.6, v1: 0.6, sx: mez(-0.46, 0.0, pe(u, tSin - 1.15, tSin + 0.1)) }); } });
 // ───── el equipo de frenos en primer plano: pinza mordiendo y disco al rojo
 const iEq = P(89, 'exige') - 0.12;

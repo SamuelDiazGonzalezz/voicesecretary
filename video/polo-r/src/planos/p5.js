@@ -38,7 +38,7 @@ plano('recorrido', V(79) - 0.12, V(81) - 0.12, { tres: (u, D) => { const e = est
 export const ASF = (u) => pe(u, 1.2, 2.5, cur.es), altura = (k) => mez(0.060, -0.004, k);
 plano('asfalto', V(81) - 0.12, V(82) - 0.12, { tres: (u, D) => { const e = estudio('claro', [0.6, 0, 0.6], 1.7, 1, { pos: { ao: 0.6 } }); const k = ASF(u), h = altura(k); // altura de la carrocería sobre su posición de asfalto
   const os = 0.024 * (1 - k) + 0.005 * k; const w = k > 0.5 ? 12 : 5.0; const M = mm(T(0, 0, h + os * Math.sin(w * u)), RX(0.5 * (1 - k) * Math.sin(3.7 * u + 1))); const dz = -(h + os * Math.sin(w * u));
-  todo(e, { m: M, dz: 0, sin: ['interior', 'motor', 'refrig', 'escape', 'transmision', 'suspension', 'jaula'] }); for (const eje of ['del', 'tras']) ejeSusp(e, eje, { m: M, dz: [dz, dz], tierra: k < 0.5, sin: ['conducto'] });
+  todo(e, { m: M, dz: 0, sin: ['interior', 'motor', 'escape', 'transmision', 'suspension', 'jaula'] }); for (const eje of ['del', 'tras']) ejeSusp(e, eje, { m: M, dz: [dz, dz], tierra: k < 0.5, sin: ['conducto'] });
   return camara(e, [[0, -5.3, -1.25, 0.72, 0.2, 0, 0.62, 21], [D, -5.35, -0.45, 0.66, 0.2, 0, 0.60, 20]], u, { v0: 0.6, v1: 0.6 }); } });
 
 // ───── muelles fuera: depósito externo y tope hidráulico interno
@@ -64,7 +64,7 @@ defMat('resalte', { type: 0, col: '#ffffff', rough: 0.34, metal: 0.35, coat: 0.5
 const AZR = [0.016, 0.20, 0.62], NEG = [0.030, 0.031, 0.034], ORO = [0.62, 0.40, 0.13]; const mz3 = (a, b, k) => a.map((v, i) => mez(v, b[i], k));
 const tMa = P(86, 'trapecios') - V(85) + 0.12, tBa = P(86, 'barras') - V(85) + 0.12, tMe = P(86, 'mecanizados') - V(85) + 0.12, FMAN = P(86, 'soportar') - 0.10;
 plano('manguetas', V(85) - 0.12, FMAN, { tres: (u, D) => { const e = estudio('claro', [0.08, -0.6, 0.35], 0.55, 1, { pos: { ao: 0.16 }, suelo: { ...PLATO.claro.suelo, z: -0.02 } }); const kM = ida(u, 0.05, 0.35, tMa - 0.25, tMa + 0.05, cur.es), kT = ida(u, tMa - 0.12, tMa + 0.2, tBa - 0.2, tBa + 0.1, cur.es), kB = ida(u, tBa - 0.12, tBa + 0.2, tMe - 0.25, tMe + 0.1, cur.es);
-  const cl = { brazo: mz3(NEG, AZR, kT), estab: mz3(NEG, AZR, kB) }; esquina(e, { lado: 'I', dz: -0.02, solo: ['amort', 'anclaje', 'muelles', 'deposito', 'mangueta', 'buje', 'brazo', 'direccion', 'estab'], mat: (g, n, m) => (n === 's_brazo' || (g === 'estab') ? 'resalte' : n === 's_mangueta' ? 'mangRes' : m), op: (g, n) => (n === 's_brazo' ? { tinte: cl.brazo } : g === 'estab' ? { tinte: cl.estab } : n === 's_mangueta' ? { tinte: mz3([0.56, 0.57, 0.59], AZR, kM) } : {}) }); e.pon('s_cuna', 'negroMate', I);
+  const cl = { brazo: mz3(NEG, AZR, kT), estab: mz3(NEG, AZR, kB) }; const oE = { dz: -0.02, solo: ['amort', 'anclaje', 'muelles', 'deposito', 'mangueta', 'buje', 'brazo', 'direccion', 'estab'], mat: (g, n, m) => (n === 's_brazo' || (g === 'estab') ? 'resalte' : n === 's_mangueta' ? 'mangRes' : m), op: (g, n) => (n === 's_brazo' ? { tinte: cl.brazo } : g === 'estab' ? { tinte: cl.estab } : n === 's_mangueta' ? { tinte: mz3([0.56, 0.57, 0.59], AZR, kM) } : {}) }; restoEje(e, esquina(e, { ...oE, lado: 'I' }), oE);
   return camara(e, [[0, 0.98, -1.62, 0.66, 0.03, -0.66, 0.36, 25], [tMa + 0.1, 0.92, -1.42, 0.60, 0.05, -0.56, 0.27, 25], [tBa + 0.35, 1.02, -1.02, 0.66, 0.16, -0.44, 0.31, 25], [tMe + 0.25, 0.50, -1.38, 0.46, 0.02, -0.70, 0.31, 21], [D, 0.30, -1.36, 0.42, 0.0, -0.71, 0.32, 19]], u, { v0: 0.6, v1: 0.6 }); } });
 defMat('mangRes', { type: 0, col: '#ffffff', rough: 0.30, metal: 0.9 });
 // ───── carga lateral: las ruedas empujan hacia dentro, la carrocería se inclina y la geometría aguanta
