@@ -144,8 +144,8 @@ static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
     float f1 = vacio ? lim : min(lim, ta); g.inst = -1; g.cap = 0; g.t = lim;
     if (f1 > tn) isect(sc, o, d, tn, f1, time, m, g, coh);
     if (g.inst < 0 && !vacio && tb < lim) {
-      float t0 = max(tb, tn);
-      isect(sc, o, d, t0, lim, time, m, g, coh);
+      float t0 = max(tb, tn); // se mira un cuarto de milímetro más allá de lo macizo: un eje del mismo diámetro que su taladro no debe abrir rendijas en la sección
+      isect(sc, o, d, t0, h.inst >= 0 ? min(tf, h.t + 2.5e-4f) : tf, time, m, g, coh);
       if (g.inst >= 0) { vec3 od = objDir(sc, g.inst, d); if (dot(g.ng, od) > 0) { g.t = t0; g.cap = r + 1; g.cn = nb; } }
     }
     if (g.inst >= 0 && g.t < (h.inst >= 0 ? h.t : 1e30f)) h = g;

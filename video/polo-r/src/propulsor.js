@@ -37,7 +37,7 @@ export function motor(e, th, o = {}) {
   const M0 = o.m ?? I, sin = new Set(o.sin ?? []), solo = o.solo ? new Set(o.solo) : null; const off = o.off ?? (() => [0, 0, 0]); const ve = (g) => (solo ? solo.has(g) : !sin.has(g));
   const pon = (g, n, mat, m = I, ex = {}) => { if (!ve(g)) return; const d = off(g) ?? [0, 0, 0]; e.pon(n, o.mat?.(g, n, mat) ?? mat, mm(M0, T(d[0], d[1], d[2]), m), { ...(o.op?.(g, n) ?? {}), ...ex }); };
   const fijo = (g) => (o.corte && (o.corta ? o.corta(g) : true) ? { corte: o.corte } : {});
-  pon('bloque', 'e_bloque', 'aluFund', I, fijo('bloque')); pon('camisas', 'e_camisas', 'acero', I, fijo('camisas')); pon('culata', 'e_culata', 'aluFund', I, fijo('culata')); pon('carter', 'e_carter', 'aluFundOsc', I, fijo('carter')); pon('tapa', 'e_tapa', 'negroTapa', I, fijo('tapa'));
+  pon('bloque', 'e_bloque', 'aluFund', I, fijo('bloque')); pon('camisas', o.gas ? 'e_gasCil' : 'e_camisas', 'acero', I, fijo('camisas')); pon('culata', 'e_culata', 'aluFund', I, fijo('culata')); pon('carter', 'e_carter', 'aluFundOsc', I, fijo('carter')); pon('tapa', 'e_tapa', 'negroTapa', I, fijo('tapa'));
   if (o.placa !== false) pon('tapa', 'e_placa', 'azulTapa'), pon('tapa', 'e_placaTxt', 'placaVW');
   // Tren alternativo
   pon('ciguenal', 'e_ciguenal', 'acero', RY(th)); pon('ciguenal', 'e_pinonCig', 'acero', mm(T(0, 0.2235, 0), RY(th))); pon('volante', 'e_volante', 'acero', mm(T(0, -0.226, 0), RY(th))); pon('volante', 'e_volanteTor', 'aceroOsc', mm(T(0, -0.226, 0), RY(th)));
