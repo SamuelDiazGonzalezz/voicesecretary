@@ -98,6 +98,8 @@ const n5 = (x) => (Math.abs(x) < 1e-7 ? '0' : Number(x.toFixed(6)).toString()); 
 
 export function cabecera(raiz = '') { const id = ids(); let s = ''; for (const [n, [i, f, w]] of Object.entries(TEX)) s += `T ${i} ${raiz}${f} ${w}\n`; for (const [n, q] of Object.entries(MAT)) s += `M ${id[n]} ${q.type} ${q.tex.map((k) => (typeof k === 'string' ? TEX[k][0] : k)).join(' ')} ${js(q.col)} ${js([q.rough, q.metal, q.spec, q.coat, q.coatR, q.bump, q.scale])} ${js(q.col2)} ${js(q.axis)} ${js(q.org)} ${js(q.par)}\n`; return s; }
 // e0 y e1: la misma escena al abrir y al cerrar el obturador
+// Cada pieza con ella misma al cerrar el obturador. Si entre medias aparece o desaparece alguna pieza igual, se toma la más cercana: emparejar por orden la barrería de un sitio a otro.
+export function parejas(e0, e1) { const m = new Map(), n = new Map(), v = new Map(); for (const q of e1.inst) { let l = m.get(q.malla); if (!l) m.set(q.malla, (l = [])); l.push(q); } for (const q of e0.inst) n.set(q.malla, (n.get(q.malla) ?? 0) + 1); return e0.inst.map((q) => { const l = m.get(q.malla), k = v.get(q.malla) ?? 0; v.set(q.malla, k + 1); if (!l) return q; if (l.length === n.get(q.malla)) return l[k]; let b = q, d = 0.35; for (const r of l) { const g = Math.hypot(r.M[3] - q.M[3], r.M[7] - q.M[7], r.M[11] - q.M[11]); if (g < d) { d = g; b = r; } } return b; }); }
 export function cuadro(e0, e1, { out, w = 1920, h = 1080, spp = 6, frame = 0, t = 0, mate = null, grupos = null }) {
   const id = ids(); e1 = e1 ?? e0; const a = baseCam(e0.cam), b = baseCam(e1.cam), ty = Math.tan((e0.cam.fov / 2) * D), P = e0.pos, L = e0.luz, G = e0.suelo, B = e0.plato;
   let s = `F ${out} ${w} ${h} ${spp} ${frame} ${n5(t)}\n`; if (mate) s += `A ${mate}\n`;
@@ -108,7 +110,7 @@ export function cuadro(e0, e1, { out, w = 1920, h = 1080, spp = 6, frame = 0, t 
   s += `P ${js([P.expo, P.bloom, P.vin, P.sat, P.contr, P.ao, P.clamp, P.capas, 0])} ${js(P.niebla)} ${n5(P.nieblaD)} ${P.filtro}\n`;
   if (e0.geo.length) s += e0.geo.join('\n') + '\n';
   s += `I ${e0.inst.length}\n`;
-  e0.inst.forEach((q, i) => { const r = e1.inst[i]?.malla === q.malla ? e1.inst[i] : q; const mv = q.M.some((v, k) => Math.abs(v - r.M[k]) > 1e-7); if (!(q.mat in id)) throw new Error(`material desconocido: ${q.mat}`); s += `${q.malla} ${id[q.mat]} ${q.mask} ${q.tinte ? 1 : 0} ${js(q.tinte ?? [1, 1, 1])} ${n5(q.emis)} ${js(q.par)} ${mv ? 1 : 0} ${js(q.M)}${mv ? ' ' + js(r.M) : ''}\n`; });
+  const pj = parejas(e0, e1); e0.inst.forEach((q, i) => { const r = pj[i]; const mv = q.M.some((v, k) => Math.abs(v - r.M[k]) > 1e-7); if (!(q.mat in id)) throw new Error(`material desconocido: ${q.mat}`); s += `${q.malla} ${id[q.mat]} ${q.mask} ${q.tinte ? 1 : 0} ${js(q.tinte ?? [1, 1, 1])} ${n5(q.emis)} ${js(q.par)} ${mv ? 1 : 0} ${js(q.M)}${mv ? ' ' + js(r.M) : ''}\n`; });
   if (grupos) { const g = grupos(e0); if (g.length) s += `K ${g.length}\n` + g.map((q) => `${q.id} ${q.l.length} ${q.l.join(' ')}`).join('\n') + '\n'; }
   return s + 'E\n';
 }

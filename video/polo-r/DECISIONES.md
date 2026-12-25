@@ -37,7 +37,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 
 ### Vídeo real y sonido
 
-- **El vídeo aparece en 29 trozos** repartidos por el documental: tras el título, en los cambios de capítulo y al final.
+- **El vídeo aparece en 30 trozos** repartidos por el documental: tras el título, en los cambios de capítulo y al final. Cuando la voz nombra a Sébastien Ogier, en pantalla está la ventanilla con su nombre.
 - **Seis pausas con el coche solo**, a buen volumen y sin voz ni música. El resto del tiempo su sonido queda muy por debajo de la locución.
 - **Siempre a velocidad real**, con su propio sonido clavado a la imagen.
 - **La voz solo se corta en silencios reales.** No se pierde ninguna palabra.
@@ -63,9 +63,11 @@ Lo que se mueve se calcula; no está animado a ojo.
 5. Montaje completo en baja resolución y revisión de los 622 segundos.
 6. Encuadres: varias cotas y rótulos se salían de los márgenes. Se movieron las cámaras y ahora las llamadas respetan el margen solas.
 7. Revisión automática de todas las cámaras: apareció un giro brusco de 180° en la vista de convergencia y se corrigió.
-8. Clips: un trozo dejaba más de un segundo de carretera vacía y se cambió por otro.
+8. Vídeo real: varios trozos dejaban demasiada carretera vacía entre pasada y pasada. Se eligieron otros momentos y se ajustaron los cortes.
 9. Un fallo fino en la pared del túnel central. El generador de piezas se saltaba zonas muy inclinadas; se rehízo la malla y se separaron la batería y las centralitas de lo que las rodea.
 10. Música: en la primera versión el bajo tapaba la marimba. Se reequilibró.
+11. Rótulos y encuadres revisados cada segundo y medio en todo el vídeo. Se movieron los que caían sobre la carrocería blanca o sobre el metal, se corrigió una cota que medía desde un punto equivocado y se quitó el brillo excesivo del carbono de los asientos.
+12. Comprobaciones con programa sobre el vídeo ya montado: sonido e imagen de cada trozo (0 ms de desfase), y búsqueda de saltos, parpadeos y fotogramas repetidos.
 
 ## Estructura del código
 
@@ -75,4 +77,4 @@ Lo que se mueve se calcula; no está animado a ojo.
 - `src/rotulos.js` y `src/graficas.js`: textos, llamadas y gráficas.
 - `motor/`: el trazador, el generador de piezas y el túnel de viento.
 - `audio/`: música y efectos.
-- `scripts/`: render, mezcla y comprobaciones.
+- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py`, `saltos.py`).

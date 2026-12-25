@@ -1,3 +1,4 @@
+import { parejas } from './motor3.js';
 // Piezas que se mueven juntas durante todo el plano (misma presencia, misma máscara y posición relativa constante): el trazador las funde en un solo árbol
 // de intersección. No cambia la imagen, solo evita recorrer cientos de cajas solapadas.
 const fnv = (s) => { let a = 0x811c9dc5, b = 0x1b873593; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b ^ c, 0x5bd1e995); } return (a >>> 0).toString(36) + (b >>> 0).toString(36) + s.length; };
@@ -7,7 +8,7 @@ const por = (a, b) => { const r = new Array(12); for (let i = 0; i < 3; i++) for
 const igual = (a, b) => { for (let k = 0; k < 12; k++) if (Math.abs(a[k] - b[k]) > 2e-7) return false; return true; };
 // tiempos: lista de instantes [u0, u1] de cada fotograma; devuelve f(e0) → grupos de índices del fotograma
 export function agrupa(id, tres, tiempos) {
-  const T = new Map(); tiempos.forEach(([u0, u1], f) => { const a = tres(u0), b = tres(u1); claves(a).forEach((k, i) => { let r = T.get(k); if (!r) T.set(k, (r = { f: [], M: [], mask: a.inst[i].mask })); const q = a.inst[i], z = b.inst[i]?.malla === q.malla ? b.inst[i] : q; r.f.push(f); r.M.push(q.M, z.M); }); });
+  const T = new Map(); tiempos.forEach(([u0, u1], f) => { const a = tres(u0), pj = parejas(a, tres(u1)); claves(a).forEach((k, i) => { let r = T.get(k); if (!r) T.set(k, (r = { f: [], M: [], mask: a.inst[i].mask })); const q = a.inst[i], z = pj[i]; r.f.push(f); r.M.push(q.M, z.M); }); });
   const cubo = new Map(); let ng = 0; const de = new Map();
   for (const [k, r] of T) { const c = r.mask + ':' + r.f.length + ':' + fnv(r.f.join()); let L = cubo.get(c); if (!L) cubo.set(c, (L = [])); let g = L.find((g) => { const R = por(g.inv, r.M[0]); for (let i = 0; i < r.M.length; i++) if (!igual(por(g.M[i], R), r.M[i])) return false; return true; }); if (!g) { const iv = inv(r.M[0]); if (!iv) continue; g = { inv: iv, M: r.M, n: 0, id: ng++ }; L.push(g); } g.n++; de.set(k, g); }
   return (e) => { const s = new Map(); claves(e).forEach((k, i) => { const g = de.get(k); if (g && g.n > 1) { if (!s.has(g.id)) s.set(g.id, []); s.get(g.id).push(i); } }); return [...s].map(([g, l]) => ({ id: `${id}/${g}`, l })).filter((g) => g.l.length > 1); };
