@@ -5,3 +5,6 @@ PIEZA(prueba_rodamiento) { return rodamiento(20, 42, 16); }
 PIEZA(prueba_muelle) { return muelle(30, 5.5f, 150, 7.5f, 20); }
 PIEZA(prueba_tornillo) { return tornillo(8, true); }
 PIEZA(cil_rueda) { return torno(redondea({ V2(0, -118), V2(322, -118), V2(322, 118), V2(0, 118) }, { 0, 25, 25, 0 }, false, 6), 96); }
+PIEZA(u_esfera) { std::vector<V2> v; for (int i = 0; i <= 40; i++) { float a = -PI / 2 + PI * i / 40; v.push_back(V2(std::max(0.f, std::cos(a)) * 1000, std::sin(a) * 1000)); } return torno(v, 64, false, 0, 360, -1); } // radio 1 m
+PIEZA(u_cilindro) { return torno({ V2(0, -500), V2(1000, -500), V2(1000, 500), V2(0, 500) }, 96); } // radio 1 m, alto 1 m
+PIEZA(u_cubo) { return mallar([](V p) { return caja(p, V(50, 50, 50), 2); }, V(-56, -56, -56), V(56, 56, 56), 2.f); } // 100 mm de lado
