@@ -3,7 +3,10 @@ static float quebrada(const std::vector<V2>& v, V2 p) { float m = 1e9f; for (siz
 static float librePaso(V q, float R, float y0, float r) { return in(std::hypot(q.x - AXF, q.z - AZF) - R, y0 - q.y, r); } // volumen que barre la rueda: negativo dentro
 // torreta inclinada con la columna: su eje es el del amortiguador y cae hacia delante
 static float xTorre(float z) { return 90 - 0.3192f * (852 - z); }
-static float libreTorre(V q, float m = 0) { float rt = std::hypot((q.x - xTorre(q.z)) * 0.96f, q.y - 556); return in(in(rt - mix(104, 92, cl((q.z - 560) / 280)) - m, q.z - 802, 22), 540 - q.z, 40); }
+static float yTorre(float z) { return 556 + (8.2f + 0.2039f * (812 - z)) * sst(690, 790, z); }
+static const V TP(77.22f, 564.16f, 811.98f), TU = norm(V(-166, 106, -520)); // rótula del anclaje superior y eje del amortiguador hacia abajo
+static V2 enTorre(V q) { V w = q - TP; float s = dot(w, TU); return V2(len(w - TU * s), s); } // radio y distancia bajo la rótula: la tapa de la torreta es perpendicular al amortiguador
+static float libreTorre(V q, float m = 0) { float rt = std::hypot((q.x - xTorre(q.z)) * 0.96f, q.y - yTorre(q.z)); return in(in(rt - mix(104, 92, cl((q.z - 560) / 280)) - m, 44 - m - enTorre(q).y, 22), 540 - q.z, 40); }
 static float caraPase(V q) { // cero en la cara vista de la chapa
   float v = un(librePaso(q, 376, 496, mix(50, 128, sst(-20, 240, q.x))), libreTorre(q), 34); V2 f(q.x, q.z);
   static const std::vector<V2> c1{ { 214, 462 }, { 276, 455 }, { 326, 428 }, { 346, 400 } }, c2{ { 214, 404 }, { 262, 405 }, { 272, 366 }, { 298, 316 }, { 322, 304 }, { 392, 303 } }, c3{ { 142, 387 }, { 214, 385 }, { 214, 462 }, { 212, 560 }, { 190, 610 } }, c4{ { -244, 432 }, { -70, 432 } }, c5{ { 262, 366 }, { 270, 300 }, { 250, 236 } };
@@ -13,7 +16,7 @@ static float caraPase(V q) { // cero en la cara vista de la chapa
 static float pase(V p) { V q = A(p); float v = caraPase(q); float d = in(v - 3.2f, -v, 0.4f); d = in(d, cuerpo()(p) + 12.5f, 0.6f); float zb = q.x < -60 ? 146 : 192 - (q.x - 215) * 0.278f; d = std::max(d, zb - q.z);
   d = re(d, std::max(caja2(V2(q.x - 30, q.z - 190), V2(156, 212), 46), q.y - 640), 1); // paso de palieres, brazo y dirección (queda detrás del disco)
   for (V2 t : { V2(-202, 394), V2(-169, 420), V2(-134, 394) }) d = re(d, std::max(std::hypot(q.x - t.x, q.z - t.y) - 9.4f, std::fabs(q.y - 494) - 14), 0.5f);
-  return re(d, std::max(std::hypot(q.x - 77, q.y - 564) - 70, 760 - q.z), 0.5f); }
+  V2 L = enTorre(q); return re(d, std::max(L.x - 69, L.y - 90), 0.5f); }
 PIEZA(c_pase) { return limpia(par(pase, V(-392, -905, 130), V(404, 905, 860), 1.7f, 2.4f), 300); }
 static const std::vector<V2> GUARDA_D{ { -52, 761 }, { -43, 724 }, { -47, 662 }, { -54, 645 }, { -68, 631 }, { -120, 594 }, { -194, 532 }, { -232, 498 }, { -238, 484 }, { -241, 440 }, { -235, 432 }, { -234, 338 }, { -243, 330 }, { -336, 330 }, { -354, 343 }, { -377, 380 }, { -470, 420 }, { -470, 800 }, { -60, 800 } };
 static const std::vector<V2> GUARDA_T{ { -8, 800 }, { -4, 764 }, { 26, 748 }, { 76, 730 }, { 104, 706 }, { 116, 675 }, { 124, 658 }, { 121, 642 }, { 158, 612 }, { 172, 610 }, { 200, 622 }, { 240, 627 }, { 256, 612 }, { 292, 606 }, { 312, 606 }, { 320, 602 }, { 336, 600 }, { 460, 600 }, { 460, 800 } };
