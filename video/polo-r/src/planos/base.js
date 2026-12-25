@@ -1,0 +1,12 @@
+// Registro de planos. Cada plano dura de `ini` a `fin` (segundos del vídeo); `tres(u, D)` describe la escena 3D en su tiempo local u y `dib` los rótulos.
+import { Escena, PLATO, luces, caja, V as Ve, T, mm, I, S, RX, RY, RZ, ap } from '../motor3.js';
+import { FPS } from '../linea.js';
+export const PLANOS = [];
+export function plano(id, ini, fin, o) { const p = { id, ini, fin, dur: fin - ini, cola: 0, spp: 3, obt: 0.42, ...o }; PLANOS.push(p); return p; }
+export const nFot = (p) => Math.round((p.dur + p.cola) * FPS);
+// Estudio con las luces alrededor del sujeto: c centro, s tamaño
+export const estudio = (tipo, c, s, k = 1, o = {}) => new Escena({ plato: { ...(PLATO[tipo] ?? tipo), ...(o.plato ?? {}) }, luz: o.luz ?? luces(c, s, k, o.l ?? {}), suelo: o.suelo, pos: { ao: s * 0.45, ...o.pos } });
+export const CORTE = { col: [0.66, 0.67, 0.69], metal: 0, rough: 0.5, mezcla: 1 }; // cara de corte satinada
+export const mirar = (M, p) => ap(M, p);
+// Plano de corte por punto y normal hacia lo que se retira
+export const plan = (n, p) => { const u = Ve.norm(n); return [...u, -Ve.dot(u, p)]; };

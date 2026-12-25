@@ -434,7 +434,7 @@ static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
           float e = pow(1 - c, M->par[0]); a = mixf(M->par[1], M->par[2], e) * op; L = (col + (rectS(sc, p, r, 0.02f) + domeS(sc, r, 0.2f)) * (0.10f + 0.5f * e)) * a; if (dentro) { L = L * 0.45f; a *= 0.45f; }
         } else if (M->type == 16) { // flujo: trazos que avanzan por el tubo (uv.x en metros)
           float per = ins->par[1]; float x = fr(uv.x / per - ins->par[0]); float g = sstep(0.0f, 0.55f, x) * (1 - sstep(0.86f, 1.0f, x)); g = mixf(M->par[3], 1.0f, g); float bo = pow(c, M->par[0]); float ex = 1; if (ins->par[2] > 0) ex = 1 - sstep(ins->par[2] - 0.02f, ins->par[2], uv.x);
-          a = sat(g * bo * M->par[1]) * op * ex; L = col * (a * ins->emis); if (dentro) { a = 0; L = V3(0, 0, 0); }
+          a = sat(g * bo * M->par[1]) * op * ex; if (M->par[4] > 0) col = mix3(V3(M->col2[0], M->col2[1], M->col2[2]), col, sat(val)); L = col * (a * ins->emis); if (dentro) { a = 0; L = V3(0, 0, 0); }
         } else if (M->type == 17 && !dentro) { // gas o llama: marcha por el interior del volumen
           Hit g; isect(sc, o, d, h.t + 1e-5f, tf, time, 16, g, true); float t1 = g.t; if (t1 > h.t + 5) t1 = h.t; float dt = (t1 - h.t) / 12.0f; float acum = 0; vec3 luz = V3(0, 0, 0);
           for (uniform int q = 0; q < 12; q++) {

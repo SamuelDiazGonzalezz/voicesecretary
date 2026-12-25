@@ -44,7 +44,7 @@ export function escapeCoche(e, o = {}) { const p = suave([[0.150, 0.150, 0.420],
 // Todo el coche. o.sin: grupos ocultos (cuerpo, casco, jaula, interior, motor, transmision, suspension, refrig, escape); o.off(g, sub); o.op(g, sub)
 export function todo(e, o = {}) {
   const sin = new Set(o.sin ?? []), M0 = o.m ?? I, of = (g) => (s) => o.off?.(g, s) ?? [0, 0, 0], op = (g) => (s) => o.op?.(g, s) ?? {}, gm = (g) => mm(M0, T(...(o.off?.(g, null) ?? [0, 0, 0]))); const w = o.rueda ?? 0, dz = o.dz ?? 0;
-  if (!sin.has('cuerpo')) carroceria(e, { m: M0, off: of('cuerpo'), sin: [...(o.sinCuerpo ?? []), 'interior'], pintura: o.pintura, op: o.op?.('cuerpo', null), luz: o.luz, gir: o.gir });
+  if (!sin.has('cuerpo')) carroceria(e, { m: M0, off: of('cuerpo'), sin: [...(o.sinCuerpo ?? []), 'interior'], pintura: o.pintura, vidrio: o.vidrio, op: o.op?.('cuerpo', null), luz: o.luz, gir: o.gir });
   if (!sin.has('casco')) e.pon(o.malaCasco ?? 'b_tina', o.matCasco ?? 'blancoCoche', gm('casco'), op('casco')(null));
   if (!sin.has('jaula')) jaula(e, { m: gm('jaula'), mat: o.matJaula ?? 'tuboBlanco', op: op('jaula')(null), seg: 18 });
   if (!sin.has('interior')) interior(e, { m: M0, off: of('interior'), op: op('interior'), sin: o.sinInterior, vira: (o.vira ?? 0) * 9, fm: o.fm });
