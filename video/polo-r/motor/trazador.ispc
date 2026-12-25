@@ -254,7 +254,7 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
     s.p = p; s.ng = h.cn; s.ns = h.cn; s.nb = h.cn;
     foreach_unique (r in h.cap) {
       const Region* uniform R = &sc->reg[r - 1];
-      s.alb = mix3(s.alb, U3(R->col), R->mezcla); s.rough = R->rough; s.metal = R->metal; s.spec = 1; s.coat = 0;
+      s.alb = mix3(s.alb, U3(R->col), R->mezcla * (1 - M->par[7])); s.rough = R->rough; s.metal = R->metal; s.spec = 1; s.coat = 0;
       if (R->trama > 0) { vec3 a, b; basis(h.cn, a, b); float q = dot(p, a) * 0.8f + dot(p, b) * 0.6f; float w = R->trama; float l = abs(fr(q / w) - 0.5f) * w; s.alb = s.alb * (1 - 0.32f * (1 - sstep(w * 0.06f, w * 0.06f + fp, l))); }
       if (R->term[5] > 0) { // reparto de temperatura en el corte: foco en cada cámara y en su conducto de escape
         float fr0 = 1; for (uniform int k = 0; k < 4; k++) { vec3 c0 = p - V3(R->term[0], R->term[1] + (k - 1.5f) * R->term[3], R->term[2]); float a = 0.97f * ex(-pow(len(c0) / R->term[4], 1.25f)); vec3 c1 = c0 - V3(0.052f, 0, 0.022f); float b = 0.72f * ex(-pow(len(c1) / (R->term[4] * 0.8f), 1.3f)); fr0 *= (1 - a) * (1 - b); }
@@ -286,7 +286,7 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
     float x = a * sc1, y = b * sc1; int ix = (int)floor(x), iy = (int)floor(y); int kk = (((ix + iy) % 4) + 4) % 4; bool warp = kk < 2;
     float fx = fr(x) - 0.5f, fy = fr(y) - 0.5f; float lon = warp ? fr((y - ix) * 0.5f + 0.25f) - 0.5f : fr((x - iy) * 0.5f + 0.25f) - 0.5f;
     float k = 1 - sstep(0.18f, 0.75f, fp * sc1); vec3 al = warp ? tb : ta, ac = warp ? ta : tb; float cr = warp ? fx : fy;
-    dn = (al * (lon * 0.75f) + ac * (cr * 0.55f)) * (bump * k); float br = warp ? 1.0f : 0.62f; float shade = mixf(0.80f, br * (1 - 0.35f * cr * cr * 4), k); s.alb = s.alb * shade; s.rough = 0.42f; s.metal = 0.55f;
+    dn = (al * (lon * 0.75f) + ac * (cr * 0.55f)) * (bump * k); float br = warp ? 1.0f : 0.62f; float shade = mixf(0.80f, br * (1 - 0.35f * cr * cr * 4), k); if (M->par[0] > 0) { float w = warp ? 1.0f : 0.0f; s.alb = mix3(V3(M->col2[0], M->col2[1], M->col2[2]), s.alb, mixf(0.55f, w, k)); } s.alb = s.alb * shade; s.rough = 0.42f; s.metal = M->par[0] > 0 ? s.metal : 0.55f;
   }
   cif (type == 5) { // goma
     vec3 g, g2; float a = vnoise(po * sc1, g); float c = vnoise(po * (sc1 * 0.07f), g2); float k = 1 - sstep(0.25f, 0.9f, fp * sc1); dn = g * (bump * k); s.alb = s.alb * (0.75f + 0.5f * c); s.rough = sat(s.rough + 0.12f * (a - 0.5f));
@@ -351,6 +351,7 @@ static vec3 sueloRad(const Scene* uniform sc, vec3 o, vec3 d, float time, float 
   float f = ex(-t * 0.10f); return g * (0.55f + 0.45f * f);
 }
 
+static const uniform float SF[8][2] = { { 0.30f, 0.36f }, { 0.70f, 0.64f }, { 0.36f, 0.72f }, { 0.64f, 0.28f }, { 0.50f, 0.50f }, { 0.18f, 0.55f }, { 0.82f, 0.45f }, { 0.50f, 0.12f } }; // puntos fijos de la luz: sombra sin grano en los reflejos
 // Color aproximado de lo que ve un rayo secundario.
 static vec3 secund(const Scene* uniform sc, const Hit &h, vec3 o, vec3 d, float time, float r1, float r2, uniform bool sombra) {
   Surf s; vec3 p = o + d * h.t; material(sc, h, p, d, 0.004f, false, s);
@@ -421,12 +422,13 @@ static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px
   if (!mate) {
   Hit h; traza(sc, po, r, 0.0f, 50.0f, time, h, true);
   float gt = 1e30f; if (sc->ground && r.z < -1e-3f) gt = (sc->gz - po.z) / r.z;
-  if (h.inst >= 0 && h.t < gt) { o.sv = 0; o.sh = Ft * secund(sc, h, po, r, time, rnd(sc, px, py, smp, 16), rnd(sc, px, py, smp, 17), true) * s.cav; }
+  if (h.inst >= 0 && h.t < gt) { o.sv = 0; o.sh = Ft * secund(sc, h, po, r, time, SF[smp & 7][0], SF[smp & 7][1], true) * s.cav; }
   else if (gt < 1e29f) { o.sv = 0; o.sh = Ft * sueloRad(sc, po, r, time, rnd(sc, px, py, smp, 16), rnd(sc, px, py, smp, 17)) * s.cav; }
   }
   float kd = (1 - fc) / PI; o.au = dif * U * kd; o.ad = dif * D * kd; o.su = Su; o.em = s.em;
 }
 
+static inline bool enRegion(const Scene* uniform sc, int q, vec3 p) { bool den_ = false; for (uniform int r = 0; r < sc->nreg; r++) if (q == r + 1) { bool k = true; for (uniform int i = 0; i < sc->reg[r].n; i++) k = k && (sc->reg[r].p[i][0] * p.x + sc->reg[r].p[i][1] * p.y + sc->reg[r].p[i][2] * p.z + sc->reg[r].p[i][3] > 0); den_ = k; } return den_; }
 // Capas transparentes (rayos X, cristal, flujos, gases): se recorren de delante a atrás.
 static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, float pxA, float jit, vec3 &T) {
   vec3 C = V3(0, 0, 0); T = V3(1, 1, 1); float t = tn; bool viva = true;
@@ -458,6 +460,7 @@ static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
           }
           L = luz * (ins->emis * op); a = acum * op * M->par[3];
         }
+        if ((M->type == 8 || M->type == 10) && ins->par[1] != 0) { bool en = enRegion(sc, (int)abs(ins->par[1]), p); if (en == (ins->par[1] > 0)) { a = 0; L = V3(0, 0, 0); tr = V3(1, 1, 1); } } // par[1] > 0: se recorta con esa región; < 0: solo se ve dentro de ella
         C = C + T * L; T = T * tr * (1 - a); t = h.t + 1e-5f + 1e-6f * h.t; if (max(T.x, max(T.y, T.z)) < 0.01f) viva = false;
       }
     }
@@ -497,7 +500,7 @@ static void muestra(const Scene* uniform sc, int x, int y, uniform int s, unifor
         float far = ex(-gt * 0.035f); vec3 di = mix3(U, D, sc->gshadow * far); q.au = bg; q.ad = bg * V3(di.x / U.x, di.y / U.y, di.z / U.z); n = up; z = gt; ro = sc->grough;
         if (sc->grefl > 0) {
           float al = sc->grough * sc->grough; float a = rnd(sc, x, y, s, 14), b = rnd(sc, x, y, s, 15); float ph = 2 * PI * a, tn = al * sqrt(b / max(1 - b * 0.9f, 0.05f)); vec3 hv = norm(V3(cos(ph) * tn, sin(ph) * tn, 1)); vec3 r = d - hv * (2 * dot(d, hv)); if (r.z < 0.01f) r.z = 0.01f;
-          Hit g; traza(sc, po, r, 0.0f, 20.0f, tm, g, true); if (g.inst >= 0) { float F = sc->grefl * (0.25f + 0.75f * pow(1 - sat(-d.z), 3.0f)) * far * ex(-g.t * 0.9f); vec3 c = secund(sc, g, po, r, tm, rnd(sc, x, y, s, 16), rnd(sc, x, y, s, 17), true); q.sh = (c - bg * 0.92f) * F; }
+          Hit g; traza(sc, po, r, 0.0f, 20.0f, tm, g, true); if (g.inst >= 0) { float F = sc->grefl * (0.25f + 0.75f * pow(1 - sat(-d.z), 3.0f)) * far * ex(-g.t * 0.9f); vec3 c = secund(sc, g, po, r, tm, SF[s & 7][0], SF[s & 7][1], true); q.sh = (c - bg * 0.92f) * F; }
         }
       } else { q.em = bg; }
       if (sc->layers > 0) { vec3 T; float lim = min(tl, 100.0f); vec3 c = capas(sc, o, d, 0.0f, lim, tm, pxA, rnd(sc, x, y, s, 3), T); q.au = q.au * T; q.ad = q.ad * T; q.su = q.su * T; q.sh = q.sh * T; q.em = q.em * T + c; lv = max(lv, 1 - min(T.x, min(T.y, T.z))); }
@@ -526,7 +529,7 @@ export void render_tile(const Scene* uniform sc, uniform int x0, uniform int y0,
   foreach (yy = 0 ... th, xx = 0 ... tw) {
     int g = yy * tw + xx; int l = xx > 0 ? g - 1 : g, r = xx < tw - 1 ? g + 1 : g, u = yy > 0 ? g - tw : g, d = yy < th - 1 ? g + tw : g; float a = vlt[g], z = vz[g]; vec3 n = V3(vnx[g], vny[g], vnz[g]);
     float dl = max(max(abs(vlt[l] - a), abs(vlt[r] - a)), max(abs(vlt[u] - a), abs(vlt[d] - a))); float dn = min(min(dot(n, V3(vnx[l], vny[l], vnz[l])), dot(n, V3(vnx[r], vny[r], vnz[r]))), min(dot(n, V3(vnx[u], vny[u], vnz[u])), dot(n, V3(vnx[d], vny[d], vnz[d]))));
-    float cz = 0; if (l != g && r != g) cz = abs(vz[l] + vz[r] - 2 * z); if (u != g && d != g) cz = max(cz, abs(vz[u] + vz[d] - 2 * z)); vec[g] = (dl > 0.10f || dn < 0.86f * dot(n, n) || cz > 0.003f * z) ? 1 : 0;
+    float iz = 1.0f / max(z, 1e-4f), cz = 0; if (l != g && r != g) cz = abs(1.0f / max(vz[l], 1e-4f) + 1.0f / max(vz[r], 1e-4f) - 2 * iz); if (u != g && d != g) cz = max(cz, abs(1.0f / max(vz[u], 1e-4f) + 1.0f / max(vz[d], 1e-4f) - 2 * iz)); vec[g] = (dl > 0.10f || dn < 0.86f * dot(n, n) || cz > 0.003f * iz) ? 1 : 0; // 1/z es lineal en un plano
   }
   for (uniform int k = 0; k < tw * (y1 - y0); k++) if (marca[k] != 0 || vec[k] != 0) lista[nl++] = k;
   if (BORDE > 0) foreach (k = 0 ... nl) {
