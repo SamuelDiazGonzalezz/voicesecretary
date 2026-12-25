@@ -2,7 +2,7 @@
 import { Escena, PLATO, luces, caja, V as Ve, T, mm, I, S, RX, RY, RZ, ap } from '../motor3.js';
 import { FPS } from '../linea.js';
 export const PLANOS = [];
-export function plano(id, ini, fin, o) { const p = { id, ini, fin, dur: fin - ini, cola: 0, spp: 3, obt: 0.42, ...o }; PLANOS.push(p); return p; }
+export function plano(id, ini, fin, o) { const p = { id, ini, fin, dur: fin - ini, cola: 0, spp: 2, obt: 0.42, ...o }; PLANOS.push(p); return p; }
 export const nFot = (p) => Math.round((p.dur + p.cola) * FPS);
 // Estudio con las luces alrededor del sujeto: c centro, s tamaño
 export const estudio = (tipo, c, s, k = 1, o = {}) => new Escena({ plato: { ...(PLATO[tipo] ?? tipo), ...(o.plato ?? {}) }, luz: o.luz ?? luces(c, s, k, o.l ?? {}), suelo: o.suelo, pos: { ao: s * 0.45, ...o.pos } });

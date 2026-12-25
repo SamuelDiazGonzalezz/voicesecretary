@@ -368,9 +368,9 @@ static vec3 secund(const Scene* uniform sc, const Hit &h, vec3 o, vec3 d, float 
 }
 
 static inline bool malo(vec3 a) { return (intbits(a.x) & 0x7f800000) == 0x7f800000 || (intbits(a.y) & 0x7f800000) == 0x7f800000 || (intbits(a.z) & 0x7f800000) == 0x7f800000; }
-struct Out { vec3 au, ad, su, sh, em; float sv; };
+struct Out { vec3 au, ad, su, sh, em; float sv;  float ao, l2; };
 
-static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px, int py, uniform int smp, Out &o) {
+static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px, int py, uniform int smp, uniform bool extra, float ao0, float l20, Out &o) {
   float NoV = clamp(dot(s.ns, v), 0.02f, 1.0f);
   vec3 F0 = mix3(V3(0.04f, 0.04f, 0.04f) * s.spec, s.alb, s.metal); vec3 dif = s.alb * (1 - s.metal);
   float fc = 0; if (s.coat > 0) fc = s.coat * (0.04f + 0.96f * pow(1 - clamp(dot(s.nb, v), 0.02f, 1.0f), 5.0f));
@@ -383,18 +383,20 @@ static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px
     vec3 q = U3(L->c) + U3(L->u) * ((a * 2 - 1) * L->hu) + U3(L->v) * ((b * 2 - 1) * L->hv); vec3 l = q - po;
     float e = rectE(L, s.p, s.ns) * s.cav; bool vis = false; if (w[0] > 1e-4f && dot(l, s.ng) > 0) vis = !tapado(sc, po, l, 0.0f, 0.9995f, time);
     if (vis) D = D + U3(L->e) * (e * PI);
-    if (tot > 1e-4f) {
+    o.l2 = 1; if (extra) { o.l2 = l20; D = D + (U - U3(sc->L[0].e) * (e * PI)) * l20; }
+    else if (tot > 1e-4f) {
       float x = rnd(sc, px, py, smp, 6) * tot; int k = 1; float ac = w[1];
       for (uniform int i = 2; i < sc->nl; i++) if (x > ac) { k = i; ac += w[i]; }
       vec3 c = V3(sc->L[k].c[0], sc->L[k].c[1], sc->L[k].c[2]), lu = V3(sc->L[k].u[0], sc->L[k].u[1], sc->L[k].u[2]), lv = V3(sc->L[k].v[0], sc->L[k].v[1], sc->L[k].v[2]);
       float a2 = rnd(sc, px, py, smp, 7), b2 = rnd(sc, px, py, smp, 8); vec3 l2 = c + lu * ((a2 * 2 - 1) * sc->L[k].hu) + lv * ((b2 * 2 - 1) * sc->L[k].hv) - po;
       bool v2 = false; if (dot(l2, s.ng) > 0) v2 = !tapado(sc, po, l2, 0.0f, 0.9995f, time);
-      if (v2) D = D + (U - U3(sc->L[0].e) * (e * PI));
+      if (v2) D = D + (U - U3(sc->L[0].e) * (e * PI)); o.l2 = v2 ? 1.0f : 0.0f;
     }
   }
   // Ambiente: un rayo coseno; si choca, rebote de color
-  vec3 Ea = domeE(sc, s.ns.z) * s.cav; U = U + Ea;
-  {
+  vec3 Ea = domeE(sc, s.ns.z) * s.cav; U = U + Ea; if (extra) { D = D + Ea * ao0; o.ao = ao0; } // las muestras de contorno reutilizan la oclusión de la primera pasada
+  else {
+    vec3 D0 = D;
     float a = rnd(sc, px, py, smp, 10), b = rnd(sc, px, py, smp, 11); float ph = 2 * PI * a, r = sqrt(b); vec3 t1, t2; basis(s.nb, t1, t2);
     vec3 wd = norm(t1 * (r * cos(ph)) + t2 * (r * sin(ph)) + s.nb * sqrt(max(1 - b, 0.0f))); if (dot(wd, s.ng) < 0.01f) wd = norm(wd + s.ng * (0.02f - dot(wd, s.ng)));
     Hit h; traza(sc, po, wd, 0.0f, sc->aoDist, time, h, false);
@@ -402,6 +404,7 @@ static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px
     if (h.inst >= 0 && h.t < gt) D = D + secund(sc, h, po, wd, time, 0.5f, 0.5f, false) * (PI * s.cav * 0.85f);
     else if (gt < 1e29f) D = D + sueloRad(sc, po, wd, time, rnd(sc, px, py, smp, 12), rnd(sc, px, py, smp, 13)) * (PI * s.cav * 0.8f);
     else D = D + Ea * 0.5f + dome(sc, wd.z) * (PI * 0.5f * s.cav);
+    o.ao = min(lum(D - D0) / max(lum(Ea), 1e-5f), 1.6f);
   }
   // Especular: un rayo dentro del lóbulo; si no choca, luces analíticas difuminadas por la rugosidad
   bool barniz = s.coat > 0.02f; float ro = barniz ? s.coatR : s.rough; vec3 nr = barniz ? s.nb : s.ns; vec3 d = v * -1.0f; vec3 r0 = d - nr * (2 * dot(d, nr));
@@ -413,11 +416,14 @@ static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px
   if (barniz) { vec3 rb = d - s.ns * (2 * dot(d, s.ns)); Su = (rectS(sc, s.p, r0, al) + domeS(sc, r0, s.coatR)) * fc + Fe * (rectS(sc, s.p, rb, s.rough * s.rough) + domeS(sc, rb, s.rough)) * (1 - fc); }
   else Su = Fe * (rectS(sc, s.p, r0, al) + domeS(sc, r0, s.rough));
   Su = Su * s.cav; vec3 Ft = barniz ? V3(fc, fc, fc) + Fe * ((1 - fc) * (s.metal > 0.3f ? 0.5f : 0.15f)) : Fe;
+  bool mate = ro > 0.46f && s.metal < 0.3f; // mates: su reflejo se apaga con la oclusión, sin rayo propio
+  o.sh = V3(0, 0, 0); o.sv = mate ? min(o.ao, 1.0f) : 1.0f;
+  if (!mate) {
   Hit h; traza(sc, po, r, 0.0f, 50.0f, time, h, true);
   float gt = 1e30f; if (sc->ground && r.z < -1e-3f) gt = (sc->gz - po.z) / r.z;
-  o.sh = V3(0, 0, 0); o.sv = 1;
   if (h.inst >= 0 && h.t < gt) { o.sv = 0; o.sh = Ft * secund(sc, h, po, r, time, rnd(sc, px, py, smp, 16), rnd(sc, px, py, smp, 17), true) * s.cav; }
   else if (gt < 1e29f) { o.sv = 0; o.sh = Ft * sueloRad(sc, po, r, time, rnd(sc, px, py, smp, 16), rnd(sc, px, py, smp, 17)) * s.cav; }
+  }
   float kd = (1 - fc) / PI; o.au = dif * U * kd; o.ad = dif * D * kd; o.su = Su; o.em = s.em;
 }
 
@@ -465,8 +471,8 @@ static inline vec2 pant(const Scene* uniform sc, vec3 q, uniform bool fin) {
 }
 static inline vec3 xfm(const uniform float* varying m, vec3 p) { return V3(m[0] * p.x + m[1] * p.y + m[2] * p.z + m[3], m[4] * p.x + m[5] * p.y + m[6] * p.z + m[7], m[8] * p.x + m[9] * p.y + m[10] * p.z + m[11]); }
 // ───── una muestra de un píxel, acumulada con peso perceptual (los bordes muy brillantes no hacen sierra)
-struct Acc { vec3 au, ad, su, sh, em, nn; float svw, sw, zz, rr, cov, vx, vy, co, w, n, lmin, lmax; int id; bool mix; };
-static void muestra(const Scene* uniform sc, int x, int y, uniform int s, Acc &A) {
+struct Acc { vec3 au, ad, su, sh, em, nn; float svw, sw, zz, rr, cov, vx, vy, co, w, n, lmin, lmax; int id; bool mix;  float ao, l2, ng; };
+static void muestra(const Scene* uniform sc, int x, int y, uniform int s, uniform bool extra, float ao0, float l20, Acc &A) {
   const Cam* uniform C = &sc->cam;
       uniform float jx = (s + 0.5f) * 0.75487767f, jy = (s + 0.5f) * 0.56984029f; jx -= floor(jx); jy -= floor(jy);
       uniform float gx = jx < 0.5f ? sqrt(2 * jx) - 1 : 1 - sqrt(2 - 2 * jx), gy = jy < 0.5f ? sqrt(2 * jy) - 1 : 1 - sqrt(2 - 2 * jy); // filtro en tienda
@@ -479,7 +485,7 @@ static void muestra(const Scene* uniform sc, int x, int y, uniform int s, Acc &A
       float pxA = 2 * C->ty / sc->h; vec3 bg = fondo(sc, sx, sy); float gt = 1e30f; if (sc->ground && d.z < -1e-4f && o.z > sc->gz) gt = (sc->gz - o.z) / d.z;
       Out q; q.au = V3(0, 0, 0); q.ad = V3(0, 0, 0); q.su = V3(0, 0, 0); q.sh = V3(0, 0, 0); q.em = V3(0, 0, 0); q.sv = 1; vec3 n = V3(0, 0, 0); float z = 50, ro = 1; float tl = 200; float lv = 0; vec3 q0 = o + d * 100.0f; vec3 q1 = q0;
       if (h.inst >= 0 && h.t < gt) {
-        Surf f; vec3 p = o + d * h.t; material(sc, h, p, d, h.t * pxA, true, f); sombrea(sc, f, d * -1.0f, tm, x, y, s, q); n = f.nb; z = h.t; ro = f.coat > 0.02f ? f.coatR : f.rough; tl = h.t; lv = 1; if (h.cap) { q0 = p; q1 = p; } else { q0 = xfm(&sc->inst[h.inst].m0[0], f.po); q1 = xfm(&sc->inst[h.inst].m1[0], f.po); }
+        Surf f; vec3 p = o + d * h.t; material(sc, h, p, d, h.t * pxA, true, f); sombrea(sc, f, d * -1.0f, tm, x, y, s, extra, ao0, l20, q); A.ao += q.ao; A.l2 += q.l2; A.ng += 1; n = f.nb; z = h.t; ro = f.coat > 0.02f ? f.coatR : f.rough; tl = h.t; lv = 1; if (h.cap) { q0 = p; q1 = p; } else { q0 = xfm(&sc->inst[h.inst].m0[0], f.po); q1 = xfm(&sc->inst[h.inst].m1[0], f.po); }
         if (sc->fogD > 0) { float fg = 1 - ex(-h.t * sc->fogD); vec3 fc = U3(sc->fog); q.au = q.au * (1 - fg); q.ad = q.ad * (1 - fg); q.su = q.su * (1 - fg); q.sh = q.sh * (1 - fg); q.em = q.em * (1 - fg) + fc * fg; }
       } else if (gt < 1e29f) {
         // Suelo: fondo continuo del estudio × sombra recogida + reflejo
@@ -501,21 +507,30 @@ static void muestra(const Scene* uniform sc, int x, int y, uniform int s, Acc &A
       if (A.n == 0) A.id = id; else if (id != A.id) A.mix = true; A.lmin = min(A.lmin, lt); A.lmax = max(A.lmax, lt);
       A.au = A.au + q.au * w; A.ad = A.ad + q.ad * w; A.su = A.su + q.su * w; A.sh = A.sh + q.sh * w; A.em = A.em + q.em * w; float ls = (lum(q.su) + 1e-5f) * w; A.svw += q.sv * ls; A.sw += ls; A.nn = A.nn + n * w; A.zz += z * w; A.rr += ro * w; A.cov += lv; A.w += w; A.n += 1;
 }
-static inline void cero(Acc &A) { A.au = V3(0, 0, 0); A.ad = A.au; A.su = A.au; A.sh = A.au; A.em = A.au; A.nn = A.au; A.svw = 0; A.sw = 0; A.zz = 0; A.rr = 0; A.cov = 0; A.vx = 0; A.vy = 0; A.co = 0; A.w = 0; A.n = 0; A.lmin = 10; A.lmax = 0; A.id = -1; A.mix = false; }
+static inline void cero(Acc &A) { A.au = V3(0, 0, 0); A.ad = A.au; A.su = A.au; A.sh = A.au; A.em = A.au; A.nn = A.au; A.svw = 0; A.sw = 0; A.zz = 0; A.rr = 0; A.cov = 0; A.vx = 0; A.vy = 0; A.co = 0; A.w = 0; A.n = 0; A.lmin = 10; A.lmax = 0; A.id = -1; A.mix = false; A.ao = 0; A.l2 = 0; A.ng = 0; }
 static uniform int BORDE = 5; // muestras de más en contornos, rótulos y brillos cortados
 export void ajusta(uniform int borde) { BORDE = borde; }
 export void render_tile(const Scene* uniform sc, uniform int x0, uniform int y0, uniform int x1, uniform int y1, uniform int spp,
                         uniform float* uniform AU, uniform float* uniform AD, uniform float* uniform SU, uniform float* uniform SH, uniform float* uniform EM, uniform float* uniform NZ, uniform float* uniform MA, uniform float* uniform VB) {
-  uniform int lista[1024]; uniform int8 marca[1024]; uniform int nl = 0; uniform int tw = x1 - x0;
+  uniform int lista[1024]; uniform float vao[1024], vl2[1024], vlt[1024], vz[1024], vnx[1024], vny[1024], vnz[1024]; uniform int8 marca[1024]; uniform int nl = 0; uniform int tw = x1 - x0;
   foreach (y = y0 ... y1, x = x0 ... x1) {
-    Acc A; cero(A); for (uniform int s = 0; s < spp; s++) muestra(sc, x, y, s, A);
+    Acc A; cero(A); for (uniform int s = 0; s < spp; s++) muestra(sc, x, y, s, false, 1.0f, 1.0f, A);
     int i = y * sc->w + x; float n2 = dot(A.nn, A.nn) / max(A.w * A.w, 1e-8f); bool geo = A.mix || (A.id >= 0 && n2 < 0.93f); marca[(y - y0) * tw + x - x0] = geo || (A.lmax - A.lmin) > 0.13f ? 1 : 0;
+    vao[(y - y0) * tw + x - x0] = A.ng > 0 ? A.ao / A.ng : 1.0f; vl2[(y - y0) * tw + x - x0] = A.ng > 0 ? A.l2 / A.ng : 1.0f;
+    { int g = (y - y0) * tw + x - x0; float iw = 1.0f / max(A.w, 1e-8f); float l = (lum(A.au) + lum(A.su) + lum(A.em)) * iw; vlt[g] = l / (l + 0.45f); vz[g] = A.zz * iw; vnx[g] = A.nn.x * iw; vny[g] = A.nn.y * iw; vnz[g] = A.nn.z * iw; }
     AU[i * 4] = A.au.x; AU[i * 4 + 1] = A.au.y; AU[i * 4 + 2] = A.au.z; AU[i * 4 + 3] = A.w; AD[i * 4] = A.ad.x; AD[i * 4 + 1] = A.ad.y; AD[i * 4 + 2] = A.ad.z; AD[i * 4 + 3] = A.n; SU[i * 4] = A.su.x; SU[i * 4 + 1] = A.su.y; SU[i * 4 + 2] = A.su.z; SU[i * 4 + 3] = A.svw;
     SH[i * 4] = A.sh.x; SH[i * 4 + 1] = A.sh.y; SH[i * 4 + 2] = A.sh.z; SH[i * 4 + 3] = A.rr; EM[i * 4] = A.em.x; EM[i * 4 + 1] = A.em.y; EM[i * 4 + 2] = A.em.z; EM[i * 4 + 3] = A.sw; NZ[i * 4] = A.nn.x; NZ[i * 4 + 1] = A.nn.y; NZ[i * 4 + 2] = A.nn.z; NZ[i * 4 + 3] = A.zz; MA[i] = A.cov; VB[i * 4] = A.vx; VB[i * 4 + 1] = A.vy; VB[i * 4 + 2] = A.co; VB[i * 4 + 3] = geo ? 1 : 0;
   }
-  for (uniform int k = 0; k < tw * (y1 - y0); k++) if (marca[k] != 0) lista[nl++] = k;
+  // contornos que caen entre dos píxeles: se comparan los vecinos sin ruido (luz analítica, normal y curvatura de la profundidad)
+  uniform int th = y1 - y0; uniform int8 vec[1024];
+  foreach (yy = 0 ... th, xx = 0 ... tw) {
+    int g = yy * tw + xx; int l = xx > 0 ? g - 1 : g, r = xx < tw - 1 ? g + 1 : g, u = yy > 0 ? g - tw : g, d = yy < th - 1 ? g + tw : g; float a = vlt[g], z = vz[g]; vec3 n = V3(vnx[g], vny[g], vnz[g]);
+    float dl = max(max(abs(vlt[l] - a), abs(vlt[r] - a)), max(abs(vlt[u] - a), abs(vlt[d] - a))); float dn = min(min(dot(n, V3(vnx[l], vny[l], vnz[l])), dot(n, V3(vnx[r], vny[r], vnz[r]))), min(dot(n, V3(vnx[u], vny[u], vnz[u])), dot(n, V3(vnx[d], vny[d], vnz[d]))));
+    float cz = 0; if (l != g && r != g) cz = abs(vz[l] + vz[r] - 2 * z); if (u != g && d != g) cz = max(cz, abs(vz[u] + vz[d] - 2 * z)); vec[g] = (dl > 0.10f || dn < 0.86f * dot(n, n) || cz > 0.003f * z) ? 1 : 0;
+  }
+  for (uniform int k = 0; k < tw * (y1 - y0); k++) if (marca[k] != 0 || vec[k] != 0) lista[nl++] = k;
   if (BORDE > 0) foreach (k = 0 ... nl) {
-    int g = lista[k]; int x = x0 + g % tw, y = y0 + g / tw; int i = y * sc->w + x; Acc A; cero(A); for (uniform int s = spp; s < spp + BORDE; s++) muestra(sc, x, y, s, A);
+    int g = lista[k]; int x = x0 + g % tw, y = y0 + g / tw; int i = y * sc->w + x; Acc A; cero(A); float ao0 = vao[g], l20 = vl2[g]; for (uniform int s = spp; s < spp + BORDE; s++) muestra(sc, x, y, s, false, ao0, l20, A);
     AU[i * 4] += A.au.x; AU[i * 4 + 1] += A.au.y; AU[i * 4 + 2] += A.au.z; AU[i * 4 + 3] += A.w; AD[i * 4] += A.ad.x; AD[i * 4 + 1] += A.ad.y; AD[i * 4 + 2] += A.ad.z; AD[i * 4 + 3] += A.n; SU[i * 4] += A.su.x; SU[i * 4 + 1] += A.su.y; SU[i * 4 + 2] += A.su.z; SU[i * 4 + 3] += A.svw;
     SH[i * 4] += A.sh.x; SH[i * 4 + 1] += A.sh.y; SH[i * 4 + 2] += A.sh.z; SH[i * 4 + 3] += A.rr; EM[i * 4] += A.em.x; EM[i * 4 + 1] += A.em.y; EM[i * 4 + 2] += A.em.z; EM[i * 4 + 3] += A.sw; NZ[i * 4] += A.nn.x; NZ[i * 4 + 1] += A.nn.y; NZ[i * 4 + 2] += A.nn.z; NZ[i * 4 + 3] += A.zz; MA[i] += A.cov; VB[i * 4] += A.vx; VB[i * 4 + 1] += A.vy; VB[i * 4 + 2] += A.co;
   }

@@ -1,6 +1,6 @@
 // El Polo R WRC completo, montado pieza a pieza. Metros; x hacia atrás desde el eje delantero, y<0 lado izquierdo, z altura.
 import { defMat, defTex, MAT, hex, mm, T, RX, RY, RZ, S, I } from './motor3.js';
-for (const [n, f] of [['lizq', 'librea_izq'], ['lder', 'librea_der'], ['lsup', 'librea_sup'], ['lft', 'librea_ft'], ['matri', 'matricula'], ['flanco', 'flanco']]) defTex(n, `assets/tex/${f}.png`);
+for (const [n, f] of [['lizq', 'librea_izq'], ['lder', 'librea_der'], ['lsup', 'librea_sup'], ['lft', 'librea_ft'], ['matri', 'matricula'], ['michelin', 'michelin']]) defTex(n, `assets/tex/${f}.png`);
 defMat('librea', { type: 6, col: '#e6e9eb', tex: ['lizq', 'lder', 'lsup', 'lft'], rough: 0.42, coat: 1, coatR: 0.028, par: [-0.95, 4.2, 1.5, 1.5, 0, 1, 0, 0] });
 defMat('blancoCoche', { type: 0, col: '#e6e9eb', rough: 0.42, coat: 1, coatR: 0.03 });
 defMat('negroBrillo', { type: 0, col: '#0c0d0f', rough: 0.35, coat: 1, coatR: 0.03 });
@@ -13,12 +13,12 @@ defMat('rojoLuz', { type: 0, col: '#8e0b0f', rough: 0.25, coat: 1, coatR: 0.05 }
 defMat('llanta', { type: 0, col: '#2b2d31', rough: 0.36, metal: 0.55, coat: 0.55, coatR: 0.16 });
 defMat('llantaPlata', { type: 0, col: '#8d9196', rough: 0.30, metal: 0.85, coat: 0.5, coatR: 0.10 });
 defMat('goma2', { type: 5, col: '#191a1c', rough: 0.74, bump: 0.10, scale: 1400 });
-defMat('rotGoma', { type: 15, col: '#191a1c', rough: 0.7, tex: ['flanco', -1, -1, -1], par: [1, 1, 1, 0.55, 0, 0, 0, 0] });
+defMat('rotGoma', { type: 15, col: '#191a1c', rough: 0.7, tex: ['michelin', -1, -1, -1], par: [1, 1, 1, 1.55, 0, 0, 0, 0] });
 defMat('matri', { type: 15, col: '#f3f4f2', rough: 0.4, coat: 0.6, coatR: 0.08, tex: ['matri', -1, -1, -1], axis: [0, 0, 1], col2: [1, 0, 0], par: [0.52, 0.11, 0, 0, 0, 0, 0, 0] });
 export const PANELES = ['capo', 'puertaI', 'puertaD', 'porton', 'parF', 'parT', 'casco'];
 export const EJE = { del: 0, tras: 2.48, via: 0.79, R: 0.325 };
 // Rueda completa. lado: -1 izquierda, 1 derecha
-export function rueda(e, x, y, z, o = {}) { const { giro = 0, vira = 0, caida = 0, tierra = false, m = I, op = {} } = o; const lado = y < 0 ? 90 : -90; const M = mm(m, T(x, y, z), RZ(vira), RX(y < 0 ? caida : -caida), RX(lado), RZ(y < 0 ? giro : -giro)); const k = tierra ? '15' : '18'; e.pon('r_llanta' + k, o.mat ?? 'llanta', M, op).pon('r_goma' + k, 'goma2', M, op).pon('r_tuercas', 'aceroOsc', M, op).pon('r_rotulo' + k, 'rotGoma', M, op); return M; }
+export function rueda(e, x, y, z, o = {}) { const { giro = 0, vira = 0, caida = 0, tierra = false, m = I, op = {} } = o; const lado = y < 0 ? 90 : -90; const M = mm(m, T(x, y, z), RZ(vira), RX(y < 0 ? caida : -caida), RX(lado), RZ(y < 0 ? giro : 180 - giro)); const k = tierra ? '15' : '18'; e.pon('r_llanta' + k, o.mat ?? 'llanta', M, op).pon('r_goma' + k, 'goma2', M, op).pon('r_tuercas', 'aceroOsc', M, op).pon('r_rotulo' + k, 'rotGoma', M, op); return M; }
 // o.off(nombre) → desplazamiento [x,y,z] para el despiece; o.sin: piezas que no se pintan; o.alt: subida de la carrocería
 export function carroceria(e, o = {}) {
   const off = o.off ?? (() => [0, 0, 0]), sin = new Set(o.sin ?? []), z = o.alt ?? 0, pint = o.pintura ?? 'librea'; const M0 = o.m ?? I; const pon = (g, n, mat, ex) => { if (sin.has(g) || o.sinPieza?.includes(n)) return; const d = off(g); e.pon(n, mat, mm(M0, T(d[0], d[1], d[2] + z), o.gir?.(g) ?? I), { ...(o.op ?? {}), ...(ex ?? {}) }); };
