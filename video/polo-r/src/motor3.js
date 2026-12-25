@@ -98,7 +98,7 @@ const n5 = (x) => (Math.abs(x) < 1e-7 ? '0' : Number(x.toFixed(6)).toString()); 
 
 export function cabecera(raiz = '') { const id = ids(); let s = ''; for (const [n, [i, f, w]] of Object.entries(TEX)) s += `T ${i} ${raiz}${f} ${w}\n`; for (const [n, q] of Object.entries(MAT)) s += `M ${id[n]} ${q.type} ${q.tex.map((k) => (typeof k === 'string' ? TEX[k][0] : k)).join(' ')} ${js(q.col)} ${js([q.rough, q.metal, q.spec, q.coat, q.coatR, q.bump, q.scale])} ${js(q.col2)} ${js(q.axis)} ${js(q.org)} ${js(q.par)}\n`; return s; }
 // e0 y e1: la misma escena al abrir y al cerrar el obturador
-export function cuadro(e0, e1, { out, w = 1920, h = 1080, spp = 6, frame = 0, t = 0, mate = null }) {
+export function cuadro(e0, e1, { out, w = 1920, h = 1080, spp = 6, frame = 0, t = 0, mate = null, grupos = null }) {
   const id = ids(); e1 = e1 ?? e0; const a = baseCam(e0.cam), b = baseCam(e1.cam), ty = Math.tan((e0.cam.fov / 2) * D), P = e0.pos, L = e0.luz, G = e0.suelo, B = e0.plato;
   let s = `F ${out} ${w} ${h} ${spp} ${frame} ${n5(t)}\n`; if (mate) s += `A ${mate}\n`;
   s += `C ${js([...a.p, ...a.r, ...a.u, ...a.f, ...b.p, ...b.r, ...b.u, ...b.f])} ${js([(ty * w) / h, ty, e0.cam.sx, e0.cam.sy, e0.cam.ap, e0.cam.fd])}\n`;
@@ -109,5 +109,6 @@ export function cuadro(e0, e1, { out, w = 1920, h = 1080, spp = 6, frame = 0, t 
   if (e0.geo.length) s += e0.geo.join('\n') + '\n';
   s += `I ${e0.inst.length}\n`;
   e0.inst.forEach((q, i) => { const r = e1.inst[i]?.malla === q.malla ? e1.inst[i] : q; const mv = q.M.some((v, k) => Math.abs(v - r.M[k]) > 1e-7); if (!(q.mat in id)) throw new Error(`material desconocido: ${q.mat}`); s += `${q.malla} ${id[q.mat]} ${q.mask} ${q.tinte ? 1 : 0} ${js(q.tinte ?? [1, 1, 1])} ${n5(q.emis)} ${js(q.par)} ${mv ? 1 : 0} ${js(q.M)}${mv ? ' ' + js(r.M) : ''}\n`; });
+  if (grupos) { const g = grupos(e0); if (g.length) s += `K ${g.length}\n` + g.map((q) => `${q.id} ${q.l.length} ${q.l.join(' ')}`).join('\n') + '\n'; }
   return s + 'E\n';
 }

@@ -11,12 +11,12 @@ typedef float<2> vec2;
 struct Rect { float c[3], u[3], v[3], n[3]; float hu, hv; float e[3]; float soft; };
 struct Region { int n; float p[6][4]; float col[3]; float rough, metal, mezcla, trama; float term[6]; };
 struct Mat { int type; int tex[4]; float col[3]; float rough, metal, spec, coat, coatR, bump, scale; float col2[3]; float axis[3]; float org[3]; float par[8]; };
-struct Inst { float o2w[12]; float w2o[12]; int mesh, mat, mask, tint; float col[3], emis; float par[4]; float m0[12], m1[12]; };
+struct Inst { float o2w[12]; float w2o[12]; int mesh, mat, mask, tint; float col[3], emis; float par[4]; float m0[12], m1[12]; int grp; float ngm[9]; }; // grp: fundida en un grupo; ngm lleva la normal del grupo a la pieza
 struct MeshS { const uniform float* uniform pos; const uniform float* uniform nrm; const uniform float* uniform uv; const uniform float* uniform val; const uniform int* uniform idx; int nt; int pad; };
 struct Tex { const uniform uint8* uniform data; int w, h, nl, wrap; int off[14]; };
 struct Cam { float p0[3], r0[3], u0[3], f0[3], p1[3], r1[3], u1[3], f1[3]; float tx, ty, sx, sy, ap, fd; };
 struct Scene {
-  void* uniform top;
+  void* uniform top; const int* uniform gbase; const int* uniform glist; // árbol y tabla (grupo, pieza) → instancia
   const Inst* uniform inst; const MeshS* uniform mesh; const Mat* uniform mat; const Tex* uniform tex;
   int nl; Rect L[10];
   int nreg; Region reg[3];
@@ -109,8 +109,9 @@ static inline void isect(const Scene* uniform sc, vec3 o, vec3 d, float tn, floa
   rtcIntersectV((RTCScene)sc->top, &q, &a);
   h.inst = -1; h.cap = 0; h.t = tf;
   if (q.hit.geomID != RTC_INVALID_GEOMETRY_ID) {
-    h.t = q.ray.tfar; h.inst = (int)q.hit.instID[0]; h.prim = (int)q.hit.primID; h.u = q.hit.u; h.v = q.hit.v;
+    h.t = q.ray.tfar; h.inst = sc->glist[sc->gbase[(int)q.hit.instID[0]] + (int)q.hit.geomID]; h.prim = (int)q.hit.primID; h.u = q.hit.u; h.v = q.hit.v;
     h.ng = V3(q.hit.Ng_x, q.hit.Ng_y, q.hit.Ng_z);
+    const Inst* varying I = &sc->inst[h.inst]; if (I->grp) { const uniform float* varying m = &I->ngm[0]; h.ng = V3(m[0] * h.ng.x + m[1] * h.ng.y + m[2] * h.ng.z, m[3] * h.ng.x + m[4] * h.ng.y + m[5] * h.ng.z, m[6] * h.ng.x + m[7] * h.ng.y + m[8] * h.ng.z); }
   }
 }
 static inline bool occl(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, uniform unsigned int mask) {
@@ -511,7 +512,7 @@ static void muestra(const Scene* uniform sc, int x, int y, uniform int s, unifor
       A.au = A.au + q.au * w; A.ad = A.ad + q.ad * w; A.su = A.su + q.su * w; A.sh = A.sh + q.sh * w; A.em = A.em + q.em * w; float ls = (lum(q.su) + 1e-5f) * w; A.svw += q.sv * ls; A.sw += ls; A.nn = A.nn + n * w; A.zz += z * w; A.rr += ro * w; A.cov += lv; A.w += w; A.n += 1;
 }
 static inline void cero(Acc &A) { A.au = V3(0, 0, 0); A.ad = A.au; A.su = A.au; A.sh = A.au; A.em = A.au; A.nn = A.au; A.svw = 0; A.sw = 0; A.zz = 0; A.rr = 0; A.cov = 0; A.vx = 0; A.vy = 0; A.co = 0; A.w = 0; A.n = 0; A.lmin = 10; A.lmax = 0; A.id = -1; A.mix = false; A.ao = 0; A.l2 = 0; A.ng = 0; }
-static uniform int BORDE = 5; // muestras de más en contornos, rótulos y brillos cortados
+static uniform int BORDE = 3; // muestras de más en contornos, rótulos y brillos cortados
 export void ajusta(uniform int borde) { BORDE = borde; }
 export void render_tile(const Scene* uniform sc, uniform int x0, uniform int y0, uniform int x1, uniform int y1, uniform int spp,
                         uniform float* uniform AU, uniform float* uniform AD, uniform float* uniform SU, uniform float* uniform SH, uniform float* uniform EM, uniform float* uniform NZ, uniform float* uniform MA, uniform float* uniform VB) {
