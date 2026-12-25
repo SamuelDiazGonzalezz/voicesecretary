@@ -72,6 +72,8 @@ Lo que se mueve se calcula; no está animado a ojo.
 13. Lectura de los rótulos comprobada con programa: solapes, márgenes, tamaño mínimo y tiempo en pantalla. Se alargaron unos treinta.
 14. Revisión de cada plano a calidad final. Se quitaron las rayas de algunos cortes, se afinaron 36 piezas y se corrigieron puntos claros en la chapa fina y un hueco en la pinza.
 15. Esquina delantera rehecha: el amortiguador estaba vertical y en las fotos va inclinado. Cambiaron la torreta, la mangueta, la dirección y la estabilizadora, y se volvieron a calcular todos los planos donde aparecen.
+16. Vano motor comparado con la foto a la misma escala: el panel del parabrisas tapaba las torretas y la cúpula del amortiguador era demasiado plana. Se rehicieron la cúpula, el mando rojo, la torreta, el ala que baja hacia delante y el tubo que va al cortafuegos.
+17. Repaso segundo a segundo del montaje con las imágenes definitivas. Los puntos de las llamadas llevan ahora un disco de contraste para verse sobre cualquier fondo, el manómetro ya no toca el motor y la transición con zoom es continua.
 
 ## Estructura del código
 

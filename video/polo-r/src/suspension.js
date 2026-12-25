@@ -6,7 +6,7 @@ defMat('muelleAmar', { type: 0, col: '#e0a512', rough: 0.34, coat: 0.9, coatR: 0
 defMat('muelleNegro', { type: 0, col: '#1a1b1d', rough: 0.36, coat: 0.7, coatR: 0.10 });
 defMat('discoF', { type: 11, col: '#a6a8aa', rough: 0.24, metal: 1, bump: 0.10, scale: 4200, axis: [0, 1, 0] });
 defMat('pinzaGris', { type: 0, col: '#8f8270', rough: 0.36, metal: 0.9 }); defMat('pinturaB', { type: 0, col: '#f1f1ec', rough: 0.55 }); // titanio anodizado y pintura del rótulo
-defMat('oroCr', { type: 0, col: '#a98b4a', rough: 0.22, metal: 1 });
+defMat('oroCr', { type: 0, col: '#a8935f', rough: 0.34, metal: 1 }); // oro pálido y satinado, como la cúpula de la foto del vano
 defMat('cobreQ', { type: 0, col: '#4d2b1c', rough: 0.30, metal: 0.9 }); defMat('clipN', { type: 0, col: '#17181a', rough: 0.42, metal: 0.3 }); defMat('testigo', { type: 0, col: '#2aa7bd', rough: 0.5 });
 const D = Math.PI / 180, k = 0.001; export const W0 = [0, 790 * k, 325 * k], B0 = [0, 728 * k, 204 * k], ORI = [90 * k, 556 * k, 852 * k], PV = [372 * k, 212 * k]; // centro de rueda, rótula, anclaje superior y eje del brazo (y, z)
 export const EJEA = V.norm([-166, 106, -520]); // eje de la columna hacia abajo: 17,7 grados hacia delante, medidos en las fotos del vano y del paso de rueda
