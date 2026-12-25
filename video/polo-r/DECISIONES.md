@@ -1,0 +1,78 @@
+# La ingeniería detrás del Volkswagen Polo R: por qué nadie pudo batirlo en 4 años
+
+Documental 16:9, 1920 × 1080 a 25 fps, 10:22. Todo es código: un trazador de rayos propio para el 3D, Canvas 2D para la composición y los rótulos, y síntesis propia para la música y los efectos. No hay modelos de generación de imagen, vídeo ni audio, ni motores 3D de terceros.
+
+## Cosas que conviene saber
+
+- **El plano de tres vistas** (2.480 mm de batalla, 3.976 de largo, 1.610 de vía) se superpuso al modelo 3D de perfil y en planta: coinciden.
+- **Los neumáticos llevan la publicidad Michelin** de la foto del cliente, enderezada y puesta en todas las gomas, de tierra y de asfalto.
+- **Tres imágenes solo se usaron como referencia**, porque son demasiado pequeñas para verse a pantalla completa: la del motor suelto, la de la transmisión y los planos.
+- **Marcas de agua.** El vídeo lleva un rótulo al principio y una tarjeta con una web al final. No se usa ninguno de esos trozos, así que no hay nada que tapar.
+- **Las únicas cifras en pantalla son las del guion.** Las gráficas de respuesta, temperatura o tensión no llevan números porque el guion no los da.
+
+## Qué se decidió y por qué
+
+### Imagen
+
+- **Un trazador de rayos propio** (C++ e ISPC sobre Embree). El WebGL de los vídeos anteriores se quedaba corto para este nivel de detalle. Aquí hay sombras suaves, reflejos reales, cristal, desenfoque óptico y de movimiento, y cortes limpios por cualquier plano.
+- **El coche sale de los planos y de las fotos.** La carrocería se ajustó vista a vista hasta que la silueta coincidió. La decoración blanca y azul es la de las imágenes del cliente.
+- **Dos estudios.** Claro para el coche completo y las piezas exteriores; grafito para lo que ocurre por dentro. La paleta sale de la decoración: blanco, azul Volkswagen, azul claro, gris y negro.
+- **La pieza se tiñe de azul cuando la voz la nombra.** No hace falta ninguna flecha para saber qué mirar.
+- **Lo prohibido o eliminado se tacha**, siempre igual: los diferenciales activos, el control electrónico, el ordenador que ya no decide.
+- **De la foto al 3D sin corte.** El vano motor, el volante, el habitáculo, el paso de rueda y el monocasco funden la foto real con el modelo. Para que encajen se calculó la cámara de cada foto por mínimos cuadrados.
+- **Un mensaje por plano.** Un titular o una llamada, nunca los dos compitiendo. Márgenes de 120 px y una escala de letra fija.
+
+### Ingeniería
+
+Lo que se mueve se calcula; no está animado a ojo.
+
+- **Motor:** cuatro cilindros en línea con orden de encendido 1-3-4-2, 16 válvulas que siguen a sus levas y colector con los cuatro tubos de la misma longitud.
+- **Brida de 33 mm:** flujo compresible de verdad. La velocidad y la presión salen de las ecuaciones del estrangulamiento sónico.
+- **Jaula:** barras calculadas por elementos finitos (854 nudos) para la torsión y para el impacto lateral. Los colores son la tensión que da ese cálculo; la deformación está exagerada para que se vea.
+- **Caja secuencial:** seis pares de engranajes con su dentado. La palanca gira el barril, el barril mueve la horquilla y la horquilla, el anillo.
+- **Diferenciales:** rampas, discos de fricción y satélites que trabajan cuando una rueda se adelanta a la otra.
+- **Suspensión:** la geometría McPherson se resuelve en cada fotograma. Los 275 mm de recorrido, la caída y la convergencia salen de ahí.
+- **Aterrizaje:** el mismo salto con y sin amortiguación, para ver el rebote que se evita.
+- **Aerodinámica:** túnel de viento propio (3,6 millones de celdas) con el coche recto y cruzado 18°, suelo en movimiento y ruedas girando. Las líneas de aire son el resultado, no un dibujo.
+
+### Vídeo real y sonido
+
+- **El vídeo aparece en 29 trozos** repartidos por el documental: tras el título, en los cambios de capítulo y al final.
+- **Seis pausas con el coche solo**, a buen volumen y sin voz ni música. El resto del tiempo su sonido queda muy por debajo de la locución.
+- **Siempre a velocidad real**, con su propio sonido clavado a la imagen.
+- **La voz solo se corta en silencios reales.** No se pierde ninguna palabra.
+- **Música nueva**, tranquila, en Fa sostenido menor. Una marimba grave toca un acorde de cuatro notas, una por cilindro, en el orden de encendido 1-3-4-2. Cada capítulo mueve ese motivo como la pieza que explica: dos ruedas a distinto ritmo en la transmisión, un rebote que se amortigua en la suspensión, un compás que se frena en los frenos.
+- **La música está escrita sobre la imagen:** cada capítulo empieza en el primer tiempo de un compás.
+
+## Qué se descartó
+
+- **Las cifras de victorias por temporada**: el guion solo da el total.
+- **Un horizonte de suelo cromado** bajo la batería: distraía.
+- **Un título en 3D sobre fondo oscuro.** El logotipo se lee mejor en claro.
+- **Entrar en el habitáculo de la foto al 3D.** Al revés se entiende mejor.
+- **Hacer pasar la cámara por dentro del asiento** para llegar a las centralitas: daba fotogramas negros.
+- **Un cálculo aerodinámico simplificado** (flujo potencial): no reproduce la estela ni el aire que entra de lado.
+- **Una sola muestra de luz por píxel.** Era el doble de rápido, pero dejaba grano en el metal.
+
+## Iteraciones
+
+1. Motor de render: primera pieza de prueba, luz de estudio, cortes y cristal.
+2. Carrocería ajustada a los planos. Se rehicieron faros, parrilla, aletas y alerón.
+3. Piezas cotejadas una a una con las fotos. Se corrigieron el colector de admisión, la placa de cierre y las torretas, que tapaban la suspensión.
+4. Neumáticos con la banda Michelin y comprobación con el plano de tres vistas.
+5. Montaje completo en baja resolución y revisión de los 622 segundos.
+6. Encuadres: varias cotas y rótulos se salían de los márgenes. Se movieron las cámaras y ahora las llamadas respetan el margen solas.
+7. Revisión automática de todas las cámaras: apareció un giro brusco de 180° en la vista de convergencia y se corrigió.
+8. Clips: un trozo dejaba más de un segundo de carretera vacía y se cambió por otro.
+9. Un fallo fino en la pared del túnel central. El generador de piezas se saltaba zonas muy inclinadas; se rehízo la malla y se separaron la batería y las centralitas de lo que las rodea.
+10. Música: en la primera versión el bajo tapaba la marimba. Se reequilibró.
+
+## Estructura del código
+
+- `src/linea.js`: la línea de tiempo. De aquí salen los tiempos de la voz, el 3D, los rótulos y el sonido.
+- `src/planos/`: los planos 3D, por capítulos.
+- `src/montaje.js`: qué se ve en cada instante. `seek(t)` pinta cualquier fotograma sin depender del anterior.
+- `src/rotulos.js` y `src/graficas.js`: textos, llamadas y gráficas.
+- `motor/`: el trazador, el generador de piezas y el túnel de viento.
+- `audio/`: música y efectos.
+- `scripts/`: render, mezcla y comprobaciones.

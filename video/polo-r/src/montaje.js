@@ -19,7 +19,7 @@ clip(V(55) - 0.08, 'C1', { entra: fu(8) }); foto(258.72, 'tierra2014', [[0.52, 0
 // transmisión
 for (const id of ['caja', 'palanca', 'barril']) plano(id, { caja: { entra: FR } }[id]); foto(PL.levas.ini, 'volante', [[0.5, 0.5, 1.0], [0.5, 0.5, 0.94]]); plano('levas', { entra: fu(12) }, PL.levas.ini + 1.24); for (const id of ['actuador', 'engrane', 'radiografia', 'mecanicos']) plano(id);
 clip(PL.mecanicos.fin, 'H1'); clip(PL.mecanicos.fin + 63 / FPS, 'H2'); for (const id of ['embrague', 'tirar', 'desacopla', 'lsdDespiece', 'lsdTrabajo']) plano(id);
-{ let t = PL.lsdTrabajo.fin; for (const k of ['D1', 'D2', 'D3', 'D4']) { clip(t, k); t = fot(t) / FPS + TRAMOS[k].n / FPS; } } plano('par');
+{ let t = PL.lsdTrabajo.fin; for (const k of ['D1', 'D2', 'D3', 'D4', 'D5']) { clip(t, k); t = fot(t) / FPS + TRAMOS[k].n / FPS; } } plano('par');
 { let t = pausa(76).t0; for (const k of ['P3a', 'P3b', 'P3c']) { clip(t, k); t += TRAMOS[k].n / FPS; } }
 // suspensión
 dib(pausa(76).t1, tecnica, { tono: 'c' }); plano('mcpherson'); plano('amortiguador'); plano('recorrido', {}, PL.recorrido.ini); plano('asfalto'); plano('topes'); foto(PL.aterrizaje.ini, 'salto', [[0.60, 0.56, 0.92], [0.62, 0.52, 0.74]]); plano('aterrizaje', {}, PL.aterrizaje.ini + 1.6);
