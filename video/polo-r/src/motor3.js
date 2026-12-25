@@ -1,0 +1,99 @@
+// Descripción de escenas 3D para el trazador (motor/): sin DOM, vale igual en Node y en el navegador.
+// Todo es función del tiempo: la misma t da siempre la misma escena.
+export const V = {
+  add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  len: (a) => Math.hypot(a[0], a[1], a[2]), norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, mix: (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t],
+};
+// Matrices 3×4 por filas
+export const I = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
+export const mm = (...ms) => ms.reduce((a, b) => { const r = new Array(12); for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) r[i * 4 + j] = a[i * 4] * b[j] + a[i * 4 + 1] * b[4 + j] + a[i * 4 + 2] * b[8 + j] + (j === 3 ? a[i * 4 + 3] : 0); return r; });
+export const T = (x, y = 0, z = 0) => (Array.isArray(x) ? [1, 0, 0, x[0], 0, 1, 0, x[1], 0, 0, 1, x[2]] : [1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, z]);
+const D = Math.PI / 180;
+export const RX = (g) => { const c = Math.cos(g * D), s = Math.sin(g * D); return [1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0]; };
+export const RY = (g) => { const c = Math.cos(g * D), s = Math.sin(g * D); return [c, 0, s, 0, 0, 1, 0, 0, -s, 0, c, 0]; };
+export const RZ = (g) => { const c = Math.cos(g * D), s = Math.sin(g * D); return [c, -s, 0, 0, s, c, 0, 0, 0, 0, 1, 0]; };
+export const S = (x, y = x, z = x) => [x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0];
+export const ap = (m, p) => [m[0] * p[0] + m[1] * p[1] + m[2] * p[2] + m[3], m[4] * p[0] + m[5] * p[1] + m[6] * p[2] + m[7], m[8] * p[0] + m[9] * p[1] + m[10] * p[2] + m[11]];
+// Lleva el eje Z local a la recta a→b (para bielas, brazos, tubos); escala en Z si se da el largo natural
+export const entre = (a, b, L = null, ref = [0, 0, 1]) => { const d = V.sub(b, a), l = V.len(d) || 1e-9, z = V.mul(d, 1 / l); let u = V.cross(ref, z); if (V.len(u) < 1e-4) u = V.cross([1, 0, 0], z); u = V.norm(u); const w = V.cross(z, u), k = L ? l / L : 1; return [u[0], w[0], z[0] * k, a[0], u[1], w[1], z[1] * k, a[1], u[2], w[2], z[2] * k, a[2]]; };
+
+export const hex = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map((v) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); };
+
+// ───── materiales: [tipo, color, rugosidad, metal, extra]
+const m = (type, col, rough, metal, o = {}) => ({ type, col: typeof col === 'string' ? hex(col) : col, rough, metal, spec: 1, coat: 0, coatR: 0.05, bump: 0, scale: 1, tex: [-1, -1, -1, -1], col2: [0, 0, 0], axis: [0, 0, 1], org: [0, 0, 0], par: [0, 0, 0, 0, 0, 0, 0, 0], ...o });
+export const MAT = {
+  aluFund: m(1, '#a9adb0', 0.46, 1, { bump: 0.22, scale: 1500 }),
+  aluFundOsc: m(1, '#7d8184', 0.52, 1, { bump: 0.26, scale: 1300 }),
+  aluMec: m(2, '#c6c9cb', 0.24, 1, { bump: 0.12, scale: 5200 }),
+  aluCep: m(3, '#c2c5c8', 0.30, 1, { bump: 0.16, scale: 5200, axis: [1, 0, 0] }),
+  acero: m(2, '#a4a6a8', 0.22, 1, { bump: 0.09, scale: 6000 }),
+  aceroPul: m(0, '#b9bbbd', 0.10, 1),
+  aceroOsc: m(2, '#4a4c50', 0.30, 1, { bump: 0.08, scale: 5000 }),
+  aceroTem: m(0, '#77797c', 0.28, 1),
+  hierro: m(1, '#4d4e50', 0.55, 1, { bump: 0.28, scale: 1400 }),
+  negro: m(0, '#17181a', 0.42, 0),
+  negroMate: m(1, '#1b1c1e', 0.62, 0, { bump: 0.10, scale: 1600 }),
+  grisPint: m(0, '#8d9296', 0.38, 0, { coat: 0.6, coatR: 0.12 }),
+  imprim: m(0, '#9da29c', 0.40, 0, { coat: 0.5, coatR: 0.16 }),
+  blanco: m(0, '#e9ebec', 0.45, 0, { coat: 1, coatR: 0.035 }),
+  azul: m(0, '#0b56a6', 0.35, 0, { coat: 1, coatR: 0.04 }),
+  rojo: m(0, '#b3161c', 0.35, 0, { coat: 1, coatR: 0.05 }),
+  goma: m(5, '#1d1e20', 0.72, 0, { bump: 0.18, scale: 1400 }),
+  gomaLisa: m(0, '#121314', 0.5, 0),
+  carbono: m(4, '#34363a', 0.42, 0.5, { bump: 0.30, scale: 330, coat: 1, coatR: 0.05 }),
+  anodRojo: m(0, '#a40e18', 0.22, 0.92), anodAzul: m(0, '#0d3f9e', 0.22, 0.92), anodOro: m(0, '#b08a3c', 0.26, 0.95), anodMorado: m(0, '#6a1a86', 0.24, 0.92),
+  laton: m(0, '#b8923f', 0.24, 1), cobre: m(0, '#b4633a', 0.26, 1), titanio: m(1, '#8b857c', 0.36, 1, { bump: 0.10, scale: 1800 }),
+  malla: m(7, '#8f9295', 0.32, 1, { bump: 0.55, scale: 620, par: [12, 0, 0, 0, 0, 0, 0, 0] }),
+  mallaNeg: m(7, '#2a2b2e', 0.5, 0.1, { bump: 0.55, scale: 520, par: [10, 0, 0, 0, 0, 0, 0, 0] }),
+  cristal: m(8, [0.93, 0.95, 0.95], 0.02, 0), rayos: m(10, '#a9bccd', 0.1, 0, { par: [2.2, 0.03, 0.62, 0, 0, 0, 0, 0] }),
+  emisor: m(9, [1, 1, 1], 0.5, 0), flujo: m(16, [1, 1, 1], 0.5, 0, { par: [1.1, 1.0, 0, 0.12, 0, 0, 0, 0] }),
+};
+export const defMat = (n, o) => { MAT[n] = { ...m(0, '#888888', 0.4, 0), ...o, col: typeof o.col === 'string' ? hex(o.col) : (o.col ?? hex('#888888')) }; };
+export const TEX = {}; // nombre → [índice, archivo, repetir]
+export const defTex = (n, f, wrap = 0) => { TEX[n] = [Object.keys(TEX).length, f, wrap]; };
+const ids = () => Object.fromEntries(Object.keys(MAT).map((k, i) => [k, i]));
+
+// ───── luces: cajas de luz rectangulares alrededor de un centro c con tamaño de sujeto s
+export const caja = (c, hacia, w, h, e, soft = 0.25, giro = 0) => { const n = V.norm(V.sub(hacia, c)); let u = V.norm(V.cross([0, 0, 1], n)); if (!isFinite(u[0]) || Math.abs(n[2]) > 0.999) u = [1, 0, 0]; let v = V.cross(n, u); if (giro) { const a = giro * D, q = V.add(V.mul(u, Math.cos(a)), V.mul(v, Math.sin(a))); v = V.cross(n, q); u = q; } return { c, u, v, hu: w / 2, hv: h / 2, e: typeof e === 'number' ? [e, e, e] : e, soft }; };
+export const PLATO = {
+  // Estudio claro, como las fotos oficiales de prensa: fondo gris luminoso sin costuras
+  claro: { dz: [0.62, 0.64, 0.67], dh: [0.40, 0.41, 0.43], dn: [0.34, 0.34, 0.35], bgA: hex('#c9cdd1'), bgB: hex('#b4b8bc'), bgC: hex('#eceeef'), bgp: [0, 0.05, 0.95, 0.8, -0.6, 0.8], suelo: { z: 0, rough: 0.30, refl: 0.10, sombra: 1, rebote: [0.42, 0.43, 0.45] }, k: 1 },
+  // Estudio grafito: el metal recorta contra un gris azulado oscuro
+  grafito: { dz: [0.34, 0.37, 0.41], dh: [0.13, 0.145, 0.165], dn: [0.05, 0.055, 0.065], bgA: hex('#1a1f26'), bgB: hex('#14171c'), bgC: hex('#3a434e'), bgp: [0, 0.02, 0.85, 0.75, -0.7, 0.9], suelo: { z: 0, rough: 0.24, refl: 0.30, sombra: 1, rebote: [0.115, 0.125, 0.14] }, k: 1 },
+};
+export const luces = (c, s, k = 1, o = {}) => { const p = (x, y, z) => [c[0] + x * s, c[1] + y * s, c[2] + z * s], L = [];
+  L.push(caja(p(-0.7, -1.3, 2.5), c, 2.6 * s, 1.8 * s, 3.0 * k * (o.clave ?? 1), 0.35));
+  L.push(caja(p(-2.9, -0.6, 0.9), c, 0.8 * s, 2.2 * s, [2.5 * k * (o.izq ?? 1), 2.6 * k * (o.izq ?? 1), 2.75 * k * (o.izq ?? 1)], 0.3));
+  L.push(caja(p(2.8, 0.9, 1.2), c, 0.8 * s, 2.2 * s, 2.6 * k * (o.der ?? 1), 0.3));
+  L.push(caja(p(0.6, 2.8, 1.9), c, 2.6 * s, 0.7 * s, 2.8 * k * (o.contra ?? 1), 0.3));
+  if (o.frente !== 0) L.push(caja(p(0.9, -3.4, 0.9), c, 3.2 * s, 2.0 * s, 0.75 * k * (o.frente ?? 1), 0.75));
+  return L; };
+
+export class Escena {
+  constructor(o = {}) { this.inst = []; this.reg = []; this.plato = o.plato ?? PLATO.grafito; this.luz = o.luz ?? luces([0, 0, 0.1], 0.5); this.cam = null; this.pos = { expo: 1, bloom: 0.05, vin: 0.25, sat: 1.06, contr: 0.25, ao: 2.5, clamp: 10, capas: 0, niebla: [0, 0, 0], nieblaD: 0, filtro: 4, ...o.pos }; this.suelo = o.suelo === undefined ? this.plato.suelo : o.suelo; }
+  // Añade una pieza. o: corte (1..3), capa, tinte, emis, par
+  pon(malla, mat, M = I, o = {}) { this.inst.push({ malla, mat, M, mask: o.capa || ['cristal', 'rayos', 'flujo'].includes(mat) || MAT[mat]?.type === 17 || MAT[mat]?.type === 8 || MAT[mat]?.type === 10 || MAT[mat]?.type === 16 ? 16 : o.corte ? 1 << o.corte : 1, tinte: o.tinte ?? null, emis: o.emis ?? 0, par: o.par ?? [0, 0, 0, 1] }); if (this.inst.at(-1).mask === 16) this.pos.capas = Math.max(this.pos.capas, o.maxCapas ?? 10); return this; }
+  camara(p, t, fov = 28, o = {}) { this.cam = { p, t, fov, roll: o.roll ?? 0, sx: o.sx ?? 0, sy: o.sy ?? 0, ap: o.ap ?? 0, fd: o.fd ?? V.len(V.sub(t, p)) }; return this; }
+  // Región que se retira para enseñar la sección: planos [nx, ny, nz, d] con n·p + d > 0 dentro de lo retirado
+  region(planos, o = {}) { this.reg.push({ p: planos, col: o.col ?? [0.62, 0.64, 0.66], rough: o.rough ?? 0.30, metal: o.metal ?? 0.9, mezcla: o.mezcla ?? 0.65, trama: o.trama ?? 0 }); return this; }
+}
+export const baseCam = (c) => { const f = V.norm(V.sub(c.t, c.p)); let r = V.norm(V.cross(f, [0, 0, 1])); if (Math.abs(f[2]) > 0.9999) r = [1, 0, 0]; let u = V.cross(r, f); if (c.roll) { const a = c.roll * D, r2 = V.add(V.mul(r, Math.cos(a)), V.mul(u, Math.sin(a))); u = V.cross(r2, f); r = r2; } return { p: c.p, r, u, f }; };
+// Proyección de un punto del mundo a píxeles, igual que la del trazador
+export const proyecta = (c, q, W = 1920, H = 1080) => { const b = baseCam(c), d = V.sub(q, c.p), z = V.dot(d, b.f), ty = Math.tan((c.fov / 2) * D), tx = (ty * W) / H; return [((V.dot(d, b.r) / z / tx - c.sx) * 0.5 + 0.5) * W, (0.5 - (V.dot(d, b.u) / z / ty - c.sy) * 0.5) * H, z]; };
+const n5 = (x) => (Math.abs(x) < 1e-7 ? '0' : Number(x.toFixed(6)).toString()); const js = (a) => a.map(n5).join(' ');
+
+export function cabecera(raiz = '') { const id = ids(); let s = ''; for (const [n, [i, f, w]] of Object.entries(TEX)) s += `T ${i} ${raiz}${f} ${w}\n`; for (const [n, q] of Object.entries(MAT)) s += `M ${id[n]} ${q.type} ${q.tex.map((k) => (typeof k === 'string' ? TEX[k][0] : k)).join(' ')} ${js(q.col)} ${js([q.rough, q.metal, q.spec, q.coat, q.coatR, q.bump, q.scale])} ${js(q.col2)} ${js(q.axis)} ${js(q.org)} ${js(q.par)}\n`; return s; }
+// e0 y e1: la misma escena al abrir y al cerrar el obturador
+export function cuadro(e0, e1, { out, w = 1920, h = 1080, spp = 6, frame = 0, t = 0, mate = null }) {
+  const id = ids(); e1 = e1 ?? e0; const a = baseCam(e0.cam), b = baseCam(e1.cam), ty = Math.tan((e0.cam.fov / 2) * D), P = e0.pos, L = e0.luz, G = e0.suelo, B = e0.plato;
+  let s = `F ${out} ${w} ${h} ${spp} ${frame} ${n5(t)}\n`; if (mate) s += `A ${mate}\n`;
+  s += `C ${js([...a.p, ...a.r, ...a.u, ...a.f, ...b.p, ...b.r, ...b.u, ...b.f])} ${js([(ty * w) / h, ty, e0.cam.sx, e0.cam.sy, e0.cam.ap, e0.cam.fd])}\n`;
+  s += `L ${L.length}\n` + L.map((l) => js([...l.c, ...l.u, ...l.v, l.hu, l.hv, ...l.e, l.soft])).join('\n') + '\n';
+  s += `D ${js([...B.dz, ...B.dh, ...B.dn])}\nB ${js([...B.bgA, ...B.bgB, ...B.bgC, ...B.bgp])}\nG ${G ? `1 ${js([G.z, G.rough, G.refl, G.sombra, ...G.rebote])}` : '0 0 0 0 0 0 0 0'}\n`;
+  s += `R ${e0.reg.length}\n` + e0.reg.map((r) => `${r.p.length} ${r.p.map(js).join(' ')} ${js([...r.col, r.rough, r.metal, r.mezcla, r.trama])}`).join('\n') + '\n';
+  s += `P ${js([P.expo, P.bloom, P.vin, P.sat, P.contr, P.ao, P.clamp, P.capas, 0])} ${js(P.niebla)} ${n5(P.nieblaD)} ${P.filtro}\n`;
+  s += `I ${e0.inst.length}\n`;
+  e0.inst.forEach((q, i) => { const r = e1.inst[i]?.malla === q.malla ? e1.inst[i] : q; const mv = q.M.some((v, k) => Math.abs(v - r.M[k]) > 1e-7); if (!(q.mat in id)) throw new Error(`material desconocido: ${q.mat}`); s += `${q.malla} ${id[q.mat]} ${q.mask} ${q.tinte ? 1 : 0} ${js(q.tinte ?? [1, 1, 1])} ${n5(q.emis)} ${js(q.par)} ${mv ? 1 : 0} ${js(q.M)}${mv ? ' ' + js(r.M) : ''}\n`; });
+  return s + 'E\n';
+}

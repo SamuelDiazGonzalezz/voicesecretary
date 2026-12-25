@@ -1,0 +1,10 @@
+{
+  "name": "polo-r-documental",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sdk": "bash scripts/sdk.sh",
+    "motor": "make -C motor all bin/piezas"
+  },
+  "devDependencies": { "playwright-core": "^1.63.0" }
+}

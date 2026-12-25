@@ -1,0 +1,566 @@
+// Trazador de rayos del documental: ISPC (16 píxeles a la vez) sobre Embree.
+// Luces de estudio rectangulares evaluadas de forma analítica (sin ruido) y visibilidad trazada (sombras, oclusión,
+// reflejos). El ruido solo queda en la visibilidad, que es suave y se filtra aparte sin tocar el detalle.
+#include "embree4/rtcore.isph"
+
+typedef float<3> vec3;
+typedef float<2> vec2;
+#undef PI
+#define PI 3.14159265f
+
+struct Rect { float c[3], u[3], v[3], n[3]; float hu, hv; float e[3]; float soft; };
+struct Region { int n; float p[6][4]; float col[3]; float rough, metal, mezcla, trama; };
+struct Mat { int type; int tex[4]; float col[3]; float rough, metal, spec, coat, coatR, bump, scale; float col2[3]; float axis[3]; float org[3]; float par[8]; };
+struct Inst { float o2w[12]; float w2o[12]; int mesh, mat, mask, tint; float col[3], emis; float par[4]; float m0[12], m1[12]; };
+struct MeshS { const uniform float* uniform pos; const uniform float* uniform nrm; const uniform float* uniform uv; const uniform float* uniform val; const uniform int* uniform idx; int nt; int pad; };
+struct Tex { const uniform uint8* uniform data; int w, h, nl, wrap; int off[14]; };
+struct Cam { float p0[3], r0[3], u0[3], f0[3], p1[3], r1[3], u1[3], f1[3]; float tx, ty, sx, sy, ap, fd; };
+struct Scene {
+  void* uniform top;
+  const Inst* uniform inst; const MeshS* uniform mesh; const Mat* uniform mat; const Tex* uniform tex;
+  int nl; Rect L[10];
+  int nreg; Region reg[3];
+  float dz[3], dh[3], dn[3]; float domeE[33][3];
+  int ground; float gz, grough, grefl, gshadow; float gb[3];
+  float bgA[3], bgB[3], bgC[3]; float bgp[6];
+  Cam cam;
+  int w, h; float time; int frame; float aoDist; float clampL; int layers; int maskAll;
+  float fog[3]; float fogD;
+  const uniform float* uniform bn; const uniform float* uniform srgb;
+};
+
+static inline float dot(vec3 a, vec3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+static inline vec3 cross(vec3 a, vec3 b) { vec3 r = { a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x }; return r; }
+static inline float len(vec3 a) { return sqrt(dot(a, a)); }
+static inline vec3 norm(vec3 a) { return a * rcp(sqrt(max(dot(a, a), 1e-20f))); }
+static inline vec3 V3(float x, float y, float z) { vec3 r = { x, y, z }; return r; }
+static inline vec3 U3(const uniform float a[3]) { vec3 r = { a[0], a[1], a[2] }; return r; }
+static inline float sat(float x) { return clamp(x, 0.0f, 1.0f); }
+static inline float mixf(float a, float b, float t) { return a + (b - a) * t; }
+static inline vec3 mix3(vec3 a, vec3 b, float t) { return a + (b - a) * t; }
+static inline float lum(vec3 c) { return 0.2126f * c.x + 0.7152f * c.y + 0.0722f * c.z; }
+static inline vec3 min3(vec3 a, float b) { return V3(min(a.x, b), min(a.y, b), min(a.z, b)); }
+static inline vec3 clamp3(vec3 a) { return V3(sat(a.x), sat(a.y), sat(a.z)); }
+static inline float sstep(float a, float b, float x) { float t = sat((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+static inline float ex(float x) { return x < -40.0f ? 0.0f : exp(x); } // la exponencial rápida se desborda con negativos grandes
+static inline float fr(float x) { return x - floor(x); }
+static inline void basis(vec3 n, vec3 &t, vec3 &b) {
+  float s = n.z >= 0 ? 1.0f : -1.0f; float a = -1.0f / (s + n.z); float c = n.x * n.y * a;
+  t = V3(1 + s * n.x * n.x * a, s * c, -s * n.x); b = V3(c, s + n.y * n.y * a, -n.y);
+}
+
+// ───── ruido procedural
+static inline float h3(int x, int y, int z) {
+  unsigned int h = (unsigned int)x * 374761393u + (unsigned int)y * 668265263u + (unsigned int)z * 2147483647u;
+  h = (h ^ (h >> 13)) * 1274126177u; h ^= h >> 16; return (h & 0xffffffu) * (1.0f / 16777216.0f);
+}
+// Ruido de valor con derivada: devuelve el valor y deja el gradiente en g.
+static float vnoise(vec3 p, vec3 &g) {
+  int ix = (int)floor(p.x), iy = (int)floor(p.y), iz = (int)floor(p.z);
+  float fx = p.x - ix, fy = p.y - iy, fz = p.z - iz;
+  float ux = fx * fx * fx * (fx * (fx * 6 - 15) + 10), uy = fy * fy * fy * (fy * (fy * 6 - 15) + 10), uz = fz * fz * fz * (fz * (fz * 6 - 15) + 10);
+  float dx = 30 * fx * fx * (fx * (fx - 2) + 1), dy = 30 * fy * fy * (fy * (fy - 2) + 1), dz = 30 * fz * fz * (fz * (fz - 2) + 1);
+  float a = h3(ix, iy, iz), b = h3(ix + 1, iy, iz), c = h3(ix, iy + 1, iz), d = h3(ix + 1, iy + 1, iz);
+  float e = h3(ix, iy, iz + 1), f = h3(ix + 1, iy, iz + 1), gg = h3(ix, iy + 1, iz + 1), h = h3(ix + 1, iy + 1, iz + 1);
+  float k0 = a, k1 = b - a, k2 = c - a, k3 = e - a, k4 = a - b - c + d, k5 = a - c - e + gg, k6 = a - b - e + f, k7 = -a + b + c - d + e - f - gg + h;
+  g.x = dx * (k1 + k4 * uy + k6 * uz + k7 * uy * uz);
+  g.y = dy * (k2 + k5 * uz + k4 * ux + k7 * uz * ux);
+  g.z = dz * (k3 + k6 * ux + k5 * uy + k7 * ux * uy);
+  return k0 + k1 * ux + k2 * uy + k3 * uz + k4 * ux * uy + k5 * uy * uz + k6 * uz * ux + k7 * ux * uy * uz;
+}
+
+// ───── texturas RGBA8 con cadena de reducción
+static vec3 texel(const Tex* uniform tx, int off, int w, int h, int x, int y, const uniform float* uniform lut, float &a) {
+  int i = off + (y * w + x) * 4; vec3 c; a = 0;
+  c.x = lut[(int)tx->data[i]]; c.y = lut[(int)tx->data[i + 1]]; c.z = lut[(int)tx->data[i + 2]]; a = tx->data[i + 3] * (1.0f / 255.0f);
+  return c;
+}
+static vec3 sampleTex(const Scene* uniform sc, uniform int k, float u, float v, float lodPx, float &alpha) {
+  const Tex* uniform tx = &sc->tex[k];
+  int l = clamp((int)floor(log(max(lodPx * tx->w, 1.0f)) * 1.442695f), 0, tx->nl - 1);
+  int w = max(tx->w >> l, 1), h = max(tx->h >> l, 1); int off = tx->off[l];
+  float x = u * w - 0.5f, y = v * h - 0.5f; int xi = (int)floor(x), yi = (int)floor(y); float fx = x - xi, fy = y - yi;
+  int x1, y1;
+  if (tx->wrap) { xi = ((xi % w) + w) % w; yi = ((yi % h) + h) % h; x1 = (xi + 1) % w; y1 = (yi + 1) % h; }
+  else { x1 = clamp(xi + 1, 0, w - 1); y1 = clamp(yi + 1, 0, h - 1); xi = clamp(xi, 0, w - 1); yi = clamp(yi, 0, h - 1); }
+  float a0, a1, a2, a3;
+  vec3 c0 = texel(tx, off, w, h, xi, yi, sc->srgb, a0), c1 = texel(tx, off, w, h, x1, yi, sc->srgb, a1);
+  vec3 c2 = texel(tx, off, w, h, xi, y1, sc->srgb, a2), c3 = texel(tx, off, w, h, x1, y1, sc->srgb, a3);
+  alpha = mixf(mixf(a0, a1, fx), mixf(a2, a3, fx), fy);
+  return mix3(mix3(c0, c1, fx), mix3(c2, c3, fx), fy);
+}
+
+// ───── muestreo: ruido azul por píxel más sucesión de baja discrepancia por muestra y fotograma
+static const uniform float R1[2] = { 0.75487767f, 0.56984029f };
+static inline float rnd(const Scene* uniform sc, int px, int py, uniform int s, uniform int d) {
+  int x = (px + d * 37 + (d >> 1) * 11) & 127, y = (py + d * 59 + (d >> 2) * 23) & 127;
+  return fr(sc->bn[y * 128 + x] + (s + sc->frame * 5) * R1[d & 1] + d * 0.1375f);
+}
+
+// ───── intersección
+struct Hit { float t; int inst, prim; float u, v; vec3 ng; int cap; vec3 cn; };
+
+static inline void isect(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, uniform unsigned int mask, Hit &h, uniform bool coh) {
+  RTCRayHit q;
+  q.ray.org_x = o.x; q.ray.org_y = o.y; q.ray.org_z = o.z; q.ray.dir_x = d.x; q.ray.dir_y = d.y; q.ray.dir_z = d.z;
+  q.ray.tnear = tn; q.ray.tfar = tf; q.ray.time = time; q.ray.mask = mask; q.ray.id = 0; q.ray.flags = 0;
+  q.hit.geomID = RTC_INVALID_GEOMETRY_ID; q.hit.instID[0] = RTC_INVALID_GEOMETRY_ID;
+  uniform RTCIntersectArguments a; rtcInitIntersectArguments(&a); a.flags = coh ? RTC_RAY_QUERY_FLAG_COHERENT : RTC_RAY_QUERY_FLAG_INCOHERENT;
+  rtcIntersectV((RTCScene)sc->top, &q, &a);
+  h.inst = -1; h.cap = 0; h.t = tf;
+  if (q.hit.geomID != RTC_INVALID_GEOMETRY_ID) {
+    h.t = q.ray.tfar; h.inst = (int)q.hit.instID[0]; h.prim = (int)q.hit.primID; h.u = q.hit.u; h.v = q.hit.v;
+    h.ng = V3(q.hit.Ng_x, q.hit.Ng_y, q.hit.Ng_z);
+  }
+}
+static inline bool occl(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, uniform unsigned int mask) {
+  RTCRay q;
+  q.org_x = o.x; q.org_y = o.y; q.org_z = o.z; q.dir_x = d.x; q.dir_y = d.y; q.dir_z = d.z;
+  q.tnear = tn; q.tfar = tf; q.time = time; q.mask = mask; q.id = 0; q.flags = 0;
+  uniform RTCOccludedArguments a; rtcInitOccludedArguments(&a);
+  rtcOccludedV((RTCScene)sc->top, &q, &a);
+  return q.tfar < 0;
+}
+static inline vec3 objDir(const Scene* uniform sc, int ins, vec3 d) {
+  const uniform float* varying m = &sc->inst[ins].w2o[0];
+  return V3(m[0] * d.x + m[1] * d.y + m[2] * d.z, m[4] * d.x + m[5] * d.y + m[6] * d.z, m[8] * d.x + m[9] * d.y + m[10] * d.z);
+}
+static inline void span(const Region* uniform R, vec3 o, vec3 d, float &ta, float &tb, vec3 &nb) {
+  ta = -1e30f; tb = 1e30f; nb = V3(0, 0, 1);
+  for (uniform int i = 0; i < R->n; i++) {
+    float dn = R->p[i][0] * d.x + R->p[i][1] * d.y + R->p[i][2] * d.z, on = R->p[i][0] * o.x + R->p[i][1] * o.y + R->p[i][2] * o.z + R->p[i][3];
+    if (abs(dn) < 1e-9f) { if (on <= 0) tb = -1e30f; }
+    else { float t = -on / dn; if (dn > 0) ta = max(ta, t); else if (t < tb) { tb = t; nb = V3(R->p[i][0], R->p[i][1], R->p[i][2]); } }
+  }
+}
+// Lo más cercano entre lo macizo y lo cortado. Los sólidos con corte se tapan con su sección exacta.
+static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, Hit &h, uniform bool coh) {
+  isect(sc, o, d, tn, tf, time, 1, h, coh);
+  for (uniform int r = 0; r < sc->nreg; r++) {
+    float ta, tb; vec3 nb; span(&sc->reg[r], o, d, ta, tb, nb);
+    uniform unsigned int m = 2u << r; float lim = h.inst >= 0 ? h.t : tf; Hit g;
+    bool vacio = ta >= tb || tb <= tn;
+    float f1 = vacio ? lim : min(lim, ta); g.inst = -1; g.cap = 0; g.t = lim;
+    if (f1 > tn) isect(sc, o, d, tn, f1, time, m, g, coh);
+    if (g.inst < 0 && !vacio && tb < lim) {
+      float t0 = max(tb, tn);
+      isect(sc, o, d, t0, lim, time, m, g, coh);
+      if (g.inst >= 0) { vec3 od = objDir(sc, g.inst, d); if (dot(g.ng, od) > 0) { g.t = t0; g.cap = r + 1; g.cn = nb; } }
+    }
+    if (g.inst >= 0 && g.t < (h.inst >= 0 ? h.t : 1e30f)) h = g;
+  }
+}
+static bool tapado(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time) {
+  bool r0 = occl(sc, o, d, tn, tf, time, 1);
+  for (uniform int r = 0; r < sc->nreg; r++) if (!r0) {
+    float ta, tb; vec3 nb; span(&sc->reg[r], o, d, ta, tb, nb); uniform unsigned int m = 2u << r;
+    bool vacio = ta >= tb || tb <= tn;
+    if (vacio) { if (occl(sc, o, d, tn, tf, time, m)) r0 = true; }
+    else {
+      if (ta > tn) { if (occl(sc, o, d, tn, min(tf, ta), time, m)) r0 = true; }
+      if (!r0 && tb < tf) { if (occl(sc, o, d, max(tb, tn), tf, time, m)) r0 = true; }
+    }
+  }
+  return r0;
+}
+
+// ───── luces rectangulares
+static inline vec3 edgeF(vec3 a, vec3 b) { float c = clamp(dot(a, b), -0.99999f, 0.99999f); vec3 x = cross(a, b); float t = acos(c); return x * (t / max(sqrt(1 - c * c), 1e-5f)); }
+static float rectE(const Rect* uniform L, vec3 p, vec3 n) {
+  vec3 c = U3(L->c) - p; vec3 u = U3(L->u) * L->hu, v = U3(L->v) * L->hv;
+  if (dot(c, U3(L->n)) >= 0) return 0.0f;
+  vec3 a = norm(c - u - v), b = norm(c + u - v), e = norm(c + u + v), f = norm(c - u + v);
+  vec3 F = (edgeF(a, b) + edgeF(b, e) + edgeF(e, f) + edgeF(f, a)) * (0.5f / PI);
+  if (dot(F, c) < 0) F = F * -1.0f;
+  float f2 = sat(dot(F, F)); float x = min(sqrt(f2), 0.999f); float y = clamp(dot(F, n) * rsqrt(max(f2, 1e-12f)), -1.0f, 1.0f);
+  float q = 0.9245867471551246f + y;
+  return sat(x * q * (0.5f + q * (0.5359050373687144f + x * (-1.0054221851257754f + x * (1.8199061187417047f - x * 1.3172082f)))));
+}
+static inline float erfa(float x) { float a = abs(x); float t = 1 + a * (0.278393f + a * (0.230389f + a * (0.000972f + a * 0.078108f))); t *= t; t *= t; float r = 1 - 1 / t; return x < 0 ? -r : r; }
+static vec3 rectS(const Scene* uniform sc, vec3 p, vec3 r, float sig) {
+  vec3 s = V3(0, 0, 0);
+  for (uniform int i = 0; i < sc->nl; i++) {
+    const Rect* uniform L = &sc->L[i];
+    vec3 n = U3(L->n); float dn = dot(r, n); vec3 c = U3(L->c) - p; float cn = dot(c, n);
+    if (dn < -1e-3f && cn < 0) {
+      float t = cn / dn; vec3 q = r * t - c; float a = dot(q, U3(L->u)), b = dot(q, U3(L->v));
+      float w = t * sig * 1.25f + L->soft * min(L->hu, L->hv);
+      float k = 0.7071f / max(w, 1e-4f);
+      float cu = 0.5f * (erfa((a + L->hu) * k) - erfa((a - L->hu) * k)), cv = 0.5f * (erfa((b + L->hv) * k) - erfa((b - L->hv) * k));
+      float hot = 1.0f + 0.35f * (1 - sat((a * a) / (L->hu * L->hu) + (b * b) / (L->hv * L->hv)));
+      s = s + U3(L->e) * (max(cu * cv, 0.0f) * hot);
+    }
+  }
+  return s;
+}
+static inline vec3 dome(const Scene* uniform sc, float z) {
+  float a = z >= 0 ? pow(z, 0.55f) : 0; float b = z < 0 ? sqrt(-z) : 0;
+  return U3(sc->dh) + (U3(sc->dz) - U3(sc->dh)) * a + (U3(sc->dn) - U3(sc->dh)) * b;
+}
+static inline vec3 domeE(const Scene* uniform sc, float z) {
+  float x = (clamp(z, -1.0f, 1.0f) * 0.5f + 0.5f) * 32; int i = min((int)x, 31); float f = x - i;
+  const uniform float* varying a = &sc->domeE[i][0]; const uniform float* varying b = &sc->domeE[i + 1][0];
+  return V3(mixf(a[0], b[0], f), mixf(a[1], b[1], f), mixf(a[2], b[2], f));
+}
+static inline vec3 domeS(const Scene* uniform sc, vec3 r, float rough) { return mix3(dome(sc, r.z), domeE(sc, r.z) * (1 / PI), sat(rough * 1.3f - 0.1f)); }
+
+// Fondo de estudio: degradado suave en pantalla con un foco tras el sujeto.
+static inline vec3 fondo(const Scene* uniform sc, float sx, float sy) {
+  float dx = (sx - sc->bgp[0]) / sc->bgp[2], dy = (sy - sc->bgp[1]) / sc->bgp[3]; float g = ex(-(dx * dx + dy * dy));
+  vec3 b = mix3(U3(sc->bgB), U3(sc->bgA), sstep(sc->bgp[4], sc->bgp[5], sy));
+  return b + (U3(sc->bgC) - b) * g;
+}
+
+// ───── superficie
+struct Surf { vec3 po, p, ng, ns, nb, alb, col2; float rough, metal, spec, coat, coatR, eps; vec3 em; float cav; };
+
+static inline vec3 triN(const Scene* uniform sc, const MeshS* varying m, int prim, float u, float v, vec3 &po, vec2 &uv, float &val) {
+  const uniform int* varying ip = m->idx; int i0 = ip[prim * 3], i1 = ip[prim * 3 + 1], i2 = ip[prim * 3 + 2]; float w = 1 - u - v;
+  const uniform float* varying q = m->pos; const uniform float* varying n = m->nrm;
+  po = V3(q[i0 * 3] * w + q[i1 * 3] * u + q[i2 * 3] * v, q[i0 * 3 + 1] * w + q[i1 * 3 + 1] * u + q[i2 * 3 + 1] * v, q[i0 * 3 + 2] * w + q[i1 * 3 + 2] * u + q[i2 * 3 + 2] * v);
+  uv.x = 0; uv.y = 0; val = 0;
+  const uniform float* varying t = m->uv; if (t != NULL) { uv.x = t[i0 * 2] * w + t[i1 * 2] * u + t[i2 * 2] * v; uv.y = t[i0 * 2 + 1] * w + t[i1 * 2 + 1] * u + t[i2 * 2 + 1] * v; }
+  const uniform float* varying s = m->val; if (s != NULL) val = s[i0] * w + s[i1] * u + s[i2] * v;
+  return V3(n[i0 * 3] * w + n[i1 * 3] * u + n[i2 * 3] * v, n[i0 * 3 + 1] * w + n[i1 * 3 + 1] * u + n[i2 * 3 + 1] * v, n[i0 * 3 + 2] * w + n[i1 * 3 + 2] * u + n[i2 * 3 + 2] * v);
+}
+static inline vec3 toWorldN(const Scene* uniform sc, int ins, vec3 n) {
+  const uniform float* varying m = &sc->inst[ins].w2o[0];
+  return norm(V3(m[0] * n.x + m[4] * n.y + m[8] * n.z, m[1] * n.x + m[5] * n.y + m[9] * n.z, m[2] * n.x + m[6] * n.y + m[10] * n.z));
+}
+// Escala de color de tensiones (frío → caliente), legible y sin saturar.
+static vec3 calor(float x) {
+  x = sat(x);
+  vec3 c0 = V3(0.020f, 0.075f, 0.260f), c1 = V3(0.015f, 0.290f, 0.480f), c2 = V3(0.130f, 0.500f, 0.260f), c3 = V3(0.880f, 0.600f, 0.045f), c4 = V3(0.800f, 0.045f, 0.018f);
+  vec3 r = mix3(c0, c1, sstep(0.0f, 0.25f, x)); r = mix3(r, c2, sstep(0.25f, 0.50f, x)); r = mix3(r, c3, sstep(0.5f, 0.75f, x)); return mix3(r, c4, sstep(0.75f, 1.0f, x));
+}
+static inline float linea(float d, float w, float fp) { return 1 - sstep(w - fp * 0.7f, w + fp * 0.7f, abs(d)); }
+
+static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, float fp, uniform bool full, Surf &s) {
+  const Inst* varying ins = &sc->inst[h.inst]; int mi = ins->mat; const Mat* varying M = &sc->mat[mi];
+  vec3 po; vec2 uv; float val; const MeshS* varying ms = &sc->mesh[ins->mesh];
+  vec3 no = norm(triN(sc, ms, h.prim, h.u, h.v, po, uv, val));
+  s.po = po; s.p = p; s.ng = toWorldN(sc, h.inst, h.ng); s.em = V3(0, 0, 0); s.cav = 1;
+  vec3 ns = toWorldN(sc, h.inst, no);
+  if (dot(s.ng, d) > 0) { s.ng = s.ng * -1.0f; ns = ns * -1.0f; no = no * -1.0f; }
+  float nd = dot(ns, d); if (nd > -0.02f) ns = norm(ns - d * (nd + 0.02f));
+  s.ns = ns; s.nb = ns;
+  s.alb = V3(M->col[0], M->col[1], M->col[2]); s.rough = M->rough; s.metal = M->metal; s.spec = M->spec; s.coat = M->coat; s.coatR = M->coatR;
+  if (ins->tint) s.alb = s.alb * V3(ins->col[0], ins->col[1], ins->col[2]);
+  int type = M->type; float sc1 = M->scale, bump = M->bump;
+  vec3 ax = V3(M->axis[0], M->axis[1], M->axis[2]), og = V3(M->org[0], M->org[1], M->org[2]);
+  vec3 dn = V3(0, 0, 0);
+  if (h.cap) {
+    // Cara de la sección: mecanizado fino, con el color del corte mezclado con el del material.
+    s.p = p; s.ng = h.cn; s.ns = h.cn; s.nb = h.cn;
+    foreach_unique (r in h.cap) {
+      const Region* uniform R = &sc->reg[r - 1];
+      s.alb = mix3(s.alb, U3(R->col), R->mezcla); s.rough = R->rough; s.metal = R->metal; s.spec = 1; s.coat = 0;
+      if (R->trama > 0) { vec3 a, b; basis(h.cn, a, b); float q = dot(p, a) * 0.8f + dot(p, b) * 0.6f; float w = R->trama; float l = abs(fr(q / w) - 0.5f) * w; s.alb = s.alb * (1 - 0.32f * (1 - sstep(w * 0.06f, w * 0.06f + fp, l))); }
+    }
+    s.eps = 2e-5f + 2e-6f * h.t; return;
+  }
+  cif (type == 1) { // fundición: grano fino y manchas suaves
+    vec3 g, g2, g3; float a = vnoise(po * sc1, g); float b = vnoise(po * (sc1 * 2.7f) + 17.3f, g2); float c = vnoise(po * (sc1 * 0.06f) + 5.1f, g3);
+    float k = 1 - sstep(0.25f, 0.9f, fp * sc1); float k2 = 1 - sstep(0.25f, 0.9f, fp * sc1 * 2.7f);
+    dn = (g * (0.6f * k) + g2 * (0.5f * k2)) * bump; s.rough = sat(s.rough * (0.86f + 0.28f * c) + 0.05f * (a - 0.5f) * k); s.alb = s.alb * (0.88f + 0.24f * c);
+  }
+  cif (type == 2 || type == 11) { // torneado / disco de freno: surcos concéntricos al eje local
+    vec3 q = po - og; float z = dot(q, ax); vec3 rv = q - ax * z; float r = len(rv); vec3 rn = rv * (1 / max(r, 1e-5f));
+    float face = abs(dot(no, ax)); float co = face > 0.6f ? r : z; float f = co * sc1; vec3 g; float a = vnoise(V3(f, f * 0.13f + 3.7f, face > 0.6f ? 1.5f : 7.5f), g);
+    float k = 1 - sstep(0.2f, 0.8f, fp * sc1); vec3 dir = face > 0.6f ? rn : ax; dn = dir * (g.x * bump * k); s.rough = sat(s.rough * (0.9f + 0.25f * a));
+    vec3 g3; float c = vnoise(V3(co * sc1 * 0.11f, 2.0f, 9.0f), g3); s.alb = s.alb * (0.93f + 0.14f * c);
+    if (type == 11) { float hot = ins->par[0]; vec3 g4; float m = vnoise(po * 60.0f, g4); s.alb = s.alb * (0.9f + 0.2f * m); float t = sat(hot * (0.75f + 0.5f * m)); s.em = V3(4.2f, 0.75f, 0.06f) * (t * t * t * 1.6f); }
+  }
+  cif (type == 3) { // cepillado a lo largo de un eje
+    vec3 q = po; float z = dot(q, ax); vec3 w = (q - ax * z) * sc1 + ax * (z * sc1 * 0.02f); vec3 g; float a = vnoise(w, g); float k = 1 - sstep(0.2f, 0.8f, fp * sc1);
+    dn = (g - ax * dot(g, ax)) * (bump * k); s.rough = sat(s.rough * (0.88f + 0.28f * a)); s.alb = s.alb * (0.94f + 0.12f * a);
+  }
+  cif (type == 4) { // fibra de carbono, sarga 2×2 con barniz
+    vec3 an = V3(abs(no.x), abs(no.y), abs(no.z)); float a, b; vec3 ta, tb;
+    if (an.x > an.y && an.x > an.z) { a = po.y; b = po.z; ta = V3(0, 1, 0); tb = V3(0, 0, 1); }
+    else if (an.y > an.z) { a = po.x; b = po.z; ta = V3(1, 0, 0); tb = V3(0, 0, 1); }
+    else { a = po.x; b = po.y; ta = V3(1, 0, 0); tb = V3(0, 1, 0); }
+    float x = a * sc1, y = b * sc1; int ix = (int)floor(x), iy = (int)floor(y); int kk = (((ix + iy) % 4) + 4) % 4; bool warp = kk < 2;
+    float fx = fr(x) - 0.5f, fy = fr(y) - 0.5f; float lon = warp ? fr((y - ix) * 0.5f + 0.25f) - 0.5f : fr((x - iy) * 0.5f + 0.25f) - 0.5f;
+    float k = 1 - sstep(0.18f, 0.75f, fp * sc1); vec3 al = warp ? tb : ta, ac = warp ? ta : tb; float cr = warp ? fx : fy;
+    dn = (al * (lon * 0.75f) + ac * (cr * 0.55f)) * (bump * k); float br = warp ? 1.0f : 0.62f; float shade = mixf(0.80f, br * (1 - 0.35f * cr * cr * 4), k); s.alb = s.alb * shade; s.rough = 0.42f; s.metal = 0.55f;
+  }
+  cif (type == 5) { // goma
+    vec3 g, g2; float a = vnoise(po * sc1, g); float c = vnoise(po * (sc1 * 0.07f), g2); float k = 1 - sstep(0.25f, 0.9f, fp * sc1); dn = g * (bump * k); s.alb = s.alb * (0.75f + 0.5f * c); s.rough = sat(s.rough + 0.12f * (a - 0.5f));
+  }
+  cif (type == 7) { // malla trenzada: uv.x a lo largo (m), uv.y alrededor (0..1)
+    float nA = M->par[0]; float x = uv.x * sc1, y = uv.y * nA; float a = x + y, b = x - y; int ia = (int)floor(a), ib = (int)floor(b); bool over = ((ia + ib) & 1) == 0;
+    float fa = fr(a) - 0.5f, fb = fr(b) - 0.5f; float k = 1 - sstep(0.2f, 0.8f, fp * sc1); float cr = over ? fa : fb, lo = over ? fb : fa;
+    vec3 t1, t2; basis(no, t1, t2); vec3 di = norm(t1 + t2 * (over ? 1.0f : -1.0f)); dn = (di * cr * 1.3f + cross(no, di) * lo * 0.8f) * (bump * k);
+    float gap = max(abs(cr), abs(lo) * 0.92f); s.alb = s.alb * mixf(0.62f, 1 - 0.75f * sstep(0.40f, 0.5f, gap), k);
+  }
+  cif (type == 12) { // acero revenido por el calor: azul, púrpura, paja
+    vec3 q = po - og; float z = dot(q, ax) * sc1; vec3 g; float a = vnoise(po * 45.0f, g); float t = fr(sat(val * M->par[0] + z + 0.16f * (a - 0.5f)) * 0.999f);
+    vec3 paja = V3(0.62f, 0.42f, 0.20f), pur = V3(0.34f, 0.17f, 0.30f), azul = V3(0.15f, 0.24f, 0.44f), ace = V3(0.50f, 0.49f, 0.47f);
+    vec3 c = mix3(ace, paja, sstep(0.05f, 0.35f, t)); c = mix3(c, pur, sstep(0.38f, 0.58f, t)); c = mix3(c, azul, sstep(0.58f, 0.80f, t)); s.alb = c * (0.85f + 0.25f * a); s.em = V3(1.0f, 0.22f, 0.03f) * (ins->par[0] * sat(val * 1.4f - 0.1f));
+  }
+  cif (type == 13) { // panal de radiador: aletas finas entre tubos
+    float a = dot(po, ax), b = dot(po, V3(M->col2[0], M->col2[1], M->col2[2])); float x = a * sc1, y = b * M->par[0]; float k = 1 - sstep(0.18f, 0.6f, fp * sc1), k2 = 1 - sstep(0.18f, 0.6f, fp * M->par[0]);
+    float tubo = 1 - sstep(0.11f, 0.15f, abs(fr(y) - 0.5f)); float tri = abs(fr(x) - 0.5f) * 2; float zig = abs(fr(x + (fr(y) - 0.5f) * 0.5f) - 0.5f) * 2;
+    float hueco = mixf(0.42f, sstep(0.16f, 0.62f, zig), k); s.alb = s.alb * mixf(hueco, 1.05f, tubo * k2); s.cav = mixf(mixf(0.55f, 0.25f + 0.75f * sstep(0.2f, 0.6f, zig), k), 1.0f, tubo * k2); s.rough = mixf(0.55f, 0.35f, tubo * k2);
+    dn = V3(M->col2[0], M->col2[1], M->col2[2]) * ((fr(y) - 0.5f) * 1.6f * tubo * k2);
+  }
+  cif (type == 14) { // elementos finitos: valor por vértice → color, con la malla de cálculo
+    float x = sat(val * ins->par[0] + ins->par[1]); vec3 c = calor(x); s.alb = mix3(s.alb, c, ins->par[2]); s.rough = 0.45f; s.metal = mixf(s.metal, 0.0f, ins->par[2]); s.em = c * (0.10f * ins->par[2]);
+    if (M->par[0] > 0) { float a = abs(fr(uv.x * M->par[0]) - 0.5f), b = abs(fr(uv.y * M->par[1]) - 0.5f); float l = max(sstep(0.44f, 0.49f, a), sstep(0.44f, 0.49f, b)); s.alb = s.alb * (1 - 0.45f * l * ins->par[2]); }
+  }
+  cif (type == 15 || type == 6) { // color por textura proyectada en coordenadas del objeto (librea, rótulos, chapas)
+    vec3 an = V3(abs(no.x), abs(no.y), abs(no.z)); int tk = -1; float tu = 0, tv = 0, tl = 0;
+    if (type == 6) {
+      // Librea: lateral, planta, frontal y trasera, en metros sobre el plano acotado del coche.
+      float X = po.x, Y = po.y, Z = po.z; const uniform float* varying P = &M->par[0];
+      bool lado = an.y > 0.62f || (an.y > an.z * 1.02f && an.y > an.x * 0.9f); if (Z > 1.02f && an.z < 0.80f && abs(Y) > 0.42f && an.y > 0.25f) lado = true;
+      if (lado) { tk = M->tex[0]; tu = (X - P[0]) / P[1]; tv = (P[3] - Z) / P[2]; tl = fp / P[1]; if (Y > 0) tk = M->tex[1]; }
+      else if (an.x > an.z && X < 0.0f) { tk = M->tex[3]; tu = (Y + P[5]) / (2 * P[5]); tv = (P[3] - Z) / P[2]; tl = fp / (2 * P[5]); }
+      else if (an.x > an.z * 0.75f && X > 2.6f) { tk = M->tex[3]; tu = (Y + P[5]) / (2 * P[5]); tv = 1 + (P[3] - Z) / P[2]; tl = fp / (2 * P[5]); }
+      else { tk = M->tex[2]; tu = (X - P[0]) / P[1]; tv = (Y + P[5]) / (2 * P[5]); tl = fp / P[1]; }
+      if (tk == M->tex[3]) { tv *= 0.5f; }
+    } else {
+      vec3 q = po - og; vec3 bx = V3(M->col2[0], M->col2[1], M->col2[2]); vec3 by = cross(ax, bx); tu = dot(q, bx) / M->par[0] + 0.5f; tv = 0.5f - dot(q, by) / M->par[1]; tl = fp / M->par[0]; if (dot(no, ax) > 0.35f || M->par[2] > 0) tk = M->tex[0];
+      if (M->par[3] > 0) { tu = uv.x; tv = uv.y; tk = M->tex[0]; tl = fp * M->par[3]; }
+    }
+    if (tk >= 0 && (type == 6 || (tu >= 0 && tu <= 1 && tv >= 0 && tv <= 1))) {
+      foreach_unique (k in tk) { float al; vec3 c = sampleTex(sc, k, tu, tv, tl, al);
+        if (type == 6) { s.alb = c; if (al < 0.75f) { s.coat = sat((al - 0.25f) * 2) * s.coat; s.rough = mixf(0.55f, s.rough, sat((al - 0.25f) * 2)); } }
+        else { s.alb = mix3(s.alb, c, al); s.metal = s.metal * (1 - al * M->par[4]); s.rough = mixf(s.rough, 0.4f, al * M->par[4]); s.em = c * (al * ins->emis); } }
+    }
+  }
+  cif (type == 9) { s.em = s.alb * ins->emis; }
+  if (ins->emis > 0 && type != 9 && type != 15) s.em = s.em + s.alb * ins->emis;
+  if (full && (dn.x != 0 || dn.y != 0 || dn.z != 0)) {
+    dn = dn - no * dot(dn, no); vec3 nb = toWorldN(sc, h.inst, norm(no - dn)); float q = dot(nb, d); if (q > -0.02f) nb = norm(nb - d * (q + 0.02f)); s.ns = nb;
+  }
+  s.eps = 2e-5f + 2e-6f * h.t + 1e-6f * (abs(p.x) + abs(p.y) + abs(p.z));
+}
+
+// Radiancia del suelo vista desde un punto (rebote y reflejo), con la sombra del objeto encima.
+static vec3 sueloRad(const Scene* uniform sc, vec3 o, vec3 d, float time, float r1, float r2) {
+  float t = (sc->gz - o.z) / min(d.z, -1e-4f); vec3 p = o + d * t; vec3 g = U3(sc->gb);
+  if (sc->nl > 0) { const Rect* uniform L = &sc->L[0]; vec3 q = U3(L->c) + U3(L->u) * ((r1 * 2 - 1) * L->hu) + U3(L->v) * ((r2 * 2 - 1) * L->hv); q.z += 0.3f; vec3 l = q - p; bool oc = tapado(sc, p, l, 1e-4f, 1.0f, time); if (oc) g = g * (1 - 0.62f * sc->gshadow); }
+  float f = ex(-t * 0.10f); return g * (0.55f + 0.45f * f);
+}
+
+// Color aproximado de lo que ve un rayo secundario.
+static vec3 secund(const Scene* uniform sc, const Hit &h, vec3 o, vec3 d, float time, float r1, float r2) {
+  Surf s; vec3 p = o + d * h.t; material(sc, h, p, d, 0.004f, false, s);
+  vec3 E = domeE(sc, s.ns.z) * 0.62f; vec3 F0 = mix3(V3(0.04f, 0.04f, 0.04f) * s.spec, s.alb, s.metal);
+  vec3 r = d - s.ns * (2 * dot(d, s.ns)); float ro = max(s.rough, 0.22f);
+  vec3 S = rectS(sc, p, r, ro * ro * 1.3f) + domeS(sc, r, ro) * 0.7f;
+  for (uniform int i = 0; i < sc->nl; i++) {
+    float e = rectE(&sc->L[i], p, s.ns);
+    if (i == 0 && e > 0.002f) { const Rect* uniform L = &sc->L[0]; vec3 q = U3(L->c) + U3(L->u) * ((r1 * 2 - 1) * L->hu) + U3(L->v) * ((r2 * 2 - 1) * L->hv); vec3 l = q - p; if (tapado(sc, p + s.ng * s.eps, l, 1e-4f, 0.999f, time)) { e *= 0.12f; S = S * 0.55f; } }
+    else e *= 0.7f;
+    E = E + U3(sc->L[i].e) * (e * PI);
+  }
+  return s.alb * E * ((1 - s.metal) / PI) + F0 * S * (0.92f * s.cav) + s.em;
+}
+
+static inline bool malo(vec3 a) { return (intbits(a.x) & 0x7f800000) == 0x7f800000 || (intbits(a.y) & 0x7f800000) == 0x7f800000 || (intbits(a.z) & 0x7f800000) == 0x7f800000; }
+struct Out { vec3 au, ad, su, sh, em; float sv; };
+
+static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px, int py, uniform int smp, Out &o) {
+  float NoV = clamp(dot(s.ns, v), 0.02f, 1.0f);
+  vec3 F0 = mix3(V3(0.04f, 0.04f, 0.04f) * s.spec, s.alb, s.metal); vec3 dif = s.alb * (1 - s.metal);
+  float fc = 0; if (s.coat > 0) fc = s.coat * (0.04f + 0.96f * pow(1 - clamp(dot(s.nb, v), 0.02f, 1.0f), 5.0f));
+  vec3 po = s.p + s.ng * s.eps;
+  // Difusa directa: analítica × visibilidad
+  vec3 U = V3(0, 0, 0), D = V3(0, 0, 0); float w[10]; float tot = 0;
+  for (uniform int i = 0; i < sc->nl; i++) { float e = rectE(&sc->L[i], s.p, s.ns) * s.cav; w[i] = e * (sc->L[i].e[0] * 0.3f + sc->L[i].e[1] * 0.6f + sc->L[i].e[2] * 0.1f); U = U + U3(sc->L[i].e) * (e * PI); if (i > 0) tot += w[i]; }
+  if (sc->nl > 0) {
+    const Rect* uniform L = &sc->L[0]; float a = rnd(sc, px, py, smp, 4), b = rnd(sc, px, py, smp, 5);
+    vec3 q = U3(L->c) + U3(L->u) * ((a * 2 - 1) * L->hu) + U3(L->v) * ((b * 2 - 1) * L->hv); vec3 l = q - po;
+    float e = rectE(L, s.p, s.ns) * s.cav; bool vis = false; if (w[0] > 1e-4f && dot(l, s.ng) > 0) vis = !tapado(sc, po, l, 0.0f, 0.9995f, time);
+    if (vis) D = D + U3(L->e) * (e * PI);
+    if (tot > 1e-4f) {
+      float x = rnd(sc, px, py, smp, 6) * tot; int k = 1; float ac = w[1];
+      for (uniform int i = 2; i < sc->nl; i++) if (x > ac) { k = i; ac += w[i]; }
+      vec3 c = V3(sc->L[k].c[0], sc->L[k].c[1], sc->L[k].c[2]), lu = V3(sc->L[k].u[0], sc->L[k].u[1], sc->L[k].u[2]), lv = V3(sc->L[k].v[0], sc->L[k].v[1], sc->L[k].v[2]);
+      float a2 = rnd(sc, px, py, smp, 7), b2 = rnd(sc, px, py, smp, 8); vec3 l2 = c + lu * ((a2 * 2 - 1) * sc->L[k].hu) + lv * ((b2 * 2 - 1) * sc->L[k].hv) - po;
+      bool v2 = false; if (dot(l2, s.ng) > 0) v2 = !tapado(sc, po, l2, 0.0f, 0.9995f, time);
+      if (v2) D = D + (U - U3(sc->L[0].e) * (e * PI));
+    }
+  }
+  // Ambiente: un rayo coseno; si choca, rebote de color
+  vec3 Ea = domeE(sc, s.ns.z) * s.cav; U = U + Ea;
+  {
+    float a = rnd(sc, px, py, smp, 10), b = rnd(sc, px, py, smp, 11); float ph = 2 * PI * a, r = sqrt(b); vec3 t1, t2; basis(s.nb, t1, t2);
+    vec3 wd = norm(t1 * (r * cos(ph)) + t2 * (r * sin(ph)) + s.nb * sqrt(max(1 - b, 0.0f))); if (dot(wd, s.ng) < 0.01f) wd = norm(wd + s.ng * (0.02f - dot(wd, s.ng)));
+    Hit h; traza(sc, po, wd, 0.0f, sc->aoDist, time, h, false);
+    float gt = 1e30f; if (sc->ground && wd.z < -1e-3f) gt = (sc->gz - po.z) / wd.z;
+    if (h.inst >= 0 && h.t < gt) D = D + secund(sc, h, po, wd, time, rnd(sc, px, py, smp, 12), rnd(sc, px, py, smp, 13)) * (PI * s.cav * 0.85f);
+    else if (gt < 1e29f) D = D + sueloRad(sc, po, wd, time, rnd(sc, px, py, smp, 12), rnd(sc, px, py, smp, 13)) * (PI * s.cav * 0.8f);
+    else D = D + Ea * 0.5f + dome(sc, wd.z) * (PI * 0.5f * s.cav);
+  }
+  // Especular: un rayo dentro del lóbulo; si no choca, luces analíticas difuminadas por la rugosidad
+  bool barniz = s.coat > 0.02f; float ro = barniz ? s.coatR : s.rough; vec3 nr = barniz ? s.nb : s.ns; vec3 d = v * -1.0f; vec3 r0 = d - nr * (2 * dot(d, nr));
+  float al = ro * ro; float a = rnd(sc, px, py, smp, 14), b = rnd(sc, px, py, smp, 15); float ph = 2 * PI * a; float tn = al * sqrt(b / max(1 - b * 0.92f, 0.05f));
+  vec3 t1, t2; basis(nr, t1, t2); vec3 hv = norm(nr + (t1 * cos(ph) + t2 * sin(ph)) * min(tn, 1.2f)); vec3 r = d - hv * (2 * dot(d, hv)); float rg = dot(r, s.ng); if (rg < 0.01f) r = norm(r + s.ng * (0.012f - rg));
+  // Fresnel integrado (ajuste de Karis)
+  float r4 = 1 - s.rough; vec3 Fe; { float rx = 1 - s.rough, ry = 0.0425f - 0.0275f * s.rough, rz = 1.04f - 0.572f * s.rough, rw = -0.04f + 0.022f * s.rough; float a4 = min(rx * rx, pow(2.0f, -9.28f * NoV)) * rx + ry; Fe = F0 * (-1.04f * a4 + rz) + V3(1, 1, 1) * max((1.04f * a4 + rw) * sat(s.spec + s.metal), 0.0f); }
+  vec3 Su = V3(0, 0, 0);
+  if (barniz) { vec3 rb = d - s.ns * (2 * dot(d, s.ns)); Su = (rectS(sc, s.p, r0, al) + domeS(sc, r0, s.coatR)) * fc + Fe * (rectS(sc, s.p, rb, s.rough * s.rough) + domeS(sc, rb, s.rough)) * (1 - fc); }
+  else Su = Fe * (rectS(sc, s.p, r0, al) + domeS(sc, r0, s.rough));
+  Su = Su * s.cav; vec3 Ft = barniz ? V3(fc, fc, fc) + Fe * ((1 - fc) * (s.metal > 0.3f ? 0.5f : 0.15f)) : Fe;
+  Hit h; traza(sc, po, r, 0.0f, 50.0f, time, h, true);
+  float gt = 1e30f; if (sc->ground && r.z < -1e-3f) gt = (sc->gz - po.z) / r.z;
+  o.sh = V3(0, 0, 0); o.sv = 1;
+  if (h.inst >= 0 && h.t < gt) { o.sv = 0; o.sh = Ft * secund(sc, h, po, r, time, rnd(sc, px, py, smp, 16), rnd(sc, px, py, smp, 17)) * s.cav; }
+  else if (gt < 1e29f) { o.sv = 0; o.sh = Ft * sueloRad(sc, po, r, time, rnd(sc, px, py, smp, 16), rnd(sc, px, py, smp, 17)) * s.cav; }
+  float kd = (1 - fc) / PI; o.au = dif * U * kd; o.ad = dif * D * kd; o.su = Su; o.em = s.em;
+}
+
+// Capas transparentes (rayos X, cristal, flujos, gases): se recorren de delante a atrás.
+static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, float pxA, float jit, vec3 &T) {
+  vec3 C = V3(0, 0, 0); T = V3(1, 1, 1); float t = tn; bool viva = true;
+  for (uniform int k = 0; k < sc->layers; k++) {
+    if (!any(viva)) break;
+    if (viva) {
+      Hit h; isect(sc, o, d, t, tf, time, 16, h, true);
+      if (h.inst < 0) viva = false;
+      else {
+        const Inst* varying ins = &sc->inst[h.inst]; const Mat* varying M = &sc->mat[ins->mat]; vec3 po; vec2 uv; float val;
+        vec3 no = norm(triN(sc, &sc->mesh[ins->mesh], h.prim, h.u, h.v, po, uv, val)); vec3 n = toWorldN(sc, h.inst, no); vec3 ng = toWorldN(sc, h.inst, h.ng); bool dentro = dot(ng, d) > 0; if (dot(n, d) > 0) n = n * -1.0f;
+        float c = sat(-dot(n, d)); vec3 p = o + d * h.t; vec3 col = V3(M->col[0], M->col[1], M->col[2]); if (ins->tint) col = col * V3(ins->col[0], ins->col[1], ins->col[2]);
+        vec3 r = d - n * (2 * dot(d, n)); float a = 0; vec3 L = V3(0, 0, 0); vec3 tr = V3(1, 1, 1); float op = ins->par[3];
+        if (M->type == 8) { // cristal fino
+          float F = 0.04f + 0.96f * pow(1 - c, 5.0f); F = min(F * 1.9f, 1.0f); L = (rectS(sc, p, r, 0.004f) + domeS(sc, r, 0.05f)) * (F * op); a = F * op; tr = mix3(V3(1, 1, 1), col, op); if (dentro) { L = L * 0.35f; a *= 0.35f; }
+        } else if (M->type == 10) { // piel de rayos X: canto definido, cara casi invisible
+          float e = pow(1 - c, M->par[0]); a = mixf(M->par[1], M->par[2], e) * op; L = (col + (rectS(sc, p, r, 0.02f) + domeS(sc, r, 0.2f)) * (0.10f + 0.5f * e)) * a; if (dentro) { L = L * 0.45f; a *= 0.45f; }
+        } else if (M->type == 16) { // flujo: trazos que avanzan por el tubo (uv.x en metros)
+          float per = ins->par[1]; float x = fr(uv.x / per - ins->par[0]); float g = sstep(0.0f, 0.55f, x) * (1 - sstep(0.86f, 1.0f, x)); g = mixf(M->par[3], 1.0f, g); float bo = pow(c, M->par[0]); float ex = 1; if (ins->par[2] > 0) ex = 1 - sstep(ins->par[2] - 0.02f, ins->par[2], uv.x);
+          a = sat(g * bo * M->par[1]) * op * ex; L = col * (a * ins->emis); if (dentro) { a = 0; L = V3(0, 0, 0); }
+        } else if (M->type == 17 && !dentro) { // gas o llama: marcha por el interior del volumen
+          Hit g; isect(sc, o, d, h.t + 1e-5f, tf, time, 16, g, true); float t1 = g.t; if (t1 > h.t + 5) t1 = h.t; float dt = (t1 - h.t) / 12.0f; float acum = 0; vec3 luz = V3(0, 0, 0);
+          for (uniform int q = 0; q < 12; q++) {
+            vec3 pp = o + d * (h.t + dt * (q + jit)); const uniform float* varying m = &ins->w2o[0];
+            vec3 lo = V3(m[0] * pp.x + m[1] * pp.y + m[2] * pp.z + m[3], m[4] * pp.x + m[5] * pp.y + m[6] * pp.z + m[7], m[8] * pp.x + m[9] * pp.y + m[10] * pp.z + m[11]);
+            vec3 g1; float f1 = M->scale; vec3 mv = V3(M->axis[0], M->axis[1], M->axis[2]) * (ins->par[0]); float n1 = vnoise(lo * f1 - mv, g1); vec3 g2; n1 = n1 * 0.62f + 0.38f * vnoise(lo * (f1 * 2.3f) - mv * 1.7f + 9.0f, g2);
+            float den = sat((n1 - M->par[0]) * M->par[1]) * ins->par[1]; if (ins->par[2] > 0) { vec3 ce = lo - V3(M->org[0], M->org[1], M->org[2]); den *= 1 - sstep(ins->par[2] * 0.55f, ins->par[2], len(ce)); }
+            float da = 1 - ex(-den * dt * M->par[2]); vec3 hot = mix3(V3(M->col2[0], M->col2[1], M->col2[2]), col, sat(den * 1.2f)); luz = luz + hot * (da * (1 - acum)); acum += da * (1 - acum);
+          }
+          L = luz * (ins->emis * op); a = acum * op * M->par[3];
+        }
+        C = C + T * L; T = T * tr * (1 - a); t = h.t + 1e-5f + 1e-6f * h.t; if (max(T.x, max(T.y, T.z)) < 0.01f) viva = false;
+      }
+    }
+  }
+  return C;
+}
+
+static inline vec2 pant(const Scene* uniform sc, vec3 q, uniform bool fin) {
+  const Cam* uniform C = &sc->cam; vec3 P = fin ? U3(C->p1) : U3(C->p0), R = fin ? U3(C->r1) : U3(C->r0), Up = fin ? U3(C->u1) : U3(C->u0), F = fin ? U3(C->f1) : U3(C->f0);
+  vec3 d = q - P; float z = max(dot(d, F), 1e-3f); vec2 r; r.x = (dot(d, R) / (z * C->tx) - C->sx) * 0.5f * sc->w; r.y = -(dot(d, Up) / (z * C->ty) - C->sy) * 0.5f * sc->h; return r;
+}
+static inline vec3 xfm(const uniform float* varying m, vec3 p) { return V3(m[0] * p.x + m[1] * p.y + m[2] * p.z + m[3], m[4] * p.x + m[5] * p.y + m[6] * p.z + m[7], m[8] * p.x + m[9] * p.y + m[10] * p.z + m[11]); }
+// ───── bucle de píxeles
+export void render_tile(const Scene* uniform sc, uniform int x0, uniform int y0, uniform int x1, uniform int y1, uniform int spp,
+                        uniform float* uniform AU, uniform float* uniform AD, uniform float* uniform SU, uniform float* uniform SH, uniform float* uniform EM, uniform float* uniform NZ, uniform float* uniform MA, uniform float* uniform VB) {
+  const Cam* uniform C = &sc->cam; uniform float inv = 1.0f / spp;
+  for (uniform int y = y0; y < y1; y++) foreach (x = x0 ... x1) {
+    vec3 au = V3(0, 0, 0), ad = V3(0, 0, 0), su = V3(0, 0, 0), sh = V3(0, 0, 0), em = V3(0, 0, 0), nn = V3(0, 0, 0); float svw = 0, sw = 0, zz = 0, rr = 0, cov = 0, vx = 0, vy = 0, co = 0;
+    for (uniform int s = 0; s < spp; s++) {
+      uniform float jx = (s + 0.5f) * 0.75487767f, jy = (s + 0.5f) * 0.56984029f; jx -= floor(jx); jy -= floor(jy);
+      uniform float gx = jx < 0.5f ? sqrt(2 * jx) - 1 : 1 - sqrt(2 - 2 * jx), gy = jy < 0.5f ? sqrt(2 * jy) - 1 : 1 - sqrt(2 - 2 * jy); // filtro en tienda
+      float sx = (x + 0.5f + gx * 0.85f) / sc->w * 2 - 1, sy = 1 - (y + 0.5f + gy * 0.85f) / sc->h * 2;
+      float tm = fr(rnd(sc, x, y, s, 2)); uniform float k0 = 0;
+      vec3 P = mix3(U3(C->p0), U3(C->p1), tm), R = mix3(U3(C->r0), U3(C->r1), tm), Up = mix3(U3(C->u0), U3(C->u1), tm), Fw = mix3(U3(C->f0), U3(C->f1), tm);
+      vec3 d = norm(Fw + R * ((sx + C->sx) * C->tx) + Up * ((sy + C->sy) * C->ty)); vec3 o = P;
+      if (C->ap > 0) { float a = rnd(sc, x, y, s, 0) * 2 * PI, q = sqrt(rnd(sc, x, y, s, 1)) * C->ap; vec3 fo = P + d * (C->fd / max(dot(d, Fw), 0.05f)); o = P + R * (cos(a) * q) + Up * (sin(a) * q); d = norm(fo - o); }
+      Hit h; traza(sc, o, d, 0.0f, 200.0f, tm, h, true);
+      float pxA = 2 * C->ty / sc->h; vec3 bg = fondo(sc, sx, sy); float gt = 1e30f; if (sc->ground && d.z < -1e-4f && o.z > sc->gz) gt = (sc->gz - o.z) / d.z;
+      Out q; q.au = V3(0, 0, 0); q.ad = V3(0, 0, 0); q.su = V3(0, 0, 0); q.sh = V3(0, 0, 0); q.em = V3(0, 0, 0); q.sv = 1; vec3 n = V3(0, 0, 0); float z = 50, ro = 1; float tl = 200; float lv = 0; vec3 q0 = o + d * 100.0f; vec3 q1 = q0;
+      if (h.inst >= 0 && h.t < gt) {
+        Surf f; vec3 p = o + d * h.t; material(sc, h, p, d, h.t * pxA, true, f); sombrea(sc, f, d * -1.0f, tm, x, y, s, q); n = f.nb; z = h.t; ro = f.coat > 0.02f ? f.coatR : f.rough; tl = h.t; lv = 1; if (h.cap) { q0 = p; q1 = p; } else { q0 = xfm(&sc->inst[h.inst].m0[0], f.po); q1 = xfm(&sc->inst[h.inst].m1[0], f.po); }
+        if (sc->fogD > 0) { float fg = 1 - ex(-h.t * sc->fogD); vec3 fc = U3(sc->fog); q.au = q.au * (1 - fg); q.ad = q.ad * (1 - fg); q.su = q.su * (1 - fg); q.sh = q.sh * (1 - fg); q.em = q.em * (1 - fg) + fc * fg; }
+      } else if (gt < 1e29f) {
+        // Suelo: fondo continuo del estudio × sombra recogida + reflejo
+        vec3 p = o + d * gt; vec3 up = V3(0, 0, 1); tl = gt; q0 = p; q1 = p; vec3 po = p + up * (3e-5f + 2e-6f * gt); vec3 U = domeE(sc, 1.0f), D = V3(0, 0, 0); vec3 Eo = V3(0, 0, 0);
+        for (uniform int i = 0; i < sc->nl; i++) { float e = rectE(&sc->L[i], p, up); vec3 Ei = U3(sc->L[i].e) * (e * PI); U = U + Ei; if (i > 0) Eo = Eo + Ei; }
+        if (sc->nl > 0) { const Rect* uniform L = &sc->L[0]; float a = rnd(sc, x, y, s, 4), b = rnd(sc, x, y, s, 5); vec3 l = U3(L->c) + U3(L->u) * ((a * 2 - 1) * L->hu) + U3(L->v) * ((b * 2 - 1) * L->hv) - po; if (!tapado(sc, po, l, 0.0f, 0.999f, tm)) D = D + U3(L->e) * (rectE(L, p, up) * PI);
+          uniform int k = 1 + (s % max(1, sc->nl - 1)); if (sc->nl > 1) { const Rect* uniform K = &sc->L[k]; float a2 = rnd(sc, x, y, s, 7), b2 = rnd(sc, x, y, s, 8); vec3 l2 = U3(K->c) + U3(K->u) * ((a2 * 2 - 1) * K->hu) + U3(K->v) * ((b2 * 2 - 1) * K->hv) - po; if (!tapado(sc, po, l2, 0.0f, 0.999f, tm)) D = D + Eo; } }
+        { float a = rnd(sc, x, y, s, 10), b = rnd(sc, x, y, s, 11); float ph = 2 * PI * a, r = sqrt(b); vec3 wd = V3(r * cos(ph), r * sin(ph), sqrt(max(1 - b, 0.0f)) + 0.01f); if (!tapado(sc, po, wd, 0.0f, sc->aoDist * 2, tm)) D = D + domeE(sc, 1.0f); }
+        float far = ex(-gt * 0.035f); vec3 di = mix3(U, D, sc->gshadow * far); q.au = bg; q.ad = bg * V3(di.x / U.x, di.y / U.y, di.z / U.z); n = up; z = gt; ro = sc->grough;
+        if (sc->grefl > 0) {
+          float al = sc->grough * sc->grough; float a = rnd(sc, x, y, s, 14), b = rnd(sc, x, y, s, 15); float ph = 2 * PI * a, tn = al * sqrt(b / max(1 - b * 0.9f, 0.05f)); vec3 hv = norm(V3(cos(ph) * tn, sin(ph) * tn, 1)); vec3 r = d - hv * (2 * dot(d, hv)); if (r.z < 0.01f) r.z = 0.01f;
+          Hit g; traza(sc, po, r, 0.0f, 20.0f, tm, g, true); if (g.inst >= 0) { float F = sc->grefl * (0.25f + 0.75f * pow(1 - sat(-d.z), 3.0f)) * far * ex(-g.t * 0.9f); vec3 c = secund(sc, g, po, r, tm, rnd(sc, x, y, s, 16), rnd(sc, x, y, s, 17)); q.sh = (c - bg * 0.92f) * F; }
+        }
+      } else { q.em = bg; }
+      if (sc->layers > 0) { vec3 T; float lim = min(tl, 100.0f); vec3 c = capas(sc, o, d, 0.0f, lim, tm, pxA, rnd(sc, x, y, s, 3), T); q.au = q.au * T; q.ad = q.ad * T; q.su = q.su * T; q.sh = q.sh * T; q.em = q.em * T + c; lv = max(lv, 1 - min(T.x, min(T.y, T.z))); }
+      { vec2 a = pant(sc, q0, false), b = pant(sc, q1, true); vx += clamp(b.x - a.x, -160.0f, 160.0f); vy += clamp(b.y - a.y, -160.0f, 160.0f); float zf = max(dot(q0 - P, Fw), 1e-3f); co += C->ap * abs(C->fd - zf) / (zf * C->fd * C->ty) * 0.5f * sc->h; }
+      float cl = sc->clampL; q.su = min3(q.su, cl); q.sh = min3(q.sh, cl * 0.5f);
+      au = au + q.au; ad = ad + q.ad; su = su + q.su; sh = sh + q.sh; em = em + min3(q.em, cl); float ls = lum(q.su) + 1e-5f; svw += q.sv * ls; sw += ls; nn = nn + n; zz += z; rr += ro; cov += lv;
+    }
+    int i = y * sc->w + x;
+    AU[i * 4] = au.x * inv; AU[i * 4 + 1] = au.y * inv; AU[i * 4 + 2] = au.z * inv; AU[i * 4 + 3] = 1;
+    AD[i * 4] = ad.x / max(au.x, 1e-6f); AD[i * 4 + 1] = ad.y / max(au.y, 1e-6f); AD[i * 4 + 2] = ad.z / max(au.z, 1e-6f); AD[i * 4 + 3] = lum(au) * inv;
+    SU[i * 4] = su.x * inv; SU[i * 4 + 1] = su.y * inv; SU[i * 4 + 2] = su.z * inv; SU[i * 4 + 3] = svw / max(sw, 1e-6f);
+    SH[i * 4] = sh.x * inv; SH[i * 4 + 1] = sh.y * inv; SH[i * 4 + 2] = sh.z * inv; SH[i * 4 + 3] = rr * inv;
+    EM[i * 4] = em.x * inv; EM[i * 4 + 1] = em.y * inv; EM[i * 4 + 2] = em.z * inv; EM[i * 4 + 3] = 0;
+    NZ[i * 4] = nn.x * inv; NZ[i * 4 + 1] = nn.y * inv; NZ[i * 4 + 2] = nn.z * inv; NZ[i * 4 + 3] = zz * inv; MA[i] = cov * inv; VB[i * 4] = vx * inv; VB[i * 4 + 1] = vy * inv; VB[i * 4 + 2] = min(co * inv, 40.0f); VB[i * 4 + 3] = 0;
+  }
+}
+
+// ───── filtrado de la visibilidad (wavelet à trous guiado por normal, distancia y rugosidad)
+export void atrous(uniform int w, uniform int h, uniform int y0, uniform int y1, uniform int st, uniform float sigL, uniform int modo,
+                   const uniform float* uniform IN, uniform float* uniform OUT, const uniform float* uniform NZ, const uniform float* uniform RO) {
+  static const uniform float K[3] = { 0.375f, 0.25f, 0.0625f };
+  for (uniform int y = y0; y < y1; y++) foreach (x = 0 ... w) {
+    int i = y * w + x; vec3 n = V3(NZ[i * 4], NZ[i * 4 + 1], NZ[i * 4 + 2]); float z = NZ[i * 4 + 3]; float ro = RO[i * 4 + 3]; float c0 = IN[i * 4], c1 = IN[i * 4 + 1], c2 = IN[i * 4 + 2], c3 = IN[i * 4 + 3];
+    float s0 = 0, s1 = 0, s2 = 0, s3 = 0, sw = 0; float ln = dot(n, n); float l0 = modo == 0 ? (c0 + c1 + c2) * 0.3333f : c3;
+    float gx = abs(NZ[(y * w + min(x + 1, w - 1)) * 4 + 3] - NZ[(y * w + max(x - 1, 0)) * 4 + 3]) * 0.5f; int yu = max(y - 1, 0), yd = min(y + 1, h - 1); float gy = abs(NZ[(yd * w + x) * 4 + 3] - NZ[(yu * w + x) * 4 + 3]) * 0.5f;
+    float gr = min(max(gx, gy), z * 0.02f) + z * 0.0006f; float lim = modo == 0 ? 1.0f : sat((ro - 0.10f) * 5.0f);
+    if (modo == 1 && lim <= 0) { OUT[i * 4] = c0; OUT[i * 4 + 1] = c1; OUT[i * 4 + 2] = c2; OUT[i * 4 + 3] = c3; }
+    else {
+      for (uniform int dy = -2; dy <= 2; dy++) { uniform int yy = y + dy * st; if (yy < 0 || yy >= h) continue;
+        for (uniform int dx = -2; dx <= 2; dx++) {
+          int xx = x + dx * st; if (xx < 0 || xx >= w) continue; int j = yy * w + xx; vec3 m = V3(NZ[j * 4], NZ[j * 4 + 1], NZ[j * 4 + 2]); float zj = NZ[j * 4 + 3];
+          float dd = dot(n, m); float ww = K[abs(dx)] * K[abs(dy)]; float e = max(dd, 0.0f) / max(max(ln, dot(m, m)), 1e-4f); e = e * e; e = e * e; e = e * e; e = e * e; if (modo == 1 || ln > 0.9f) e = e * e; ww *= ln < 0.01f && dot(m, m) < 0.01f ? 1.0f : e;
+          ww *= ex(-abs(z - zj) / (gr * (st * (abs(dx) + abs(dy)) + 1))); float a = IN[j * 4], b = IN[j * 4 + 1], c = IN[j * 4 + 2], q = IN[j * 4 + 3];
+          float l1 = modo == 0 ? (a + b + c) * 0.3333f : q; ww *= ex(-abs(l1 - l0) * sigL);
+          if (modo == 1) { ww *= ex(-abs(RO[j * 4 + 3] - ro) * 12.0f); if (dx != 0 || dy != 0) ww *= lim * ex(-st * (1.0f - min(ro * 1.6f, 1.0f)) * 0.55f); }
+          s0 += a * ww; s1 += b * ww; s2 += c * ww; s3 += q * ww; sw += ww;
+        } }
+      float r = 1 / max(sw, 1e-8f); if (sw < 1e-6f) { s0 = c0; s1 = c1; s2 = c2; s3 = c3; r = 1; }
+      OUT[i * 4] = s0 * r; OUT[i * 4 + 1] = s1 * r; OUT[i * 4 + 2] = s2 * r; OUT[i * 4 + 3] = modo == 0 ? c3 : s3 * r;
+    }
+  }
+}
+
+// ───── limpieza de los desenfoques: recoge vecinos dentro del círculo de confusión y a lo largo del movimiento
+export void barre(uniform int w, uniform int h, uniform int y0, uniform int y1, const uniform float* uniform IN, uniform float* uniform OUT, const uniform float* uniform VB) {
+  for (uniform int y = y0; y < y1; y++) foreach (x = 0 ... w) {
+    int i = y * w + x; float vx = VB[i * 4], vy = VB[i * 4 + 1], c = VB[i * 4 + 2]; float vl = sqrt(vx * vx + vy * vy);
+    vec3 a = V3(IN[i * 4], IN[i * 4 + 1], IN[i * 4 + 2]); float r = 0.62f * c; float m = 0.30f * vl;
+    if (r > 0.55f || m > 0.55f) {
+      r = r > 0.55f ? r : 0; float mk = m > 0.55f ? 0.30f : 0; vec3 s = min3(a, 6.0f); float sw = 1;
+      for (uniform int k = 1; k <= 28; k++) {
+        uniform float u = sqrt(k / 28.0f), g = k * 2.399963f; uniform float ca = cos(g) * u, sa = sin(g) * u; uniform float l = k * 0.61803399f; l = (l - floor(l)) * 2 - 1;
+        float dx = ca * r + vx * mk * l, dy = sa * r + vy * mk * l; int xx = clamp((int)round(x + dx), 0, w - 1), yy = clamp((int)round(y + dy), 0, h - 1); int j = yy * w + xx;
+        float cj = VB[j * 4 + 2] * 0.62f, vj = sqrt(VB[j * 4] * VB[j * 4] + VB[j * 4 + 1] * VB[j * 4 + 1]) * 0.30f; float al = sqrt(dx * dx + dy * dy); float ww = sat((cj + vj + 0.6f) / max(al, 0.6f)); ww *= ww;
+        s = s + min3(V3(IN[j * 4], IN[j * 4 + 1], IN[j * 4 + 2]), 6.0f) * ww; sw += ww;
+      }
+      vec3 b = s * (1 / sw); a = mix3(a, b, sat(max(r, m) * 1.4f - 0.55f));
+    }
+    OUT[i * 4] = a.x; OUT[i * 4 + 1] = a.y; OUT[i * 4 + 2] = a.z; OUT[i * 4 + 3] = 1;
+  }
+}
+
+// ───── revelado: curva fílmica neutra con hombro suave, viñeta ligera y tramado antes de pasar a 8 bits
+static inline float curva(float x) { x = max(x, 0.0f); float a = 0.22f, b = 0.30f, c = 0.10f, d = 0.20f, e = 0.01f, f = 0.30f; return ((x * (a * x + c * b) + d * e) / (x * (a * x + b) + d * f)) - e / f; }
+export void revela(uniform int w, uniform int h, uniform int y0, uniform int y1, const uniform float* uniform HDR, const uniform float* uniform BL, uniform float expo, uniform float bloom, uniform float vin, uniform float satu, uniform float contr, const uniform float* uniform bn, uniform int frame, uniform uint8* uniform OUT) {
+  uniform float W = extract(curva(9.0f), 0);
+  for (uniform int y = y0; y < y1; y++) foreach (x = 0 ... w) {
+    int i = y * w + x; float X = (x + 0.5f) / w * 2 - 1, Y = (y + 0.5f) / h * 2 - 1; float v = 1 - vin * sat(X * X * 0.55f + Y * Y * 0.45f - 0.25f);
+    vec3 c = (V3(HDR[i * 4], HDR[i * 4 + 1], HDR[i * 4 + 2]) * (1 - bloom) + V3(BL[i * 4], BL[i * 4 + 1], BL[i * 4 + 2]) * bloom) * (expo * v * 2.0f);
+    vec3 m = V3(curva(c.x), curva(c.y), curva(c.z)) / W; float l = lum(m); m = V3(l, l, l) + (m - V3(l, l, l)) * satu; m = clamp3(m);
+    vec3 g; g.x = m.x <= 0.0031308f ? m.x * 12.92f : 1.055f * pow(m.x, 1 / 2.4f) - 0.055f; g.y = m.y <= 0.0031308f ? m.y * 12.92f : 1.055f * pow(m.y, 1 / 2.4f) - 0.055f; g.z = m.z <= 0.0031308f ? m.z * 12.92f : 1.055f * pow(m.z, 1 / 2.4f) - 0.055f;
+    if (contr != 0) g = g + (g * g * (3.0f - 2.0f * g) - g) * contr;
+    int a = (x + frame * 31) & 127, b = (y + frame * 17) & 127; float n = bn[b * 128 + a] - 0.5f, n2 = bn[((b + 43) & 127) * 128 + ((a + 71) & 127)] - 0.5f, n3 = bn[((b + 89) & 127) * 128 + ((a + 23) & 127)] - 0.5f;
+    OUT[i * 3] = (uint8)clamp(g.x * 255 + 0.5f + n, 0.0f, 255.0f); OUT[i * 3 + 1] = (uint8)clamp(g.y * 255 + 0.5f + n2, 0.0f, 255.0f); OUT[i * 3 + 2] = (uint8)clamp(g.z * 255 + 0.5f + n3, 0.0f, 255.0f);
+  }
+}

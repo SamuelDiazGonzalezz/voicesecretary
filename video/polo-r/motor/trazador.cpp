@@ -1,0 +1,111 @@
+// Anfitrión del trazador: lee escenas por la entrada estándar, construye Embree, reparte teselas, filtra y revela.
+#include <embree4/rtcore.h>
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <cstdio>
+#include <deque>
+#include <functional>
+#include <iostream>
+#include <map>
+#include <mutex>
+#include <sstream>
+#include <thread>
+#include <algorithm>
+#include "malla.h"
+#include "obj/trazador_ispc.h"
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
+#define STB_IMAGE_IMPLEMENTATION
+#include "stb_image.h"
+using namespace std; using clk = chrono::steady_clock;
+static int NT = 4;
+template <class F> void par(int n, F f) { atomic<int> k{ 0 }; vector<thread> v; auto w = [&] { for (int i; (i = k++) < n;) f(i); }; for (int t = 1; t < NT; t++) v.emplace_back(w); w(); for (auto& t : v) t.join(); }
+static double seg(clk::time_point a) { return chrono::duration<double>(clk::now() - a).count(); }
+
+// Ruido azul 128×128 por vacío y cúmulo, guardado en disco.
+static vector<float> ruidoAzul(const string& f) {
+  const int N = 128, M = N * N; vector<float> r(M); if (FILE* i = fopen(f.c_str(), "rb")) { size_t k = fread(r.data(), 4, M, i); fclose(i); if ((int)k == M) return r; }
+  vector<float> ker(M); for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) { int dx = min(x, N - x), dy = min(y, N - y); ker[y * N + x] = exp(-(dx * dx + dy * dy) / (2 * 1.9f * 1.9f)); }
+  vector<char> on(M, 0); vector<float> en(M, 0.f); auto pon = [&](int p, float s) { int px = p % N, py = p / N; for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) en[y * N + x] += s * ker[((y - py + N) % N) * N + ((x - px + N) % N)]; };
+  uint32_t a = 12345; auto rn = [&] { a = a * 1664525u + 1013904223u; return a >> 8; }; int n0 = M / 10; for (int c = 0; c < n0;) { int p = rn() % M; if (!on[p]) { on[p] = 1; pon(p, 1); c++; } }
+  auto cumulo = [&] { int b = -1; for (int i = 0; i < M; i++) if (on[i] && (b < 0 || en[i] > en[b])) b = i; return b; }; auto vacio = [&] { int b = -1; for (int i = 0; i < M; i++) if (!on[i] && (b < 0 || en[i] < en[b])) b = i; return b; };
+  for (int it = 0; it < 3000; it++) { int c = cumulo(); on[c] = 0; pon(c, -1); int v = vacio(); on[v] = 1; pon(v, 1); if (v == c) break; }
+  auto on0 = on; auto en0 = en; vector<int> rk(M); for (int r2 = n0 - 1; r2 >= 0; r2--) { int c = cumulo(); on[c] = 0; pon(c, -1); rk[c] = r2; } on = on0; en = en0; for (int r2 = n0; r2 < M; r2++) { int v = vacio(); on[v] = 1; pon(v, 1); rk[v] = r2; }
+  for (int i = 0; i < M; i++) r[i] = (rk[i] + 0.5f) / M; if (FILE* o = fopen(f.c_str(), "wb")) { fwrite(r.data(), 4, M, o); fclose(o); } return r;
+}
+static void chk(const char* n, const vector<float>& v, int w) { int c = 0; size_t f = 0; for (size_t i = 0; i < v.size(); i++) { uint32_t b; memcpy(&b, &v[i], 4); if ((b & 0x7f800000) == 0x7f800000 || fabs(v[i]) > 1e4f) { if (!c) f = i; c++; } } if (c) fprintf(stderr, "%s: %d malos, primero px %zu,%zu canal %zu valor %g\n", n, c, (f / 4) % w, (f / 4) / w, f % 4, v[f]); }
+struct Img { vector<uint8_t> px; int w = 0, h = 0, nl = 0; int off[14]; };
+static Img cargaTex(const string& f) {
+  Img t; int n; uint8_t* d = stbi_load(f.c_str(), &t.w, &t.h, &n, 4); if (!d) { fprintf(stderr, "no se lee %s\n", f.c_str()); exit(2); } vector<uint8_t> cur(d, d + (size_t)t.w * t.h * 4); stbi_image_free(d); int w = t.w, h = t.h;
+  while (true) { t.off[t.nl++] = (int)t.px.size(); t.px.insert(t.px.end(), cur.begin(), cur.end()); if (t.nl >= 14 || (w == 1 && h == 1)) break; int w2 = max(w / 2, 1), h2 = max(h / 2, 1); vector<uint8_t> nx((size_t)w2 * h2 * 4);
+    for (int y = 0; y < h2; y++) for (int x = 0; x < w2; x++) for (int c = 0; c < 4; c++) { int a = 0; for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) a += cur[((size_t)min(y * 2 + j, h - 1) * w + min(x * 2 + i, w - 1)) * 4 + c]; nx[((size_t)y * w2 + x) * 4 + c] = (a + 2) / 4; } cur.swap(nx); w = w2; h = h2; }
+  return t;
+}
+struct Escritor { deque<function<void()>> q; mutex m; condition_variable c; bool fin = false; thread t; Escritor() { t = thread([this] { while (true) { function<void()> f; { unique_lock<mutex> l(m); c.wait(l, [&] { return fin || q.size(); }); if (q.empty()) return; f = q.front(); } f(); { lock_guard<mutex> l(m); q.pop_front(); } c.notify_all(); } }); } void pon(function<void()> f) { unique_lock<mutex> l(m); c.wait(l, [&] { return q.size() < 3; }); q.push_back(f); l.unlock(); c.notify_all(); } void cierra() { { lock_guard<mutex> l(m); fin = true; } c.notify_all(); t.join(); } };
+
+int main(int argc, char** argv) {
+  string mallas = argc > 1 ? argv[1] : "build/mallas/", cache = argc > 2 ? argv[2] : "build/"; if (argc > 3) NT = atoi(argv[3]);
+  auto bn = ruidoAzul(cache + "ruido-azul.bin"); vector<float> lut(256); for (int i = 0; i < 256; i++) { float x = i / 255.f; lut[i] = x <= 0.04045f ? x / 12.92f : pow((x + 0.055f) / 1.055f, 2.4f); }
+  RTCDevice dev = rtcNewDevice("threads=4"); rtcSetDeviceErrorFunction(dev, [](void*, RTCError e, const char* s) { fprintf(stderr, "embree %d %s\n", (int)e, s); }, nullptr);
+  deque<Malla> M; vector<ispc::MeshS> ms; vector<RTCScene> bl; map<string, int> mid; vector<ispc::Mat> mats(256); memset(mats.data(), 0, mats.size() * sizeof(ispc::Mat)); vector<Img> tim(64); vector<ispc::Tex> tex(64); map<int, string> tnom;
+  auto malla = [&](const string& n) { auto it = mid.find(n); if (it != mid.end()) return it->second; M.emplace_back(); Malla& m = M.back(); if (!m.lee(mallas + n + ".msh")) { fprintf(stderr, "falta la malla %s\n", n.c_str()); exit(3); }
+    m.pos.push_back(0); RTCScene s = rtcNewScene(dev); rtcSetSceneBuildQuality(s, RTC_BUILD_QUALITY_MEDIUM); RTCGeometry g = rtcNewGeometry(dev, RTC_GEOMETRY_TYPE_TRIANGLE); int nv = (int)(m.pos.size() - 1) / 3;
+    rtcSetSharedGeometryBuffer(g, RTC_BUFFER_TYPE_VERTEX, 0, RTC_FORMAT_FLOAT3, m.pos.data(), 0, 12, nv); rtcSetSharedGeometryBuffer(g, RTC_BUFFER_TYPE_INDEX, 0, RTC_FORMAT_UINT3, m.idx.data(), 0, 12, m.nt()); rtcSetGeometryMask(g, 0xffffffffu); rtcCommitGeometry(g); rtcAttachGeometryByID(s, g, 0); rtcReleaseGeometry(g); rtcCommitScene(s);
+    ispc::MeshS e; e.pos = m.pos.data(); e.nrm = m.nrm.data(); e.uv = m.uv.size() ? m.uv.data() : nullptr; e.val = m.val.size() ? m.val.data() : nullptr; e.idx = m.idx.data(); e.nt = m.nt(); e.pad = 0; ms.push_back(e); bl.push_back(s); int k = (int)ms.size() - 1; mid[n] = k; return k; };
+  ispc::Scene sc; memset(&sc, 0, sizeof sc); vector<ispc::Inst> inst; vector<array<float, 24>> xf; vector<int> mot; string out, mate; int w = 1920, h = 1080, spp = 4; float P[16] = { 0 }; int iters = 4; Escritor es; string tok;
+  auto F = [&](float* p, int n) { for (int i = 0; i < n; i++) cin >> p[i]; };
+  while (cin >> tok) {
+    if (tok == "T") { int i, wr; string f; cin >> i >> f >> wr; if (tnom[i] != f) { tim[i] = cargaTex(f); tnom[i] = f; ispc::Tex t; t.data = tim[i].px.data(); t.w = tim[i].w; t.h = tim[i].h; t.nl = tim[i].nl; t.wrap = wr; for (int k = 0; k < 14; k++) t.off[k] = k < t.nl ? tim[i].off[k] : 0; tex[i] = t; } }
+    else if (tok == "M") { int i; cin >> i; ispc::Mat& m = mats[i]; cin >> m.type; for (int k = 0; k < 4; k++) cin >> m.tex[k]; F(m.col, 3); cin >> m.rough >> m.metal >> m.spec >> m.coat >> m.coatR >> m.bump >> m.scale; F(m.col2, 3); F(m.axis, 3); F(m.org, 3); F(m.par, 8); }
+    else if (tok == "F") { cin >> out >> w >> h >> spp >> sc.frame >> sc.time; inst.clear(); xf.clear(); mot.clear(); sc.w = w; sc.h = h; sc.nreg = 0; sc.nl = 0; mate = "-"; }
+    else if (tok == "C") { F(sc.cam.p0, 24); F(&sc.cam.tx, 6); }
+    else if (tok == "L") { cin >> sc.nl; for (int i = 0; i < sc.nl; i++) { ispc::Rect& L = sc.L[i]; F(L.c, 3); F(L.u, 3); F(L.v, 3); cin >> L.hu >> L.hv; F(L.e, 3); cin >> L.soft; L.n[0] = L.u[1] * L.v[2] - L.u[2] * L.v[1]; L.n[1] = L.u[2] * L.v[0] - L.u[0] * L.v[2]; L.n[2] = L.u[0] * L.v[1] - L.u[1] * L.v[0]; } }
+    else if (tok == "D") { F(sc.dz, 3); F(sc.dh, 3); F(sc.dn, 3); }
+    else if (tok == "G") { cin >> sc.ground >> sc.gz >> sc.grough >> sc.grefl >> sc.gshadow; F(sc.gb, 3); }
+    else if (tok == "B") { F(sc.bgA, 3); F(sc.bgB, 3); F(sc.bgC, 3); F(sc.bgp, 6); }
+    else if (tok == "R") { cin >> sc.nreg; for (int r = 0; r < sc.nreg; r++) { ispc::Region& R = sc.reg[r]; cin >> R.n; for (int k = 0; k < R.n; k++) F(R.p[k], 4); F(R.col, 3); cin >> R.rough >> R.metal >> R.mezcla >> R.trama; } }
+    else if (tok == "I") { int n; cin >> n; for (int i = 0; i < n; i++) { string nm; ispc::Inst I; int mo; cin >> nm >> I.mat >> I.mask >> I.tint; F(I.col, 3); cin >> I.emis; F(I.par, 4); cin >> mo; array<float, 24> a; F(a.data(), 12); if (mo) F(a.data() + 12, 12); else memcpy(a.data() + 12, a.data(), 48); I.mesh = malla(nm); inst.push_back(I); xf.push_back(a); mot.push_back(mo); } }
+    else if (tok == "P") { F(P, 9); F(sc.fog, 3); cin >> sc.fogD >> iters; }
+    else if (tok == "A") cin >> mate;
+    else if (tok == "E") {
+      auto t0 = clk::now(); int n = (int)inst.size(); RTCScene top = rtcNewScene(dev); rtcSetSceneFlags(top, RTC_SCENE_FLAG_NONE);
+      for (int i = 0; i < n; i++) {
+        RTCGeometry g = rtcNewGeometry(dev, RTC_GEOMETRY_TYPE_INSTANCE); rtcSetGeometryInstancedScene(g, bl[inst[i].mesh]); rtcSetGeometryTimeStepCount(g, mot[i] ? 2 : 1); auto& a = xf[i]; float m[12];
+        for (int s = 0; s < (mot[i] ? 2 : 1); s++) { float c[12]; for (int r = 0; r < 3; r++) for (int k = 0; k < 4; k++) c[k * 3 + r] = a[s * 12 + r * 4 + k]; rtcSetGeometryTransform(g, s, RTC_FORMAT_FLOAT3X4_COLUMN_MAJOR, c); }
+        for (int k = 0; k < 12; k++) m[k] = 0.5f * (a[k] + a[12 + k]); memcpy(inst[i].o2w, m, 48); memcpy(inst[i].m0, a.data(), 48); memcpy(inst[i].m1, a.data() + 12, 48);
+        double A = m[0], B = m[1], C = m[2], D = m[4], E = m[5], G = m[6], H = m[8], J = m[9], K = m[10]; double det = A * (E * K - G * J) - B * (D * K - G * H) + C * (D * J - E * H); double q = det != 0 ? 1 / det : 0; double iv[9] = { (E * K - G * J) * q, (C * J - B * K) * q, (B * G - C * E) * q, (G * H - D * K) * q, (A * K - C * H) * q, (C * D - A * G) * q, (D * J - E * H) * q, (B * H - A * J) * q, (A * E - B * D) * q };
+        for (int r = 0; r < 3; r++) { for (int k = 0; k < 3; k++) inst[i].w2o[r * 4 + k] = (float)iv[r * 3 + k]; inst[i].w2o[r * 4 + 3] = (float)-(iv[r * 3] * m[3] + iv[r * 3 + 1] * m[7] + iv[r * 3 + 2] * m[11]); }
+        rtcSetGeometryMask(g, inst[i].mask); rtcCommitGeometry(g); rtcAttachGeometryByID(top, g, i); rtcReleaseGeometry(g);
+      }
+      rtcCommitScene(top); sc.top = top; sc.inst = inst.data(); sc.mesh = ms.data(); sc.mat = mats.data(); sc.tex = tex.data(); sc.bn = bn.data(); sc.srgb = lut.data(); sc.aoDist = P[5]; sc.clampL = P[6]; sc.layers = (int)P[7];
+      // Irradiancia de la cúpula en función de la inclinación de la normal
+      for (int i = 0; i <= 32; i++) { double z = i / 16.0 - 1, nx = sqrt(max(0.0, 1 - z * z)); double s[3] = { 0, 0, 0 }; int K = 24; for (int a = 0; a < K; a++) for (int b = 0; b < K; b++) { double u = (a + 0.5) / K, ph = 2 * M_PI * (b + 0.5) / K, r = sqrt(u), lz = sqrt(1 - u); double x = r * cos(ph); double wz = lz * z + x * nx; double A = wz >= 0 ? pow(wz, 0.55) : 0, B = wz < 0 ? sqrt(-wz) : 0; for (int c = 0; c < 3; c++) s[c] += sc.dh[c] + (sc.dz[c] - sc.dh[c]) * A + (sc.dn[c] - sc.dh[c]) * B; } for (int c = 0; c < 3; c++) sc.domeE[i][c] = (float)(s[c] / (K * K) * M_PI); }
+      size_t N = (size_t)w * h; static vector<float> AU, AD, SU, SH, EM, NZ, T1, T2, HDR, BL, VB, H2; auto SM = make_shared<vector<float>>(N); for (auto* v : { &AU, &AD, &SU, &SH, &EM, &NZ, &T1, &T2, &HDR, &VB, &H2 }) if (v->size() != N * 4) v->assign(N * 4, 0.f);
+      const int TS = 32; int tx = (w + TS - 1) / TS, ty = (h + TS - 1) / TS; double tc = seg(t0);
+      par(tx * ty, [&](int k) { int x = (k % tx) * TS, y = (k / tx) * TS; ispc::render_tile(&sc, x, y, min(x + TS, w), min(y + TS, h), spp, AU.data(), AD.data(), SU.data(), SH.data(), EM.data(), NZ.data(), SM->data(), VB.data()); });
+      double tr = seg(t0); int rows = (h + 15) / 16; auto filas = [&](auto f) { par(rows, [&](int r) { f(r * 16, min(h, r * 16 + 16)); }); };
+      float* A = AD.data(); float* B = T1.data(); float sl[5] = { 1.2f, 2.2f, 4.f, 7.f, 11.f };
+      for (int i = 0; i < iters; i++) { filas([&](int a, int b) { ispc::atrous(w, h, a, b, 1 << i, sl[i], 0, A, B, NZ.data(), SH.data()); }); swap(A, B); }
+      // Reflejos: radiancia de choque (3 canales) y visibilidad (1 canal), filtradas según la rugosidad
+      if (iters > 0) { static vector<float> X; if (X.size() != N * 4) X.assign(N * 4, 0.f); for (size_t i = 0; i < N; i++) { X[i * 4] = SH[i * 4]; X[i * 4 + 1] = SH[i * 4 + 1]; X[i * 4 + 2] = SH[i * 4 + 2]; X[i * 4 + 3] = SU[i * 4 + 3]; } float* U = X.data(); float* V = T2.data();
+        for (int i = 0; i < min(iters, 4); i++) { filas([&](int a, int b) { ispc::atrous(w, h, a, b, 1 << i, 0.8f + i, 1, U, V, NZ.data(), SH.data()); }); swap(U, V); }
+        filas([&](int a, int b) { for (size_t i = (size_t)a * w; i < (size_t)b * w; i++) for (int c = 0; c < 3; c++) HDR[i * 4 + c] = AU[i * 4 + c] * A[i * 4 + c] + SU[i * 4 + c] * U[i * 4 + 3] + max(U[i * 4 + c], -10.f) + EM[i * 4 + c]; }); }
+      else filas([&](int a, int b) { for (size_t i = (size_t)a * w; i < (size_t)b * w; i++) for (int c = 0; c < 3; c++) HDR[i * 4 + c] = AU[i * 4 + c] * A[i * 4 + c] + SU[i * 4 + c] * SU[i * 4 + 3] + SH[i * 4 + c] + EM[i * 4 + c]; });
+      for (size_t i = 0; i < N * 4; i++) if (!(HDR[i] > 0)) HDR[i] = 0;
+      if (iters > 0) { filas([&](int a, int b) { ispc::barre(w, h, a, b, HDR.data(), H2.data(), VB.data()); }); swap(HDR, H2); }
+      // Resplandor: tres radios sobre la imagen lineal reducida
+      { int bw = w / 4, bh = h / 4; vector<float> a(bw * bh * 3), t(bw * bh * 3), acc(bw * bh * 3, 0.f); for (int y = 0; y < bh; y++) for (int x = 0; x < bw; x++) for (int c = 0; c < 3; c++) { float s = 0; for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) s += min(HDR[((size_t)(y * 4 + j) * w + x * 4 + i) * 4 + c], 14.f); a[(y * bw + x) * 3 + c] = s / 16; }
+        float R[3] = { 2.2f, 8.f, 26.f }, G[3] = { 0.5f, 0.32f, 0.18f }; for (int q = 0; q < 3; q++) { int K = (int)ceil(R[q] * 2.5f); vector<float> k(K + 1); float s = 0; for (int i = 0; i <= K; i++) { k[i] = exp(-i * i / (2 * R[q] * R[q])); s += i ? 2 * k[i] : k[i]; } for (auto& v : k) v /= s;
+          par(bh, [&](int y) { for (int x = 0; x < bw; x++) for (int c = 0; c < 3; c++) { float v = a[(y * bw + x) * 3 + c] * k[0]; for (int i = 1; i <= K; i++) v += k[i] * (a[(y * bw + min(x + i, bw - 1)) * 3 + c] + a[(y * bw + max(x - i, 0)) * 3 + c]); t[(y * bw + x) * 3 + c] = v; } });
+          par(bh, [&](int y) { for (int x = 0; x < bw; x++) for (int c = 0; c < 3; c++) { float v = t[(y * bw + x) * 3 + c] * k[0]; for (int i = 1; i <= K; i++) v += k[i] * (t[(min(y + i, bh - 1) * bw + x) * 3 + c] + t[(max(y - i, 0) * bw + x) * 3 + c]); acc[(y * bw + x) * 3 + c] += v * G[q]; } }); }
+        BL.resize(N * 4); par(h, [&](int y) { float fy = (y + 0.5f) / 4 - 0.5f; int y0 = clamp((int)floor(fy), 0, bh - 1), y1 = min(y0 + 1, bh - 1); float v = clamp(fy - y0, 0.f, 1.f); for (int x = 0; x < w; x++) { float fx = (x + 0.5f) / 4 - 0.5f; int x0 = clamp((int)floor(fx), 0, bw - 1), x1 = min(x0 + 1, bw - 1); float u = clamp(fx - x0, 0.f, 1.f); for (int c = 0; c < 3; c++) BL[((size_t)y * w + x) * 4 + c] = (acc[(y0 * bw + x0) * 3 + c] * (1 - u) + acc[(y0 * bw + x1) * 3 + c] * u) * (1 - v) + (acc[(y1 * bw + x0) * 3 + c] * (1 - u) + acc[(y1 * bw + x1) * 3 + c] * u) * v; } }); }
+      auto rgb = make_shared<vector<uint8_t>>(N * 3); filas([&](int a, int b) { ispc::revela(w, h, a, b, HDR.data(), BL.data(), P[0], P[1], P[2], P[3], P[4], bn.data(), sc.frame, rgb->data()); });
+      rtcReleaseScene(top); double tt = seg(t0); string o = out, ma = mate; int W = w, H = h;
+      es.pon([=] { string tmp = o + ".tmp"; if (o.size() > 4 && o.substr(o.size() - 4) == ".png") stbi_write_png(tmp.c_str(), W, H, 3, rgb->data(), W * 3); else stbi_write_jpg(tmp.c_str(), W, H, 3, rgb->data(), 97); rename(tmp.c_str(), o.c_str());
+        if (ma != "-") { vector<uint8_t> g(W * H); for (int i = 0; i < W * H; i++) g[i] = (uint8_t)(min(1.f, (*SM)[i]) * 255 + 0.5f); string t2 = ma + ".tmp"; stbi_write_jpg(t2.c_str(), W, H, 1, g.data(), 95); rename(t2.c_str(), ma.c_str()); }
+        printf("ok %s %.2f %.2f %.2f\n", o.c_str(), tc, tr, tt); fflush(stdout); });
+    }
+  }
+  es.cierra(); return 0;
+}
