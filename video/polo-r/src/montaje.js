@@ -33,7 +33,7 @@ plano('cabina', { entra: FR }); foto(HF, 'habitaculo', [[0.5, 0.5, 1.0], [0.5, 0
 if (PL.perfeccion) plano('perfeccion'); { let t = pausa(117).t0; for (const k of ['Z1', 'Z2', 'Z3']) { clip(t, k); t += TRAMOS[k].n / FPS; } } if (PL.cierre) plano('cierre', { entra: fu(12) }); dib(V(118) - 0.30, cierre, { tono: 'c', entra: fu(16) });
 L.sort((a, b) => a.f0 - b.f0); L.forEach((e, i) => { e.f1 = i + 1 < L.length ? L[i + 1].f0 : fot(DURACION); e.i = i; }); export const CORTES = L;
 // Rótulos que siguen por encima de los cortes
-const SOBRE = [[V(4), 28.40, datos], [P(10, 'cada milímetro') - 0.2, 59.76, cadaUno]];
+const SOBRE = [[V(4), 28.88, datos], [P(10, 'cada milímetro') - 0.2, 59.76, cadaUno]];
 
 // ───── imágenes: se piden por dirección y se guardan las últimas
 const cache = new Map(); const fijas = {}; const una = async (u) => { const r = await fetch(u); if (!r.ok) return null; return createImageBitmap(await r.blob()); }; const n4 = (i) => String(i).padStart(4, '0');

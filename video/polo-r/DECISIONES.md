@@ -37,7 +37,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 
 ### Vídeo real y sonido
 
-- **El vídeo aparece en 30 trozos** repartidos por el documental: tras el título, en los cambios de capítulo y al final. Cuando la voz nombra a Sébastien Ogier, en pantalla está la ventanilla con su nombre.
+- **El vídeo aparece en 30 trozos** repartidos por el documental: tras el título, en los cambios de capítulo y al final. Cuando la voz nombra a Carlos Sainz y a Sébastien Ogier, sus nombres se leen sobre una toma limpia y acto seguido se ve la ventanilla del coche de Ogier.
 - **Seis pausas con el coche solo**, a buen volumen y sin voz ni música. El resto del tiempo su sonido queda muy por debajo de la locución.
 - **Siempre a velocidad real**, con su propio sonido clavado a la imagen.
 - **La voz solo se corta en silencios reales.** No se pierde ninguna palabra.
