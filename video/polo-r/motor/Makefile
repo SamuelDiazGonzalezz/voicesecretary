@@ -10,7 +10,7 @@ bin/trazador: trazador.cpp obj/trazador.o malla.h
 	$(CXX) $(CF) trazador.cpp obj/trazador.o -o bin/trazador -L$(EMB)/lib -lembree4 -ltbb -lpthread -Wl,-rpath,'$$ORIGIN/../sdk/embree/lib'
 PZ=$(wildcard piezas/*.cpp)
 OB=$(PZ:piezas/%.cpp=obj/%.o)
-obj/%.o: piezas/%.cpp piezas/sdf.h malla.h
+obj/%.o: piezas/%.cpp $(wildcard piezas/*.h) malla.h
 	$(CXX) $(CF) -c $< -o $@
 bin/piezas: $(OB)
 	$(CXX) $(OB) -o bin/piezas -lpthread

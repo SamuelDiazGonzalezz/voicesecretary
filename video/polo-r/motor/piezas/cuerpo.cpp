@@ -1,7 +1,7 @@
 #include "cuerpo.h"
 #include <mutex>
 static Campo hace() {
-  Campo c; c.h = 8; c.o = V(-920, 0, 40); c.nx = 520; c.ny = 122; c.nz = 176; size_t N = (size_t)c.nx * c.ny * c.nz; c.d.resize(N); std::vector<float> f(N);
+  Campo c; c.h = 6; c.o = V(-920, 0, 40); c.nx = 690; c.ny = 164; c.nz = 234; size_t N = (size_t)c.nx * c.ny * c.nz; c.d.resize(N); std::vector<float> f(N);
   auto id = [&](int x, int y, int z) { return ((size_t)z * c.ny + y) * c.nx + x; };
   paralelo(c.nz, [&](int z) { for (int y = 0; y < c.ny; y++) for (int x = 0; x < c.nx; x++) f[id(x, y, z)] = cz::fuera(V(c.o.x + x * c.h, y * c.h, c.o.z + z * c.h)); });
   // Distancia real: exacta junto a la superficie y propagada por barridos
@@ -12,4 +12,4 @@ static Campo hace() {
 }
 const Campo& cuerpo() { static Campo c = hace(); return c; }
 // Bulto exterior de comprobación con los pasos de rueda
-PIEZA(coche_bulto) { const Campo& c = cuerpo(); return mallar([&](V p) { float d = c(p); V q = p; q.y = std::fabs(q.y); d = re(d, cil(std::hypot(q.x - 8, q.z - 325), q.y - 960, 377, 330), 4); d = re(d, cil(std::hypot(q.x - 2486, q.z - 316), q.y - 960, 364, 330), 4); return std::max(d, 134 - p.z); }, V(-900, -960, 100), V(3170, 960, 1420), 8.f); }
+PIEZA(coche_bulto) { const Campo& c = cuerpo(); return mallar([&](V p) { float d = c(p); V q = p; q.y = std::fabs(q.y); d = re(d, cil(std::hypot(q.x - cz::AXF, q.z - cz::AZF), q.y - 960, cz::ARF, 330), 4); d = re(d, cil(std::hypot(q.x - cz::AXT, q.z - cz::AZT), q.y - 960, cz::ART, 330), 4); return std::max(d, 134 - p.z); }, V(-900, -960, 100), V(3170, 960, 1420), 7.f); }

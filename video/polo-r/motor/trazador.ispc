@@ -220,7 +220,7 @@ static inline vec3 triN(const Scene* uniform sc, const MeshS* varying m, int pri
   po = V3(q[i0 * 3] * w + q[i1 * 3] * u + q[i2 * 3] * v, q[i0 * 3 + 1] * w + q[i1 * 3 + 1] * u + q[i2 * 3 + 1] * v, q[i0 * 3 + 2] * w + q[i1 * 3 + 2] * u + q[i2 * 3 + 2] * v);
   uv.x = 0; uv.y = 0; val = 0;
   const uniform float* varying t = m->uv; if (t != NULL) { uv.x = t[i0 * 2] * w + t[i1 * 2] * u + t[i2 * 2] * v; uv.y = t[i0 * 2 + 1] * w + t[i1 * 2 + 1] * u + t[i2 * 2 + 1] * v; }
-  const uniform float* varying s = m->val; if (s != NULL) val = s[i0] * w + s[i1] * u + s[i2] * v;
+  const uniform float* varying s = m->val; if (s != NULL) { float a = s[i0], b = s[i1], c = s[i2]; val = a * w + b * u + c * v; if (a >= 1 && floor(a) == a && floor(b) == b && floor(c) == c) val = w > u && w > v ? a : u > v ? b : c; }
   return V3(n[i0 * 3] * w + n[i1 * 3] * u + n[i2 * 3] * v, n[i0 * 3 + 1] * w + n[i1 * 3 + 1] * u + n[i2 * 3 + 1] * v, n[i0 * 3 + 2] * w + n[i1 * 3 + 2] * u + n[i2 * 3 + 2] * v);
 }
 static inline vec3 toWorldN(const Scene* uniform sc, int ins, vec3 n) {
@@ -314,7 +314,7 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
     if (type == 6) {
       // Librea: lateral, planta, frontal y trasera, en metros sobre el plano acotado del coche.
       float X = po.x, Y = po.y, Z = po.z; const uniform float* varying P = &M->par[0];
-      bool lado = an.y > 0.62f || (an.y > an.z * 1.02f && an.y > an.x * 0.9f); if (Z > 1.02f && an.z < 0.80f && abs(Y) > 0.42f && an.y > 0.25f) lado = true;
+      bool lado = an.y > 0.62f || (an.y > an.z * 1.02f && an.y > an.x * 0.9f); if (Z > 1.02f && an.z < 0.80f && abs(Y) > 0.42f && an.y > 0.25f) lado = true; if (val > 0.5f) { lado = val < 1.5f; an.x = val > 2.5f ? 1 : 0; an.z = val > 2.5f ? 0 : 1; }
       if (lado) { tk = M->tex[0]; tu = (X - P[0]) / P[1]; tv = (P[3] - Z) / P[2]; tl = fp / P[1]; if (Y > 0) tk = M->tex[1]; }
       else if (an.x > an.z && X < 0.0f) { tk = M->tex[3]; tu = (Y + P[5]) / (2 * P[5]); tv = (P[3] - Z) / P[2]; tl = fp / (2 * P[5]); }
       else if (an.x > an.z * 0.75f && X > 2.6f) { tk = M->tex[3]; tu = (Y + P[5]) / (2 * P[5]); tv = 1 + (P[3] - Z) / P[2]; tl = fp / (2 * P[5]); }
