@@ -5,6 +5,7 @@ defTex('placaVW', 'assets/tex/placa.png');
 defMat('placaVW', { type: 15, col: '#0b57a8', rough: 0.32, coat: 1, coatR: 0.05, tex: ['placaVW', -1, -1, -1], par: [1, 1, 1, 2.6, 0, 0, 0, 0] });
 defMat('azulTapa', { type: 0, col: '#0a4f9c', rough: 0.34, coat: 1, coatR: 0.05 });
 defMat('negroTapa', { type: 1, col: '#1a1b1e', rough: 0.45, bump: 0.16, scale: 1500 });
+defMat('aluArena', { type: 1, col: '#c6c4bf', rough: 0.60, metal: 0.92, bump: 0.42, scale: 1050 }); // fundición en arena, sin pulir
 defMat('escape', { type: 12, col: '#888888', rough: 0.30, metal: 1, par: [0.95, 0, 0, 0, 0, 0, 0, 0], scale: 0 });
 defMat('fuego', { type: 17, col: [1.0, 0.72, 0.30], col2: [0.95, 0.20, 0.03], scale: 2.6, axis: [0.4, 0.2, 1], org: [0, 0, 0], par: [0.22, 2.4, 60, 0.45, 0, 0, 0, 0] });
 defMat('niebla', { type: 17, col: [0.86, 0.92, 0.98], col2: [0.62, 0.74, 0.88], scale: 3.4, axis: [0, 0, 1], org: [0, 0, 0], par: [0.24, 2.0, 90, 0.8, 0, 0, 0, 0] });
@@ -54,7 +55,7 @@ export function motor(e, th, o = {}) {
   pon('rampa', 'e_rampa', 'aluMec', mm(T(-0.033 - 0.103 * Math.cos(26 * D), 0, 0.221 + 0.103 * Math.sin(26 * D))));
   pon('dist', 'e_dist', 'aluFund', I); pon('polea', 'e_polea', 'aluMec', mm(T(0, 0.272, 0), RY(th)));
   // Admisión y escape
-  pon('plenum', 'a_plenum', 'aluFund', I, o.cortaPlenum ? { corte: o.corte } : {}); pon('codo', 'a_codo', 'aluCep'); pon('codo', 'a_mariposa', 'aluMec', T(-0.226, -0.296, 0.134)); pon('codo', 'a_clapeta', 'laton', mm(T(-0.226, -0.296, 0.134), RY(o.gas ?? 0)));
+  pon('plenum', 'a_plenum', 'aluArena', I, o.cortaPlenum ? { corte: o.corte } : {}); pon('codo', 'a_codo', 'aluCep'); pon('codo', 'a_mariposa', 'aluMec', T(-0.226, -0.296, 0.134)); pon('codo', 'a_clapeta', 'laton', mm(T(-0.226, -0.296, 0.134), RY(o.gas ?? 0)));
   for (let k = 1; k <= 4; k++) pon('colector', `x_ramal${k}`, 'escape', I, { par: [o.calor ?? 0, 0, 0, 0], ...(o.cortaColector ? { corte: o.corte } : {}) }); pon('colector', 'x_bridas', 'acero'); pon('colector', 'x_colector', 'acero');
   turbo(e, o.turbo ?? 0, { m: mm(M0, TURBO), ve: (g) => ve('turbo') && (!o.veT || o.veT(g)), off: o.offT, corte: o.corteT, tubo: o.tubo, op: o.opT });
   pon('accesorios', 'e_alternador', 'aluFund', mm(T(-0.165, 0.10, -0.012), RZ(0))); pon('accesorios', 'e_arranque', 'aluMec', mm(T(-0.152, -0.115, -0.045), RY(200)));

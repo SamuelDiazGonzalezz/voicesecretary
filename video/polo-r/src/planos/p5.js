@@ -22,12 +22,12 @@ const corriente = (e, M, c, k = 1, op = 1) => { const su = mm(M, c.sup), al = c.
 const INV = (() => { const v = VERT; return [v[0], v[4], v[8], 0, v[1], v[5], v[9], 0, v[2], v[6], v[10], 0]; })(); // ejes del amortiguador → ejes del coche
 const interiorAm = (e, M, dz, o = {}) => { esquina(e, { lado: 'D', solo: o.solo ?? ['amort', 'amortInt', 'anclaje', 'muelles', 'deposito', 'aceite'], aceite: true, dz, m: M, corte: 1, corteDep: 2, off: o.off, mat: o.mat, op: (g) => (g === 'muelles' ? { corte: 1 } : {}) }); return cinematica(dz, 0); };
 const abreDep = (e, M, dz, q = 0) => { const p = cortaDep(M, cinematica(dz, 0), [0, -1, 0]); e.region([[p[0], p[1], p[2], p[3] - q]], CORTE); };
-plano('amortiguador', V(78) - 0.12, F(78) + 0.30, { tres: (u, D) => { const e = estudio('grafito', [0, 0, 0.30], 0.42, 1.1, { pos: { ao: 0.12 } }); e.suelo = null; const dz = BACHE(u); const M = pie(0.66, 0); const ab = pe(u, 0.7, 1.9, cur.es);
+plano('amortiguador', V(78) - 0.12, F(78) + 0.30, { cola: 0.34, tres: (u, D) => { const e = estudio('grafito', [0, 0, 0.30], 0.42, 1.1, { pos: { ao: 0.12 } }); e.suelo = null; const dz = BACHE(u); const M = pie(0.66, 0); const ab = pe(u, 0.7, 1.9, cur.es);
   e.region([plan([0, -1, 0], [0, -mez(0.075, 0, ab), 0])], CORTE); abreDep(e, M, dz, mez(0.05, 0, ab)); const c = interiorAm(e, M, dz); if (ab > 0.98) corriente(e, M, c, 1, pe(u, 1.9, 2.3));
   return camara(e, [[0, -0.62, -1.50, 0.62, -0.02, 0, 0.36, 24], [2.5, -0.20, -1.02, 0.34, 0.0, 0, 0.24, 21], [D, 0.10, -0.62, 0.25, 0.0, 0, 0.19, 19]], u, { v0: 0.6, v1: 0.6 }); } });
 
 // ───── recorrido: 275 mm en tierra (de extensión a compresión) y asfalto, más bajo y duro
-const RT = 0.275; const REC = (u) => -RT / 2 + RT * pe(u, 0.9, 1.9, cur.es) - RT * pe(u, 2.5, 3.5, cur.es) + RT * 0.62 * pe(u, 3.9, 4.8, cur.es);
+export const RT = 0.275; const REC = (u) => -RT / 2 + RT * pe(u, 0.9, 1.9, cur.es) - RT * pe(u, 2.5, 3.5, cur.es) + RT * 0.62 * pe(u, 3.9, 4.8, cur.es);
 plano('recorrido', V(79) - 0.12, V(81) - 0.12, { tres: (u, D) => { const e = estudio('claro', [0, -0.7, 0.45], 0.8, 1, { pos: { ao: 0.3 }, suelo: { ...PLATO.claro.suelo, z: -0.18 } }); const dz = REC(u); esquina(e, { lado: 'I', dz, tierra: true, sin: ['conducto'] }); for (const y of [0.2]) e.pon('s_cuna', 'negroMate', I); return camara(e, [[0, -2.3, -1.25, 0.78, 0.0, -0.66, 0.42, 27], [D, -2.55, -0.60, 0.62, 0.0, -0.66, 0.42, 25]], u, { v0: 0.6, v1: 0.6, sx: -0.12 }); } });
 export const ASF = (u) => pe(u, 1.2, 2.5, cur.es), altura = (k) => mez(0.060, -0.004, k);
 plano('asfalto', V(81) - 0.12, V(82) - 0.12, { tres: (u, D) => { const e = estudio('claro', [0.6, 0, 0.6], 1.7, 1, { pos: { ao: 0.6 } }); const k = ASF(u), h = altura(k); // altura de la carrocería sobre su posición de asfalto
@@ -36,7 +36,7 @@ plano('asfalto', V(81) - 0.12, V(82) - 0.12, { tres: (u, D) => { const e = estud
   return camara(e, [[0, -5.3, -1.25, 0.72, 0.2, 0, 0.62, 21], [D, -5.35, -0.45, 0.66, 0.2, 0, 0.60, 20]], u, { v0: 0.6, v1: 0.6 }); } });
 
 // ───── muelles fuera: depósito externo y tope hidráulico interno
-const tMu = P(82, 'muelles') - V(82) + 0.12, tDe = P(83, 'depósitos') - V(82) + 0.12, tTo = P(83, 'topes') - V(82) + 0.12;
+export const tMu = P(82, 'muelles') - V(82) + 0.12, tDe = P(83, 'depósitos') - V(82) + 0.12, tTo = P(83, 'topes') - V(82) + 0.12;
 const GOLPE = (u) => 0.030 * Math.sin(u * 2.6) * (1 - pe(u, tTo - 0.8, tTo)) + 0.052 * ida(u, tDe - 0.1, tDe + 0.7, tDe + 0.9, tDe + 1.7, cur.es) + 0.112 * pe(u, tTo - 0.1, tTo + 1.5, cur.sal);
 plano('topes', V(82) - 0.12, V(84) - 0.06, { tres: (u, D) => { const e = estudio('grafito', [0, 0, 0.30], 0.42, 1.1, { pos: { ao: 0.12 } }); e.suelo = null; const dz = GOLPE(u), M = pie(0.66, 0); const s = pe(u, tMu - 0.15, tMu + 1.0, cur.ent), ab = pe(u, tDe - 0.9, tDe - 0.1, cur.es), ac = pe(u, tTo - 1.0, tTo - 0.2, cur.es);
   e.region([plan([0, -1, 0], [0, -mez(0.075, 0, ac), 0])], CORTE); abreDep(e, M, dz, mez(0.05, 0, ab)); interiorAm(e, M, dz, { off: (g) => (g === 'muelles' ? [Ve.mul(UN, -0.62 * s)[0], Ve.mul(UN, -0.62 * s)[1], Ve.mul(UN, -0.62 * s)[2]] : g === 'anclaje' ? Ve.mul(UN, -0.62 * s) : [0, 0, 0]) });
@@ -68,7 +68,7 @@ plano('cargas', FMAN, FCAR, { tres: (u, D) => { const e = estudio('claro', [0, 0
   return camara(e, [[0, -3.6, -0.35, 0.50, 0, -0.10, 0.42, 27], [D, -3.45, -0.05, 0.46, 0, -0.10, 0.42, 27]], u, { v0: 0.6, v1: 0.6 }); } });
 // ───── caída (de frente) y convergencia (desde arriba), con la rueda subiendo y bajando
 const tCo = P(86, 'convergencia') - FCAR;
-plano('geometria', FCAR, V(87) - 0.12, { tres: (u, D) => { const e = estudio('claro', [0, -0.75, 0.4], 0.7, 1, { pos: { ao: 0.25 }, suelo: { ...PLATO.claro.suelo, z: -0.16 } }); const dz = 0.040 - 0.075 * Math.cos((u / 1.75) * Math.PI); const c = esquina(e, { lado: 'I', dz, sin: ['conducto'] }); e.pon('s_cuna', 'negroMate', I); const E_ = matLado('del', 'I'); const w = (p) => ap(mm(E_, c.M), p); const q = pe(u, tCo - 0.75, tCo + 0.25, cur.es);
+plano('geometria', FCAR, V(87) - 0.12, { cola: 0.8, tres: (u, D) => { const e = estudio('claro', [0, -0.75, 0.4], 0.7, 1, { pos: { ao: 0.25 }, suelo: { ...PLATO.claro.suelo, z: -0.16 } }); const dz = 0.040 - 0.075 * Math.cos((u / 1.75) * Math.PI); const c = esquina(e, { lado: 'I', dz, sin: ['conducto'] }); e.pon('s_cuna', 'negroMate', I); const E_ = matLado('del', 'I'); const w = (p) => ap(mm(E_, c.M), p); const q = pe(u, tCo - 0.75, tCo + 0.25, cur.es);
   const x = -0.42, ar = pe(u, 0.15, 0.7, cur.sal) * (1 - pe(u, tCo - 0.7, tCo - 0.35)); if (ar > 0.02) { e.tubo([w([W0[0] + x, W0[1], W0[2] - 0.46 * ar]), w([W0[0] + x, W0[1], W0[2] + 0.46 * ar])], 0.0040, 'trazo', I, { seg: 14, emis: 1 }); }
   const ac = pe(u, tCo - 0.1, tCo + 0.5, cur.sal); if (ac > 0.02) e.tubo([w([W0[0] - 0.62 * ac, W0[1], W0[2] + 0.38]), w([W0[0] + 0.62 * ac, W0[1], W0[2] + 0.38])], 0.0040, 'trazo', I, { seg: 14, emis: 1 });
   return camara(e, [[0, -2.75, -0.92, 0.42, 0, -0.66, 0.38, 24], [tCo - 0.75, -2.7, -0.80, 0.40, 0, -0.68, 0.38, 24], [tCo + 0.25, -0.55, -0.62, 3.0, 0.02, -0.62, 0.35, 25], [D, -0.50, -0.62, 3.0, 0.02, -0.62, 0.35, 24]], u, { v0: 0.6, v1: 0.6 }); } });

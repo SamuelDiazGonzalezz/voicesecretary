@@ -1,23 +1,23 @@
 // El montaje completo: qué se ve en cada instante. seek(lienzo, t) pinta el fotograma t; preload(t) carga antes lo que necesita. Sin estado: t manda.
 import { W, H, FPS, V, F, P, pausa, DURACION } from './linea.js'; import { PLANOS, nFot } from './planos/index.js'; import { TRAMOS } from './tramos.js'; import { proyecta } from './motor3.js'; import { sat, mez, pr, cur, pe } from './curvas.js';
-import { Hoja, franja, funde, zoomA, TONO } from './dib.js'; import { ROT } from './rotulos.js'; import { portada, cierre, datos, parMotor, respuesta, tecnica } from './graficas.js';
+import { Hoja, franja, funde, zoomA, TONO } from './dib.js'; import { ROT, cadaUno } from './rotulos.js'; import { portada, cierre, datos, parMotor, respuesta, tecnica } from './graficas.js'; import { VF } from './planos/p3.js'; import { HF } from './planos/p8.js';
 const PL = Object.fromEntries(PLANOS.map((p) => [p.id, p])), fot = (t) => Math.ceil(t * FPS - 1e-6);
 
 // ───── lista de cortes: [instante, capa]. Cada capa dura hasta la siguiente. `entra`: transición y su duración en fotogramas
 const L = []; const pon = (t, o) => L.push({ f0: fot(t), ...o }); const clip = (t, id, o = {}) => pon(t, { tipo: 'clip', id, ...o }), foto = (t, id, v, o = {}) => pon(t, { tipo: 'foto', id, v, ...o }), plano = (id, o = {}, t = PL[id].ini) => pon(t, { tipo: 'plano', id, base: fot(PL[id].ini), ...o }), dib = (t, fn, o = {}) => pon(t, { tipo: 'dib', fn, ...o });
 const FR = ['franja', 20], fu = (n) => ['funde', n], ZO = ['zoom', 12];
 // apertura
-dib(0, portada, { tono: 'c' }); clip(V(2), 'A1', { entra: FR }); foto(15.92, 'monte2013', [[0.47, 0.52, 1.0], [0.44, 0.56, 0.86]]); clip(20.24, 'A2'); clip(25.2, 'A3'); clip(28.40, 'A4');
+dib(0, portada, { tono: 'c' }); clip(V(2), 'A1', { entra: FR }); foto(15.92, 'monte2013', [[0.47, 0.52, 1.0], [0.44, 0.56, 0.86]]); clip(20.24, 'A2'); clip(25.2, 'A3'); clip(28.88, 'A4');
 for (const id of ['heroe', 'iguales', 'sinActivos', 'milimetro', 'gramo', 'componente', 'despiece']) plano(id, { heroe: { entra: fu(12) }, despiece: { entra: ZO } }[id]);
 clip(pausa(15).t0, 'P1');
 // carrocería
 plano('escaner', { entra: FR }); for (const id of ['pamplona', 'hannover', 'aligerar', 'puntos', 'cordon', 'torsion']) plano(id); foto(V(21), 'monocasco', [[0.52, 0.50, 0.98], [0.50, 0.46, 0.84]]); plano('jaula', { entra: fu(10) }, V(21) + 1.72); for (const id of ['elementos', 'impacto', 'columna', 'direccion']) plano(id);
 // motor
-plano('vano', { entra: FR }); plano('motor', { entra: fu(12) }); for (const id of ['cilindrada', 'valvulas', 'inyeccion', 'brida', 'soplado', 'sonica', 'potencia', 'rivales', 'culata', 'termica']) plano(id, { valvulas: { entra: ZO }, sonica: { entra: ZO } }[id]);
+plano('vano', { entra: FR }); foto(VF.ini, 'vano', [[0.5, 0.5, 1.0], [0.5, 0.5, VF.w]], { entra: fu(14) }); plano('motor', { entra: fu(14) }); for (const id of ['cilindrada', 'valvulas', 'inyeccion', 'brida', 'soplado', 'sonica', 'potencia', 'rivales', 'culata', 'termica']) plano(id, { valvulas: { entra: ZO }, sonica: { entra: ZO } }[id]);
 dib(P(44, 'entrega') - 0.35, parMotor, { tono: 'g', entra: fu(8) }); for (const id of ['posicion', 'longitud', 'pulsos', 'antilag', 'brusco', 'electronica']) plano(id); pon(PL.triAire.ini, { tipo: 'tri', base: fot(PL.triAire.ini) }); dib(PL.triAire.fin, respuesta, { tono: 'g' }); plano('refrigeracion');
-clip(V(55) - 0.08, 'C1', { entra: fu(8) }); foto(258.72, 'tierra2014', [[0.52, 0.50, 1.0], [0.56, 0.52, 0.86]]); clip(pausa(56).t0, 'P2a'); clip(pausa(56).t0 + 70 / FPS, 'P2b'); clip(pausa(56).t0 + 140 / FPS, 'P2c');
+clip(V(55) - 0.08, 'C1', { entra: fu(8) }); foto(258.72, 'tierra2014', [[0.52, 0.50, 1.0], [0.56, 0.52, 0.86]]); clip(pausa(56).t0, 'P2a'); clip(pausa(56).t0 + 72 / FPS, 'P2b'); clip(pausa(56).t0 + 145 / FPS, 'P2c');
 // transmisión
-for (const id of ['caja', 'palanca', 'barril']) plano(id, { caja: { entra: FR } }[id]); foto(PL.levas.ini, 'volante', [[0.5, 0.5, 1.0], [0.5, 0.5, 0.94]]); plano('levas', { entra: fu(14) }, PL.levas.ini + 1.24); for (const id of ['actuador', 'engrane', 'radiografia', 'mecanicos']) plano(id);
+for (const id of ['caja', 'palanca', 'barril']) plano(id, { caja: { entra: FR } }[id]); foto(PL.levas.ini, 'volante', [[0.5, 0.5, 1.0], [0.5, 0.5, 0.94]]); plano('levas', { entra: fu(12) }, PL.levas.ini + 1.24); for (const id of ['actuador', 'engrane', 'radiografia', 'mecanicos']) plano(id);
 clip(PL.mecanicos.fin, 'H1'); clip(PL.mecanicos.fin + 63 / FPS, 'H2'); for (const id of ['embrague', 'tirar', 'desacopla', 'lsdDespiece', 'lsdTrabajo']) plano(id);
 { let t = PL.lsdTrabajo.fin; for (const k of ['D1', 'D2', 'D3', 'D4']) { clip(t, k); t = fot(t) / FPS + TRAMOS[k].n / FPS; } } plano('par');
 { let t = pausa(76).t0; for (const k of ['P3a', 'P3b', 'P3c']) { clip(t, k); t += TRAMOS[k].n / FPS; } }
@@ -25,15 +25,15 @@ clip(PL.mecanicos.fin, 'H1'); clip(PL.mecanicos.fin + 63 / FPS, 'H2'); for (cons
 dib(pausa(76).t1, tecnica, { tono: 'c' }); plano('mcpherson'); plano('amortiguador'); plano('recorrido', {}, PL.recorrido.ini); plano('asfalto'); plano('topes'); foto(PL.aterrizaje.ini, 'salto', [[0.60, 0.56, 0.92], [0.62, 0.52, 0.74]]); plano('aterrizaje', {}, PL.aterrizaje.ini + 1.6);
 { let t = pausa(85).t0; for (const k of ['P4a', 'P4b', 'P4c']) { clip(t, k); t += TRAMOS[k].n / FPS; } } for (const id of ['manguetas', 'cargas', 'geometria']) plano(id);
 // frenos
-plano('masa', { entra: FR }); clip(PL.masa.fin, 'E1'); for (const id of ['equipo', 'pinza', 'ejes', 'mordisco', 'discoAsf', 'discoTie', 'bomba', 'mando', 'reparto']) plano(id, { mordisco: { entra: ZO } }[id]); clip(PL.reparto.fin, 'F1');
+plano('masa', { entra: FR }); clip(PL.masa.fin, 'E1'); for (const id of ['equipo', 'pinza', 'ejes', 'mordisco', 'discoAsf', 'discoTie', 'bomba', 'mando', 'reparto']) plano(id, { mordisco: { entra: ZO } }[id]); clip(PL.reparto.fin + 0.36, 'F1');
 // aerodinámica
 plano('carbono', { entra: FR }); plano('anchura'); clip(PL.anchura.fin, 'G1'); for (const id of ['recto', 'cruzado', 'pasos', 'paragolpes', 'aleron']) plano(id); clip(pausa(106).t0, 'P5');
 // habitáculo y final
-foto(PL.cabina.ini, 'habitaculo', [[0.5, 0.5, 1.0], [0.5, 0.5, 0.92]], { entra: FR }); plano('cabina', { entra: fu(14) }, PL.cabina.ini + 1.7); for (const id of ['botones', 'baquet', 'bajos']) plano(id); foto(PL.bajos.fin, 'asistencia', [[0.5, 0.55, 1.0], [0.52, 0.50, 0.84]]); clip(P(111, 'no lo hizo') - 0.02, 'J1'); plano('funda', { entra: fu(10) }); plano('montaje');
-if (PL.perfeccion) plano('perfeccion'); { let t = pausa(117).t0; for (const k of ['Z1', 'Z2', 'Z3']) { clip(t, k); t += TRAMOS[k].n / FPS; } } if (PL.cierre) plano('cierre', { entra: fu(14) }); dib(V(118) - 0.30, cierre, { tono: 'c', entra: fu(16) });
+plano('cabina', { entra: FR }); foto(HF, 'habitaculo', [[0.5, 0.5, 1.0], [0.5, 0.5, 0.93]], { entra: fu(14) }); for (const id of ['botones', 'baquet', 'bajos']) plano(id); foto(PL.bajos.fin, 'asistencia', [[0.5, 0.55, 1.0], [0.52, 0.50, 0.84]]); clip(P(111, 'no lo hizo') - 0.02, 'J1'); plano('funda', { entra: fu(10) }); plano('montaje');
+if (PL.perfeccion) plano('perfeccion'); { let t = pausa(117).t0; for (const k of ['Z1', 'Z2', 'Z3']) { clip(t, k); t += TRAMOS[k].n / FPS; } } if (PL.cierre) plano('cierre', { entra: fu(12) }); dib(V(118) - 0.30, cierre, { tono: 'c', entra: fu(16) });
 L.sort((a, b) => a.f0 - b.f0); L.forEach((e, i) => { e.f1 = i + 1 < L.length ? L[i + 1].f0 : fot(DURACION); e.i = i; }); export const CORTES = L;
 // Rótulos que siguen por encima de los cortes
-const SOBRE = [[V(4), 28.40, datos]];
+const SOBRE = [[V(4), 28.40, datos], [P(10, 'cada milímetro') - 0.2, 59.76, cadaUno]];
 
 // ───── imágenes: se piden por dirección y se guardan las últimas
 const cache = new Map(); const fijas = {}; const una = async (u) => { const r = await fetch(u); if (!r.ok) return null; return createImageBitmap(await r.blob()); }; const n4 = (i) => String(i).padStart(4, '0');
