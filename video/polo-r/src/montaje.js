@@ -54,7 +54,7 @@ function capa(c, e, f) { const t = f / FPS, u = (f - (e.base ?? e.f0)) / FPS, D 
   if (e.tipo === 'dib') { e.fn(new Hoja(c, base)); return; }
   if (e.tipo === 'tri') { c.fillStyle = '#1b222c'; c.fillRect(0, 0, W, H); TRI.forEach((id, k) => { const im = cache.get(u3(id, i3(e, id, f))), a = pe(u, k * 0.10, 0.55 + k * 0.10, cur.salX), x = k * 644; c.save(); c.beginPath(); c.rect(x, H * (1 - a), 632, H); c.clip(); if (im?.width) c.drawImage(im, x, (1 - a) * 160, 632, 1080); c.restore(); }); ROT.tri?.dib(new Hoja(c, { ...base, tono: 'g' })); return; }
   const p = PL[e.id], im = cache.get(u3(e.id, i3(e, e.id, f))); if (im?.width) c.drawImage(im, 0, 0, W, H); else vacio(c, e.id); const R_ = ROT[e.id]; if (!R_) return; let cam = null, esc = null; const h = new Hoja(c, { ...base, D: p.dur, tono: R_.tono, p }); h.escena = () => (esc ??= p.tres(Math.min(u, p.dur + p.cola), p.dur)); h.P = (q) => proyecta((cam ??= h.escena().cam), q, W, H); R_.dib(h); }
-const vacio = (c, s) => { c.fillStyle = '#7d8791'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = '500 60px Jost'; c.fillText(s, 120, 200); };
+const vacio = (c, s) => { console.error('FALTA ' + s); c.fillStyle = '#7d8791'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = '500 60px Jost'; c.fillText(s, 120, 200); };
 
 let copia = null; const lienzo2 = () => (copia ??= new OffscreenCanvas(W, H));
 export function seek(canvas, t) { const f = Math.round(t * FPS), c = canvas.getContext('2d', { alpha: false }); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.imageSmoothingQuality = 'high'; const { a, b, tr, p } = capas(f); const A = () => capa(c, a, f), B = () => capa(c, b, f);
