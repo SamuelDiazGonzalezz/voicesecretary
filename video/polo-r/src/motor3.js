@@ -18,6 +18,15 @@ export const ap = (m, p) => [m[0] * p[0] + m[1] * p[1] + m[2] * p[2] + m[3], m[4
 // Lleva el eje Z local a la recta a→b (para bielas, brazos, tubos); escala en Z si se da el largo natural
 export const entre = (a, b, L = null, ref = [0, 0, 1]) => { const d = V.sub(b, a), l = V.len(d) || 1e-9, z = V.mul(d, 1 / l); let u = V.cross(ref, z); if (V.len(u) < 1e-4) u = V.cross([1, 0, 0], z); u = V.norm(u); const w = V.cross(z, u), k = L ? l / L : 1; return [u[0], w[0], z[0] * k, a[0], u[1], w[1], z[1] * k, a[1], u[2], w[2], z[2] * k, a[2]]; };
 
+// Línea quebrada con las esquinas curvadas a radio R (tubo doblado), muestreada cada `paso`
+export const doblado = (p, R = 0.09, paso = 0.02) => { const o = [p[0]]; for (let i = 1; i < p.length - 1; i++) { const a = V.sub(p[i - 1], p[i]), b = V.sub(p[i + 1], p[i]), la = V.len(a), lb = V.len(b), ua = V.mul(a, 1 / la), ub = V.mul(b, 1 / lb), c = Math.max(-1, Math.min(1, V.dot(ua, ub))), an = Math.acos(c); if (an > 3.13) { o.push(p[i]); continue; } let t = (Array.isArray(R) ? R[i] : R) / Math.tan(an / 2); t = Math.min(t, la * 0.49, lb * 0.49); const r = t * Math.tan(an / 2), bi = V.norm(V.add(ua, ub)), ce = V.add(p[i], V.mul(bi, r / Math.sin(an / 2))), p0 = V.add(p[i], V.mul(ua, t)), p1 = V.add(p[i], V.mul(ub, t)), e0 = V.sub(p0, ce), e1 = V.sub(p1, ce), th = Math.PI - an, n = Math.max(3, Math.ceil(th / 0.13)); for (let k = 0; k <= n; k++) { const q = (th * k) / n, s = Math.sin(th); o.push(V.add(ce, V.add(V.mul(e0, Math.sin(th - q) / s), V.mul(e1, Math.sin(q) / s)))); } } o.push(p.at(-1)); return remuestra(o, paso); };
+export const largo = (p) => { let s = 0; for (let i = 1; i < p.length; i++) s += V.len(V.sub(p[i], p[i - 1])); return s; };
+export const remuestra = (p, paso) => { const o = [p[0]]; for (let i = 1; i < p.length; i++) { const l = V.len(V.sub(p[i], p[i - 1])), n = Math.max(1, Math.ceil(l / paso)); for (let k = 1; k <= n; k++) o.push(V.mix(p[i - 1], p[i], k / n)); } return o; };
+// Tramo inicial de una línea: hasta la fracción k de su longitud
+export const tramo = (p, k0, k1) => { const L = largo(p), a = L * Math.max(0, k0), b = L * Math.min(1, k1), o = []; let s = 0; for (let i = 1; i < p.length; i++) { const l = V.len(V.sub(p[i], p[i - 1])); if (l < 1e-9) continue; if (s + l > a && s < b) { if (!o.length) o.push(V.mix(p[i - 1], p[i], Math.max(0, (a - s) / l))); o.push(V.mix(p[i - 1], p[i], Math.min(1, (b - s) / l))); } s += l; } return o; };
+// Curva suave por puntos (Catmull-Rom centrípeta), para manguitos y cables
+export const suave = (p, n = 12) => { const o = [], N = p.length; for (let i = 0; i < N - 1; i++) { const a = i ? p[i - 1] : V.sub(V.mul(p[0], 2), p[1]), b = p[i], c = p[i + 1], d = i + 2 < N ? p[i + 2] : V.sub(V.mul(p[N - 1], 2), p[N - 2]); const t0 = 0, t1 = t0 + Math.sqrt(V.len(V.sub(b, a))) + 1e-9, t2 = t1 + Math.sqrt(V.len(V.sub(c, b))) + 1e-9, t3 = t2 + Math.sqrt(V.len(V.sub(d, c))) + 1e-9; const mz = (p, q, x, y, t) => V.add(V.mul(p, (y - t) / (y - x)), V.mul(q, (t - x) / (y - x))); for (let k = 0; k < n; k++) { const t = t1 + ((t2 - t1) * k) / n; const A1 = mz(a, b, t0, t1, t), A2 = mz(b, c, t1, t2, t), A3 = mz(c, d, t2, t3, t); o.push(mz(mz(A1, A2, t0, t2, t), mz(A2, A3, t1, t3, t), t1, t2, t)); } } o.push(p[N - 1]); return o; };
+
 export const hex = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map((v) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); };
 
 // ───── materiales: [tipo, color, rugosidad, metal, extra]
@@ -71,9 +80,13 @@ export const luces = (c, s, k = 1, o = {}) => { const p = (x, y, z) => [c[0] + x
   return L; };
 
 export class Escena {
-  constructor(o = {}) { this.inst = []; this.reg = []; this.plato = o.plato ?? PLATO.grafito; this.luz = o.luz ?? luces([0, 0, 0.1], 0.5); this.cam = null; this.pos = { expo: 1, bloom: 0.05, vin: 0.25, sat: 1.06, contr: 0.25, ao: 2.5, clamp: 10, capas: 0, niebla: [0, 0, 0], nieblaD: 0, filtro: 4, ...o.pos }; this.suelo = o.suelo === undefined ? this.plato.suelo : o.suelo; }
+  constructor(o = {}) { this.inst = []; this.geo = []; this.reg = []; this.plato = o.plato ?? PLATO.grafito; this.luz = o.luz ?? luces([0, 0, 0.1], 0.5); this.cam = null; this.pos = { expo: 1, bloom: 0.05, vin: 0.25, sat: 1.06, contr: 0.25, ao: 2.5, clamp: 10, capas: 0, niebla: [0, 0, 0], nieblaD: 0, filtro: 4, ...o.pos }; this.suelo = o.suelo === undefined ? this.plato.suelo : o.suelo; }
   // Añade una pieza. o: corte (1..3), capa, tinte, emis, par
   pon(malla, mat, M = I, o = {}) { this.inst.push({ malla, mat, M, mask: o.capa || ['cristal', 'rayos', 'flujo'].includes(mat) || MAT[mat]?.type === 17 || MAT[mat]?.type === 8 || MAT[mat]?.type === 10 || MAT[mat]?.type === 16 ? 16 : o.corte ? 1 << o.corte : 1, tinte: o.tinte ?? null, emis: o.emis ?? 0, par: o.par ?? [0, 0, 0, 1] }); if (this.inst.at(-1).mask === 16) this.pos.capas = Math.max(this.pos.capas, o.maxCapas ?? 10); return this; }
+  // Tubo a lo largo de unos puntos en metros; o.v: dato por punto (0..1), o.rr: factor de radio por punto, o.seg, o.cerrado
+  tubo(pts, r, mat, M = I, o = {}) { const n = `~g${this.geo.length}`, cv = (o.v ? 1 : 0) + (o.rr ? 2 : 0); this.geo.push(`V ${n} ${n5(r)} ${o.seg ?? 20} ${o.cerrado ? 1 : 0} ${cv} ${pts.length} ` + pts.map((p, i) => js(p) + (o.v ? ' ' + n5(o.v[i]) : '') + (o.rr ? ' ' + n5(o.rr[i]) : '')).join(' ')); return this.pon(n, mat, M, o); }
+  // Mezcla de dos mallas con la misma topología (deformaciones); k puede salirse de 0..1
+  morfo(a, b, k, mat, M = I, o = {}) { const n = `~g${this.geo.length}`; this.geo.push(`W ${n} ${a} ${b} ${n5(k)}`); return this.pon(n, mat, M, o); }
   camara(p, t, fov = 28, o = {}) { this.cam = { p, t, fov, roll: o.roll ?? 0, sx: o.sx ?? 0, sy: o.sy ?? 0, ap: o.ap ?? 0, fd: o.fd ?? V.len(V.sub(t, p)) }; return this; }
   // Región que se retira para enseñar la sección: planos [nx, ny, nz, d] con n·p + d > 0 dentro de lo retirado
   region(planos, o = {}) { this.reg.push({ p: planos, col: o.col ?? [0.62, 0.64, 0.66], rough: o.rough ?? 0.30, metal: o.metal ?? 0.9, mezcla: o.mezcla ?? 0.65, trama: o.trama ?? 0 }); return this; }
@@ -93,6 +106,7 @@ export function cuadro(e0, e1, { out, w = 1920, h = 1080, spp = 6, frame = 0, t 
   s += `D ${js([...B.dz, ...B.dh, ...B.dn])}\nB ${js([...B.bgA, ...B.bgB, ...B.bgC, ...B.bgp])}\nG ${G ? `1 ${js([G.z, G.rough, G.refl, G.sombra, ...G.rebote])}` : '0 0 0 0 0 0 0 0'}\n`;
   s += `R ${e0.reg.length}\n` + e0.reg.map((r) => `${r.p.length} ${r.p.map(js).join(' ')} ${js([...r.col, r.rough, r.metal, r.mezcla, r.trama])}`).join('\n') + '\n';
   s += `P ${js([P.expo, P.bloom, P.vin, P.sat, P.contr, P.ao, P.clamp, P.capas, 0])} ${js(P.niebla)} ${n5(P.nieblaD)} ${P.filtro}\n`;
+  if (e0.geo.length) s += e0.geo.join('\n') + '\n';
   s += `I ${e0.inst.length}\n`;
   e0.inst.forEach((q, i) => { const r = e1.inst[i]?.malla === q.malla ? e1.inst[i] : q; const mv = q.M.some((v, k) => Math.abs(v - r.M[k]) > 1e-7); if (!(q.mat in id)) throw new Error(`material desconocido: ${q.mat}`); s += `${q.malla} ${id[q.mat]} ${q.mask} ${q.tinte ? 1 : 0} ${js(q.tinte ?? [1, 1, 1])} ${n5(q.emis)} ${js(q.par)} ${mv ? 1 : 0} ${js(q.M)}${mv ? ' ' + js(r.M) : ''}\n`; });
   return s + 'E\n';

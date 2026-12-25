@@ -1,0 +1,68 @@
+// Jaula antivuelco: tubos doblados, cordones de soldadura en cada unión y cálculo por elementos finitos (vigas 3D de 12 grados de libertad)
+import { V, I, mm, T, S, doblado, largo, tramo, remuestra, defMat } from './motor3.js';
+defMat('tuboAcero', { type: 2, col: '#8b8f94', rough: 0.30, metal: 1, bump: 0.05, scale: 3000 });
+defMat('tuboBlanco', { type: 0, col: '#dfe2e3', rough: 0.36, metal: 0, coat: 0.8, coatR: 0.08 });
+defMat('cordon', { type: 1, col: '#a7a39b', rough: 0.34, metal: 1, bump: 0.5, scale: 900 });
+defMat('fem', { type: 14, col: '#8b8f94', rough: 0.45, metal: 0.2, par: [16, 8, 0, 0, 0, 0, 0, 0] });
+defMat('femLiso', { type: 14, col: '#8f9492', rough: 0.45, metal: 0.1 });
+// [nombre, puntos (m), radio exterior (m), radio de doblado, espejo, orden de montaje]
+const RP = 0.0225, RS = 0.019; const y = (v) => -v;
+const P = [
+  ['arco', [[1.752, y(0.640), 0.232], [1.752, y(0.694), 0.760], [1.752, y(0.682), 0.950], [1.752, y(0.545), 1.276], [1.752, 0, 1.298], [1.752, 0.545, 1.276], [1.752, 0.682, 0.950], [1.752, 0.694, 0.760], [1.752, 0.640, 0.232]], RP, 0.12, 0, 0],
+  ['lateral', [[0.520, y(0.640), 0.232], [0.512, y(0.690), 0.810], [0.905, y(0.578), 1.206], [1.080, y(0.540), 1.262], [1.752, y(0.520), 1.279]], RP, [0, 0.16, 0.16, 0.2, 0], 1, 1],
+  ['parabrisas', [[0.905, y(0.578), 1.206], [0.895, 0, 1.226], [0.905, 0.578, 1.206]], RS, 0.4, 0, 2],
+  ['salpicadero', [[0.512, y(0.690), 0.806], [0.512, 0.690, 0.806]], RS, 0, 0, 2.3],
+  ['tirante', [[1.752, y(0.500), 1.281], [2.446, y(0.500), 0.872]], RP, 0, 1, 3],
+  ['arcoX', [[1.752, y(0.652), 0.330], [1.752, 0.560, 1.262]], RS, 0, 1, 4],
+  ['arnes', [[1.752, y(0.694), 0.790], [1.752, 0.694, 0.790]], RS, 0, 0, 4.6],
+  ['techoX', [[0.925, y(0.560), 1.214], [1.752, 0.500, 1.281]], RS, 0, 1, 5],
+  ['puertaA', [[0.518, y(0.654), 0.330], [1.752, y(0.693), 0.745]], RS, 0, 1, 6],
+  ['puertaB', [[0.514, y(0.686), 0.745], [1.752, y(0.651), 0.330]], RS, 0, 1, 6.4],
+  ['bajo', [[0.520, y(0.642), 0.250], [1.752, y(0.642), 0.250]], RS, 0, 1, 6.9],
+  ['refuerzo', [[0.518, y(0.668), 0.500], [0.905, y(0.578), 1.196]], RS, 0, 1, 7.3],
+  ['traseraX', [[1.752, y(0.500), 1.270], [2.446, 0.500, 0.872]], RS, 0, 1, 8],
+  ['costado', [[1.752, y(0.690), 0.700], [2.446, y(0.505), 0.860]], RS, 0, 1, 8.5],
+  ['torretas', [[2.446, y(0.505), 0.868], [2.446, 0.505, 0.868]], RS, 0, 0, 9],
+  ['delantera', [[0.512, y(0.660), 0.812], [0.110, y(0.575), 0.840]], RP, 0, 1, 9.6],
+  ['delBaja', [[0.516, y(0.655), 0.420], [0.200, y(0.500), 0.470]], RS, 0, 1, 10],
+];
+const esp = (p) => p.map((q) => [q[0], -q[1], q[2]]);
+export const TUBOS = []; for (const [n, p, r, R, e, o] of P) { const pts = doblado(p, R, 0.045); TUBOS.push({ n: n + (e ? 'I' : ''), pts, r, o, g: n }); if (e) TUBOS.push({ n: n + 'D', pts: esp(pts), r, o: o + 0.18, g: n }); }
+export const DURA = 10.6; // unidades de montaje: cada tubo tarda 1
+// Punto más cercano entre un punto y una línea
+const cerca = (q, p) => { let b = { d: 1e9 }; for (let i = 1; i < p.length; i++) { const a = p[i - 1], v = V.sub(p[i], a), l = V.dot(v, v), t = Math.max(0, Math.min(1, V.dot(V.sub(q, a), v) / l)), c = V.add(a, V.mul(v, t)), d = V.len(V.sub(q, c)); if (d < b.d) b = { d, i, t, c, dir: V.norm(v) }; } return b; };
+// Cada extremo se lleva al eje del tubo que lo recibe: así ninguna boca queda al aire
+TUBOS.forEach((a, ia) => { for (const f of [0, 1]) { const k = f ? a.pts.length - 1 : 0; let m = null; TUBOS.forEach((b, ib) => { if (ib === ia || (b.o > a.o + 0.5 && b.r <= a.r) || b.r < a.r) return; const c = cerca(a.pts[k], b.pts); if (c.d < 0.075 && (!m || c.d < m.d)) m = c; }); if (m && m.d > 1e-4) { const d = V.sub(m.c, a.pts[k]), n = a.pts.length; a.pts = a.pts.map((p, i) => V.add(p, V.mul(d, Math.max(0, 1 - Math.abs(i - k) / Math.min(n - 1, 8))))); } } });
+export const PIES = [['arco', 0], ['arco', 1], ['lateralI', 0], ['lateralD', 0]].map(([n, f]) => { const t = TUBOS.find((q) => q.n === n); return f ? t.pts.at(-1) : t.pts[0]; });
+// Cordones: curva de intersección del extremo de un tubo con el tubo que lo recibe
+export const CORDONES = []; TUBOS.forEach((a, ia) => { for (const f of [0, 1]) { const e = f ? a.pts.at(-1) : a.pts[0], d = V.norm(V.sub(f ? a.pts.at(-2) : a.pts[1], e)); let m = null; TUBOS.forEach((b, ib) => { if (ib === ia) return; const c = cerca(e, b.pts); if (c.d < 0.075 && Math.abs(V.dot(c.dir, d)) < 0.97 && (!m || c.d < m.c.d)) m = { c, b, ib }; }); if (!m || (m.b.o > a.o + 0.3 && m.c.d > 0.03)) continue; if (a.o < m.b.o && a.r >= m.b.r) continue; const u = V.norm(V.cross(Math.abs(d[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], d)), w = V.cross(d, u), cu = []; let ok = true; for (let k = 0; k < 40; k++) { const an = (2 * Math.PI * k) / 40, o = V.add(e, V.add(V.mul(u, a.r * Math.cos(an)), V.mul(w, a.r * Math.sin(an)))); /* distancia al eje receptor = radio */ const q = V.sub(o, m.c.c), dd = V.sub(d, V.mul(m.c.dir, V.dot(d, m.c.dir))), qq = V.sub(q, V.mul(m.c.dir, V.dot(q, m.c.dir))); const A = V.dot(dd, dd), B = 2 * V.dot(dd, qq), C = V.dot(qq, qq) - m.b.r ** 2, D = B * B - 4 * A * C; if (D < 0) { ok = false; break; } cu.push(V.add(o, V.mul(d, (-B + Math.sqrt(D)) / (2 * A)))); } if (ok) CORDONES.push({ pts: cu, o: a.o + 1 }); } });
+// ───── elementos finitos
+const E = 210e9, Gm = 80e9;
+function ldl(K, n, bw, F) { // Cholesky en banda, almacenamiento por filas K[i*bw + (i-j)]
+  for (let i = 0; i < n; i++) { const j0 = Math.max(0, i - bw + 1); for (let j = j0; j <= i; j++) { let s = K[i * bw + i - j]; const k0 = Math.max(j0, j - bw + 1); for (let k = k0; k < j; k++) s -= K[i * bw + i - k] * K[j * bw + j - k]; if (i === j) { if (s <= 0) throw new Error('matriz singular en ' + i); K[i * bw] = Math.sqrt(s); } else K[i * bw + i - j] = s / K[j * bw]; } }
+  return F.map((f) => { const x = Float64Array.from(f); for (let i = 0; i < n; i++) { let s = x[i]; for (let k = Math.max(0, i - bw + 1); k < i; k++) s -= K[i * bw + i - k] * x[k]; x[i] = s / K[i * bw]; } for (let i = n - 1; i >= 0; i--) { x[i] /= K[i * bw]; const v = x[i]; for (let k = Math.max(0, i - bw + 1); k < i; k++) x[k] -= K[i * bw + i - k] * v; } return x; }); }
+const viga = (a, b, r, esp_) => { const L = V.len(V.sub(b, a)), x = V.mul(V.sub(b, a), 1 / L); let yv = V.cross(Math.abs(x[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], x); yv = V.norm(yv); const z = V.cross(x, yv), ri = r - esp_, A = Math.PI * (r * r - ri * ri), Iy = (Math.PI / 4) * (r ** 4 - ri ** 4), J = 2 * Iy; const EA = (E * A) / L, GJ = (Gm * J) / L, a12 = (12 * E * Iy) / L ** 3, a6 = (6 * E * Iy) / L ** 2, a4 = (4 * E * Iy) / L, a2 = (2 * E * Iy) / L; const k = Array.from({ length: 12 }, () => new Float64Array(12)); const p = (i, j, v) => { k[i][j] = v; k[j][i] = v; }; p(0, 0, EA); p(6, 6, EA); p(0, 6, -EA); p(3, 3, GJ); p(9, 9, GJ); p(3, 9, -GJ); p(1, 1, a12); p(7, 7, a12); p(1, 7, -a12); p(1, 5, a6); p(1, 11, a6); p(5, 7, -a6); p(7, 11, -a6); p(5, 5, a4); p(11, 11, a4); p(5, 11, a2); p(2, 2, a12); p(8, 8, a12); p(2, 8, -a12); p(2, 4, -a6); p(2, 10, -a6); p(4, 8, a6); p(8, 10, a6); p(4, 4, a4); p(10, 10, a4); p(4, 10, a2); return { k, R: [x, yv, z], L, A, Iy, r }; };
+export function calcula() {
+  const nod = [], el = [], rig = []; for (const t of TUBOS) { t.i0 = nod.length; t.pts.forEach((p, i) => { nod.push(p); if (i) el.push([nod.length - 2, nod.length - 1, t.r, 0.0025]); }); }
+  // Uniones: extremos con el tubo que los recibe y cruces entre tubos
+  TUBOS.forEach((a, ia) => TUBOS.forEach((b, ib) => { if (ia === ib) return; for (const f of [0, a.pts.length - 1]) { let m = [1e9]; b.pts.forEach((q, j) => { const d = V.len(V.sub(a.pts[f], q)); if (d < m[0]) m = [d, j]; }); const c = cerca(a.pts[f], b.pts); if (c.d < 0.06) rig.push([a.i0 + f, b.i0 + m[1]]); } if (ib > ia && a.g.endsWith('X') | a.g.startsWith('puerta') | a.g === 'arcoX' | b.g === 'arnes') { let m = [1e9]; a.pts.forEach((p, i) => b.pts.forEach((q, j) => { const d = V.len(V.sub(p, q)); if (d < m[0]) m = [d, i, j]; })); if (m[0] < 0.05) rig.push([a.i0 + m[1], b.i0 + m[2]]); } }));
+  for (const [i, j] of rig) { if (V.len(V.sub(nod[i], nod[j])) < 1e-4) nod[j] = V.add(nod[j], [0, 0, 0.0005]); el.push([i, j, 0.03, 0.0299, 1]); }
+  // Renumeración de Cuthill–McKee inversa
+  const N = nod.length, ady = Array.from({ length: N }, () => new Set()); for (const [i, j] of el) { ady[i].add(j); ady[j].add(i); } const or = [], vi = new Uint8Array(N); for (;;) { let s = -1; for (let i = 0; i < N; i++) if (!vi[i] && (s < 0 || ady[i].size < ady[s].size)) s = i; if (s < 0) break; const q = [s]; vi[s] = 1; while (q.length) { const c = q.shift(); or.push(c); for (const k of [...ady[c]].sort((a, b) => ady[a].size - ady[b].size)) if (!vi[k]) { vi[k] = 1; q.push(k); } } } or.reverse(); const pos = new Int32Array(N); or.forEach((k, i) => { pos[k] = i; }); let bw = 0; for (const [i, j] of el) bw = Math.max(bw, Math.abs(pos[i] - pos[j])); bw = (bw + 1) * 6; const n = N * 6;
+  const ve = el.map(([i, j, r, e]) => viga(nod[i], nod[j], r, e));
+  const resuelve = (apoyos, cargas) => { const K = new Float64Array(n * bw); el.forEach(([i, j], q) => { const { k, R } = ve[q], g = [pos[i] * 6, pos[j] * 6]; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) for (let c = 0; c < 3; c++) for (let d = 0; d < 3; d++) { let s = 0; for (let u = 0; u < 3; u++) for (let v = 0; v < 3; v++) s += R[u][c] * k[a * 3 + u][b * 3 + v] * R[v][d]; const f = g[a >> 1] + (a & 1) * 3 + c, h = g[b >> 1] + (b & 1) * 3 + d; if (h <= f) K[f * bw + f - h] += s; } }); for (const [i, ks, kr] of apoyos) for (let c = 0; c < 6; c++) K[(pos[i] * 6 + c) * bw] += c < 3 ? (Array.isArray(ks) ? ks[c] : ks) : kr; const F = new Float64Array(n); for (const [i, f] of cargas) for (let c = 0; c < 3; c++) F[pos[i] * 6 + c] += f[c]; const [x] = ldl(K, n, bw, [F]); const U = nod.map((_, i) => [x[pos[i] * 6], x[pos[i] * 6 + 1], x[pos[i] * 6 + 2]]); // tensión máxima en la fibra exterior, media por nudo
+    const sg = new Float64Array(N), cn = new Float64Array(N); el.forEach(([i, j, r, e, rg], q) => { if (rg) return; const { k, R, A, Iy } = ve[q], u = []; for (const m of [i, j]) for (let h = 0; h < 2; h++) for (let c = 0; c < 3; c++) { let s = 0; for (let d = 0; d < 3; d++) s += R[c][d] * x[pos[m] * 6 + h * 3 + d]; u.push(s); } const f = k.map((l) => l.reduce((s, v, h) => s + v * u[h], 0)); [[i, 0], [j, 6]].forEach(([m, o]) => { const s = Math.abs(f[o]) / A + (Math.hypot(f[o + 4], f[o + 5]) * r) / Iy, t = (Math.abs(f[o + 3]) * r) / (2 * Iy); sg[m] += Math.sqrt(s * s + 3 * t * t); cn[m]++; }); }); return TUBOS.map((t) => t.pts.map((p, i) => ({ u: U[t.i0 + i], s: sg[t.i0 + i] / Math.max(1, cn[t.i0 + i]) }))); };
+  const nudo = (n_, f) => { const t = TUBOS.find((q) => q.n === n_); return t.i0 + Math.round((t.pts.length - 1) * f); };
+  // La chapa del casco sujeta los pies y, de forma elástica, montantes y techo
+  const pies = [nudo('arco', 0), nudo('arco', 1), nudo('lateralI', 0), nudo('lateralD', 0), nudo('tiranteI', 1), nudo('tiranteD', 1), nudo('delanteraI', 1), nudo('delanteraD', 1), nudo('delBajaI', 1), nudo('delBajaD', 1)]; const muelle = nod.map((_, i) => [i, 2.2e4, 0]);
+  const lat = []; for (const n_ of ['puertaAI', 'puertaBI', 'bajoI']) { const t = TUBOS.find((q) => q.n === n_); t.pts.forEach((p, i) => { const w = Math.exp(-(((p[0] - 1.16) / 0.20) ** 2)); lat.push([t.i0 + i, [0, 9000 * w, 0]]); }); }
+  const imp = resuelve([...muelle, ...pies.map((i) => [i, 6e6, 2e4])], lat);
+  const tor = resuelve([...muelle.map(([i]) => [i, 60, 0]), ...[nudo('tiranteI', 1), nudo('tiranteD', 1)].map((i) => [i, 1e9, 1e6]), [nudo('arco', 0), 4e5, 0], [nudo('arco', 1), 4e5, 0], [nudo('lateralI', 0), 6e4, 0], [nudo('lateralD', 0), 6e4, 0]], [[nudo('delanteraI', 1), [0, 0, 6000]], [nudo('delanteraD', 1), [0, 0, -6000]]]);
+  return { nudos: N, barras: el.length, bw, imp, tor }; }
+let cache = null; export const fem = () => { if (!cache) { cache = calcula(); for (const k of ['imp', 'tor']) { const v = cache[k].flat(), s = v.map((q) => q.s).sort((a, b) => a - b); cache[k].smax = s[Math.floor(s.length * 0.985)]; cache[k].umax = Math.max(...v.map((q) => V.len(q.u))); } } return cache; };
+// Dibuja la jaula. a: avance de montaje (0..1); caso: 'imp' | 'tor' con k (carga) y esc (deformación máx. visible en m); color 0..1
+export function jaula(e, { a = 1, m = I, mat = 'tuboAcero', caso = null, k = 1, esc = 0.12, color = 1, resalta = null, op = {}, solo = null, cordones = true, seg = 24 } = {}) {
+  const t = a * DURA, f = caso ? fem()[caso] : null; const ea = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  TUBOS.forEach((q, i) => { if (solo && !solo(q)) return; const g = ea(t - q.o); if (g <= 0.002) return; let p = q.pts, v = null; if (f) { const s = (esc / f.umax) * k; p = p.map((c, j) => V.add(c, V.mul(f[i][j].u, s))); v = f[i].map((c) => Math.min(1, (c.s / f.smax) * Math.abs(k))); } if (g < 0.999) { const n = q.g === 'arco' || (!q.n.endsWith('I') && !q.n.endsWith('D')) ? [0.5 - g / 2, 0.5 + g / 2] : [0, g]; p = tramo(p, ...n); v = v && null; } if (p.length < 2) return; const M = resalta ? resalta(q) ?? mat : mat; e.tubo(p, q.r, f && color > 0 ? 'fem' : M, m, { seg, v: v ?? (f ? p.map(() => 0) : undefined), ...op, ...(f ? { par: [1, 0, color, 1] } : {}) }); });
+  if (!solo && !f) for (const p of PIES) { const g = ea(t * 1.5); if (g > 0.02) e.pon('u_cubo', mat, mm(m, T(p[0], p[1], p[2] - 0.004), S(1.25 * g, 1.05 * g, 0.045)), op); }
+  if (cordones && !f) for (const c of CORDONES) { const g = ea((t - c.o) * 2.5); if (g > 0.01) { const p = g < 0.999 ? tramo([...c.pts, c.pts[0]], 0, g) : c.pts; if (p.length > 2) e.tubo(p, 0.0042, resalta || mat === 'tuboBlanco' ? (mat === 'tuboBlanco' ? mat : 'cordon') : 'cordon', m, { seg: 8, cerrado: g >= 0.999, ...op }); } } }
