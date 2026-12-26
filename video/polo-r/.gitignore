@@ -9,3 +9,5 @@ assets/clip/
 motor/sdk/
 motor/obj/
 motor/bin/
+!out/miniatura.jpg
+!out/miniatura-sin-texto.jpg

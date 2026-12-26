@@ -92,4 +92,4 @@ Unas 16 horas y media, del 25 de diciembre a las 15:30 al 26 a las 8:05 (hora pe
 - `src/rotulos.js` y `src/graficas.js`: textos, llamadas y gráficas.
 - `motor/`: el trazador, el generador de piezas y el túnel de viento.
 - `audio/`: música y efectos.
-- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh` y `empalma.sh`, que cambia solo el principio sin exportarlo todo) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` para los cortes, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro de todo lo que rueda, `agujeros.py` y `normales.py` para las piezas).
+- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh` y `empalma.sh`, que cambia solo el principio sin exportarlo todo), miniatura (`miniatura.mjs` calcula la imagen y `miniatura-texto.mjs` pone el texto) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` para los cortes, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro de todo lo que rueda, `agujeros.py` y `normales.py` para las piezas).
