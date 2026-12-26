@@ -12,6 +12,8 @@ export const L = {
   ...Object.fromEntries([1, 2, 3, 4].map((k) => ['n' + k, [28, 24, 14, 4, 20, M.texto(String(k), 18, W, { w: 800, st: 100, an: 'middle' })]])),
   ihi: [150, 30, 6, 6, 12, M.texto('IHI TURBO', 18, W, { w: 700, st: 110, ls: 1 })],
   front: [70, 24, 35, 5, 16, M.texto('FRONT', 14, W, { w: 600, st: 100, an: 'middle', ls: 1 })],
+  sparcoV: [46, 22, 4, 7, 40, `${M.texto('sparco', 8.4, W, { w: 520, st: 104, ls: 0.25 })}<rect x="1.2" y="2.3" width="34" height="0.9" fill="#fff"/>`],
+  ptt: [14, 8, 1.5, 2, 60, M.texto('PTT', 4.6, W, { w: 700, st: 118, ls: 0.4 })],
   prodrive: [430, 70, 6, 18, 5, M.texto('prodrive', 40, W, { w: 600, st: 125, ls: 10 })],
 };
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
