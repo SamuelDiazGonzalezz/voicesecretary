@@ -51,7 +51,7 @@ export function boxer(e, th, o = {}) {
   pon('carter', 'b_carter', 'negroCarter', I, co('carter')); pon('carter', 'b_carterTor', 'aceroOsc'); pon('filtro', 'b_filtro', 'negroBrillo2'); pon('filtro', 'b_filtroBase', 'fundEJ2');
   // Admisión
   pon('admision', 'b_ramalesA', 'aluPul', I, co('admision')); pon('admision', 'b_ramalesS', 'aluCep'); pon('admision', 'b_plenum', 'aluPul', I, co('admision')); pon('admision', 'b_bridaA', 'aluMec', I, co('admision'));
-  pon('mariposa', 'b_mariposa', 'aluMec'); pon('mariposa', 'b_mariposaPol', 'aceroPul'); pon('mariposa', 'b_clapeta', 'laton', mm(T(-0.170, 0, 0.224), RY(90 - (o.gas ?? 8) * 0.9)));
+  { const mk = o.mMar ?? I; pon('mariposa', 'b_mariposa', 'aluMec', mk); pon('mariposa', 'b_mariposaPol', 'aceroPul', mk); pon('mariposa', 'b_clapeta', 'laton', mm(mk, T(-0.170, 0, 0.224), RY(90 - (o.gas ?? 8) * 0.9))); }
   pon('conducto', 'b_tuboP', 'aluPul'); pon('conducto', 'b_mangP', 'manguitoAz'); pon('conducto', 'b_abraP', 'aceroPul');
   if (ve('inyeccion')) { pon('inyeccion', 'b_rail', 'anodAzul'); for (let i = 0; i < 4; i++) { const s = LADO[i]; if (o.cil && !o.cil.includes(i)) continue; pon('inyeccion', 'e_inyector', 'acero', mm(T(XQ[i], 0.2587 * s, 0.1162), RX(-s * 38.3), S(1, 1, 0.92))); } }
   if (o.bujias !== false && ve('bujias')) for (let i = 0; i < 4; i++) { if (o.cil && !o.cil.includes(i)) continue; const s = LADO[i], m = mm(T(XQ[i], 0.2165 * s, 0), RX(-s * 90)); pon('bujias', 'e_bujia', 'aceroPul', m); pon('bujias', 'e_bujiaCer', 'blanco', m); }

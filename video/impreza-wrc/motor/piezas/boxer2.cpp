@@ -74,6 +74,6 @@ PIEZA(b_polAlt) { return mueve(aX(gira(torno(redondea({ V2(8, -13), V2(29, -13),
 PIEZA(b_correa) { return mallar([](V p) { float d = casco2(V2(p.y, p.z), V2(0, 0), 67, V2(-178, 178), 30); return in(std::fabs(d - 2.0f) - 1.9f, std::fabs(p.x + 235) - 10.5f, 0.8f); }, V(-250, -218, -76), V(-220, 76, 218), 0.95f); }
 // Brida reglamentaria de 34 mm: anillo convergente-divergente en la boca del compresor (ejes del turbo), y letras IHI fundidas en la voluta
 PIEZA(b_brida) { return torno(redondea({ V2(24.8f, 36), V2(24.8f, 70), V2(38, 70), V2(38, 80), V2(30.5f, 88), V2(26.5f, 88), V2(18.9f, 74), V2(17, 66), V2(17, 61), V2(24, 36) }, { 0, 2, 1.5f, 2, 3, 3, 10, 6, 6, 0 }, true, 8), 128, true); }
-PIEZA(b_ihi) { const Letras& S = letras("ihi"); return mallar([&](V p) { float r = hipot(p.x, p.y); float a = std::atan2(p.y, p.x) * 180 / PI; float u = (a + 160) * PI / 180 * 53; return std::max(std::fabs(p.z - 29.2f) - 2.6f, S(u * 1.45f, (r - 47) * 1.45f) / 1.45f); }, V(-66, -66, 25), V(20, 40, 33), 0.55f); }
+PIEZA(b_ihi) { const Letras& S = letras("ihi"); return mallar([&](V p) { float r = hipot(p.x, p.y); float a = std::atan2(p.y, p.x) * 180 / PI; float u = (-76 - a) * PI / 180 * 53; return std::max(std::fabs(p.z - 29.2f) - 2.6f, S(u * 1.45f, (r - 47) * 1.45f) / 1.45f); }, V(-66, -66, 25), V(20, 40, 33), 0.55f); }
 // Toma de carbono desde la caja de filtro hasta el compresor (ejes del motor)
 PIEZA(b_tomaT) { return tuboHueco(curva({ V(0, 0, 88), V(0, 0, 118), V(26, 14, 150), V(80, 60, 160), V(150, 110, 128) }, 14), 37, 34.5f, 56); }

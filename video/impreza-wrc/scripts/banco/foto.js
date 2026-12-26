@@ -1,0 +1,7 @@
+// Bancos de comprobación: la maqueta vista con la cámara de cada fotografía
+import { Escena, T, I, mm } from '../../src/motor3.js'; import { estudio } from '../../src/planos/base.js'; import { boxer } from '../../src/boxer.js'; import { FOTOS, resuelve, enMarco } from '../camara-foto.mjs'; import { SU } from '../../src/planos/comun.js'; import { todo } from '../../src/conjunto.js';
+const C = (id) => { const f = FOTOS[id]; return resuelve(f.p.map(([p, q, w]) => [p, enMarco(f, q), w]), f.q0).c; };
+const mira = (e, c, dz = 0) => { e.cam = { ...e.cam, p: [c.p[0], c.p[1], c.p[2] + dz], t: [c.t[0], c.t[1], c.t[2] + dz], fov: c.fov, sx: 0, sy: 0, roll: c.roll, ap: 0, fd: 1 }; return e; };
+export const motor = (t) => { const e = estudio('claro', [0, 0, 0.2], 0.7, 1, { pos: { ao: 0.25 } }); boxer(e, 60, { m: SU, tubo: false }); return mira(e, C('motor'), 0.207); };
+export const frente = (t) => { const e = estudio('claro', [0, 0, 0.2], 0.7, 1, { pos: { ao: 0.25 } }); boxer(e, 60, { m: SU, tubo: false, cinta: false, sin: ['dist', 'tapaD', 'tapaI', 'bobinasD', 'bobinasI', 'arbolesD', 'arbolesI', 'poleas', 'colector', 'pantalla', 'subida', 'turbo', 'conducto'] }); return mira(e, C('frente'), 0.207); };
+export const vano = (t) => { const e = estudio('claro', [-0.3, 0, 0.5], 1.3, 1, { pos: { ao: 0.5 } }); todo(e, { tierra: true, sin: ['interior', 'jaula', 'casco'], sinCuerpo: ['capo', 'lunas'] }); return mira(e, C('vano')); };

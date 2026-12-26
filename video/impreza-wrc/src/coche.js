@@ -17,18 +17,19 @@ defMat('rotulo', { type: 0, col: '#eef0f0', rough: 0.45 }); defMat('rotAmarillo'
 defMat('matri', { type: 15, col: '#e0a53a', rough: 0.4, coat: 0.6, coatR: 0.08, tex: ['matri', -1, -1, -1], axis: [0, 0, 1], col2: [1, 0, 0], par: [0.524, 0.112, 0, 0, 0, 0, 0, 0] });
 export const PANELES = ['capo', 'puertaI', 'puertaD', 'malet', 'parF', 'parT', 'casco'];
 export const EJE = { del: 0.004, tras: 2.52, via: 0.765, R: 0.325 };
+defMat('cajaFaro', { type: 0, col: '#26282c', rough: 0.5, coat: 0.2, coatR: 0.3 });
 export function rueda(e, x, y, z, o = {}) { const { giro = 0, vira = 0, caida = 0, tierra = false, m = I, op = {} } = o; const lado = y < 0 ? 90 : -90; const M = mm(m, T(x, y, z), RZ(vira), RX(y < 0 ? caida : -caida), RX(lado), RZ(y < 0 ? giro : 180 - giro)); const k = tierra ? '15' : '18'; e.pon('r_llanta' + k, o.mat ?? (tierra ? 'llantaPlata' : 'llanta'), M, op).pon('r_goma' + k, 'goma2', M, op).pon('r_tuercas', 'aceroOsc', M, op).pon('r_rotulo' + k, 'rotAmarillo', M, op); return M; }
 // o.off(nombre) → desplazamiento [x,y,z] para el despiece; o.sin: grupos que no se pintan; o.alt: subida de la carrocería
 export function carroceria(e, o = {}) {
   const off = o.off ?? (() => [0, 0, 0]), sin = new Set(o.sin ?? []), z = o.alt ?? 0, pint = o.pintura ?? 'librea'; const M0 = o.m ?? I; const pon = (g, n, mat, ex) => { if (sin.has(g) || o.sinPieza?.includes(n)) return; const d = off(g); e.pon(n, o.todo ?? mat, mm(M0, T(d[0], d[1], d[2] + z), o.gir?.(g) ?? I), { ...(o.op ?? {}), ...(ex ?? {}) }); };
   const vd = o.vidrio ?? 'lunaTint'; for (const p of PANELES) pon(p, 'c_' + p, pint); const bl = pint === 'librea' ? 'azulCoche' : pint;
   pon('casco', 'c_toma', bl); pon('capo', 'c_tomaCapo', bl); pon('malet', 'c_aleron', pint); pon('parF', 'c_tapaAnt', pint); pon('parF', 'c_labio', 'faldon'); pon('parF', 'c_bocaMarco', 'negroMate'); pon('parF', 'c_bocaCanal', 'carbono'); pon('parF', 'c_malla', 'acero'); pon('parF', 'c_interCaja', 'reflectorMate'); pon('parF', 'c_tomaCaja', 'negroMate'); pon('parF', 'c_inter', 'ambar');
-  pon('casco', 'c_parrilla', 'platino'); pon('casco', 'c_parrMarco', bl);
-  pon('capo', 'c_rejCapo', 'negroMate'); pon('capo', 'c_pasadores', 'aceroPul'); pon('casco', 'c_antenas', 'negroMate'); pon('casco', 'c_pasos', 'negroMate');
+  pon('capo', 'c_parrilla', 'platino'); pon('capo', 'c_parrMarco', bl);
+  pon('capo', 'c_rejCapo', 'negroMate'); pon('capo', 'c_pasadores', 'aceroPul'); pon('casco', 'c_antenas', 'negroMate'); pon('casco', 'c_pasos', o.matPasos ?? 'negroMate');
   for (const [p, l] of [['puertaI', 'I'], ['puertaD', 'D']]) { pon(p, 'c_tiradores' + l, bl); pon(p, 'c_espejos' + l, 'carbono'); pon(p, 'c_espejoLuna' + l, 'cromo'); if (!sin.has('lunas')) pon(p, 'c_lunaP' + l, vd); }
-  pon('casco', 'c_bajos', 'negroMate'); pon('casco', 'c_faroCaja', 'reflectorMate'); pon('casco', 'c_faroMod', 'reflector'); pon('casco', 'c_faroLenteI', 'tulipa'); pon('casco', 'c_faroLenteE', 'tulipa');
+  pon('casco', 'c_bajos', 'negroMate'); pon('casco', 'c_faroCaja', o.matFaro ?? 'reflectorMate'); pon('casco', 'c_faroMod', 'reflector'); pon('casco', 'c_faroLenteI', 'tulipa'); pon('casco', 'c_faroLenteE', 'tulipa');
   pon('casco', 'c_pilotoCaja', 'reflectorMate'); pon('casco', 'c_pilotoR', 'tulipaRoja'); pon('casco', 'c_pilotoB', 'tulipaBlanca'); pon('parT', 'c_escape', 'titanio'); pon('parT', 'c_escapeT', 'negroMate');
   pon('lunas', 'c_lunaDel', vd); pon('lunas', 'c_lunaCI', vd); pon('lunas', 'c_lunaCD', vd); pon('lunas', 'c_luneta', vd); pon('lunas', 'c_gomas', 'gomaLuna'); pon('casco', 'c_limpias', 'negroMate'); pon('casco', 'c_vierte', 'negroMate');
-  if (o.pintura !== 'piel') { pon('lunas', 'c_rotLunas', 'rotulo'); pon('casco', 'c_rotSti', 'rojoSti'); pon('parF', 'c_rotPar', 'rotAmarillo'); if (!sin.has('parT')) { const d = off('parT'); e.pon('c_matricula', 'matri', mm(M0, T(d[0], d[1], d[2] + z), T(3.474, 0, 0.402), RZ(90), RX(90)), o.op); } }
+  if (o.pintura !== 'piel') { pon('lunas', 'c_rotLunas', 'rotulo'); pon('capo', 'c_rotSti', 'rojoSti'); pon('parF', 'c_rotPar', 'rotAmarillo'); if (!sin.has('parT')) { const d = off('parT'); e.pon('c_matricula', 'matri', mm(M0, T(d[0], d[1], d[2] + z), T(3.474, 0, 0.402), RZ(90), RX(90)), o.op); } }
 }
 export function coche(e, o = {}) { carroceria(e, o); if (o.ruedas !== false) for (const x of [EJE.del, EJE.tras]) for (const s of [-1, 1]) rueda(e, x, s * EJE.via, EJE.R, { giro: o.giro ?? 0, vira: x === EJE.del ? o.vira ?? 0 : 0, tierra: o.tierra, m: o.m, op: o.op, caida: o.caida ?? 1.2 }); if (!(o.sin ?? []).includes('interior')) e.pon('c_tina', 'negroMate', mm(o.m ?? I, T(0, 0, o.alt ?? 0)), o.op); }
