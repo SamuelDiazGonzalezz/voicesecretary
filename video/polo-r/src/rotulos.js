@@ -56,7 +56,7 @@ RT_.tri = g((h) => { h.velo('abajo', 0.85, 420, 0); for (const [i, s, t] of [[0,
 RT_.refrigeracion = g((h) => { h.velo('izq', 0.7, 760, 1.6); h.llamada(ap(INTER, [-0.03, -0.16, -0.02]), null, 'Intercooler frontal', { en: [496, 830], t0: h.en(54, 'intercooler') - 0.15, tam: 48 }); h.llamada(ap(RADI, [-0.03, -0.12, 0.10]), null, 'Radiadores inclinados', { en: [560, 330], t0: h.en(54, 'radiadores') - 0.15, tam: 48 }); });
 // ───── transmisión
 RT_.caja = c((h) => { const b = h.en(57) - 0.05; h.rotulo('Caja secuencial transversal', MG, SUB, { t0: h.en(56, 'caja') - 0.15, tam: R2, sub: 'Seis velocidades', ts: h.en(56, 'caja') + 0.2, t1: b }); h.rotulo('Xtrac', MG, SUB, { t0: h.en(57, 'colaboración') - 0.25, tam: R1, sub: 'Fabricada en colaboración' }); });
-RT_.palanca = g((h) => { h.velo('abajo', 0.78, 440); bajo(h, 'Palanca secuencial', { t0: 0.7, sub: '2013 y 2014', ts: 0.3 }); });
+RT_.palanca = g((h) => { h.velo('abajo', 0.78, 440); bajo(h, 'Palanca secuencial', { t0: 0.35, sub: '2013 y 2014', ts: 0.75 }); });
 RT_.barril = g((h) => { h.velo('abajo', 0.7, 420); bajo(h, 'Barril selector', { t0: 0.35 }); });
 RT_.levas = g((h) => dos(h, 'Levas detrás', 'del volante', MG, SUB, { t0: h.en(60, 'levas') - 0.15, sub: '2015' }));
 RT_.actuador = g((h) => bajo(h, 'Sistema electrohidráulico', { t0: h.en(61, 'sistema') - 0.15 }));
