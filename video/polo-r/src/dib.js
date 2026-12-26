@@ -1,7 +1,7 @@
 // Dibujo 2D del montaje: textos con máscara, llamadas, cotas en perspectiva, cifras, gráficas y transiciones. Todo depende solo del tiempo que se le pasa.
 import { W, H, P, V } from './linea.js'; import { sat, mez, pr, cur, pe } from './curvas.js'; import { V as Ve } from './motor3.js';
 export const MG = 120; // margen
-export const TONO = { c: { tx: '#0d1b2e', sub: '#46566b', li: 'rgba(13,27,46,.62)', ac: '#0b4fb3', fondo: '#e4e7ea', pu: 'rgba(255,255,255,.82)' }, g: { tx: '#ffffff', sub: '#c3cedb', li: 'rgba(255,255,255,.72)', ac: '#6bb8ff', fondo: '#232c38', pu: 'rgba(12,18,28,.62)' } };
+export const TONO = { c: { tx: '#0d1b2e', sub: '#2e3d52', li: 'rgba(13,27,46,.62)', ac: '#0b4fb3', fondo: '#e4e7ea', pu: 'rgba(255,255,255,.82)' }, g: { tx: '#ffffff', sub: '#c3cedb', li: 'rgba(255,255,255,.72)', ac: '#6bb8ff', fondo: '#232c38', pu: 'rgba(12,18,28,.62)' } };
 export const AZ = ['#0a2f7a', '#1c6fd6', '#7db9f2'], GRIS = '#8b96a4';
 export const jost = (p, w = 500) => `${w} ${p}px Jost`, arch = (p, w = 400) => `${w} ${p}px Archivo`;
 const px = (f) => parseFloat(f.match(/([\d.]+)px/)[1]);

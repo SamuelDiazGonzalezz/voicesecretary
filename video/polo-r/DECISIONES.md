@@ -74,6 +74,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 15. Esquina delantera rehecha: el amortiguador estaba vertical y en las fotos va inclinado. Cambiaron la torreta, la mangueta, la dirección y la estabilizadora, y se volvieron a calcular todos los planos donde aparecen.
 16. Vano motor comparado con la foto a la misma escala: el panel del parabrisas tapaba las torretas y la cúpula del amortiguador era demasiado plana. Se rehicieron la cúpula, el mando rojo, la torreta, el ala que baja hacia delante y el tubo que va al cortafuegos.
 17. Repaso segundo a segundo del montaje con las imágenes definitivas. Los puntos de las llamadas llevan ahora un disco de contraste para verse sobre cualquier fondo, el manómetro ya no toca el motor y la transición con zoom es continua.
+18. Contraste de los textos medido con programa en todo el vídeo, contra lo que cada uno tiene detrás. Se oscureció la letra pequeña del estudio claro, y «Asfalto» espera ahora a que la rueda salga de cuadro.
 
 ## Estructura del código
 
@@ -83,4 +84,4 @@ Lo que se mueve se calcula; no está animado a ojo.
 - `src/rotulos.js` y `src/graficas.js`: textos, llamadas y gráficas.
 - `motor/`: el trazador, el generador de piezas y el túnel de viento.
 - `audio/`: música y efectos.
-- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` para los cortes, `legible.mjs` para los rótulos, `agujeros.py` y `normales.py` para las piezas).
+- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` para los cortes, `legible.mjs` y `contraste.mjs` para los rótulos, `agujeros.py` y `normales.py` para las piezas).

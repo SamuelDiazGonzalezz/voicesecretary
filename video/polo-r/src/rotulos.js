@@ -87,7 +87,7 @@ RT_.pinza = c((h) => { const b = h.en(90, 'cuatro') - 0.6; bajo(h, 'Pinza monobl
 RT_.ejes = g((h) => h.rotulo('En ambos ejes', MG, 190, { t0: 0 }));
 RT_.mordisco = g((h) => { h.rotulo('Discos ventilados', MG, 838, { t0: 0.1 }); h.rotulo('de acero', MG, BAJO, { t0: 0.3 }); });
 const diam = (h, d, s, t0, t1) => { const q = DISCO; h.cota([q[0], q[1], q[2] + d / 2], [q[0], q[1], q[2] - d / 2], [d / 2 + 0.082, 0, 0], s, { t0, t1, tam: 92, dx: 34, dy: 32, al: 'i' }); };
-RT_.discoAsf = c((h) => { const tr = h.en(93, 'refrigeración'); h.rotulo('Asfalto', MG, 216, { t0: h.en(92) + 0.1, t1: tr - 1.0, tam: R1 }); diam(h, 0.355, '355 mm', h.en(93, '355') - 0.35, tr - 1.1); h.llamada([-0.41, -0.636, 0.306], null, 'Refrigeración forzada', { en: [560, 250], lado: -1, t0: tr - 0.5, tam: 56 }); });
+RT_.discoAsf = c((h) => { const tr = h.en(93, 'refrigeración'); h.rotulo('Asfalto', MG, 216, { t0: 0.92, t1: tr - 1.0, tam: R1 }); diam(h, 0.355, '355 mm', h.en(93, '355') - 0.35, tr - 1.1); h.llamada([-0.41, -0.636, 0.306], null, 'Refrigeración forzada', { en: [560, 250], lado: -1, t0: tr - 0.5, tam: 56 }); });
 RT_.discoTie = c((h) => { const tc = h.en(94, 'caber'); h.rotulo('Tierra', MG, 216, { t0: h.en(94, 'tierra') - 0.15, t1: tc - 0.4, tam: R1 }); diam(h, 0.300, '300 mm', h.en(94, '300') - 0.1, tc - 0.45); dos(h, 'Llanta de', '15 pulgadas', MG, 294, { t0: h.en(94, 'llantas') - 0.1 }); });
 RT_.bomba = c((h) => { bajo(h, 'Doble bomba', { t0: h.en(95, 'doble') - 0.15 }); });
 RT_.mando = c((h) => h.llamada([0.887, -0.13, 0.60], null, 'Repartidor de frenada', { en: [720, 230], lado: -1, t0: h.en(96, 'ajustar') - 0.75, tam: 60 }));
