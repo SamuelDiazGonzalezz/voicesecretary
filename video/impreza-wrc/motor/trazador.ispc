@@ -9,7 +9,7 @@ typedef float<2> vec2;
 #define PI 3.14159265f
 
 struct Rect { float c[3], u[3], v[3], n[3]; float hu, hv; float e[3]; float soft; };
-struct Region { int n; float p[6][4]; float col[3]; float rough, metal, mezcla, trama; float term[6]; };
+struct Region { int n; float p[6][4]; float col[3]; float rough, metal, mezcla, trama; float term[6]; int une[2]; }; // une: regiones que se suman a esta (corte escalonado)
 struct Mat { int type; int tex[4]; float col[3]; float rough, metal, spec, coat, coatR, bump, scale; float col2[3]; float axis[3]; float org[3]; float par[8]; };
 struct Inst { float o2w[12]; float w2o[12]; int mesh, mat, mask, tint; float col[3], emis; float par[4]; float m0[12], m1[12]; int grp; float ngm[9]; }; // grp: fundida en un grupo; ngm lleva la normal del grupo a la pieza
 struct MeshS { const uniform float* uniform pos; const uniform float* uniform nrm; const uniform float* uniform uv; const uniform float* uniform val; const uniform int* uniform idx; int nt; int pad; };
@@ -20,6 +20,7 @@ struct Scene {
   const Inst* uniform inst; const MeshS* uniform mesh; const Mat* uniform mat; const Tex* uniform tex;
   int nl; Rect L[10];
   int nreg; Region reg[3];
+  int nq; float qk, qb, qs; float qp[4]; float qf[14][5]; // cámara térmica: mezcla, fondo, borde, plano de barrido y focos (centro, radio, intensidad)
   float dz[3], dh[3], dn[3]; float domeE[33][3]; int ntira; float tira[8][12]; // tiras: dirección, eje largo, semiancho y semialto (tangentes), color, borde
   int ground; float gz, grough, grefl, gshadow; float gb[3];
   float bgA[3], bgB[3], bgC[3]; float bgp[6];
@@ -134,11 +135,16 @@ static inline void span(const Region* uniform R, vec3 o, vec3 d, float &ta, floa
     else { float t = -on / dn; if (dn > 0) ta = max(ta, t); else if (t < tb) { tb = t; nb = V3(R->p[i][0], R->p[i][1], R->p[i][2]); } }
   }
 }
+// Unión de una región con las que la prolongan
+static inline void spanU(const Scene* uniform sc, uniform int r, vec3 o, vec3 d, float &ta, float &tb, vec3 &nb) {
+  span(&sc->reg[r], o, d, ta, tb, nb);
+  for (uniform int k = 0; k < 2; k++) { uniform int u = sc->reg[r].une[k]; if (u <= 0) continue; float a, b; vec3 n; span(&sc->reg[u - 1], o, d, a, b, n); if (a < b) { if (ta >= tb) { ta = a; tb = b; nb = n; } else { if (a <= tb + 1e-6f && b > tb) { tb = b; nb = n; } if (b >= ta - 1e-6f && a < ta) ta = a; } } }
+}
 // Lo más cercano entre lo macizo y lo cortado. Los sólidos con corte se tapan con su sección exacta.
 static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, Hit &h, uniform bool coh) {
   isect(sc, o, d, tn, tf, time, 1, h, coh);
   for (uniform int r = 0; r < sc->nreg; r++) {
-    float ta, tb; vec3 nb; span(&sc->reg[r], o, d, ta, tb, nb);
+    float ta, tb; vec3 nb; spanU(sc, r, o, d, ta, tb, nb);
     uniform unsigned int m = 2u << r; float lim = h.inst >= 0 ? h.t : tf; Hit g;
     bool vacio = ta >= tb || tb <= tn;
     float f1 = vacio ? lim : min(lim, ta); g.inst = -1; g.cap = 0; g.t = lim;
@@ -154,7 +160,7 @@ static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
 static bool tapado(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time) {
   bool r0 = occl(sc, o, d, tn, tf, time, 1);
   for (uniform int r = 0; r < sc->nreg; r++) if (!r0) {
-    float ta, tb; vec3 nb; span(&sc->reg[r], o, d, ta, tb, nb); uniform unsigned int m = 2u << r;
+    float ta, tb; vec3 nb; spanU(sc, r, o, d, ta, tb, nb); uniform unsigned int m = 2u << r;
     bool vacio = ta >= tb || tb <= tn;
     if (vacio) { if (occl(sc, o, d, tn, tf, time, m)) r0 = true; }
     else {
@@ -244,6 +250,16 @@ static vec3 calor(float x) {
   vec3 c0 = V3(0.020f, 0.075f, 0.260f), c1 = V3(0.015f, 0.290f, 0.480f), c2 = V3(0.130f, 0.500f, 0.260f), c3 = V3(0.880f, 0.600f, 0.045f), c4 = V3(0.800f, 0.045f, 0.018f);
   vec3 r = mix3(c0, c1, sstep(0.0f, 0.25f, x)); r = mix3(r, c2, sstep(0.25f, 0.50f, x)); r = mix3(r, c3, sstep(0.5f, 0.75f, x)); return mix3(r, c4, sstep(0.75f, 1.0f, x));
 }
+// Escala de una cámara térmica: del azul casi negro al amarillo claro
+static vec3 hierro(float x) {
+  x = sat(x); vec3 r = mix3(V3(0.004f, 0.007f, 0.030f), V3(0.040f, 0.014f, 0.150f), sstep(0.0f, 0.24f, x)); r = mix3(r, V3(0.400f, 0.018f, 0.105f), sstep(0.20f, 0.46f, x)); r = mix3(r, V3(0.880f, 0.150f, 0.012f), sstep(0.42f, 0.66f, x)); r = mix3(r, V3(1.0f, 0.560f, 0.035f), sstep(0.64f, 0.84f, x)); return mix3(r, V3(1.0f, 0.930f, 0.560f), sstep(0.84f, 1.0f, x));
+}
+static void termico(const Scene* uniform sc, vec3 p, vec3 d, Surf &s) {
+  float w = sc->qk * sstep(-sc->qs, sc->qs, p.x * sc->qp[0] + p.y * sc->qp[1] + p.z * sc->qp[2] + sc->qp[3]);
+  cif (w > 0) { float q = 1 - sc->qb; for (uniform int k = 0; k < sc->nq; k++) { vec3 v = p - V3(sc->qf[k][0], sc->qf[k][1], sc->qf[k][2]); q *= 1 - sc->qf[k][4] * ex(-dot(v, v) / (sc->qf[k][3] * sc->qf[k][3])); }
+    float c0 = sat(-dot(s.ns, d)); float lum = s.alb.x * 0.3f + s.alb.y * 0.6f + s.alb.z * 0.1f; float x = (1 - q) * (0.86f + 0.14f * c0) + 0.03f * (lum - 0.3f); vec3 c = hierro(x);
+    s.alb = mix3(s.alb, c * 0.30f, w); s.em = mix3(s.em, c * (0.42f + 0.40f * c0), w); s.metal = mixf(s.metal, 0.0f, w); s.rough = mixf(s.rough, 0.75f, w); s.coat = s.coat * (1 - w); s.spec = mixf(s.spec, 0.25f, w); }
+}
 static inline float linea(float d, float w, float fp) { return 1 - sstep(w - fp * 0.7f, w + fp * 0.7f, abs(d)); }
 
 static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, float fp, uniform bool full, Surf &s) {
@@ -271,7 +287,7 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
         float fr0 = 1; for (uniform int k = 0; k < 4; k++) { vec3 c0 = p - V3(R->term[0], R->term[1] + (k - 1.5f) * R->term[3], R->term[2]); float a = 0.97f * ex(-pow(len(c0) / R->term[4], 1.25f)); vec3 c1 = c0 - V3(0.052f, 0, 0.022f); float b = 0.72f * ex(-pow(len(c1) / (R->term[4] * 0.8f), 1.3f)); fr0 *= (1 - a) * (1 - b); }
         vec3 c = calor(sat(1.06f * (1 - fr0))); s.alb = mix3(s.alb, c, R->term[5]); s.em = c * (0.12f * R->term[5]); }
     }
-    s.eps = 2e-5f + 2e-6f * h.t; return;
+    if (sc->nq > 0) termico(sc, p, d, s); s.eps = 2e-5f + 2e-6f * h.t; return;
   }
   cif (type == 1) { // fundición: grano fino y manchas suaves
     vec3 g, g2, g3; float a = vnoise(po * sc1, g); float b = vnoise(po * (sc1 * 2.7f) + 17.3f, g2); float c = vnoise(po * (sc1 * 0.06f) + 5.1f, g3);
@@ -362,6 +378,7 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
   if (full && (dn.x != 0 || dn.y != 0 || dn.z != 0)) {
     dn = dn - no * dot(dn, no); vec3 nb = toWorldN(sc, h.inst, norm(no - dn)); float q = dot(nb, d); if (q > -0.02f) nb = norm(nb - d * (q + 0.02f)); s.ns = nb;
   }
+  if (sc->nq > 0 && type != 9 && type != 8 && type != 10 && type != 16 && type != 17) termico(sc, p, d, s);
   s.eps = 2e-5f + 2e-6f * h.t + 1e-6f * (abs(p.x) + abs(p.y) + abs(p.z));
 }
 
