@@ -31,3 +31,9 @@ Cuando el cliente pida «clipéalo» un vídeo largo, se hace así. El ejemplo c
   (`ONLY_TIKTOK=1` para programar solo TikTok)
   (textos en `clips/posts.json`, horas en `WHEN`).
 - Para quitar publicaciones programadas: `DELETE /v1/posts/{id}` (los ids quedan en `reels/scheduled.json`).
+
+## Portada (thumbnail) de cada clip
+Si el cliente da una imagen de portada (ejemplo: `video/polo-r/scripts/zernio-schedule.py`), se sube como JPG 1080×1920 con `/media/presign` y se manda así:
+- **YouTube y Facebook**: `mediaItems[0].thumbnail` con la URL pública de la imagen.
+- **TikTok**: `tiktokSettings.video_cover_image_url`, y de reserva `video_cover_timestamp_ms` apuntando a la imagen final del clip.
+- La portada solo se puede confirmar cuando el clip ya está publicado.

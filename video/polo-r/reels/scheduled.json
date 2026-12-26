@@ -1,0 +1,66 @@
+[
+ {
+  "clip": 1,
+  "when": "2026-12-27T08:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1798310942624_7c688c4898732672_polo-r-reel1.mp4",
+  "cover": "https://media.zernio.com/temp/1798310941591_07cfadc531a41471_portada.jpg",
+  "postId": "6b300c20fa68b1bed8373dac",
+  "tiktokPostId": "6b300c223763a875c116f971"
+ },
+ {
+  "clip": 2,
+  "when": "2026-12-27T12:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1798310949958_d3aab59bc33ef560_polo-r-reel2.mp4",
+  "cover": "https://media.zernio.com/temp/1798310949058_b58b2df97b148430_portada.jpg",
+  "postId": "6b300c278eec06c648b1f642",
+  "tiktokPostId": "6b300c29fa68b1bed8373df5"
+ },
+ {
+  "clip": 3,
+  "when": "2026-12-27T16:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1798310956646_fca252ee5e5b44a8_polo-r-reel3.mp4",
+  "cover": "https://media.zernio.com/temp/1798310955762_fb2edb2fcd0a2821_portada.jpg",
+  "postId": "6b300c2e3763a875c116f9bc",
+  "tiktokPostId": "6b300c2f3763a875c116f9ca"
+ },
+ {
+  "clip": 4,
+  "when": "2026-12-27T20:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1798310962295_bf14aa4e14670314_polo-r-reel4.mp4",
+  "cover": "https://media.zernio.com/temp/1798310961288_56e3720da626f001_portada.jpg",
+  "postId": "6b300c348eec06c648b1f67b",
+  "tiktokPostId": "6b300c363763a875c116f9f3"
+ },
+ {
+  "clip": 5,
+  "when": "2026-12-28T00:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1798310970575_dd98da0ae4dbf7af_polo-r-reel5.mp4",
+  "cover": "https://media.zernio.com/temp/1798310969455_d53f18f620a8ae7e_portada.jpg",
+  "postId": "6b300c3c3763a875c116fa20",
+  "tiktokPostId": "6b300c3e8eec06c648b1f6c0"
+ },
+ {
+  "clip": 6,
+  "when": "2026-12-28T04:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1798310978080_1032fefd81cab01d_polo-r-reel6.mp4",
+  "cover": "https://media.zernio.com/temp/1798310977164_b262ffe5549198e4_portada.jpg",
+  "postId": "6b300c43fa68b1bed8373e81",
+  "tiktokPostId": "6b300c453763a875c116fa5f"
+ },
+ {
+  "clip": 7,
+  "when": "2026-12-28T08:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1798310984636_dd2d9088f70a03eb_polo-r-reel7.mp4",
+  "cover": "https://media.zernio.com/temp/1798310983753_a8a4dfcba1a753cf_portada.jpg",
+  "postId": "6b300c4afa68b1bed8373e9f",
+  "tiktokPostId": "6b300c4d25e17b9198f7724d"
+ },
+ {
+  "clip": 8,
+  "when": "2026-12-28T12:00:00Z",
+  "mediaUrl": "https://media.zernio.com/temp/1798310991816_a2d013eff72a5da7_polo-r-reel8.mp4",
+  "cover": "https://media.zernio.com/temp/1798310990960_eb350244042fc029_portada.jpg",
+  "postId": "6b300c51fa68b1bed8373eca",
+  "tiktokPostId": "6b300c53fa68b1bed8373ed1"
+ }
+]
