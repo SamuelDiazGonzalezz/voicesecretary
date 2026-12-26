@@ -78,10 +78,11 @@ Lo que se mueve se calcula; no está animado a ojo.
 19. Sentido de giro, medido en todas las piezas y planos. Aparecieron tres fallos que a simple vista no cantaban: en los planos con la suspensión completa las ruedas izquierdas giraban hacia atrás, el volante iba al lado contrario que las ruedas en el plano de la dirección y los álabes del turbo estaban curvados al revés que su voluta. Se corrigieron y se recalcularon 28 planos. De paso, la velocidad de giro se ajustó a los 15 radios de la llanta para que a 25 fotogramas por segundo no parezca pararse, las ruedas del despiece y del montaje se detienen al tocar el suelo y el corte del compresor sale limpio en la costura de la voluta.
 20. Repaso de los 70 planos 3D a tamaño real, principio, medio y final de cada uno. La pinza monobloque salía seccionada desde el primer fotograma: ahora se ve entera hasta que la voz nombra los cuatro pistones. Se eliminó una rebaba punteada en la voluta del turbo, la matrícula ya no asoma como un cartel blanco en las radiografías, el aterrizaje quedó centrado y las barras del reparto de frenada dejan libre el disco.
 21. Última pasada sobre el vídeo montado: los trece tramos nuevos, segundo a segundo, y otra vez los saltos y el contraste. «Cada milímetro» caía sobre el borde claro del turbo y se oscureció el fondo de ese rótulo.
+22. Entrada más fluida, a petición del cliente. El título subía letra a letra y a 25 fotogramas por segundo se veía a tirones; ahora se descubre de una pasada, con el borde suave y al ritmo de la voz. El dibujo de fondo ya no se desliza y el logotipo entra con un fundido. Solo se volvieron a comprimir los primeros 20 segundos; el resto del vídeo es el mismo, bit a bit.
 
 ## Tiempo total
 
-Unas 16 horas y media, del 25 de diciembre a las 15:30 al 26 a las 8:05 (hora peninsular). Al menos siete fueron cálculo de los planos 3D; el resto, modelado, montaje, música y revisión.
+Unas 16 horas y media, del 25 de diciembre a las 15:30 al 26 a las 8:05 (hora peninsular). Después, un cuarto de hora más para suavizar la entrada. Al menos siete fueron cálculo de los planos 3D; el resto, modelado, montaje, música y revisión.
 
 ## Estructura del código
 
@@ -91,4 +92,4 @@ Unas 16 horas y media, del 25 de diciembre a las 15:30 al 26 a las 8:05 (hora pe
 - `src/rotulos.js` y `src/graficas.js`: textos, llamadas y gráficas.
 - `motor/`: el trazador, el generador de piezas y el túnel de viento.
 - `audio/`: música y efectos.
-- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` para los cortes, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro de todo lo que rueda, `agujeros.py` y `normales.py` para las piezas).
+- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh` y `empalma.sh`, que cambia solo el principio sin exportarlo todo) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` para los cortes, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro de todo lo que rueda, `agujeros.py` y `normales.py` para las piezas).
