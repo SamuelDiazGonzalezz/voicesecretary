@@ -1,0 +1,14 @@
+import { Escena, PLATO, luces, I, T, tira } from '../../src/motor3.js'; import { coche } from '../../src/coche.js';
+const L = 60, F = (alto) => (2 * Math.atan(alto / 2 / L) * 180) / Math.PI;
+const esc = (plato = 'claro', o = {}) => { const e = new Escena({ plato: PLATO[plato], luz: luces([1.3, 0, 0.6], 1.9, 1), pos: { ao: 1.0 } }); coche(e, { tierra: true, ...o }); return e; };
+export const lado = () => esc().camara([1.302, -L, 0.69], [1.302, 0, 0.69], F(2.52));
+export const frente = () => esc().camara([-L, 0, 0.69], [0, 0, 0.69], F(1.6));
+export const tras = () => esc().camara([L, 0, 0.69], [0, 0, 0.69], F(1.6));
+export const tres = () => esc('grafito').camara([-4.1, -4.1, 1.35], [1.05, 0, 0.60], 26);
+export const tresD = () => esc('claro').camara([-4.3, 3.9, 1.5], [1.05, 0, 0.60], 26);
+export const tresT = () => esc('grafito').camara([7.0, -3.9, 1.9], [1.55, 0, 0.62], 26);
+export const alto = () => esc('claro').camara([-3.6, -1.2, 4.2], [0.9, 0, 0.6], 30);
+export const faro = () => esc('grafito').camara([-2.35, -1.75, 0.95], [-0.55, -0.55, 0.56], 24);
+export const atras = () => esc('grafito').camara([5.2, -2.1, 1.25], [3.1, -0.15, 0.80], 26);
+export const luna = () => esc('grafito').camara([-0.9, -2.3, 1.9], [0.62, -0.45, 1.02], 17);
+export const custodia = () => esc('grafito').camara([2.3, -3.2, 1.45], [2.05, -0.6, 1.08], 20);

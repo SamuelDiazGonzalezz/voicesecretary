@@ -1,0 +1,13 @@
+node_modules
+build/
+vo/take16.wav
+out/*
+!out/impreza-wrc.mp4
+!out/hoja-de-contactos.jpg
+!out/vo-map.json
+!out/miniatura.jpg
+!out/miniatura-sin-texto.jpg
+assets/clip/
+motor/sdk
+motor/obj/
+motor/bin/

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La ingeniería detrás del Volkswagen Polo R: por qué nadie pudo batirlo en 4 años</title>
+<style>
+  @font-face { font-family: Jost; src: url(../assets/fonts/jost.woff2) format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: Archivo; src: url(../assets/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; }
+  html, body { margin: 0; background: #1b222c; } canvas { display: block; width: 100vw; height: auto; max-height: 100vh; object-fit: contain; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+  import { seek, preload, prepara } from './montaje.js'; import { DURACION } from './linea.js';
+  const canvas = document.getElementById('c');
+  window.ready = (async () => {
+    await Promise.all([300, 400, 500, 600].flatMap((w) => [document.fonts.load(`${w} 40px Jost`, 'Áñ¿8'), document.fonts.load(`${w} 40px Archivo`, 'Áñ¿8')]));
+    await prepara(); window.canvas = canvas; window.preload = preload; window.seek = (t) => seek(canvas, t);
+    if (!location.search.includes('still')) { const t0 = performance.now(), d0 = +(new URLSearchParams(location.search).get('t') ?? 0); const bucle = async () => { const t = (d0 + (performance.now() - t0) / 1000) % DURACION; await preload(t); seek(canvas, t); requestAnimationFrame(bucle); }; bucle(); }
+    return true;
+  })();
+</script>
+</body>
+</html>
