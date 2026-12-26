@@ -79,6 +79,10 @@ Lo que se mueve se calcula; no está animado a ojo.
 20. Repaso de los 70 planos 3D a tamaño real, principio, medio y final de cada uno. La pinza monobloque salía seccionada desde el primer fotograma: ahora se ve entera hasta que la voz nombra los cuatro pistones. Se eliminó una rebaba punteada en la voluta del turbo, la matrícula ya no asoma como un cartel blanco en las radiografías, el aterrizaje quedó centrado y las barras del reparto de frenada dejan libre el disco.
 21. Última pasada sobre el vídeo montado: los trece tramos nuevos, segundo a segundo, y otra vez los saltos y el contraste. «Cada milímetro» caía sobre el borde claro del turbo y se oscureció el fondo de ese rótulo.
 
+## Tiempo total
+
+Unas 16 horas y media, del 25 de diciembre a las 15:30 al 26 a las 8:05 (hora peninsular). Al menos siete fueron cálculo de los planos 3D; el resto, modelado, montaje, música y revisión.
+
 ## Estructura del código
 
 - `src/linea.js`: la línea de tiempo. De aquí salen los tiempos de la voz, el 3D, los rótulos y el sonido.
