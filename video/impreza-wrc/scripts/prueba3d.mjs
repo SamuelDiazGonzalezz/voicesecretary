@@ -7,4 +7,4 @@ const [mod, out, ts = '0', spp = '8', w = '1920'] = process.argv.slice(2); const
 const p = spawn(path.join(root, 'motor/bin/trazador'), [path.join(root, 'build/mallas/'), path.join(root, 'build/'), '4'], { stdio: ['pipe', 'inherit', 'inherit'] });
 const W = Number(w), H = Math.round((W * 9) / 16); p.stdin.write(cabecera(root + '/'));
 for (const nom of fn.split(',')) for (const t of ts.split(',')) { const e = M[nom](Number(t)), o = out.replace('%', `${nom}_${t}`); p.stdin.write(cuadro(e, e, { out: path.resolve(o), w: W, h: H, spp: Number(spp) })); }
-p.stdin.end(); await new Promise((r) => p.on('close', r));
+p.on('close', (c, s) => { if (c || s) console.log('trazador:', c, s); }); p.stdin.end(); await new Promise((r) => p.on('close', r));

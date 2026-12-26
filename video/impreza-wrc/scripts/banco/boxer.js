@@ -1,0 +1,12 @@
+import { plano, estudio, CORTE, plan } from '../../src/planos/base.js'; import { mm, T, RX, RY, RZ } from '../../src/motor3.js'; import { boxer } from '../../src/boxer.js';
+const E = (p, m, f, k = 1, tipo = 'claro') => { const e = estudio(tipo, m, 0.75, k); e.camara(p, m, f); return e; };
+export const ext = (t) => { const e = E([-0.75, 1.15, 0.42], [0, 0.05, 0], 30); boxer(e, t * 90, { m: T(0, 0, 0.30) }); e.camara([-0.75, 1.15, 0.72], [0, 0.05, 0.30], 30); return e; };
+export const fren = (t) => { const e = E([-1.7, 0, 0.35], [0, 0, 0.3], 30); boxer(e, t * 90, { m: T(0, 0, 0.30) }); return e; };
+export const tren = (t) => { const e = E([-0.9, 0.35, 0.85], [0, 0, 0.3], 36); boxer(e, t * 90, { m: T(0, 0, 0.30), solo: ['ciguenal', 'pistones', 'valvulas', 'arbolesD', 'arbolesI', 'camisas'], op: () => ({}) , mat: (g, n, m) => (n === 'b_camisas' ? 'cristal' : m) }); return e; };
+export const secc = (t) => { const e = E([-1.5, 0, 0.42], [-0.0847, 0, 0.30], 30); e.region([plan([-1, 0, 0], [-0.0282, 0, 0])], CORTE); boxer(e, t * 90, { m: T(0, 0, 0.30), corte: 1, cil: [1, 2, 3], sin: ['dist', 'polea', 'poleas', 'bobinasD', 'bobinasI'], corta: () => true, cortaPiston: true }); return e; };
+export const tapa = (t) => { const e = E([-0.35, 1.0, 0.5], [-0.05, 0.35, 0.3], 34, 1, 'grafito'); boxer(e, t * 90, { m: T(0, 0, 0.30) }); return e; };
+export const cig = (t) => { const e = E([-0.42, 0.34, 0.62], [0, 0, 0.3], 30); boxer(e, t * 90, { m: T(0, 0, 0.30), solo: ['ciguenal'] }); return e; };
+export const cig2 = (t) => { const e = E([-0.42, 0.34, 0.62], [0, 0, 0.3], 30); boxer(e, t * 90, { m: T(0, 0, 0.30), solo: ['ciguenal', 'pistones'] }); return e; };
+export const tur = (t) => { const e = E([0.95, 1.05, 0.75], [0.1, 0.18, 0.40], 28); boxer(e, t * 90, { m: T(0, 0, 0.40), sin: ['pantalla'] }); return e; };
+export const bajo = (t) => { const e = E([-0.7, 0.9, -0.45], [0.05, 0.02, 0.30], 34, 1, 'grafito'); e.suelo = null; boxer(e, t * 90, { m: T(0, 0, 0.40), sin: ['pantalla'], calor: (i) => [0.9, 0.7, 0.9, 0.7, 0.8, 0.9, 0.6][i] }); return e; };
+export const brida = (t) => { const e = E([0.38, 0.62, 0.60], [0.21, 0.30, 0.55], 26, 1, 'grafito'); boxer(e, t * 90, { m: T(0, 0, 0.40), corteT: 1, solo: ['turbo', 'subida'] }); e.region([plan([-1, 0, 0], [0.2052, 0, 0])], CORTE); e.camara([-0.35, 0.60, 0.72], [0.205, 0.285, 0.55], 24); return e; };
