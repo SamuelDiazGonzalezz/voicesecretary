@@ -15,7 +15,7 @@ plano('mcpherson', iFoto, V(78) - 0.12, { tres: (u, D) => { const e = estudio('c
   if (cub) for (const [n, m] of [['c_guarda', 'plasticoN'], ['c_ductoP', 'panelBe'], ['c_manguito', 'goma'], ['c_manguitoA', 'aceroPul']]) e.pon(n, m, I, { corte: 1 });
   if (cub) { for (const s of [-1, 1]) cableFreno(e, s); e.pon('c_labioR', 'blancoCoche', I, { corte: 1 }); e.pon('c_pasos', 'negroMate', I, { corte: 2 }); } // delante se ve la chapa de verdad; detrás, el pase oscuro
   todo(e, { sinPieza: ['c_pasos'], sin: ['interior', 'jaula', 'motor', 'refrig', 'escape', 'transmision', ...(cub ? [] : ['cuerpo', 'casco'])], dz, rueda: g, off: (q, s, eje) => (q === 'susp' && s === 'estab' && eje === 'del' ? [0, 0.045, 0] : [0, 0, 0]), op: (q) => (q === 'cuerpo' || q === 'casco' ? { corte: 1 } : {}), sinSusp: ['rueda', 'conducto'] });
-  for (const eje of ['del', 'tras']) for (const lado of ['I', 'D']) { const f = eje === 'del' && lado === 'I'; if (f && u < 1.3) continue; esquina(e, { eje, lado, dz: dz(eje, lado), gira: f ? g - 70 * mr : g, solo: ['rueda'], off: () => (f ? [-1.15 * mr ** 1.4, 0.95 * mr ** 0.8, -0.10 * mr] : [0, 0, 0]) }); }
+  for (const eje of ['del', 'tras']) for (const lado of ['I', 'D']) { const f = eje === 'del' && lado === 'I'; if (f && u < 1.3) continue; esquina(e, { eje, lado, dz: dz(eje, lado), gira: f ? g + 70 * mr : g, solo: ['rueda'], off: () => (f ? [-1.15 * mr ** 1.4, 0.95 * mr ** 0.8, -0.10 * mr] : [0, 0, 0]) }); }
   if (op > 0.01) coche(e, { pintura: 'pielClara', vidrio: 'pielClara', ruedas: false, sin: ['interior'], op: { par: [0, 0, 0, op] }, sinPieza: ['c_bajos', 'c_pasos', 'c_tina'] });
   return camara(e, [[0, ...CAM0], [1.3, ...CAM0], [4.6, -2.75, -4.9, 1.65, 0.98, 0, 0.42, 25], [D, -0.05, -6.1, 2.90, 1.22, 0, 0.40, 26]], u, { v0: 0, v1: 0.6, sy: -0.19 * pe(u, 2.6, 5.4, cur.es) }); } });
 // ───── amortiguador puesto en vertical, con el anclaje superior fijo en (0, 0, H)
@@ -49,7 +49,7 @@ plano('topes', V(82) - 0.12, V(84) - 0.06, { tres: (u, D) => { const e = estudio
   return camara(e, [[0, -0.75, -1.35, 0.62, -0.02, 0, 0.34, 25], [tMu + 0.4, -0.50, -1.12, 0.50, -0.04, 0, 0.25, 24], [tDe, -0.50, -0.80, 0.34, -0.09, -0.04, 0.16, 20], [tDe + 0.8, -0.46, -0.78, 0.33, -0.09, -0.04, 0.16, 20], [tTo + 0.1, -0.10, -0.62, 0.26, 0, 0, 0.165, 17], [D, 0.02, -0.60, 0.25, -0.004, 0, 0.170, 15]], u, { v0: 0.6, v1: 0.6 }); } });
 
 // ───── aterrizaje: caída libre, compresión y asentamiento sin rebote; cada eje toca el suelo en su momento
-const tAt = P(84, 'aterrizajes') - V(84) + 0.06; const CA = 1.05, XV = 3.1; // aceleración y avance a cámara lenta
+const tAt = P(84, 'aterrizajes') - V(84) + 0.06; const CA = 1.05, XV = 3.95; // aceleración y avance a cámara lenta
 const altEje = (u, tc) => { const v = -CA * 1.55; if (u < tc) { const q = tc - u; return 0.137 - v * q - 0.5 * CA * q * q; } const t = u - tc, w = 3.6, z = 0.62, wd = w * Math.sqrt(1 - z * z), x0 = 0.137; return Math.exp(-z * w * t) * (x0 * Math.cos(wd * t) + ((v + z * w * x0) / wd) * Math.sin(wd * t)); };
 const libre = (u, tc) => { if (u < tc) return altEje(u, tc); const t = u - tc, v = -CA * 1.55, w = 3.6, z = 0.05, wd = w * Math.sqrt(1 - z * z), x0 = 0.137; return Math.exp(-z * w * t) * (x0 * Math.cos(wd * t) + ((v + z * w * x0) / wd) * Math.sin(wd * t)); };
 export const vuelo = (u) => { const hd = altEje(u, tAt + 0.10), ht = altEje(u, tAt - 0.06); const x = -XV * (u - tAt); return { hd, ht, x, M: mm(T(x, 0, hd), RY((-Math.atan2(ht - hd, 2.48) * 180) / Math.PI)), cg: [x + 1.15, 0, 0.47 + hd + (ht - hd) * 0.464] }; };

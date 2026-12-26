@@ -75,6 +75,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 16. Vano motor comparado con la foto a la misma escala: el panel del parabrisas tapaba las torretas y la cúpula del amortiguador era demasiado plana. Se rehicieron la cúpula, el mando rojo, la torreta, el ala que baja hacia delante y el tubo que va al cortafuegos.
 17. Repaso segundo a segundo del montaje con las imágenes definitivas. Los puntos de las llamadas llevan ahora un disco de contraste para verse sobre cualquier fondo, el manómetro ya no toca el motor y la transición con zoom es continua.
 18. Contraste de los textos medido con programa en todo el vídeo, contra lo que cada uno tiene detrás. Se oscureció la letra pequeña del estudio claro, y «Asfalto» espera ahora a que la rueda salga de cuadro.
+19. Sentido de giro, medido en todas las piezas y planos. Aparecieron tres fallos que a simple vista no cantaban: en los planos con la suspensión completa las ruedas izquierdas giraban hacia atrás, el volante iba al lado contrario que las ruedas en el plano de la dirección y los álabes del turbo estaban curvados al revés que su voluta. Se corrigieron y se recalcularon 24 planos. De paso, la velocidad de giro se ajustó a los 15 radios de la llanta para que a 25 fotogramas por segundo no parezca pararse, las ruedas del despiece y del montaje se detienen al tocar el suelo y el corte del compresor sale limpio en la costura de la voluta.
 
 ## Estructura del código
 
@@ -84,4 +85,4 @@ Lo que se mueve se calcula; no está animado a ojo.
 - `src/rotulos.js` y `src/graficas.js`: textos, llamadas y gráficas.
 - `motor/`: el trazador, el generador de piezas y el túnel de viento.
 - `audio/`: música y efectos.
-- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` para los cortes, `legible.mjs` y `contraste.mjs` para los rótulos, `agujeros.py` y `normales.py` para las piezas).
+- `scripts/`: render (`render3d.mjs`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` para los cortes, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro de todo lo que rueda, `agujeros.py` y `normales.py` para las piezas).
