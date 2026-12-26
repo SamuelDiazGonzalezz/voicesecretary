@@ -40,6 +40,8 @@ export function curvaPar(h) { const { c, u, D } = h; fondo(c, 'g'); const x0 = M
 // ───── el gorgoteo: los pulsos de escape llegan al colector a destiempo porque cada tubo mide distinto
 const LLE = [0, 0.255, 0.43, 0.755]; const pulso = (x) => (x < 0 ? 0 : Math.exp(-x * 13) * Math.sin(x * 74) * (1 - Math.exp(-x * 90)));
 export const onda = (t) => { let s = 0; const n = Math.floor(t); for (let k = n - 1; k <= n; k++) LLE.forEach((q, i) => { s += pulso(t - k - q) * (0.72 + 0.38 * azar(k * 4 + i)); }); return s; };
+// Cada pulso, en el instante en que asoma por la derecha: lo usa el sonido para petardear a la vez
+export const ORDEN_GORGO = () => { const r = []; for (let k = 5; k < 16; k++) LLE.forEach((q, i) => { const s = (k + q - 6) / 2.3; if (s >= 0 && s < 3.0) r.push([s, 0.72 + 0.38 * azar(k * 4 + i)]); }); return r; };
 export function gorgoteo(h) { const { c, u, D } = h; fondo(c, 'a'); const y = 470, n = 900, pts = [], v = 2.3, vent = 4.4, a = pe(u, 0, 0.7, cur.sal); for (let i = 0; i <= n; i++) { const x = i / n, t = u * v + 6 - (1 - x) * vent, env = Math.min(1, x * 5, (1 - x) * 26) * a; pts.push([x * W, y - onda(t) * 310 * env]); } h.linea([[0, y], [W, y]], 'rgba(255,255,255,.28)', 2, a); h.linea(pts, AM, 6);
   h.rotulo('Gorgoteo metálico', MG, 930, { t0: h.en('gorgoteo', 215) - 0.05, tam: 104 }); }
 

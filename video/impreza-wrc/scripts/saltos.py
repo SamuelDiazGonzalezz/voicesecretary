@@ -13,7 +13,7 @@ for f, s in zip(a[0::2], map(float, a[1::2])):
     # parpadeo: el fotograma i se parece menos a sus vecinos que los vecinos entre sí
     v = np.abs(X[2:] - X[:-2]).mean((1, 2)); sal = []; rep = []
     for i in range(1, n):
-        t = s + i / 25
+        t = s + i / 24
         if cerca(t): continue
         if i + 1 < n:
             loc = np.median(m[max(0, i - 6): i + 7]) + 0.15
