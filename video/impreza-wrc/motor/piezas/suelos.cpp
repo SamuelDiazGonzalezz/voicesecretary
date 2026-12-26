@@ -1,5 +1,6 @@
 // Cuatro firmes en losas seguidas para la rueda: tierra rota, barro, nieve y asfalto. El coche avanza hacia −x; las fronteras coinciden con las palabras de la voz (src/planos/p5.js). Milímetros.
 #include "sdf.h"
+static Malla enM(Malla m) { for (auto& v : m.pos) v *= 0.001f; return m; } // las mallas se guardan en metros
 static const float X0 = 2200, XB1 = -8184, XB2 = -9416, XB3 = -10934, X4 = -15200, YS = 640, JUN = 9;
 static uint32_t mezcla(uint32_t h) { h ^= h >> 16; h *= 0x7feb352dU; h ^= h >> 15; h *= 0x846ca68bU; h ^= h >> 16; return h; }
 static float al(int x, int y, int s) { return (mezcla((uint32_t)x * 73856093U ^ (uint32_t)y * 19349663U ^ (uint32_t)s * 83492791U) & 0xffffff) / 16777215.f; }
@@ -20,16 +21,18 @@ template <class F> static Malla losa(F f, float xa, float xb, float d, float hon
   for (int j = 0; j < ny; j++) for (int i = 0; i < nx; i++) { int a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, e = c + 1; for (int v : { a, b, e, a, e, c }) m.idx.push_back(v); }
   auto pared = [&](std::vector<V> t, V n) { int b = m.nv(); for (auto& p : t) for (int k = 0; k < 2; k++) { m.pos.push_back(p.x); m.pos.push_back(p.y); m.pos.push_back(k ? -hondo : p.z); m.nrm.push_back(n.x); m.nrm.push_back(n.y); m.nrm.push_back(n.z); } for (int i = 0; i + 1 < (int)t.size(); i++) { int a = b + i * 2; for (int v : { a, a + 1, a + 3, a, a + 3, a + 2 }) m.idx.push_back(v); } };
   std::vector<V> p; for (int s : { -1, 1 }) { p.clear(); for (int i = 0; i <= nx; i++) p.push_back(V(X(i), s * YS, bo(X(i), s * YS))); pared(p, V(0, s, 0)); p.clear(); float x = s < 0 ? xb : xa; for (int j = 0; j <= ny; j++) p.push_back(V(x, Y(j), bo(x, Y(j)))); pared(p, V(s, 0, 0)); } return m; }
-PIEZA(t_tierra) { return losa(hT, X0, XB1 + JUN, 6.5f, 95); }
-PIEZA(t_barro) { return losa(hB, XB1 - JUN, XB2 + JUN, 5.0f, 95); }
-PIEZA(t_agua) { Malla m; for (int k = 0; k < 2; k++) { float x0 = XB1 - 40, x1 = XB2 + 40, y0 = k ? 238.f : -104.f, y1 = k ? 424.f : 104.f, z = k ? -22.5f : -26.5f; int b = m.nv(); for (float x : { x0, x1 }) for (float y : { y0, y1 }) { for (float v : { x, y, z }) m.pos.push_back(v); for (float v : { 0.f, 0.f, 1.f }) m.nrm.push_back(v); } for (int v : { 0, 1, 3, 0, 3, 2 }) m.idx.push_back(b + v); } return m; }
-PIEZA(t_nieve) { return losa(hN, XB2 - JUN, XB3 + JUN, 5.0f, 95); }
-PIEZA(t_asfalto) { return losa(hA, XB3 - JUN, X4, 5.0f, 95); }
-PIEZA(t_linea) { Malla m; float y0 = -430, y1 = -330, z = 1.6f; int b = 0; for (float x : { XB3 - JUN - 8, X4 }) for (float y : { y0, y1 }) { for (float v : { x, y, z }) m.pos.push_back(v); for (float v : { 0.f, 0.f, 1.f }) m.nrm.push_back(v); } for (int v : { 0, 1, 3, 0, 3, 2 }) m.idx.push_back(b + v); return m; }
+PIEZA(t_tierra) { return enM(losa(hT, X0, XB1 + JUN, 6.5f, 95)); }
+PIEZA(t_barro) { return enM(losa(hB, XB1 - JUN, XB2 + JUN, 5.0f, 95)); }
+PIEZA(t_agua) { Malla m; for (int k = 0; k < 2; k++) { float x0 = XB1 - 40, x1 = XB2 + 40, y0 = k ? 238.f : -104.f, y1 = k ? 424.f : 104.f, z = k ? -22.5f : -26.5f; int b = m.nv(); for (float x : { x0, x1 }) for (float y : { y0, y1 }) { for (float v : { x, y, z }) m.pos.push_back(v); for (float v : { 0.f, 0.f, 1.f }) m.nrm.push_back(v); } for (int v : { 0, 1, 3, 0, 3, 2 }) m.idx.push_back(b + v); } return enM(m); }
+PIEZA(t_nieve) { return enM(losa(hN, XB2 - JUN, XB3 + JUN, 5.0f, 95)); }
+PIEZA(t_asfalto) { return enM(losa(hA, XB3 - JUN, X4, 5.0f, 95)); }
+PIEZA(t_linea) { Malla m; float y0 = -430, y1 = -330, z = 1.6f; int b = 0; for (float x : { XB3 - JUN - 8, X4 }) for (float y : { y0, y1 }) { for (float v : { x, y, z }) m.pos.push_back(v); for (float v : { 0.f, 0.f, 1.f }) m.nrm.push_back(v); } for (int v : { 0, 1, 3, 0, 3, 2 }) m.idx.push_back(b + v); return enM(m); }
 // piedra: elipsoide irregular con facetas suaves
 static Malla piedra(V c, float r, int s, float asi) { Malla m; const int N = 9, M = 12; float ax = 0.75f + 0.5f * al(s, 1, 5), ay = 0.75f + 0.5f * al(s, 2, 5), az = 0.55f + 0.3f * al(s, 3, 5), g = al(s, 4, 5) * 6.28f; auto P = [&](float t, float f) { V d(std::sin(t) * std::cos(f), std::sin(t) * std::sin(f), std::cos(t)); float q = 1 + 0.17f * vn(d.x * 1.7f + s * 3.1f, d.y * 1.7f + d.z * 1.3f, 9) + 0.08f * vn(d.x * 4 + s, d.z * 4 - d.y * 3, 12); V v(d.x * ax * r * q, d.y * ay * r * q, d.z * az * r * q); return V(c.x + v.x * std::cos(g) - v.y * std::sin(g), c.y + v.x * std::sin(g) + v.y * std::cos(g), c.z + v.z + asi * r); };
   for (int i = 0; i <= N; i++) for (int j = 0; j <= M; j++) { float t = PI * i / N, f = 2 * PI * j / M; V p = P(t, f), a = P(std::min(PI, t + 0.05f), f) - P(std::max(0.f, t - 0.05f), f), b = P(std::max(0.08f, std::min(PI - 0.08f, t)), f + 0.05f) - P(std::max(0.08f, std::min(PI - 0.08f, t)), f - 0.05f); V n = norm(cross(a, b)); if (i == 0) n = V(0, 0, 1); if (i == N) n = V(0, 0, -1); for (float v : { p.x, p.y, p.z }) m.pos.push_back(v); for (float v : { n.x, n.y, n.z }) m.nrm.push_back(v); }
   for (int i = 0; i < N; i++) for (int j = 0; j < M; j++) { int a = i * (M + 1) + j, b = a + 1, c = a + M + 1, d = c + 1; for (int v : { a, c, d, a, d, b }) m.idx.push_back(v); } return m; }
 static Malla piedras(int cual) { Malla m; int k = 0; const float CE = 68; for (int i = (int)((XB1 + 60) / CE); i < (int)((X0 - 60) / CE); i++) for (int j = (int)((-YS + 40) / CE); j < (int)((YS - 40) / CE); j++) { float q = al(i, j, 21); if (q > 0.62f) continue; k++; if (k % 3 != cual) continue; float x = (i + al(i, j, 22)) * CE, y = (j + al(i, j, 23)) * CE, g = al(i, j, 24), r = 5 + 24 * g * g * g + 5 * g; if (std::fabs(y) < 130) r = std::min(r, 9.f + 4 * g); m.une(piedra(V(x, y, hT(x, y)), r, i * 131 + j * 17 + 5000, 0.18f)); } return m; }
-PIEZA(t_piedrasA) { return piedras(0); } PIEZA(t_piedrasB) { return piedras(1); } PIEZA(t_piedrasC) { return piedras(2); }
-PIEZA(t_canto) { return piedra(V(0, 0, 0), 10, 77, 0); } PIEZA(t_cantoB) { return piedra(V(0, 0, 0), 10, 191, 0); }
+PIEZA(t_piedrasA) { return enM(piedras(0)); } PIEZA(t_piedrasB) { return enM(piedras(1)); } PIEZA(t_piedrasC) { return enM(piedras(2)); }
+PIEZA(t_canto) { return enM(piedra(V(0, 0, 0), 10, 77, 0)); } PIEZA(t_cantoB) { return enM(piedra(V(0, 0, 0), 10, 191, 0)); }
+// Esfera de 10 mm de radio, fina, para gotas de agua
+PIEZA(t_esfera) { return mallar([](V p) { return len(p) - 10; }, V(-11, -11, -11), V(11, 11, 11), 0.35f); }

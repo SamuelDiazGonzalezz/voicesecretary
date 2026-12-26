@@ -3,6 +3,8 @@ import { defMat, defTex, MAT, hex, mm, T, RX, RY, RZ, S, I } from './motor3.js';
 for (const [n, f] of [['lizq', 'librea_izq'], ['lder', 'librea_der'], ['lsup', 'librea_sup'], ['lft', 'librea_ft'], ['matri', 'matricula']]) defTex(n, `assets/tex/${f}.png`);
 export const AZUL = '#0b50ae', AZUL2 = hex('#05205e');
 defMat('librea', { type: 6, col: AZUL, col2: AZUL2, tex: ['lizq', 'lder', 'lsup', 'lft'], rough: 0.42, coat: 1, coatR: 0.024, par: [-0.95, 4.5, 1.5, 1.5, 0, 1, 1, 0] });
+defMat('tinaAzul', { type: 18, col: AZUL, col2: AZUL2, rough: 0.36, coat: 1, coatR: 0.045, par: [1, 0.725, 0.690, 0.550, 1, 0, 0, 0] }); // casco: azul por fuera, crema por dentro
+defMat('pasosAzul', { type: 18, col: AZUL, col2: AZUL2, rough: 0.5, coat: 0.5, coatR: 0.12, par: [0.4, 0.725, 0.690, 0.550, 1, 0.30, 0, 0] }); // pasos de rueda: azules por fuera, crema dentro del habitáculo
 defMat('azulCoche', { type: 18, col: AZUL, col2: AZUL2, rough: 0.36, coat: 1, coatR: 0.025, par: [1, 0, 0, 0, 0, 0, 0, 0] });
 defMat('negroBrillo', { type: 0, col: '#0c0d0f', rough: 0.35, coat: 1, coatR: 0.03 });
 defMat('chapaPase', { type: 18, col: '#0a4092', col2: AZUL2, rough: 0.48, coat: 0.45, coatR: 0.14, par: [0.6, 0, 0, 0, 0, 0, 0, 0] }); defMat('cromo', { type: 0, col: '#d5d8da', rough: 0.06, metal: 1 });

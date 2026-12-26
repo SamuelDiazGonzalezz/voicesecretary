@@ -299,7 +299,7 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
     float face = abs(dot(no, ax)); float co = face > 0.6f ? r : z; float f = co * sc1; vec3 g; float a = vnoise(V3(f, f * 0.13f + 3.7f, face > 0.6f ? 1.5f : 7.5f), g);
     float k = 1 - sstep(0.2f, 0.8f, fp * sc1); vec3 dir = face > 0.6f ? rn : ax; dn = dir * (g.x * bump * k); s.rough = sat(s.rough * (0.9f + 0.25f * a));
     vec3 g3; float c = vnoise(V3(co * sc1 * 0.11f, 2.0f, 9.0f), g3); s.alb = s.alb * (0.93f + 0.14f * c);
-    if (type == 11) { float hot = ins->par[0]; vec3 g4; float m = vnoise(po * 60.0f, g4); s.alb = s.alb * (0.9f + 0.2f * m); float t = sat(hot * (0.75f + 0.5f * m)); s.em = V3(4.2f, 0.75f, 0.06f) * (t * t * t * 1.6f); }
+    if (type == 11) { float hot = ins->par[0]; vec3 g4; float m = vnoise(po * 60.0f, g4); s.alb = s.alb * (0.9f + 0.2f * m); vec3 g5; float an1 = vnoise(V3(r * 420.0f, 3.1f, 5.2f), g5), rr = sat((r - 0.100f) / 0.078f) * 2 - 1.12f; float t = sat(hot * (1 - 0.26f * rr * rr) * (0.88f + 0.18f * an1 + 0.10f * m)); s.em = V3(4.2f, 0.75f, 0.06f) * (t * t * t * 1.6f); }
   }
   cif (type == 3) { // cepillado a lo largo de un eje
     vec3 q = po; float z = dot(q, ax); vec3 w = (q - ax * z) * sc1 + ax * (z * sc1 * 0.02f); vec3 g; float a = vnoise(w, g); float k = 1 - sstep(0.2f, 0.8f, fp * sc1);
@@ -364,7 +364,9 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
     }
   }
   { // pintura micalizada: el azul cambia hacia col2 en los cantos y chispea de cerca
-    float mica = type == 18 ? M->par[0] : (type == 6 ? M->par[6] : 0.0f);
+    // chapa del casco: azul por fuera y en el vano, del color par[1..3] en las caras que miran al habitáculo
+    bool cabina = false; if (type == 18 && M->par[4] > 0) { vec3 q7 = po - V3(1.30f, 0, 0.62f); cabina = po.x > (M->par[5] > 0 ? M->par[5] : 0.46f) && dot(no, q7) < 0; if (cabina) { s.alb = V3(M->par[1], M->par[2], M->par[3]); s.rough = 0.36f; s.coat = 0.7f; } }
+    float mica = cabina ? 0.0f : type == 18 ? M->par[0] : (type == 6 ? M->par[6] : 0.0f);
     cif (mica > 0) {
       float az = type == 18 ? 1.0f : sstep(0.02f, 0.10f, s.alb.z - max(s.alb.x, s.alb.y * 0.92f)) * sstep(0.45f, 0.20f, s.alb.x); // solo la parte azul de la librea
       float c = sat(-dot(ns, d)); float f = pow(1 - c, 1.6f); vec3 c2 = V3(M->col2[0], M->col2[1], M->col2[2]);
@@ -467,6 +469,23 @@ static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px
 }
 
 static inline bool enRegion(const Scene* uniform sc, int q, vec3 p) { bool den_ = false; for (uniform int r = 0; r < sc->nreg; r++) if (q == r + 1) { bool k = true; for (uniform int i = 0; i < sc->reg[r].n; i++) k = k && (sc->reg[r].p[i][0] * p.x + sc->reg[r].p[i][1] * p.y + sc->reg[r].p[i][2] * p.z + sc->reg[r].p[i][3] > 0); den_ = k; } return den_; }
+// Agua maciza: el rayo entra en la malla cerrada, se desvía según el índice, rebota dentro si no puede salir y ve la escena al otro lado
+static inline bool refracta(vec3 d, vec3 n, float eta, vec3 &r) { float c = -dot(d, n); float k = 1 - eta * eta * (1 - c * c); if (k < 0) { r = d + n * (2 * c); return false; } r = norm(d * eta + n * (eta * c - sqrt(k))); return true; }
+static vec3 agua(const Scene* uniform sc, vec3 p, vec3 n, vec3 d, vec3 col, float dens, float time) {
+  const Cam* uniform K = &sc->cam; vec3 r; refracta(d, n, 1 / 1.333f, r); vec3 q = p, T = V3(1, 1, 1); bool fuera = false;
+  for (uniform int i = 0; i < 4; i++) if (!fuera) {
+    Hit g; isect(sc, q, r, 2e-6f, 1.0f, time, 16, g, true);
+    if (g.inst < 0) fuera = true;
+    else {
+      const Inst* varying ins = &sc->inst[g.inst]; vec3 po; vec2 uv; float val; vec3 m = toWorldN(sc, g.inst, norm(triN(sc, &sc->mesh[ins->mesh], g.prim, g.u, g.v, po, uv, val))); if (dot(m, r) > 0) m = m * -1.0f;
+      T = T * V3(ex(-(1 - col.x) * dens * g.t), ex(-(1 - col.y) * dens * g.t), ex(-(1 - col.z) * dens * g.t)); q = q + r * g.t; vec3 s; bool sale = refracta(r, m, 1.333f, s); r = s; q = q + r * 3e-6f; if (sale) fuera = true;
+    }
+  }
+  Hit h; traza(sc, q, r, 0.0f, 50.0f, time, h, true); vec3 L;
+  if (h.inst >= 0) L = secund(sc, h, q, r, time, 0.37f, 0.61f, true);
+  else { vec3 F = U3(K->f0); float z = dot(r, F); vec3 b = domeS(sc, r, 0.2f); if (z > 0.05f) b = fondo(sc, dot(r, U3(K->r0)) / (z * K->tx) - K->sx, dot(r, U3(K->u0)) / (z * K->ty) - K->sy); L = b + rectS(sc, q, r, 0.004f); }
+  return L * T;
+}
 // Capas transparentes (rayos X, cristal, flujos, gases): se recorren de delante a atrás.
 static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, float pxA, float jit, vec3 &T) {
   vec3 C = V3(0, 0, 0); T = V3(1, 1, 1); float t = tn; bool viva = true;
@@ -482,6 +501,8 @@ static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
         vec3 r = d - n * (2 * dot(d, n)); float a = 0; vec3 L = V3(0, 0, 0); vec3 tr = V3(1, 1, 1); float op = ins->par[3];
         if (M->type == 8) { // cristal fino
           float F = 0.04f + 0.96f * pow(1 - c, 5.0f); F = min(F * 1.9f, 1.0f); L = (rectS(sc, p, r, 0.004f) + domeS(sc, r, 0.05f)) * (F * op); a = F * op; tr = mix3(V3(1, 1, 1), col, op); if (dentro) { L = L * 0.35f; a *= 0.35f; } if (M->par[2] > 0) { float k = sstep(-0.5f, 0.5f, val) * op; a = mixf(a, 1.0f, k); L = L + V3(0.004f, 0.004f, 0.005f) * k; } // orla serigrafiada
+        } else if (M->type == 19) { // agua con refracción
+          if (!dentro) { float F = 0.02f + 0.98f * pow(1 - c, 5.0f); vec3 R = rectS(sc, p, r, 0.003f) + domeS(sc, r, 0.03f); Hit g; traza(sc, p + n * 4e-6f, r, 0.0f, 50.0f, time, g, true); if (g.inst >= 0) R = secund(sc, g, p + n * 4e-6f, r, time, 0.41f, 0.73f, true); L = (R * F + agua(sc, p, n, d, col, M->par[1], time) * (1 - F)) * op; a = op; }
         } else if (M->type == 10) { // piel de rayos X: canto definido, cara casi invisible
           float e = pow(1 - c, M->par[0]); a = mixf(M->par[1], M->par[2], e) * op; L = (col + (rectS(sc, p, r, 0.02f) + domeS(sc, r, 0.2f)) * (0.10f + 0.5f * e)) * a; if (dentro) { L = L * 0.45f; a *= 0.45f; }
         } else if (M->type == 16) { // flujo: trazos que avanzan por el tubo (uv.x en metros)

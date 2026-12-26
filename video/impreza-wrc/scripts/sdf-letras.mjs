@@ -14,6 +14,7 @@ export const L = {
   front: [70, 24, 35, 5, 16, M.texto('FRONT', 14, W, { w: 600, st: 100, an: 'middle', ls: 1 })],
   sparcoV: [46, 22, 4, 7, 40, `${M.texto('sparco', 8.4, W, { w: 520, st: 104, ls: 0.25 })}<rect x="1.2" y="2.3" width="34" height="0.9" fill="#fff"/>`],
   ptt: [14, 8, 1.5, 2, 60, M.texto('PTT', 4.6, W, { w: 700, st: 118, ls: 0.4 })],
+  ...Object.fromEntries(['COMMS', 'PAGE', 'BRIGHT', 'DRIVER'].map((t) => ['c' + t, [26, 8, 13, 2, 40, M.texto(t, 5.0, W, { w: 640, st: 100, an: 'middle', ls: 0.25 })]])), // rótulos de la consola, leídos en la foto del habitáculo
   prodrive: [430, 70, 6, 18, 5, M.texto('prodrive', 40, W, { w: 600, st: 125, ls: 10 })],
 };
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
