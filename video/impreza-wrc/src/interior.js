@@ -7,6 +7,7 @@ defMat('cinta', { type: 1, col: '#1e2024', rough: 0.70, spec: 0.6, bump: 0.25, s
 defMat('salpi', { type: 1, col: '#1c1d20', rough: 0.88, spec: 0.4, bump: 0.35, scale: 1100 });
 defMat('amarillo', { type: 0, col: '#e3b21a', rough: 0.40 }); defMat('pantallaE', { type: 0, col: '#0a1420', rough: 0.06, coat: 1, coatR: 0.02 });
 defMat('btRojo', { type: 0, col: '#c21d22', rough: 0.3, coat: 0.7, coatR: 0.08 }); defMat('btAzul', { type: 0, col: '#1f78c8', rough: 0.3, coat: 0.7, coatR: 0.08 }); defMat('btAmar', { type: 0, col: '#ecc21c', rough: 0.3, coat: 0.7, coatR: 0.08 }); defMat('btBlanco', { type: 0, col: '#e4e6e8', rough: 0.35, coat: 0.5, coatR: 0.1 }); defMat('btVerde', { type: 0, col: '#4aa06a', rough: 0.3, coat: 0.7, coatR: 0.08 });
+defMat('carbonoS', { type: 4, col: '#3c3f44', rough: 0.44, metal: 0.4, bump: 0.32, scale: 260, coat: 0.55, coatR: 0.24 });
 defMat('litio', { type: 0, col: '#1c2026', rough: 0.38, coat: 0.6, coatR: 0.12 });
 export const LUG = { asiento: [[1.345, -0.365, 0.218], [1.385, 0.365, 0.218]], volante: [1.105, -0.365, 0.842], incl: 21, palanca: [1.215, -0.115, 0.425], maneta: [1.250, -0.045, 0.425], consola: [1.330, 0.035, 0.385], bateria: [1.700, 0.225, 0.226], ecu: [0.860, 0.285, 0.224], pdm: [1.135, 0.262, 0.224], deposito: [1.985, 0, 0.232], pedal: [0.655, -0.330, 0.275] };
 const BOT = [[-62, 30, 'btAmar'], [-42, 34, 'btRojo'], [42, 34, 'btAzul'], [62, 30, 'btRojo'], [40, -14, 'btAmar']], ROT = [[-42, -16], [-30, -34], [30, -34]];

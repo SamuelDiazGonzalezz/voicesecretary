@@ -8,9 +8,10 @@ export const L = {
   nombres: [330, 230, 20, 70, 5, `<g transform="translate(20 -92)">${M.texto('Burns', 54, W, { w: 800, incl: 12, st: 92 })}</g><g transform="translate(20 -26)">${M.texto('Reid', 54, W, { w: 800, incl: 12, st: 92 })}</g>`],
   sti: [240, 150, 10, 8, 6, M.sti(128, W)],
   pirelli: [470, 110, 4, 5, 6, M.pirelli(100, W)],
-  alcon: [78, 34, 6, 9, 14, `<g>${M.alcon(11.6, W)}</g>`],
+  apracing: [112, 30, 6, 9, 14, M.texto('AP RACING', 12.5, W, { w: 800, incl: 12, st: 96 })],
   ...Object.fromEntries([1, 2, 3, 4].map((k) => ['n' + k, [28, 24, 14, 4, 20, M.texto(String(k), 18, W, { w: 800, st: 100, an: 'middle' })]])),
   ihi: [150, 30, 6, 6, 12, M.texto('IHI TURBO', 18, W, { w: 700, st: 110, ls: 1 })],
+  front: [70, 24, 35, 5, 16, M.texto('FRONT', 14, W, { w: 600, st: 100, an: 'middle', ls: 1 })],
   prodrive: [430, 70, 6, 18, 5, M.texto('prodrive', 40, W, { w: 600, st: 125, ls: 10 })],
 };
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });

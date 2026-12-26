@@ -69,12 +69,14 @@ export const caja = (c, hacia, w, h, e, soft = 0.25, giro = 0) => { const n = V.
 export const tira = (az, el, a, b, e, giro = 0, borde = 0.06) => { const A = az * D, E = el * D, c = [-Math.cos(A) * Math.cos(E), Math.sin(A) * Math.cos(E), Math.sin(E)]; let u = Math.abs(c[2]) > 0.98 ? [0, 1, 0] : V.norm(V.cross([0, 0, 1], c)); u = V.norm(V.sub(u, V.mul(c, V.dot(u, c)))); const v = V.cross(c, u), g = giro * D; u = V.add(V.mul(u, Math.cos(g)), V.mul(v, Math.sin(g))); const k = typeof e === 'number' ? [e, e, e] : e; return [...c, ...u, Math.tan(a * D), Math.tan(b * D), ...k, borde]; };
 // Paneles lejanos del estudio: solo se ven en los reflejos y dibujan la forma de las piezas (tiras largas, bordes definidos y banderas negras que dan contraste)
 const TIRAS = {
-  claro: [tira(205, 62, 34, 9, 1.5, 8), tira(78, 26, 40, 4.5, 1.7, 0), tira(282, 24, 40, 4.5, 1.7, 0), tira(20, 34, 16, 5, 1.3, 0), tira(120, 7, 26, 4, -0.30, 0, 0.12), tira(240, 7, 26, 4, -0.30, 0, 0.12), tira(0, 6, 20, 4, -0.26, 0, 0.12)],
+  claro: [tira(205, 62, 34, 9, 1.7, 8), tira(78, 30, 40, 5, 1.9, 0), tira(282, 28, 40, 5, 1.9, 0), tira(20, 36, 16, 6, 1.5, 0), tira(110, 10, 34, 6, -0.42, 0, 0.12), tira(250, 10, 34, 6, -0.42, 0, 0.12), tira(0, 8, 24, 5, -0.36, 0, 0.12), tira(180, 9, 24, 5, -0.36, 0, 0.12)],
   grafito: [tira(200, 58, 36, 5, 1.9, 10), tira(72, 30, 38, 2.6, 2.3, 0), tira(288, 27, 38, 2.6, 2.1, 0), tira(18, 38, 14, 3, 1.5, 0), tira(160, 20, 12, 7, 0.7, 0, 0.15)],
 };
 export const PLATO = {
   // Estudio claro, como las fotos oficiales de prensa: fondo gris luminoso sin costuras
-  claro: { dz: [0.62, 0.64, 0.67], dh: [0.40, 0.41, 0.43], dn: [0.34, 0.34, 0.35], bgA: hex('#c9cdd1'), bgB: hex('#b4b8bc'), bgC: hex('#eceeef'), bgp: [0, 0.05, 0.95, 0.8, -0.6, 0.8], suelo: { z: 0, rough: 0.30, refl: 0.10, sombra: 1, rebote: [0.42, 0.43, 0.45] }, k: 1, tiras: TIRAS.claro },
+  claro: { dz: [0.60, 0.62, 0.65], dh: [0.30, 0.315, 0.335], dn: [0.20, 0.205, 0.215], bgA: hex('#c3c8ce'), bgB: hex('#989fa7'), bgC: hex('#f3f5f6'), bgp: [0, 0.10, 0.80, 0.95, -0.7, 0.9], suelo: { z: 0, rough: 0.26, refl: 0.16, sombra: 1, rebote: [0.34, 0.35, 0.37] }, k: 1, tiras: TIRAS.claro },
+  // Estudio azul de la marca: ciclorama azul profundo, para abrir capítulos y cifras
+  azul: { dz: [0.30, 0.36, 0.46], dh: [0.10, 0.135, 0.20], dn: [0.035, 0.05, 0.085], bgA: hex('#0b2f66'), bgB: hex('#061c40'), bgC: hex('#1c5cb4'), bgp: [0, 0.06, 0.80, 0.85, -0.7, 0.9], suelo: { z: 0, rough: 0.22, refl: 0.30, sombra: 1, rebote: [0.04, 0.08, 0.17] }, k: 1, tiras: TIRAS.grafito },
   // Estudio grafito: el metal recorta contra un gris azulado oscuro
   grafito: { dz: [0.34, 0.37, 0.41], dh: [0.13, 0.145, 0.165], dn: [0.05, 0.055, 0.065], bgA: hex('#1a1f26'), bgB: hex('#14171c'), bgC: hex('#3a434e'), bgp: [0, 0.02, 0.85, 0.75, -0.7, 0.9], suelo: { z: 0, rough: 0.24, refl: 0.30, sombra: 1, rebote: [0.115, 0.125, 0.14] }, k: 1, tiras: TIRAS.grafito },
 };

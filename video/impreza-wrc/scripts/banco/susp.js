@@ -1,0 +1,13 @@
+import { Escena, luces, PLATO, V, T, mm, RX, RY, RZ, S, I } from '../../src/motor3.js'; import { estudio, CORTE, plan } from '../../src/planos/base.js';
+import { boxer } from '../../src/boxer.js'; import { cajaL, estado, thMotor } from '../../src/caja.js'; import { esquina, ejeSusp } from '../../src/suspension.js';
+const E = (p, q, f, s = 1, tipo = 'claro', c) => { const e = estudio(tipo, c ?? q, s); e.camara(p, q, f); return e; };
+export const del = (t) => { const e = E([-0.10, 3.0, 0.62], [-0.10, 0.6, 0.50], 24, 1, 'claro'); esquina(e, { lado: 'D', sin: ['rueda'] }); return e; };
+export const tq = (t) => { const e = E([-1.5, 2.2, 1.0], [-0.02, 0.62, 0.46], 24, 1, 'claro'); esquina(e, { lado: 'D', sin: ['rueda'], dz: 0 }); return e; };
+export const tras = (t) => { const e = E([3.9, 2.0, 0.9], [2.45, 0.55, 0.42], 24, 1, 'claro', [2.5, 0.6, 0.4]); esquina(e, { eje: 'tras', lado: 'D', sin: ['rueda'] }); return e; };
+export const eje = (t) => { const e = E([-2.0, 2.0, 1.5], [-0.15, 0.1, 0.42], 30, 1.4, 'claro'); ejeSusp(e, 'del', { sin: ['rueda'] }); const s = estado(t, { wS: -300, marcha: 3 }); cajaL(e, s, { m: T(-0.240, 0, 0.380) }); boxer(e, thMotor(s), { m: T(-0.402, 0, 0.380) }); return e; };
+export const bajo = (t) => { const e = E([-1.4, 1.0, -1.3], [-0.05, 0.05, 0.32], 34, 1.4, 'claro'); e.suelo = null; ejeSusp(e, 'del', { sin: ['rueda'] }); const s = estado(t, { wS: -300, marcha: 3 }); cajaL(e, s, { m: T(-0.240, 0, 0.380) }); boxer(e, thMotor(s), { m: T(-0.402, 0, 0.380) }); return e; };
+import { refri, agua } from '../../src/refrige.js'; import { coche, carroceria } from '../../src/coche.js';
+const mec = (e, t, o = {}) => { ejeSusp(e, 'del', { sin: ['rueda'], ...o }); const s = estado(t, { wS: -300, marcha: 3 }); cajaL(e, s, { m: T(-0.240, 0, 0.380) }); boxer(e, thMotor(s), { m: T(-0.402, 0, 0.380), tubo: true }); refri(e); };
+export const vano = (t) => { const e = E([-2.0, 1.15, 1.75], [-0.38, -0.02, 0.56], 32, 1.2, 'claro'); mec(e, t); return e; };
+export const vano2 = (t) => { const e = E([-1.75, 1.05, 1.62], [-0.36, -0.05, 0.62], 34, 1.3, 'claro'); mec(e, t); carroceria(e, { sin: ['capo', 'lunas'] }); e.pon('c_tina', 'negroMate'); return e; };
+export const inte = (t) => { const e = E([-1.6, -0.75, 1.15], [-0.74, 0, 0.50], 26, 0.7, 'claro'); refri(e, { solo: ['inter', 'radia', 'manguitos'] }); return e; };
