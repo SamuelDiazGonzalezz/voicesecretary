@@ -122,7 +122,7 @@ rot('rota', 'a', (h) => { const t0 = h.en('el coche rotara', 412) - 0.05, t1 = h
 rot('bloquea', 'g', (h) => tit(h, 'Bloqueo progresivo', h.en('bloqueaba progresivamente', 422) - 0.05));
 rot('catapulta', 'a', (h) => tit(h, 'Más agarre', h.en('las ruedas con más', 425) - 0.02, { tam: 104, l: 420, v: 0.6 }));
 rot('fmano', 'c', (h) => tit(h, 'Freno de mano hidráulico', h.en('freno de mano', 430) - 0.10, { v: 0.94, l: 470 }));
-rot('desacopla', 'a', (h) => tit(h, 'Eje trasero desacoplado', h.en('desacoplaba al', 435) - 0.05));
+rot('desacopla', 'a', (h) => { const t0 = h.en('desacoplaba al', 435) - 0.05; h.rotulo('Eje trasero', MG, 862, { t0, tam: 96 }); h.rotulo('desacoplado', MG, 965, { t0: t0 + 0.12, tam: 96 }); });
 rot('pivota', 'a', (h) => tit(h, 'Ruedas delanteras', h.en('las ruedas delanteras', 438) - 0.30, { v: 0.6 }));
 
 // ═════ suspensión. serie: titulares que se relevan en el mismo sitio, cada uno con su palabra
