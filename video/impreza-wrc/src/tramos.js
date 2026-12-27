@@ -1,9 +1,9 @@
 // Tramos del vídeo del cliente, a velocidad real: un fotograma de la fuente (23,976 por segundo) por cada fotograma del montaje. Imagen y sonido salen de aquí, así que siempre van juntos.
-// f: primer fotograma, n: cuántos, cola: los que sigue durante la transición de salida, c: recorte [x, y, ancho] en fracciones de la fuente 2:1 (el de serie deja fuera la franja inferior), g: retoque [brillo, contraste, saturación, r, g, b]
+// f: primer fotograma, n: cuántos, cola: los que sigue durante la transición de salida, c: recorte [x, y, ancho] en fracciones de la fuente 2:1 (el de serie deja fuera la franja inferior), p: [x, y] del recorte al final, para acompañar al coche, g: retoque [brillo, contraste, saturación, r, g, b]
 const INT = [0.022, 1.06, 1.02, 1.0, 1.0, 1.03]; // cámara interior: se levantan las sombras
 export const TRAMOS = {
-  // presentación: de frente por el barro y cruce del campo
-  A1: { f: 1377, n: 27 }, A2: { f: 1404, n: 85, c: [0.02, 0.06, 0.80] },
+  // presentación: de frente por el barro, cruzado en la horquilla y campo a través
+  A1: { f: 1377, n: 27 }, A3: { f: 1708, n: 26, c: [0.0, 0.05, 0.80], p: [0.145, 0.05] }, A2: { f: 1404, n: 59, cola: 18, c: [0.0, 0.06, 0.80], p: [0.20, 0.06] },
   // pausa 1: empieza el tramo
   B1: { f: 764, n: 144, cola: 18, g: INT },
   // ingeniería de competición, en la asistencia

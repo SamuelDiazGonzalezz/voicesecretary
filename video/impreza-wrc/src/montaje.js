@@ -7,7 +7,7 @@ const L = []; const pon = (t, o) => L.push({ f0: fot(t), ...o }); const clip = (
 const planos = (l, o = {}) => l.split(' ').forEach((id) => plano(id, o[id])); const clips = (t, l, o = {}) => { let f = fot(t); l.split(' ').forEach((id, i) => { clip(f / FPS, id, i ? {} : o); f += TRAMOS[id].n; }); return f / FPS; };
 const CO = ['corte', 16], fu = (n) => ['funde', n], PA = PAUSAS, C = (x, y, w) => [x, y, w];
 // presentación
-dib(0, portada, { tono: 'g' }); planos('vidrio brida34 heroe', { vidrio: { entra: fu(12) } }); clips(PL.heroe.fin, 'A1 A2'); planos('enlinea transversal', { enlinea: { entra: CO } }); foto(PL.transversal.fin, 'equipo', [C(0.50, 0.50, 1.0), C(0.52, 0.48, 0.92)]); foto(P('británico', 40) - 0.06, 'monocasco', [C(0.56, 0.48, 0.98), C(0.58, 0.47, 0.86)]);
+dib(0, portada, { tono: 'g' }); planos('vidrio brida34 heroe', { vidrio: { entra: fu(12) } }); clips(PL.heroe.fin, 'A1 A3 A2'); planos('enlinea transversal', { enlinea: { entra: CO } }); foto(PL.transversal.fin, 'equipo', [C(0.50, 0.50, 1.0), C(0.52, 0.48, 0.92)]); foto(P('británico', 40) - 0.06, 'monocasco', [C(0.56, 0.48, 0.98), C(0.58, 0.47, 0.86)]);
 dib(P('liderado', 40) - 0.08, planoAzul, { tono: 'a' }); planos('camino tres despiece', { camino: { entra: fu(8) } }); clip(PA[0].t0, 'B1');
 // motor
 plano('capo', { entra: CO }); foto(FV1, 'vano', [C(0.5, 0.5, 1.0), C(0.50, 0.50, 0.86)], { entra: fu(14) }); foto(F0, 'motorLado', [C(0.5, 0.5, 1.0), C(0.5, 0.5, 1.0)]); plano('ej20', { entra: fu(10) }, F1 - 0.4); foto(F2, 'motorFrente', [C(0.5, 0.5, 1.0), C(0.5, 0.5, 1.0)], { entra: fu(12) }); planos('cilindrada vertical opuestos'); clip(PL.opuestos.fin, 'C1');
