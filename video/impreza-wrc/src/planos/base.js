@@ -3,6 +3,8 @@ import { Escena, PLATO, luces, caja, V as Ve, T, mm, I, S, RX, RY, RZ, ap } from
 import { FPS } from '../linea.js';
 export const PLANOS = [];
 export function plano(id, ini, fin, o) { const p = { id, ini, fin, dur: fin - ini, cola: 0, spp: 2, obt: 0.42, ...o }; PLANOS.push(p); return p; }
+// Fundido entre dos estados de una escena (macizo ↔ cristal, presente ↔ retirado): `funde(u)` da el peso y `tres(u, D, c)` monta el estado c = 0 o 1. scripts/render3d.mjs calcula los dos y los mezcla.
+export const medio = (v) => v > 0.002 && v < 0.998, lado = (v, c) => (medio(v) ? c ?? (v > 0.5 ? 1 : 0) : v > 0.5 ? 1 : 0);
 export const nFot = (p) => Math.round((p.dur + p.cola) * FPS);
 // Estudio con las luces alrededor del sujeto: c centro, s tamaño
 export const estudio = (tipo, c, s, k = 1, o = {}) => new Escena({ plato: { ...(PLATO[tipo] ?? tipo), ...(o.plato ?? {}) }, luz: o.luz ?? luces(c, s, k, o.l ?? {}), suelo: o.suelo, pos: { ao: s * 0.45, ...o.pos } });

@@ -11,7 +11,7 @@ typedef float<2> vec2;
 struct Rect { float c[3], u[3], v[3], n[3]; float hu, hv; float e[3]; float soft; };
 struct Region { int n; float p[6][4]; float col[3]; float rough, metal, mezcla, trama; float term[6]; int une[2]; }; // une: regiones que se suman a esta (corte escalonado)
 struct Mat { int type; int tex[4]; float col[3]; float rough, metal, spec, coat, coatR, bump, scale; float col2[3]; float axis[3]; float org[3]; float par[8]; };
-struct Inst { float o2w[12]; float w2o[12]; int mesh, mat, mask, tint; float col[3], emis; float par[4]; float m0[12], m1[12]; int grp; float ngm[9]; }; // grp: fundida en un grupo; ngm lleva la normal del grupo a la pieza
+struct Inst { float o2w[12]; float w2o[12]; int mesh, mat, mask, tint; float col[3], emis; float par[4]; float m0[12], m1[12]; int grp; float ngm[9]; unsigned int sena; }; // grp: fundida en un grupo; ngm lleva la normal del grupo a la pieza
 struct MeshS { const uniform float* uniform pos; const uniform float* uniform nrm; const uniform float* uniform uv; const uniform float* uniform val; const uniform int* uniform idx; int nt; int pad; };
 struct Tex { const uniform uint8* uniform data; int w, h, nl, wrap; int off[14]; };
 struct Cam { float p0[3], r0[3], u0[3], f0[3], p1[3], r1[3], u1[3], f1[3]; float tx, ty, sx, sy, ap, fd; };
@@ -141,7 +141,53 @@ static inline void spanU(const Scene* uniform sc, uniform int r, vec3 o, vec3 d,
   for (uniform int k = 0; k < 2; k++) { uniform int u = sc->reg[r].une[k]; if (u <= 0) continue; float a, b; vec3 n; span(&sc->reg[u - 1], o, d, a, b, n); if (a < b) { if (ta >= tb) { ta = a; tb = b; nb = n; } else { if (a <= tb + 1e-6f && b > tb) { tb = b; nb = n; } if (b >= ta - 1e-6f && a < ta) ta = a; } } }
 }
 // Lo más cercano entre lo macizo y lo cortado. Los sólidos con corte se tapan con su sección exacta.
-static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, Hit &h, uniform bool coh) {
+// ¿Está p dentro de la pieza k? Se cuentan salidas menos entradas de esa pieza y de ninguna otra (cada una lleva su bit), hacia delante y hacia atrás: así no estorban las caras de dos piezas en contacto exacto.
+static int vueltas(const Scene* uniform sc, vec3 p, vec3 d, float time, int k) {
+  int n = 0; float t = 0; bool viva = true; const Inst* varying K = &sc->inst[k];
+  uniform RTCIntersectArguments a; rtcInitIntersectArguments(&a); a.flags = RTC_RAY_QUERY_FLAG_INCOHERENT;
+  for (uniform int j = 0; j < 14; j++) {
+    if (!any(viva)) break;
+    if (viva) {
+      RTCRayHit q; q.ray.org_x = p.x; q.ray.org_y = p.y; q.ray.org_z = p.z; q.ray.dir_x = d.x; q.ray.dir_y = d.y; q.ray.dir_z = d.z; q.ray.tnear = t; q.ray.tfar = 3.0f; q.ray.time = time; q.ray.mask = K->sena; q.ray.id = 0; q.ray.flags = 0;
+      q.hit.geomID = RTC_INVALID_GEOMETRY_ID; q.hit.instID[0] = RTC_INVALID_GEOMETRY_ID; rtcIntersectV((RTCScene)sc->top, &q, &a);
+      if (q.hit.geomID == RTC_INVALID_GEOMETRY_ID) viva = false;
+      else {
+        int c = sc->glist[sc->gbase[(int)q.hit.instID[0]] + (int)q.hit.geomID]; const Inst* varying I = &sc->inst[c]; vec3 ng = V3(q.hit.Ng_x, q.hit.Ng_y, q.hit.Ng_z);
+        if (I->grp) { const uniform float* varying w = &I->ngm[0]; ng = V3(w[0] * ng.x + w[1] * ng.y + w[2] * ng.z, w[3] * ng.x + w[4] * ng.y + w[5] * ng.z, w[6] * ng.x + w[7] * ng.y + w[8] * ng.z); }
+        if (c == k || (I->grp != 0 && K->grp != 0)) n += dot(ng, objDir(sc, c, d)) > 0 ? 1 : -1;
+        t = q.ray.tfar + 1e-6f + 4e-7f * q.ray.tfar;
+      }
+    }
+  }
+  return n;
+}
+static bool dentroDe(const Scene* uniform sc, vec3 p, vec3 d, float time, int k) {
+  bool si = vueltas(sc, p, d, time, k) > 0; if (si) si = vueltas(sc, p, d * -1.0f, time, k) > 0; return si;
+}
+// Donde dos piezas se pisan o se tocan, lo primero que aparece tras el plano de corte puede ser la cara de entrada de la otra: se busca, delante y detrás del punto, la pieza que lo contiene.
+static uniform int SONDEO = 5;
+static void sonda(const Scene* uniform sc, vec3 o, vec3 d, float t0, float tf, float time, uniform unsigned int m, uniform int r, vec3 nb, Hit &g) {
+  float t = g.t; bool viva = true, hay = false; vec3 p = o + d * t0;
+  for (uniform int k = 0; k < SONDEO; k++) {
+    if (!any(viva)) break;
+    if (viva) {
+      Hit q; isect(sc, o, d, t + 2e-6f + 1e-6f * t, tf, time, m, q, true); if (q.inst < 0) viva = false;
+      else { t = q.t; if (dot(q.ng, objDir(sc, q.inst, d)) > 0 && dentroDe(sc, p, d, time, q.inst)) { g = q; hay = true; viva = false; } }
+    }
+  }
+  if (!hay) {
+    vec3 b = d * -1.0f; t = 0; viva = true;
+    for (uniform int k = 0; k < SONDEO; k++) {
+      if (!any(viva)) break;
+      if (viva) {
+        Hit q; isect(sc, p, b, t, 2.0f, time, m, q, true); if (q.inst < 0) viva = false;
+        else { t = q.t + 2e-6f + 1e-6f * q.t; if (dot(q.ng, objDir(sc, q.inst, b)) > 0 && dentroDe(sc, p, d, time, q.inst)) { g = q; hay = true; viva = false; } }
+      }
+    }
+  }
+  if (hay) { g.t = t0; g.cap = r + 1; g.cn = nb; }
+}
+static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, Hit &h, uniform bool coh, uniform bool camara = false) {
   isect(sc, o, d, tn, tf, time, 1, h, coh);
   for (uniform int r = 0; r < sc->nreg; r++) {
     float ta, tb; vec3 nb; spanU(sc, r, o, d, ta, tb, nb);
@@ -152,7 +198,7 @@ static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
     if (g.inst < 0 && !vacio && tb < lim) {
       float t0 = max(tb, tn); // se mira un cuarto de milímetro más allá de lo macizo: un eje del mismo diámetro que su taladro no debe abrir rendijas en la sección
       isect(sc, o, d, t0, h.inst >= 0 ? min(tf, h.t + 2.5e-4f) : tf, time, m, g, coh);
-      if (g.inst >= 0) { vec3 od = objDir(sc, g.inst, d); if (dot(g.ng, od) > 0) { g.t = t0; g.cap = r + 1; g.cn = nb; } }
+      if (g.inst >= 0) { vec3 od = objDir(sc, g.inst, d); if (dot(g.ng, od) > 0) { g.t = t0; g.cap = r + 1; g.cn = nb; } else if (camara) sonda(sc, o, d, t0, h.inst >= 0 ? min(tf, h.t + 2.5e-4f) : tf, time, m, r, nb, g); }
     }
     if (g.inst >= 0 && g.t < (h.inst >= 0 ? h.t : 1e30f)) h = g;
   }
@@ -534,6 +580,7 @@ static inline vec2 pant(const Scene* uniform sc, vec3 q, uniform bool fin) {
 static inline vec3 xfm(const uniform float* varying m, vec3 p) { return V3(m[0] * p.x + m[1] * p.y + m[2] * p.z + m[3], m[4] * p.x + m[5] * p.y + m[6] * p.z + m[7], m[8] * p.x + m[9] * p.y + m[10] * p.z + m[11]); }
 // ───── una muestra de un píxel, acumulada con peso perceptual (los bordes muy brillantes no hacen sierra)
 struct Acc { vec3 au, ad, su, sh, em, nn; float svw, sw, zz, rr, cov, vx, vy, co, w, n, lmin, lmax; int id; bool mix;  float ao, l2, ng; };
+static inline bool malo(float v) { return (intbits(v) & 0x7fffffff) >= 0x60000000; } // infinito, no numérico o disparatado, sin depender del modo de cálculo rápido
 static void muestra(const Scene* uniform sc, int x, int y, uniform int s, uniform bool extra, float ao0, float l20, Acc &A) {
   const Cam* uniform C = &sc->cam;
       uniform float jx = (s + 0.5f) * 0.75487767f, jy = (s + 0.5f) * 0.56984029f; jx -= floor(jx); jy -= floor(jy);
@@ -543,7 +590,7 @@ static void muestra(const Scene* uniform sc, int x, int y, uniform int s, unifor
       vec3 P = mix3(U3(C->p0), U3(C->p1), tm), R = mix3(U3(C->r0), U3(C->r1), tm), Up = mix3(U3(C->u0), U3(C->u1), tm), Fw = mix3(U3(C->f0), U3(C->f1), tm);
       vec3 d = norm(Fw + R * ((sx + C->sx) * C->tx) + Up * ((sy + C->sy) * C->ty)); vec3 o = P;
       if (C->ap > 0) { float a = rnd(sc, x, y, s, 0) * 2 * PI, q = sqrt(rnd(sc, x, y, s, 1)) * C->ap; vec3 fo = P + d * (C->fd / max(dot(d, Fw), 0.05f)); o = P + R * (cos(a) * q) + Up * (sin(a) * q); d = norm(fo - o); }
-      Hit h; traza(sc, o, d, 0.0f, 200.0f, tm, h, true);
+      Hit h; traza(sc, o, d, 0.0f, 200.0f, tm, h, true, true);
       float pxA = 2 * C->ty / sc->h; vec3 bg = fondo(sc, sx, sy); float gt = 1e30f; if (sc->ground && d.z < -1e-4f && o.z > sc->gz) gt = (sc->gz - o.z) / d.z;
       Out q; q.au = V3(0, 0, 0); q.ad = V3(0, 0, 0); q.su = V3(0, 0, 0); q.sh = V3(0, 0, 0); q.em = V3(0, 0, 0); q.sv = 1; vec3 n = V3(0, 0, 0); float z = 50, ro = 1; float tl = 200; float lv = 0; vec3 q0 = o + d * 100.0f; vec3 q1 = q0;
       if (h.inst >= 0 && h.t < gt) {
@@ -564,6 +611,7 @@ static void muestra(const Scene* uniform sc, int x, int y, uniform int s, unifor
       } else { q.em = bg; }
       if (sc->layers > 0) { vec3 T; float lim = min(tl, 100.0f); vec3 c = capas(sc, o, d, 0.0f, lim, tm, pxA, rnd(sc, x, y, s, 3), T); q.au = q.au * T; q.ad = q.ad * T; q.su = q.su * T; q.sh = q.sh * T; q.em = q.em * T + c; lv = max(lv, 1 - min(T.x, min(T.y, T.z))); }
       { vec2 a = pant(sc, q0, false), b = pant(sc, q1, true); A.vx += clamp(b.x - a.x, -160.0f, 160.0f); A.vy += clamp(b.y - a.y, -160.0f, 160.0f); float zf = max(dot(q0 - P, Fw), 1e-3f); A.co += C->ap * abs(C->fd - zf) / (zf * C->fd * C->ty) * 0.5f * sc->h; }
+      { float v = abs(q.au.x) + abs(q.au.y) + abs(q.au.z) + abs(q.ad.x) + abs(q.ad.y) + abs(q.ad.z) + abs(q.su.x) + abs(q.su.y) + abs(q.su.z) + abs(q.sh.x) + abs(q.sh.y) + abs(q.sh.z) + abs(q.em.x) + abs(q.em.y) + abs(q.em.z) + abs(q.sv) + abs(n.x) + abs(n.y) + abs(n.z) + abs(z) + abs(ro); if (malo(v)) return; } // una muestra no válida se descarta: el filtro la extendería en un cuadro negro
       float cl = sc->clampL; q.su = min3(q.su, cl); q.sh = min3(q.sh, cl * 0.5f); q.em = min3(q.em, cl);
       float L = lum(q.ad) + lum(q.su) * q.sv + max(lum(q.sh), 0.0f) + lum(q.em); float w = 1.0f / (1.0f + 1.3f * L); float lt = L / (L + 0.45f); int id = lv > 0 && h.inst >= 0 && h.t < gt ? h.inst : -1;
       if (A.n == 0) A.id = id; else if (id != A.id) A.mix = true; A.lmin = min(A.lmin, lt); A.lmax = max(A.lmax, lt);

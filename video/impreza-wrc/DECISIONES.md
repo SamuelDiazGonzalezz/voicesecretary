@@ -1,0 +1,88 @@
+# La ingeniería detrás del Subaru Impreza rally: pieza por pieza
+
+Documental 16:9, 1920 × 1080 a 24 fps, 10:50. Todo es código: un trazador de rayos propio para el 3D, Canvas 2D para la composición y los rótulos, y síntesis propia para la música y los efectos. No hay modelos de generación de imagen, vídeo ni audio, ni motores 3D de terceros.
+
+## Cosas que conviene saber
+
+- **El coche en 3D es el Impreza WRC de dos puertas**, el de los planos y las fotos, con la decoración azul y amarilla del Rally de Portugal. El del vídeo real es el Impreza de cuatro puertas con los colores 555: son dos generaciones distintas y así se ve en pantalla.
+- **24 fotogramas por segundo**, los mismos del vídeo del cliente. Cada fotograma suyo es uno del montaje, así que se mueve igual que en el original.
+- **Los neumáticos llevan la publicidad Pirelli**, la de la época.
+- **La marca de agua** solo aparece en los últimos veinte segundos del vídeo, abajo. Se quitó encuadrando por encima, sin borrones ni parches.
+- **Las únicas cifras en pantalla son las del guion.** Las curvas de par y potencia, de presión de soplado y de temperatura no llevan números porque el guion no los da.
+- **Una de las imágenes** (la caja de cambios seccionada) solo se usó como referencia: es demasiado pequeña para verse a pantalla completa.
+
+## Qué se decidió y por qué
+
+### Imagen
+
+- **Un trazador de rayos propio** (C++ e ISPC sobre Embree): sombras suaves, reflejos reales, cristal, agua con refracción, desenfoque óptico y de movimiento, y cortes limpios por cualquier plano.
+- **El coche sale de los planos y de las fotos.** La carrocería se ajustó vista a vista hasta que la silueta coincidió. En el cierre hay una vista lateral exacta para comprobarlo.
+- **Tres estudios.** Grafito para lo que ocurre por dentro, claro para las piezas sueltas y azul Subaru para las comparaciones y las vistas desde arriba. Los colores salen de la decoración del coche: azul y amarillo pálido.
+- **La pieza se enciende en amarillo cuando la voz la nombra.** No hace falta buscarla.
+- **Las caras cortadas van pintadas de amarillo**, como en los motores seccionados de exposición.
+- **Una sola transición con carácter:** una arista amarilla cruza la pantalla como un plano de sección y deja al otro lado el capítulo siguiente. Solo se usa en los cambios de capítulo.
+- **La entrada:** el logotipo metálico aparece con un fundido y un único reflejo. El título, en dos líneas, se descubre de una pasada al ritmo de la voz.
+- **Los nombres de David Richards y David Lapworth** van sobre el plano del coche y no sobre la foto del equipo, para no señalar a nadie en ella.
+- **Un mensaje por plano.** Un titular o una llamada, con las palabras que dice la voz y en ese momento.
+
+### Ingeniería
+
+Lo que se mueve se calcula; no está animado a ojo.
+
+- **Motor bóxer:** los pistones enfrentados hacen siempre el movimiento contrario, con orden de encendido 1-3-2-4 y las válvulas siguiendo a sus levas.
+- **Colectores desiguales:** los cuatro tubos miden 0,53, 0,91, 0,41 y 1,01 metros en el modelo. Los pulsos del gorgoteo que se ven y se oyen salen de esas longitudes.
+- **Brida de 34 mm:** el aire se acelera en la garganta hasta que el flujo se estrangula, y el color marca la velocidad.
+- **Anti-lag:** el recorrido completo, desde la mariposa que se cierra hasta la combustión en el escape y la turbina que no deja de girar.
+- **Inyección de agua:** depósitos, bomba, línea y boquillas en su sitio. Las gotas refractan la luz y se evaporan sobre el intercooler.
+- **Caja secuencial y diferenciales:** seis pares de engranajes con su dentado, palanca hidráulica y tres diferenciales con discos de fricción que se aprietan con la presión de la centralita.
+- **La curva:** el coche sigue una trayectoria calculada, y los diferenciales se abren y se bloquean en cada fase tal como lo cuenta la voz.
+- **Suspensión:** la geometría McPherson se resuelve en cada fotograma, en los dos ejes. El amortiguador se ve por dentro, con su depósito y su tope hidráulico.
+- **Frenos:** el disco de asfalto y el de tierra se comparan a escala, cada uno con su llanta.
+- **Aerodinámica:** túnel de viento propio (3,6 millones de celdas) con el coche recto y cruzado, suelo en movimiento y ruedas girando. Las líneas de aire son el resultado, no un dibujo.
+
+### Vídeo real y sonido
+
+- **28 tomas del vídeo, 74 segundos**, repartidas por todo el documental. Seis veces la voz calla y se oye el coche solo; el resto del tiempo su sonido queda muy por debajo.
+- **Siempre a velocidad real y con su propio sonido.** El desfase entre imagen y sonido, medido en las 28, no pasa de 0,1 milésimas de segundo.
+- **La voz solo se corta en silencios reales.** No se pierde ninguna palabra.
+- **Música nueva**, tranquila, en Si menor. Dos vibráfonos hacen siempre el movimiento contrario, como dos pistones enfrentados. Cada capítulo mueve esa idea como la pieza que explica: pulsos desiguales en el anti-lag, gotas en el agua, seis notas que suben en la caja, tres voces a tres velocidades en los diferenciales.
+- **Los efectos son pocos y discretos**, cada uno en el fotograma en que la pieza se mueve.
+
+## Qué se descartó
+
+- **Una barra de nivel** junto al grado de bloqueo: parecía una barra de progreso.
+- **Cinco nombres en el despiece.** Con cuatro, cada línea llega a su pieza sin cruzarse con otra.
+- **Palabras que se sustituían unas a otras** («tierra rota», «barro», «nieve», «asfalto»). Duraban menos de medio segundo; ahora se acumulan.
+- **Una toma en la que el coche se iba** y dejaba más de un segundo de carretera vacía.
+- **Poner números en las curvas**: habrían sido inventados.
+
+## Iteraciones
+
+1. Voz alineada palabra a palabra y material clasificado: fotos, planos y vídeo.
+2. Carrocería ajustada a los planos y a las fotos: faros, parrilla, tomas del capó, alerón y decoración.
+3. Piezas cotejadas con las fotos del cliente: motor, vano, amortiguador, paso de rueda, volante, puesto de conducción y monocasco desnudo.
+4. Vano motor comparado con la foto a la misma escala, para pasar de una al otro sin salto.
+5. Montaje completo en baja resolución y revisión de los 650 segundos.
+6. Agua rehecha: las gotas eran bolas opacas; ahora son agua, con refracción.
+7. Consola y mandos rehechos con la foto del puesto de conducción al lado.
+8. Curvas y rótulos: la curva de temperatura cruza de verdad el umbral crítico y las cifras de los frenos dejan paso a la rueda.
+9. Música y efectos: los niveles variaban demasiado de un capítulo a otro y se igualaron.
+10. Sentido de giro medido con programa en todas las piezas. Los discos de freno iban al revés que su buje, y las coronas de los diferenciales, al revés que las ruedas. Se corrigieron y se recalcularon los planos afectados.
+11. Primera secuencia real: se añadió el coche cruzado en la horquilla y el encuadre lo acompaña, para que no se salga nunca de cuadro.
+12. Lectura de los rótulos comprobada con programa: tiempo en pantalla, márgenes, solapes y contraste con lo que tienen detrás. Se alargaron unos treinta.
+
+## Tiempo total
+
+Pendiente de cerrar.
+
+## Estructura del código
+
+- `src/linea.js`: la línea de tiempo. De aquí salen los tiempos de la voz, el 3D, los rótulos y el sonido.
+- `src/planos/`: los 110 planos 3D, por capítulos.
+- `src/montaje.js`: qué se ve en cada instante. `seek(t)` pinta cualquier fotograma sin depender del anterior.
+- `src/rotulos.js` y `src/graficas.js`: textos, llamadas, portada, curvas y cierre.
+- `src/tramos.js`: los trozos del vídeo real, con su encuadre.
+- `motor/`: el trazador, el generador de piezas y el túnel de viento.
+- `audio/`: música y efectos.
+- `vo/`: la voz y sus tiempos.
+- `scripts/`: render (`render3d.mjs`, `reparte.sh`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` y `cortes.py` para la imagen, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro).
