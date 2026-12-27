@@ -140,7 +140,7 @@ rot('recorridoL', 'c', (h) => { const t0 = h.en('recorridos muy amplios', 469) -
 rot('aterriza', 'g', (h) => tit(h, 'Impactos brutales', h.en('impactos brutales', 473) - 0.30, { v: 0.8 }));
 rot('tope', 'a', (h) => { const t0 = h.en('hacer tope metálico', 475) - 0.25; h.rotulo('Sin tope', 1230, 520, { t0, tam: 104 }); h.rotulo('metálico', 1230, 636, { t0: t0 + 0.14, tam: 104 }); });
 rot('conjuntoDel', 'g', (h) => { const L = [['Subchasis tubulares', h.en('los subchasis', 478) - 0.02], ['Brazos de suspensión', h.en('los brazos de', 479) - 0.05, 'Aluminio y acero de alta resistencia', h.en('en aluminio y', 481) - 0.10], ['Barras estabilizadoras', h.en('las barras estabilizadoras', 483) - 0.05]]; h.velo('abajo', 0.92, 480, L[0][1]); serie(h, L, { y: 940 }); });
-rot('K3', 'g', (h) => { const t0 = h.en('veinte o treinta', 488) - 0.10; h.velo('abajo', 0.92, 560, t0); h.cifra('20–30', MG, 940, { t0, uni: 'minutos', tam: 220, tamU: 0.30 }); });
+rot('K3', 'g', (h) => { const t0 = h.en('veinte o treinta', 488) - 0.10; h.velo('abajo', 0.92, 560, t0); h.cifra('20–30', MG, 940, { t0, uni: 'minutos', tam: 184, tamU: 0.32 }); });
 rot('geometria', 'c', (h) => { const L = [['Caída', 'caída'], ['Avance', 'avance'], ['Altura', 'altura']].map(([s, f]) => [h.en(f, 492) - 0.10, s]); h.lista(1358, 400, L, { tam: 100, inter: 1.36, baja: 0.40 }); });
 
 // ═════ frenos
