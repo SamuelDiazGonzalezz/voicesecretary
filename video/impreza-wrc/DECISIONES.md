@@ -99,7 +99,7 @@ Pendiente de cerrar.
 - `motor/`: el trazador, el generador de piezas y el túnel de viento.
 - `audio/`: música y efectos.
 - `vo/`: la voz y sus tiempos.
-- `scripts/`: render (`render3d.mjs`, `funde.py`, `reparte.sh`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py` para el sonido, `sueltos.py`, `negros.py`, `saltos.py` y `cortes.py` para la imagen, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro).
+- `scripts/`: render (`render3d.mjs`, `funde.py`, `reparte.sh`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`codifica.sh`, `entrega.sh`) y comprobaciones (`sincronia.py` para el sonido, `sueltos.py`, `negros.py`, `saltos.py` y `cortes.py` para la imagen, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro).
 
 ## Cómo volver a generarlo
 
@@ -109,6 +109,6 @@ En Linux, con Node 22, Python 3 con NumPy, FFmpeg, Chromium y un procesador con 
 2. `motor/bin/piezas build/mallas/` crea las piezas. `node scripts/sdf-letras.mjs` y `node scripts/librea.mjs` dibujan los rótulos y la decoración del coche, y `node scripts/plano-lineas.mjs`, sus alzados a línea.
 3. `node scripts/clips.mjs` saca los trozos del vídeo del cliente, que va en `assets/clip/videosubaru.mp4`.
 4. `bash scripts/reparte.sh` calcula el 3D, `bash scripts/monta.sh` monta la imagen y `node scripts/mezcla.mjs` hace el sonido.
-5. `bash scripts/alta.sh` y `bash scripts/ligera.sh` exportan los dos MP4.
+5. `bash scripts/codifica.sh` codifica los tramos en las dos calidades y `bash scripts/entrega.sh` los une y les pone el sonido.
 
 El cálculo del 3D y el montaje se pueden cortar y relanzar: siguen donde lo dejaron.
