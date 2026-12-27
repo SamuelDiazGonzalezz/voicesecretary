@@ -196,7 +196,7 @@ static void sonda(const Scene* uniform sc, vec3 o, vec3 d, float t0, float tf, f
   if (hay) { g.liso = 0; g.t = t0; g.cap = r + 1; g.cn = nb; }
 }
 static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, Hit &h, uniform bool coh, uniform bool camara = false) {
-  h.liso = 0; isect(sc, o, d, tn, tf, time, 1, h, coh);
+  h.liso = 0; isect(sc, o, d, tn, tf, time, camara ? 33 : 1, h, coh); // 32: lo que la cámara ve pero no aparece en los reflejos (las antenas)
   for (uniform int r = 0; r < sc->nreg; r++) {
     float ta, tb; vec3 nb; spanU(sc, r, o, d, ta, tb, nb);
     uniform unsigned int m = 2u << r; float lim = h.inst >= 0 ? h.t : tf; Hit g;
