@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Pasada 2D por trozos de 20 s (reanudable: solo hace los que faltan) y unión en out/render.mp4.
 # Para repetir un plano tras un cambio se borra su trozo: out/trozos/tNN.mp4 (NN = segundo inicial / 20). Con HASTA=184 solo monta hasta ahí; con LISTOS=1 salta los trozos a los que aún les falta 3D.
+echo 8 > /proc/self/autogroup 2>/dev/null # cada sesión recibe su parte del procesador: esta cede ante el 3D
 cd "$(dirname "$0")/.."
 mkdir -p out/trozos
 NF=$(node -e "import('./src/linea.js').then((m) => console.log(Math.round(m.DURACION * m.FPS)))"); k=0; : > out/trozos/lista.txt; falta=0
