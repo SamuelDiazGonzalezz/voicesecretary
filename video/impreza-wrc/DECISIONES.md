@@ -50,7 +50,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 
 ## Qué se descartó
 
-- **Una barra de nivel** junto al grado de bloqueo: parecía una barra de progreso.
+- **Barras de nivel** para el grado de bloqueo, la caída de los gases y el peso mínimo: parecían barras de progreso. En su lugar hay flechas y una suma escrita.
 - **Cinco nombres en el despiece.** Con cuatro, cada línea llega a su pieza sin cruzarse con otra.
 - **Palabras que se sustituían unas a otras** («tierra rota», «barro», «nieve», «asfalto»). Duraban menos de medio segundo; ahora se acumulan.
 - **Una toma en la que el coche se iba** y dejaba más de un segundo de carretera vacía.
