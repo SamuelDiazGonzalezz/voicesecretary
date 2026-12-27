@@ -70,7 +70,9 @@ rot('cae', 'g', (h) => { const a = h.en('el flujo de gases', 200) - 0.30, b = h.
 rot('centralita', 'a', (h) => { h.rotulo('Electrónica', MG, 965, { t0: h.en('la electrónica', 205) - 0.45, tam: 78 }); });
 rot('retraso', 'g', (h) => { const t0 = h.en('el encendido', 205) - 0.55, t1 = h.en('inyectaba', 205) - 0.10; h.velo('abajo', 0.92, 440, t0); h.rotulo('Encendido retrasado', MG, 965, { t0, t1, tam: 92 }); h.rotulo('Combustible adicional', MG, 965, { t0: t1 + 0.02, tam: 92 }); });
 const largo = (l) => { let s = 0; for (let i = 1; i < l.length; i++) s += Ve.len(Ve.sub(l[i], l[i - 1])); return s; };
-rot('colectores', 'g', (h) => { const { u } = h; const t0 = DESIG - 0.05; h.velo('abajo', 0.85, 480, t0); h.rotulo('Longitud desigual', MG, 960, { t0, tam: 92 }); const L = [0, 1, 2, 3].map((i) => largo(CAMINO[i])), m = Math.max(...L), x0 = 1200, w = W - MG - x0; [0, 2, 1, 3].forEach((i, k) => { const a = pe(u, t0 + 0.15 + k * 0.10, t0 + 0.95 + k * 0.10, cur.es), y = 836 + k * 40; if (a > 0) { h.linea([[x0, y], [x0 + w * (L[i] / m) * a, y]], i % 2 ? AM : '#ffffff', 13); } }); });
+// los cuatro gases avanzan a la vez por su tubo: los de los colectores cortos (blanco) llegan a la turbina mucho antes que los largos (amarillo)
+const hasta = (c, s) => { const o = [c[0]]; for (let i = 1; i < c.length && s > 0; i++) { const d = Ve.len(Ve.sub(c[i], c[i - 1])), k = Math.min(1, s / (d || 1e-9)); o.push(c[i - 1].map((v, q) => mez(v, c[i][q], k))); s -= d; } return o; };
+rot('colectores', 'g', (h) => { const { u, c } = h, t0 = DESIG - 0.05; h.velo('abajo', 0.85, 480, t0); h.rotulo('Longitud desigual', MG, 960, { t0, tam: 92 }); const m = Math.max(...CAMINO.map(largo)), s = m * pe(u, t0 - 0.05, t0 + 1.2, cur.su); if (s > 0) for (const i of [1, 3, 0, 2]) { const q = hasta(CAMINO[i], s).map((p) => h.P(ap(SU, p))), col = i % 2 ? AM : '#ffffff', a = pr(u, t0 - 0.05, t0 + 0.15); h.linea(q, '#0b1017', 13, 0.55 * a); h.linea(q, col, 5.5, a); for (const [x, y] of [q[0], q.at(-1)]) { c.save(); c.globalAlpha *= a; c.fillStyle = col; c.beginPath(); c.arc(x, y, 9, 0, 7); c.fill(); c.restore(); } } });
 rot('turbina', 'g', (h) => { const t0 = h.en('decenas de miles', 220) - 0.10; tit(h, 'Decenas de miles', t0, { sub: 'de revoluciones por minuto', ts: h.en('de revoluciones', 220) - 0.05, v: 0.93, l: 480 }); });
 
 // ═════ temperatura y agua
@@ -125,7 +127,7 @@ rot('bloquea', 'g', (h) => tit(h, 'Bloqueo progresivo', h.en('bloqueaba progresi
 rot('catapulta', 'a', (h) => h.rotulo('Más agarre', W - MG, 262, { t0: h.en('las ruedas con más', 425) - 0.02, tam: 80, al: 'd' }));
 rot('fmano', 'c', (h) => tit(h, 'Freno de mano hidráulico', h.en('freno de mano', 430) - 0.10, { v: 0.94, l: 470 }));
 rot('desacopla', 'a', (h) => { const t0 = h.en('desacoplaba al', 435) - 0.05; h.rotulo('Eje trasero', MG, 862, { t0, tam: 96 }); h.rotulo('desacoplado', MG, 965, { t0: t0 + 0.12, tam: 96 }); });
-rot('pivota', 'a', (h) => { const t0 = h.en('las ruedas delanteras', 438) - 0.30; h.rotulo('Ruedas', W - MG, 214, { t0, tam: 84, al: 'd' }); h.rotulo('delanteras', W - MG, 309, { t0: t0 + 0.28, tam: 84, al: 'd' }); });
+rot('pivota', 'a', (h) => { const t0 = h.en('las ruedas delanteras', 438) - 0.48; h.rotulo('Ruedas', W - MG, 214, { t0, tam: 84, al: 'd' }); h.rotulo('delanteras', W - MG, 309, { t0: t0 + 0.28, tam: 84, al: 'd' }); });
 
 // ═════ suspensión. serie: titulares que se relevan en el mismo sitio, cada uno con su palabra
 const serie = (h, L, o = {}) => L.forEach(([s, t0, sub, ts], i) => h.rotulo(s, o.x ?? MG, o.y ?? 965, { tam: 96, tamSub: 46, ...o, t0, t1: (L[i + 1]?.[1] ?? 1e3) - 0.06, sub, ts, d: 0.62 }));
