@@ -38,7 +38,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 - **La curva:** el coche sigue una trayectoria calculada, y los diferenciales se abren y se bloquean en cada fase tal como lo cuenta la voz.
 - **Suspensión:** la geometría McPherson se resuelve en cada fotograma, en los dos ejes. El amortiguador se ve por dentro, con su depósito y su tope hidráulico.
 - **Frenos:** el disco de asfalto y el de tierra se comparan a escala, cada uno con su llanta.
-- **Aerodinámica:** túnel de viento propio (3,6 millones de celdas) con el coche recto y cruzado, suelo en movimiento y ruedas girando. Las líneas de aire son el resultado, no un dibujo.
+- **Aerodinámica:** túnel de viento propio (3,6 millones de celdas) con el coche recto y cruzado, suelo en movimiento y ruedas girando. De ahí salen las líneas que rodean el coche. Las de detalle (alerón, toma del capó, radiadores) se trazaron siguiendo los huecos reales de cada pieza, para que se lean.
 
 ### Vídeo real y sonido
 
@@ -74,6 +74,13 @@ Lo que se mueve se calcula; no está animado a ojo.
 14. Diferenciales rehechos: las lengüetas de los discos no caían en sus ranuras y el pistón se salía de su cilindro. Ahora el recorrido del pistón es la suma de las holguras entre discos. Los tornillos tienen vástago y rosca, y en el corte se ven enteros, como manda el dibujo técnico.
 15. Cortes limpios: donde dos piezas se tocan quedaban rendijas. Cada punto del plano de corte se asigna ahora a la pieza que lo contiene.
 16. Coche cerrado revisado con todo lo interior pintado de colores vivos, para ver qué asoma. El conducto de los frenos atravesaba el paragolpes: ahora nace en la toma triangular, como en el coche. Las puertas y el portón llevan burlete de goma, y la chapa ya no se refleja en sí misma con los rótulos.
+17. Toma del capó y respiradero del techo rehechos con el plano y la foto delante. La chapa se calculó con más detalle y las juntas entre paneles quedaron limpias. Las antenas dejaban una raya en el reflejo del capó: ahora se ven, pero no se reflejan.
+18. Aire: las líneas acababan en rizos y el calor subía a través del motor. Ahora son pocas, ordenadas, y entran y salen por los huecos reales: parrilla, intercooler, radiador, conductos de carbono y rejillas del capó.
+19. Gasolina y agua pulverizadas en abanico, translúcidas, saliendo de cada boquilla.
+20. Amortiguador: el plano de corte sigue al eje de la columna cuando se inclina, y el aceite escapa por la holgura del tope hidráulico, no a través de la pared.
+21. Trenes: los semiejes llegan a su cubo, los brazos traseros nacen en las orejas de la cuna y la pedalera mueve de verdad la mariposa, con su balancín y su cable.
+22. Cables y tubos: un programa mide si alguno atraviesa otra pieza y busca el paso libre más corto. El tubo de carga cruzaba el conducto de carbono y los manguitos, la distribución; se trazaron de nuevo.
+23. Grupo hidráulico de los diferenciales rehecho: los cables acababan en el aire y el acumulador se metía en el bloque. Ahora va montado sobre su placa, con conectores, racores y la bomba de engranajes a la vista.
 
 ## Tiempo total
 
