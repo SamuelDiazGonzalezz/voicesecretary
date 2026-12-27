@@ -82,6 +82,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 22. Cables y tubos: un programa mide si alguno atraviesa otra pieza y busca el paso libre más corto. El tubo de carga cruzaba el conducto de carbono y los manguitos, la distribución; se trazaron de nuevo.
 23. Grupo hidráulico de los diferenciales rehecho: los cables acababan en el aire y el acumulador se metía en el bloque. Ahora va montado sobre su placa, con conectores, racores y la bomba de engranajes a la vista.
 24. Último repaso de rótulos sobre la imagen definitiva: la cifra del ángulo interrumpe su arco, como en un plano acotado; los de la curva pasan al interior del trazado para no cruzar las líneas; la longitud de los colectores se dibuja sobre los propios tubos, y todos entran más rápido para que se lean más tiempo.
+25. Repaso de las piezas ya montadas en el coche. En la presentación se ven los frenos, la suspensión y el interior por detrás de las llantas y de los cristales. La carcasa de la caja se vuelve cristal, con sus tornillos, y deja a la vista los tres diferenciales. En el bóxer abierto, los tornillos se cortan con su tapa. En el despiece, la cola del escape sigue a su tubo. El suelo cubre el diferencial trasero y los depósitos de agua van a los lados del túnel.
 
 ## Tiempo total
 
