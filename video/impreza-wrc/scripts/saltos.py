@@ -1,5 +1,5 @@
 # Busca defectos de movimiento en el vídeo montado: saltos de un solo fotograma, parpadeos y fotogramas repetidos fuera de los cortes.
-# python3 -I scripts/saltos.py cortes.json trozo.mp4 [segundo inicial] …
+# node scripts/cortes-lista.mjs cortes.json; python3 -I scripts/saltos.py cortes.json trozo.mp4 segundo-inicial …
 import sys, json, subprocess, numpy as np
 C = json.load(open(sys.argv[1])); W, H = 320, 180
 def lee(f):
