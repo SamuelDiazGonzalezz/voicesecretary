@@ -32,10 +32,10 @@ static float semibloque(V p, float s) {
   { float x3 = cl(std::round(X / 113), -1, 1) * 113; d = re(d, std::max(std::hypot(X - x3, az - 66) - 5.6f, 118 - Y), 0.6f); }
   d = re(d, std::max(std::hypot(Y - 74, p.z - 84) - 5, std::fabs(p.x) - 150)); // aceite
   return std::max(std::max(d, Y - DK), 0.10f - Y); }
-PIEZA(b_bloqueD) { return mallar([](V p) { return semibloque(p, 1); }, V(-150, -1, -126), V(170, 204, 174), 1.35f); }
-PIEZA(b_bloqueI) { return mallar([](V p) { return semibloque(p, -1); }, V(-150, -204, -126), V(170, 1, 174), 1.35f); }
+PIEZA(b_bloqueD) { return mallar([](V p) { return semibloque(p, 1); }, V(-158, -1, -126), V(170, 204, 174), 1.35f); }
+PIEZA(b_bloqueI) { return mallar([](V p) { return semibloque(p, -1); }, V(-158, -204, -126), V(170, 1, 174), 1.35f); }
 static Malla enY(Malla m, float s) { return mover(std::move(m), [=](V p) { return V(p.x, p.z * s, -p.y * s); }, [=](V n) { return V(n.x, n.z * s, -n.y * s); }); } // Z → ±Y
-PIEZA(b_camisas) { Malla m; for (int i = 0; i < 4; i++) { float s = i % 2 ? -1 : 1; m.une(mueve(enY(torno(redondea({ V2(RB, DK - 0.2f), V2(RB, 58), V2(RB + 3, 58), V2(RB + 3, DK - 7), V2(RB + 5.5f, DK - 7), V2(RB + 5.5f, DK - 0.2f) }, { 0.5f, 0.6f, 0.6f, 0, 0, 0.4f }, true, 2), 160, true), s), V(XQ[i], 0, 0))); } return m; }
+PIEZA(b_camisas) { Malla m; for (int i = 0; i < 4; i++) { float s = i % 2 ? -1 : 1; m.une(mueve(enY(torno(redondea({ V2(RB, DK - 0.2f), V2(RB, 58), V2(RB + 3.35f, 58), V2(RB + 3.35f, DK - 7), V2(RB + 5.95f, DK - 7), V2(RB + 5.95f, DK - 0.2f) }, { 0.5f, 0.6f, 0.6f, 0, 0, 0.4f }, true, 2), 160, true), s), V(XQ[i], 0, 0))); } return m; }
 PIEZA(b_juntas) { Malla m; for (float s : { 1.f, -1.f }) m.une(mallar([=](V p) { float X = p.x + 28.25f * s, Y = p.y * s; float xc = X > 0 ? PM : -PM; float d = in(caja2(V2(X, p.z), V2(125, 85), 25), std::fabs(Y - DK - 0.6f) - 0.75f); d = re(d, std::hypot(X - xc, p.z) - 47); float x3 = cl(std::round(X / 113), -1, 1) * 113; return re(d, std::hypot(X - x3, std::fabs(p.z) - 66) - 6); }, V(-160, s > 0 ? 198 : -205, -90), V(160, s > 0 ? 205 : -198, 90), 1.0f)); return m; }
 // ───── cigüeñal: cuatro muñequillas a 180°, cinco apoyos
 PIEZA(b_ciguenal) { return mallar([](V p) { int i = (int)cl(std::round((p.x + 84.75f) / PM), 0, 3); float s = i == 0 || i == 3 ? 1.f : -1.f; float xq = XQ[i], xm = cl(std::round(p.x / PM), -2, 2) * PM; float r = std::hypot(p.y, p.z), rm = std::hypot(p.y - s * RC, p.z);
@@ -62,7 +62,7 @@ static float culata(V p) {
   static const std::vector<V2> f = redondea({ { DK, 88 }, { DK + 14, 97 }, { 262, 104 }, { 296, 98 }, { YL + 1, 98 }, { YL + 1, -98 }, { 296, -98 }, { 262, -104 }, { DK + 14, -97 }, { DK, -88 } }, { 2, 8, 16, 8, 0, 0, 8, 16, 8, 2 }, true, 5);
   float d = in(poli(f, V2(Y, z)), ax - 133, 6);
   float adm = in(caja2(V2(ax - PM, Y - 250), V2(43, 25), 13), std::fabs(z - 104) - 12, 2.5f); d = un(d, adm, 8); float esc = in(caja2(V2(ax - PM, Y - 246), V2(38, 26), 14), std::fabs(z + 102) - 11, 2.5f); d = un(d, esc, 8);
-  { float xn = std::round(ax / 28.25f) * 28.25f; float nv = in(std::fabs(ax - xn) - 2.8f, std::max(std::fabs(z) - 102, std::fabs(Y - 268) - 58), 1.5f); d = un(d, nv, 5); }
+  { float xn = std::min(std::round(ax / 28.25f), 4.f) * 28.25f; float nv = in(std::fabs(ax - xn) - 2.8f, std::max(std::fabs(z) - 102, std::fabs(Y - 268) - 58), 1.5f); d = un(d, nv, 5); }
   d = un(d, in(caja2(V2(p.x, z), V2(136, 101), 12), std::fabs(Y - YL + 5) - 5.5f, 2), 5); // asiento de la tapa
   { V q(ax - 128, Y - 214, std::fabs(z) - 66); d = un(d, cilY(q, 13, 12, 2), 6); }
   // Galería de levas con sus sombreretes
@@ -72,12 +72,12 @@ static float culata(V p) {
   // Conductos: dos por cilindro que se unen en la brida
   V q(X, Y, z); auto cad = [&](std::initializer_list<V> l, float r0, float r1) { float m = 1e3; const V* a = l.begin(); int n = (int)l.size() - 1, i = 0; for (const V* b = a + 1; b != l.end(); a = b, b++, i++) m = un(m, capsula2(q, *a, *b, mix(r0, r1, i / (float)n), mix(r0, r1, (i + 1) / (float)n)), 5); return m; };
   d = re(d, cad({ V(19, 214, 20.5f), V(18.5f, 232, 30), V(17, 246, 54), V(14.5f, 250, 84), V(13, 250, 124) }, 15, 16.5f), 1); d = re(d, cad({ V(19, 214, -20.5f), V(18.5f, 231, -29), V(16, 243, -50), V(12, 246, -78), V(9, 246, -122) }, 13.4f, 16), 1);
-  { float ag = std::min(std::hypot(Y - 236, z * 0.8f) - 9, std::hypot(Y - 222, std::fabs(z) - 58) - 8); ag = std::max(ag, std::max(ax - 118, 16 - std::hypot(ax - PM, z))); ag = std::max(ag, std::max(21 - std::hypot(X - 19, (z - 30) * 0.9f), 20 - std::hypot(X - 19, (z + 30) * 0.9f))); d = re(d, ag, 2.5f); }
+  { float ag = std::min(std::hypot(Y - 236, z * 0.8f) - 9, std::hypot(Y - 213.5f, std::fabs(z) - 58) - 6.8f); ag = std::max(ag, std::max(ax - 118, 16 - std::hypot(ax - PM, z))); ag = std::max(ag, std::max(21 - std::hypot(X - 19, (z - 30) * 0.9f), 20 - std::hypot(X - 19, (z + 30) * 0.9f))); d = re(d, ag, 2.5f); }
   float rb = std::hypot(ax - PM, z); d = re(d, std::max(rb - 13, 244 - Y), 0.6f); d = re(d, std::max(rb - 5.6f, Y - 250), 0.4f);
   d = re(d, std::max(std::hypot(Y - YL, std::fabs(z) - ZL) - 14.2f, ax - 150), 0.6f); { float x3 = std::round(ax / 113) * 113; d = re(d, std::max(std::hypot(ax - x3, std::fabs(z) - 66) - 9, 286 - Y), 0.6f); d = re(d, std::hypot(ax - x3, std::fabs(z) - 66) - 5.8f); }
   for (float s : { -1.f, 1.f }) { d = re(d, std::max(std::hypot(X - 32, Y - 250 - s * 14) - 3.6f, 96 - z), 0.3f); d = re(d, std::max(std::hypot(X - 28, Y - 246 - s * 15) - 3.6f, 94 + z), 0.3f); }
   return std::max(std::max(d, DK - Y), Y - YL); }
-PIEZA(b_culata) { return mallar(culata, V(-138, 199, -118), V(138, 340, 118), 1.15f); }
+PIEZA(b_culata) { return mallar(culata, V(-146, 199, -118), V(138, 340, 118), 1.15f); }
 PIEZA(b_sombreretes) { return mallar([](V p) { float ax = std::fabs(p.x), z = std::fabs(p.z) - ZL; float xs = ax < 28 ? 0.f : ax < 89 ? PM : 121.f; float d = std::max(std::hypot(p.y - YL, z) - 21, YL + 0.2f - p.y); d = un(d, in(caja2(V2(z, p.y - YL - 6), V2(29, 6), 2), -1e3f), 4); d = in(d, std::fabs(ax - xs) - 8, 1.2f); d = re(d, std::hypot(p.y - YL, z) - 14.2f); d = re(d, std::max(std::hypot(ax - xs, std::fabs(z) - 23) - 3.6f, -1e3f)); return std::max(d, YL + 0.2f - p.y); }, V(-132, YL - 1, -100), V(132, 362, 100), 1.0f); }
 // ───── tapa de balancines: dos huecos rectangulares para las bobinas, como la pieza real
 static float tapa(V p) { float ax = std::fabs(p.x), z = p.z, y = p.y; float des = std::max(0.f, y - 346) * 0.10f; float ext = caja2(V2(p.x, z), V2(130, 106), 15) + des; float cum = y - 393 + 0.0009f * z * z; float d = in(ext, cum, 8);

@@ -101,7 +101,7 @@ static inline float rnd(const Scene* uniform sc, int px, int py, uniform int s, 
 // ───── intersección
 struct Hit { float t; int inst, prim; float u, v; vec3 ng; int cap; vec3 cn; int liso; };
 
-static inline void isect(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, uniform unsigned int mask, Hit &h, uniform bool coh) {
+static inline void isect(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, unsigned int mask, Hit &h, uniform bool coh) {
   RTCRayHit q;
   q.ray.org_x = o.x; q.ray.org_y = o.y; q.ray.org_z = o.z; q.ray.dir_x = d.x; q.ray.dir_y = d.y; q.ray.dir_z = d.z;
   q.ray.tnear = tn; q.ray.tfar = tf; q.ray.time = time; q.ray.mask = mask; q.ray.id = 0; q.ray.flags = 0;
@@ -145,7 +145,7 @@ static inline void spanU(const Scene* uniform sc, uniform int r, vec3 o, vec3 d,
 static int vueltas(const Scene* uniform sc, vec3 p, vec3 d, float time, int k) {
   int n = 0; float t = 0; bool viva = true; const Inst* varying K = &sc->inst[k];
   uniform RTCIntersectArguments a; rtcInitIntersectArguments(&a); a.flags = RTC_RAY_QUERY_FLAG_INCOHERENT;
-  for (uniform int j = 0; j < 14; j++) {
+  for (uniform int j = 0; j < 20; j++) {
     if (!any(viva)) break;
     if (viva) {
       RTCRayHit q; q.ray.org_x = p.x; q.ray.org_y = p.y; q.ray.org_z = p.z; q.ray.dir_x = d.x; q.ray.dir_y = d.y; q.ray.dir_z = d.z; q.ray.tnear = t; q.ray.tfar = 3.0f; q.ray.time = time; q.ray.mask = K->sena; q.ray.id = 0; q.ray.flags = 0;
@@ -154,7 +154,7 @@ static int vueltas(const Scene* uniform sc, vec3 p, vec3 d, float time, int k) {
       else {
         int c = sc->glist[sc->gbase[(int)q.hit.instID[0]] + (int)q.hit.geomID]; const Inst* varying I = &sc->inst[c]; vec3 ng = V3(q.hit.Ng_x, q.hit.Ng_y, q.hit.Ng_z);
         if (I->grp) { const uniform float* varying w = &I->ngm[0]; ng = V3(w[0] * ng.x + w[1] * ng.y + w[2] * ng.z, w[3] * ng.x + w[4] * ng.y + w[5] * ng.z, w[6] * ng.x + w[7] * ng.y + w[8] * ng.z); }
-        if (c == k || (I->grp != 0 && K->grp != 0)) n += dot(ng, objDir(sc, c, d)) > 0 ? 1 : -1;
+        if (c == k) n += dot(ng, objDir(sc, c, d)) > 0 ? 1 : -1;
         t = q.ray.tfar + 1e-6f + 4e-7f * q.ray.tfar;
       }
     }
@@ -167,7 +167,15 @@ static bool dentroDe(const Scene* uniform sc, vec3 p, vec3 d, float time, int k)
 // Donde dos piezas se pisan o se tocan, lo primero que aparece tras el plano de corte puede ser la cara de entrada de la otra: se busca, delante y detrás del punto, la pieza que lo contiene.
 static uniform int SONDEO = 5;
 static void sonda(const Scene* uniform sc, vec3 o, vec3 d, float t0, float tf, float time, uniform unsigned int m, uniform int r, vec3 nb, Hit &g) {
-  float t = g.t; bool viva = true, hay = false; vec3 p = o + d * t0;
+  float t = g.t; bool viva = true, hay = false; vec3 p = o + d * t0; unsigned int vis = sc->inst[g.inst].sena;
+  for (uniform int k = 0; k < SONDEO + 3; k++) { // de una en una: se descarta la pieza ya mirada y se vuelve a empezar en el plano, para no saltarse una cara que coincide con otra
+    if (!any(viva)) break;
+    if (viva) {
+      Hit q; isect(sc, o, d, t0, tf, time, 0xFFFFFE00 & ~vis, q, true); if (q.inst < 0) viva = false;
+      else { const Inst* varying Q = &sc->inst[q.inst]; vis |= Q->sena; if ((Q->mask & m) != 0 && dot(q.ng, objDir(sc, q.inst, d)) > 0 && dentroDe(sc, p, d, time, q.inst)) { g = q; hay = true; viva = false; } }
+    }
+  }
+  viva = !hay;
   for (uniform int k = 0; k < SONDEO; k++) {
     if (!any(viva)) break;
     if (viva) {
@@ -185,7 +193,7 @@ static void sonda(const Scene* uniform sc, vec3 o, vec3 d, float t0, float tf, f
       }
     }
   }
-  if (hay) { g.t = t0; g.cap = r + 1; g.cn = nb; }
+  if (hay) { g.liso = 0; g.t = t0; g.cap = r + 1; g.cn = nb; }
 }
 static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, Hit &h, uniform bool coh, uniform bool camara = false) {
   h.liso = 0; isect(sc, o, d, tn, tf, time, 1, h, coh);
@@ -199,6 +207,7 @@ static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
       float t0 = max(tb, tn); // se mira un cuarto de milímetro más allá de lo macizo: un eje del mismo diámetro que su taladro no debe abrir rendijas en la sección
       isect(sc, o, d, t0, h.inst >= 0 ? min(tf, h.t + 2.5e-4f) : tf, time, m, g, coh);
       if (g.inst >= 0) { vec3 od = objDir(sc, g.inst, d); if (dot(g.ng, od) > 0) { g.t = t0; g.cap = r + 1; g.cn = nb; } else if (camara) sonda(sc, o, d, t0, h.inst >= 0 ? min(tf, h.t + 2.5e-4f) : tf, time, m, r, nb, g); }
+      else if (camara) { if (h.inst >= 0) { Hit q; isect(sc, o, d, h.t, tf, time, m, q, coh); if (q.inst >= 0) { vec3 od = objDir(sc, q.inst, d); if (dot(q.ng, od) > 0) if (dentroDe(sc, o + d * t0, d, time, q.inst)) { g = q; g.liso = 0; g.t = t0; g.cap = r + 1; g.cn = nb; } } } } // la punta de un espárrago metida en la fundición queda dentro del metal: manda la sección
     }
     if (g.inst >= 0 && g.t < (h.inst >= 0 ? h.t : 1e30f)) h = g;
   }
