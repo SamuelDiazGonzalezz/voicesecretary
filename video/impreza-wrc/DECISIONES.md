@@ -4,7 +4,7 @@ Documental 16:9, 1920 × 1080 a 24 fps, 10:50. Todo es código: un trazador de r
 
 ## Cosas que conviene saber
 
-- **El coche en 3D es el Impreza WRC de dos puertas**, el de los planos y las fotos, con la decoración azul y amarilla del Rally de Portugal. El del vídeo real es el Impreza de cuatro puertas con los colores 555: son dos generaciones distintas y así se ve en pantalla.
+- **El coche en 3D es el Impreza WRC de dos puertas**, el de los planos y las fotos, con la decoración azul y amarilla del Rally de Portugal. El del vídeo real es el Impreza 555 de cuatro puertas, del Grupo A: es la misma generación del modelo, pero unos cinco años anterior, y así se ve en pantalla.
 - **24 fotogramas por segundo**, los mismos del vídeo del cliente. Cada fotograma suyo es uno del montaje, así que se mueve igual que en el original.
 - **Los neumáticos llevan la publicidad Pirelli**, la de la época.
 - **La marca de agua** solo aparece en los últimos veinte segundos del vídeo, abajo. Se quitó encuadrando por encima, sin borrones ni parches.
