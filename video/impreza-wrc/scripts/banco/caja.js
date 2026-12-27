@@ -1,5 +1,5 @@
 import { Escena, luces, PLATO, V, T, mm, RX, RY, RZ, S, I } from '../../src/motor3.js'; import { estudio, CORTE, plan } from '../../src/planos/base.js';
-import { boxer } from '../../src/boxer.js'; import { cajaL, embrague, difActivo, difCentral, actuador, hidraulica, estado, thMotor } from '../../src/caja.js';
+import { boxer } from '../../src/boxer.js'; import { cajaL, embrague, difActivo, difCentral, actuador, hidraulica, centralita, estado, thMotor } from '../../src/caja.js';
 const E = (p, q, f, s = 1, tipo = 'claro', c) => { const e = estudio(tipo, c ?? q, s); e.camara(p, q, f); return e; };
 const Z0 = 0.40;
 export const ext = (t) => { const e = E([1.35, -1.25, 1.05], [0.30, 0, Z0 - 0.02], 30); const s = estado(t, { wS: -300, marcha: 3 }); cajaL(e, s, { m: T(0, 0, Z0) }); return e; };
@@ -9,4 +9,4 @@ export const tren = (t) => { const e = E([1.0, -0.95, 0.9], [0.42, 0, Z0 - 0.05]
 export const emb = (t) => { const e = E([0.62, -0.62, 0.62], [0.20, 0, 0.30], 30, 0.6, 'claro'); embrague(e, t * 90, { m: T(0, 0, 0.30), x: 1, volante: true }); return e; };
 export const act = (t) => { const e = E([0.9, -0.75, 0.72], [0.0, 0, 0.30], 34, 0.7, 'claro'); difActivo(e, { m: mm(T(-0.12, 0, 0.30), RY(90)), x: 1 }); return e; };
 export const cen = (t) => { const e = E([0.95, -0.75, 0.72], [0.22, 0, 0.30], 34, 0.7, 'claro'); difCentral(e, { m: T(0, 0, 0.30), x: 1 }); return e; };
-export const hid = (t) => { const e = E([0.5, -0.6, 0.55], [0.0, 0.05, 0.12], 30, 0.4, 'claro'); hidraulica(e, { m: T(-0.05, 0.05, 0.12) }); actuador(e, { m: T(0, -0.14, 0.10), q: 0.004 }); e.pon('u_ecu', 'ecuNegra', T(0.22, 0.02, 0.05)); return e; };
+export const hid = (t) => { const e = E([0.5, -0.6, 0.55], [0.0, 0.05, 0.12], 30, 0.4, 'claro'); hidraulica(e, {}); actuador(e, { m: T(0, -0.20, 0.10), q: 0.004 }); centralita(e, T(0.36, 0.02, 0.0172)); return e; };
