@@ -157,7 +157,7 @@ rot('equilibrio2', 'g', (h) => { const L = [['Equilibrio entre ejes', h.en('el e
 // ═════ carrocería
 rot('kevlar', 'g', (h) => { const t0 = h.en('fibra de carbono', 545) - 0.10, t1 = h.en('y kevlar', 546) - 0.20; h.velo('abajo', 0.92, 470, t0); const w = h.rotulo('Fibra de carbono', MG, 965, { t0, tam: 100 }); if (w) h.rotulo('y kevlar', MG + w + 28, 965, { t0: t1, tam: 100, d: 0.62 }); });
 rot('pasosA', 'c', (h) => tit(h, 'Pasos de rueda sobredimensionados', h.en('los pasos de rueda', 550) - 0.05, { tam: 76, y: 985, v: 0.93 }));
-rot('derrape', 'c', (h) => tit(h, 'Ángulo de derrape', h.en('en ángulo de derrape', 553) - 0.05, { v: 0.93 }));
+rot('derrape', 'c', (h) => { const t1 = h.en('A diferencia', 556) - 0.10; tit(h, 'Ángulo de derrape', h.en('en ángulo de derrape', 553) - 0.05, { v: 0.93, t1, tv1: t1 }); });
 rot('tomas', 'g', (h) => { const L = [['Tomas amplias', h.en('con tomas amplias', 566) - 0.05], ['Intercooler', h.en('intercooler y', 568) - 0.22], ['Frenos', h.en('frenos, aletas', 569) - 0.40]]; h.velo('abajo', 0.92, 460, L[0][1]); h.rotulo(L[0][0], MG, 965, { t0: L[0][1], t1: L[1][1] - 0.06, tam: 96, d: 0.62 }); fila(h, L.slice(1), { tam: 96 }); });
 rot('branquias', 'g', (h) => tit(h, 'Evacuación de calor', h.en('evacuación de calor', 571) - 0.52));
 rot('alaDoble', 'c', (h) => { const L = [['Gran envergadura', h.en('gran envergadura', 573) - 0.05], ['y doble plano', h.en('y doble plano', 574) - 0.10]]; h.velo('abajo', 0.94, 480, L[0][1]); fila(h, L, { tam: 88, g: 30, baja: 1 }); });
