@@ -39,7 +39,7 @@ export function boxer(e, th, o = {}) {
   for (const s of [1, -1]) { const L = s > 0 ? 'D' : 'I', xb = -0.02825 * s, mc = mm(T(xb, 0, 0), s > 0 ? I : RZ(180)); // la culata izquierda es la derecha girada media vuelta
     const mz = s > 0 ? mc : mm(T(xb, 0, 0), RZ(180)); // girar en z conserva arriba la admisión
     pon('culata' + L, 'b_culata', s > 0 ? 'fundEJ' : 'fundEJ2', mz, co('culata' + L)); pon('culata' + L, 'b_sombreretes', 'fundEJ', mz, co('culata' + L));
-    pon('tapa' + L, 'b_tapa', 'tapaEJ', mz, co('tapa' + L)); pon('tapa' + L, 'b_tapaTor', 'aceroOsc', mz); pon('tapa' + L, 'b_tapaAran', 'negroMate', mz);
+    pon('tapa' + L, 'b_tapa', 'tapaEJ', mz, co('tapa' + L)); pon('tapa' + L, 'b_tapaTor', 'aceroOsc', mz, co('tapa' + L)); pon('tapa' + L, 'b_tapaAran', 'negroMate', mz, co('tapa' + L));
     pon('arboles' + L, `b_leva${L}A`, 'acero', mm(T(0, YL * s, ZL), RX(th / 2))); pon('arboles' + L, `b_leva${L}E`, 'acero', mm(T(0, YL * s, -ZL), RX(th / 2)));
     for (const z of [ZL, -ZL]) pon('poleas', 'b_polLeva', 'aluCep', mm(T(-0.186, YL * s, z), RX(th / 2 + (z > 0 ? 9 : 31))));
     for (const i of s > 0 ? [0, 2] : [1, 3]) { if (o.cil && !o.cil.includes(i)) continue; pon('bobinas' + L, 'b_bobina', 'bobinaNeg', mm(T(XQ[i], 0, 0), s > 0 ? I : RZ(180)), {}, i); pon('bobinas' + L, 'b_bobinaTor', 'orito', mm(T(XQ[i], 0, 0), s > 0 ? I : RZ(180)), {}, i); pon('bobinas' + L, `b_num${i + 1}`, 'blanco', s > 0 ? mm(T(XQ[i], 0.3922, -0.0085), RZ(180), RX(90)) : mm(T(XQ[i], -0.3922, -0.0085), RX(90)), {}, i); } }
