@@ -1,7 +1,7 @@
 // Carrocería y aerodinámica: tejido de carbono y kevlar, pasos de rueda, ángulo de derrape, tomas del paragolpes, branquias y alerón de doble plano. El aire sale del cálculo propio (motor/tunel.cpp).
 import { T, mm, I, S, RX, RY, RZ, ap, caja as luzCaja, defMat, V as Ve, suave } from '../motor3.js';
 import { P, PAUSAS } from '../linea.js'; import { sat, mez, pr, cur, pe, ida, camara, azar } from '../curvas.js'; import { plano, estudio, CORTE, plan } from './base.js'; import { hilos } from './comun.js';
-import { EJE, coche, carroceria } from '../coche.js'; import { todo } from '../conjunto.js'; import { esquina, matLado } from '../suspension.js'; import { flecha } from '../extras.js'; import { recto, cruzado, branquia } from '../datos-aero.js'; import { AIREP } from '../refrige.js'; import { DUCTO } from './p6.js';
+import { EJE, coche, carroceria } from '../coche.js'; import { todo, cocheF } from '../conjunto.js'; import { esquina, matLado } from '../suspension.js'; import { flecha } from '../extras.js'; import { recto, cruzado, branquia } from '../datos-aero.js'; import { AIREP } from '../refrige.js'; import { DUCTO } from './p6.js';
 defMat('kevlar', { type: 4, col: '#b3882a', col2: [0.022, 0.023, 0.026], rough: 0.42, metal: 0.10, bump: 0.30, scale: 150, coat: 1, coatR: 0.05, par: [1, 0, 0, 0, 0, 0, 0, 0] });
 defMat('carbonoP', { type: 4, col: '#4a4e55', rough: 0.40, metal: 0.5, bump: 0.30, scale: 150, coat: 1, coatR: 0.05 });
 defMat('vientoA', { type: 16, col: '#0f62d6', par: [0.75, 1.0, 0, 0.06, 0, 0, 0, 0] }); defMat('vientoC', { type: 16, col: '#ff7a2a', par: [0.75, 1.0, 0, 0.08, 0, 0, 0, 0] });
@@ -39,7 +39,7 @@ plano('tomas', TM0, BR0, { tres: (u, D) => { const e = estudio('grafito', [-0.3,
   return camara(e, [[0, -3.4, -2.2, 0.95, -0.30, -0.05, 0.50, 28], [tTa, -2.95, -1.55, 1.15, -0.42, -0.02, 0.46, 27], [tFr - 0.1, -2.75, -1.75, 1.25, -0.40, -0.03, 0.42, 27], [D, -2.35, -2.25, 1.30, -0.32, -0.12, 0.38, 27]], u, { v0: 0.6, v1: 0.6 }); } });
 // ───── branquias: el calor del vano sale por el borde del capó, junto a la aleta
 export const AL0 = P('y un alerón', 570) - 0.10, tCl = P('evacuación de calor', 569) - BR0;
-plano('branquias', BR0, AL0, { spp: 3, tres: (u, D) => { const e = estudio('grafito', [-0.35, -0.42, 0.85], 0.62, 1.15, { pos: { ao: 0.14, bloom: 0.10 } }); coche(e, { giro: 14 }); todo(e, { sin: ['cuerpo', 'casco', 'interior', 'jaula', 'transmision', 'escape', 'agua', 'suspension'] }); aire(e, branquiaL, u, { mat: 'vientoC', k: pe(u, 0.35, 1.9, cur.sal), r: 0.0036, per: 0.20, vel: 0.85, emis: 1.9 });
+plano('branquias', BR0, AL0, { spp: 3, tres: (u, D) => { const e = estudio('grafito', [-0.35, -0.42, 0.85], 0.62, 1.15, { pos: { ao: 0.14, bloom: 0.10 } }); cocheF(e, { giro: 14 }); todo(e, { sin: ['cuerpo', 'casco', 'interior', 'jaula', 'transmision', 'escape', 'agua', 'suspension'] }); aire(e, branquiaL, u, { mat: 'vientoC', k: pe(u, 0.35, 1.9, cur.sal), r: 0.0036, per: 0.20, vel: 0.85, emis: 1.9 });
   return camara(e, [[0, -1.42, -1.42, 1.34, -0.34, -0.40, 0.84, 24, 0.003, 1.55], [D, -1.05, -1.60, 1.30, -0.28, -0.42, 0.85, 23, 0.003, 1.50]], u, { v0: 0.6, v1: 0.6 }); } });
 // ───── alerón de doble plano: el aire cambia de dirección y empuja la zaga hacia el suelo
 export const RS0 = P('en rasantes', 576) - 0.12, tDo = P('doble plano', 572) - AL0, tPe = P('zaga pegada', 575) - AL0;

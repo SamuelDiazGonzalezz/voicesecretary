@@ -1,7 +1,7 @@
 // Presentación: el bóxer de cristal que se convierte en coche, la brida, los rivales con motor transversal y el despiece completo.
 import { T, mm, I, S, RX, RY, RZ, ap, caja, defMat, PLATO, V as Ve, entre, suave, luces } from '../motor3.js';
 import { P, F, PAUSAS } from '../linea.js'; import { sat, mez, pr, cur, pe, ida, camara, azar } from '../curvas.js'; import { plano, estudio, CORTE, plan } from './base.js'; import { SU, SUL, CARCASA, VISTE, hilos, ruedasX, fluyePar } from './comun.js';
-import { coche, carroceria, EJE } from '../coche.js'; import { boxer, TURBO } from '../boxer.js'; import { motor } from '../propulsor.js'; import { caja as cajaT, estado as estadoT, semieje } from '../transmision.js'; import { todo, MOTOR } from '../conjunto.js'; import { ejeSusp } from '../suspension.js'; import { estado } from '../caja.js';
+import { coche, carroceria, EJE } from '../coche.js'; import { boxer, TURBO } from '../boxer.js'; import { motor } from '../propulsor.js'; import { caja as cajaT, estado as estadoT, semieje } from '../transmision.js'; import { todo, cocheF, MOTOR } from '../conjunto.js'; import { ejeSusp } from '../suspension.js'; import { estado } from '../caja.js';
 
 // ───── el bóxer transparente en marcha; un plano de corte lo recorre, lo vuelve metal y sigue hacia atrás hasta completar el coche
 const V0 = 5.95, V1 = P('respirando') + 0.75;
@@ -20,7 +20,7 @@ plano('brida34', V1, P('así es como') - 0.08, { spp: 3, tres: (u, D) => { const
   const c = BOCA; return camara(e, [[0, c[0] - 0.44, c[1] + 0.56, c[2] + 0.36, c[0] - 0.04, c[1] - 0.04, c[2], 25, 0.004, 0.80], [1.9, c[0] - 0.02, c[1] + 0.62, c[2] + 0.10, c[0], c[1], c[2], 19, 0.003, 0.62], [D, c[0] + 0.03, c[1] + 0.60, c[2] + 0.07, c[0], c[1], c[2], 18, 0.003, 0.60]], u, { v0: 0.8, v1: 0.4, sx: mez(0.06, -0.36, pe(u, 0.2, 2.0, cur.su)) }); } });
 
 // ───── el coche entero, de la aleta trasera al frontal
-plano('heroe', P('así es como') - 0.08, 21.25, { tres: (u, D) => { const k = pe(u, 0, D, cur.sin); const c = [1.25, 0, 0.6]; const luz = [...luces(c, 1.9, 0.92), caja([mez(3.9, -1.6, k), -0.2, 3.0], [mez(3.6, -1.4, k), 0, 0.4], 0.7, 4.2, 3.4, 0.3)]; const e = estudio('grafito', c, 1.9, 1, { luz, pos: { ao: 0.9, expo: 1.02 } }); coche(e, { vira: -9, giro: 20 }); return camara(e, [[0, 4.55, -2.55, 1.32, 2.35, -0.25, 0.84, 27], [D * 0.5, 1.0, -4.55, 0.80, 1.20, -0.10, 0.66, 28], [D, -3.15, -3.65, 0.74, 0.66, -0.02, 0.58, 27]], u, { v0: 0.75, v1: 0.45 }); } });
+plano('heroe', P('así es como') - 0.08, 21.25, { tres: (u, D) => { const k = pe(u, 0, D, cur.sin); const c = [1.25, 0, 0.6]; const luz = [...luces(c, 1.9, 0.92), caja([mez(3.9, -1.6, k), -0.2, 3.0], [mez(3.6, -1.4, k), 0, 0.4], 0.7, 4.2, 3.4, 0.3)]; const e = estudio('grafito', c, 1.9, 1, { luz, pos: { ao: 0.9, expo: 1.02 } }); cocheF(e, { vira: -9, giro: 20 }); return camara(e, [[0, 4.55, -2.55, 1.32, 2.35, -0.25, 0.84, 27], [D * 0.5, 1.0, -4.55, 0.80, 1.20, -0.10, 0.66, 28], [D, -3.15, -3.65, 0.74, 0.66, -0.02, 0.58, 27]], u, { v0: 0.75, v1: 0.45 }); } });
 
 // ───── los rivales: cuatro cilindros en línea, atravesado en el coche
 const E0 = P('Mientras') - 0.08, E1 = P('confiaban en') - 0.10;
