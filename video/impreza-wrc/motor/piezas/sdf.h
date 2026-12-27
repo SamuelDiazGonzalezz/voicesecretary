@@ -42,7 +42,9 @@ template <class F> void paralelo(int n, F f) { std::atomic<int> k{ 0 }; std::vec
 template <class F> Malla mallar(F f, V lo, V hi, float h, float seguridad = 1.35f) {
   const int B = 16; int nx = (int)std::ceil((hi.x - lo.x) / (h * B)), ny = (int)std::ceil((hi.y - lo.y) / (h * B)), nz = (int)std::ceil((hi.z - lo.z) / (h * B)); int NB = nx * ny * nz;
   struct Blo { std::vector<int> id; std::vector<V> p, n, en; std::vector<unsigned char> nc; std::vector<std::array<int, 5>> q; int base = 0; }; std::vector<Blo*> bl(NB, nullptr); float R = h * B * 0.8660254f * seguridad;
-  auto grad = [&](V p) { float e = h * 0.12f; float a = f(p + V(e, -e, -e)), b = f(p + V(-e, -e, e)), c = f(p + V(-e, e, -e)), d = f(p + V(e, e, e)); return norm(V(a - b - c + d, -a - b + c + d, -a + b - c + d)); };
+  auto gr = [&](V p, float e, float& m) { float a = f(p + V(e, -e, -e)), b = f(p + V(-e, -e, e)), c = f(p + V(-e, e, -e)), d = f(p + V(e, e, e)); V g(a - b - c + d, -a - b + c + d, -a + b - c + d); m = len(g) / (4 * e); return norm(g); };
+  // La normal se mide ancha; si de cerca sale otra (un canto que mezcla dos caras, o un saltito del campo), vale la más cercana que se repita a dos escalas con pendiente de distancia
+  auto grad = [&](V p) { float m, m1, m2; V a = gr(p, h < 1.2f ? h * 0.12f : std::max(h * 0.12f, 0.45f), m); if (h < 1.2f) return a; for (float e : { 0.12f, 0.06f, 0.03f }) { V b = gr(p, e, m1); if (e > 0.1f && dot(a, b) > 0.9994f) return a; V c = gr(p, e * 0.55f, m2); if (dot(b, c) > 0.9975f && m1 > 0.4f && m1 < 1.4f && m2 > 0.4f && m2 < 1.4f) return norm(b + c); } return a; };
   paralelo(NB, [&](int k) {
     int bx = k % nx, by = (k / nx) % ny, bz = k / (nx * ny); V o = lo + V(bx * B * h, by * B * h, bz * B * h); if (std::fabs(f(o + V(B * h * 0.5f))) > R) return;
     const int S = B + 1; std::vector<float> d(S * S * S); bool pos = false, neg = false; for (int z = 0; z < S; z++) for (int y = 0; y < S; y++) for (int x = 0; x < S; x++) { float v = f(o + V(x * h, y * h, z * h)); if (v == 0) v = 1e-6f; d[(z * S + y) * S + x] = v; (v > 0 ? pos : neg) = true; } if (!pos || !neg) return;

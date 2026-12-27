@@ -24,7 +24,7 @@ export function rueda(e, x, y, z, o = {}) { const { giro = 0, vira = 0, caida = 
 // o.off(nombre) → desplazamiento [x,y,z] para el despiece; o.sin: grupos que no se pintan; o.alt: subida de la carrocería
 export function carroceria(e, o = {}) {
   const off = o.off ?? (() => [0, 0, 0]), sin = new Set(o.sin ?? []), z = o.alt ?? 0, pint = o.pintura ?? 'librea'; const M0 = o.m ?? I; const pon = (g, n, mat, ex) => { if (sin.has(g) || o.sinPieza?.includes(n)) return; const d = off(g); e.pon(n, o.todo ?? mat, mm(M0, T(d[0], d[1], d[2] + z), o.gir?.(g) ?? I), { ...(o.op ?? {}), ...(ex ?? {}) }); };
-  const vd = o.vidrio ?? 'lunaTint'; for (const p of PANELES) pon(p, 'c_' + p, pint); const bl = pint === 'librea' ? 'azulCoche' : pint;
+  const vd = o.vidrio ?? 'lunaTint'; for (const p of PANELES) pon(p, 'c_' + p, pint); pon('casco', 'c_cascoF', pint); pon('casco', 'c_cascoA', pint); const bl = pint === 'librea' ? 'azulCoche' : pint;
   pon('casco', 'c_toma', bl); pon('capo', 'c_tomaCapo', bl); pon('malet', 'c_aleron', pint); pon('parF', 'c_tapaAnt', pint); pon('parF', 'c_labio', 'faldon'); pon('parF', 'c_bocaMarco', 'negroMate'); pon('parF', 'c_bocaCanal', 'carbono'); pon('parF', 'c_malla', 'acero'); pon('parF', 'c_interCaja', 'reflectorMate'); pon('parF', 'c_tomaCaja', 'negroMate'); pon('parF', 'c_inter', 'ambar');
   pon('capo', 'c_parrilla', 'platino'); pon('capo', 'c_parrMarco', bl);
   pon('capo', 'c_rejCapo', 'negroMate'); pon('capo', 'c_pasadores', 'aceroPul'); pon('casco', 'c_antenas', 'negroMate'); pon('casco', 'c_pasos', o.matPasos ?? 'negroMate');

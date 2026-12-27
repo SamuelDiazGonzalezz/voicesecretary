@@ -416,7 +416,7 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
         else { s.alb = mix3(s.alb, c, al); s.metal = s.metal * (1 - al * M->par[4]); s.rough = mixf(s.rough, 0.4f, al * M->par[4]); s.em = c * (al * ins->emis); } }
     }
     if (type == 6) { // cara interior de los paneles: tejido visto, sin librea
-      vec3 q6 = po - V3(clamp(po.x, 0.15f, 2.25f), 0, 0.62f); if (dot(no, q6) < -0.30f * len(q6)) { float a6 = (po.x + po.z * 0.7f) * 210.0f, b6 = (po.y + po.z * 0.7f) * 210.0f; float w6 = sin(a6 * 3.14159f) * sin(b6 * 3.14159f) > 0 ? 1.0f : 0.0f; w6 = mixf(w6, 0.5f, sstep(0.0008f, 0.0030f, fp)); s.alb = mix3(V3(0.030f, 0.032f, 0.036f), V3(0.062f, 0.066f, 0.072f), w6); s.rough = 0.42f; s.coat = 0.35f; }
+      vec3 q6 = po - V3(clamp(po.x, 0.15f, 2.25f), 0, 0.62f); if (dot(no, q6) < (po.x < -0.54f ? -0.62f : -0.30f) * len(q6)) { float a6 = (po.x + po.z * 0.7f) * 210.0f, b6 = (po.y + po.z * 0.7f) * 210.0f; float w6 = sin(a6 * 3.14159f) * sin(b6 * 3.14159f) > 0 ? 1.0f : 0.0f; w6 = mixf(w6, 0.5f, sstep(0.0008f, 0.0030f, fp)); s.alb = mix3(V3(0.030f, 0.032f, 0.036f), V3(0.062f, 0.066f, 0.072f), w6); s.rough = 0.42f; s.coat = 0.35f; }
     }
   }
   { // pintura micalizada: el azul cambia hacia col2 en los cantos y chispea de cerca
@@ -569,8 +569,12 @@ static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
           for (uniform int q = 0; q < 12; q++) {
             vec3 pp = o + d * (h.t + dt * (q + jit)); const uniform float* varying m = &ins->w2o[0];
             vec3 lo = V3(m[0] * pp.x + m[1] * pp.y + m[2] * pp.z + m[3], m[4] * pp.x + m[5] * pp.y + m[6] * pp.z + m[7], m[8] * pp.x + m[9] * pp.y + m[10] * pp.z + m[11]);
-            vec3 g1; float f1 = M->scale; vec3 mv = V3(M->axis[0], M->axis[1], M->axis[2]) * (ins->par[0]); float n1 = vnoise(lo * f1 - mv, g1); vec3 g2; n1 = n1 * 0.62f + 0.38f * vnoise(lo * (f1 * 2.3f) - mv * 1.7f + 9.0f, g2);
-            float den = sat((n1 - M->par[0]) * M->par[1]) * ins->par[1]; if (ins->par[2] > 0) { vec3 ce = lo - V3(M->org[0], M->org[1], M->org[2]); den *= 1 - sstep(ins->par[2] * 0.55f, ins->par[2], len(ce)); }
+            vec3 g1; float f1 = M->scale; vec3 mv = V3(M->axis[0], M->axis[1], M->axis[2]) * (ins->par[0]); float bor = 1;
+            if (M->par[4] > 0) { // abanico: el ruido se estira en rayas que salen de la boquilla y la densidad se apaga hacia el borde del cono
+              vec3 ax = V3(M->axis[0], M->axis[1], M->axis[2]), v = lo - V3(M->org[0], M->org[1], M->org[2]); float al = max(dot(v, ax), 1e-4f); vec3 la = v - ax * al; float Rc = M->par[4] * al + M->par[5]; bor = sat(1 - dot(la, la) / (Rc * Rc)); bor *= bor; bor *= M->par[7] / (M->par[7] + al);
+              lo = la * (M->par[6] / (f1 * (al + 0.02f))) + ax * al; }
+            float n1 = vnoise(lo * f1 - mv, g1); vec3 g2; n1 = n1 * 0.62f + 0.38f * vnoise(lo * (f1 * 2.3f) - mv * 1.7f + 9.0f, g2);
+            float den = sat((n1 - M->par[0]) * M->par[1]) * ins->par[1] * bor; if (ins->par[2] > 0 && M->par[4] <= 0) { vec3 ce = lo - V3(M->org[0], M->org[1], M->org[2]); den *= 1 - sstep(ins->par[2] * 0.55f, ins->par[2], len(ce)); }
             float da = 1 - ex(-den * dt * M->par[2]); vec3 hot = mix3(V3(M->col2[0], M->col2[1], M->col2[2]), col, sat(den * 1.2f)); luz = luz + hot * (da * (1 - acum)); acum += da * (1 - acum);
           }
           L = luz * (ins->emis * op); a = acum * op * M->par[3];
