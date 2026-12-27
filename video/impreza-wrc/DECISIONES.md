@@ -88,7 +88,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 
 ## Tiempo total
 
-Pendiente de cerrar.
+Unas 18 horas de trabajo, entre las 20:15 del 26 de diciembre y las 20:40 del 27 (hora de Madrid), sin contar algo más de seis horas de parada. El cálculo de los 12.516 fotogramas en 3D ocupó unas doce de esas horas, a la vez que se diseñaba, se revisaba y se montaba.
 
 ## Estructura del código
 
