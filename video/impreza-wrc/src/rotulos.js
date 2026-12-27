@@ -91,7 +91,7 @@ rot('balanza', 'a', (h) => { const { u } = h, b = BAL(u), M = mm(T(1.27, 0, 0.32
 // ═════ transmisión
 import { marchaEn, tCer, tTrio, tVW, tPr, tLa, tLo, tDi as tDist, tAb, APR, tEl, tRo, tBl, tAg } from './planos/p4.js';
 rot('embrague', 'g', (h) => tit(h, 'Embrague multidisco', h.en('embrague multidisco', 310) - 0.05, { sub: 'de carbono', ts: h.en('de carbono', 312) - 0.05 }));
-rot('cajaSec', 'c', (h) => { const { u } = h, t0 = h.en('de seis velocidades', 312) - 0.08, t1 = h.en('desarrollada junto', 315) - 0.05, tP = h.en('Prodrive', 318) - 0.08, tX = h.en('Xtrac', 318) - 0.08; h.rotulo('Seis velocidades', MG, 985, { t0, t1: tP - 0.05, tam: 92 }); const w = h.rotulo('Prodrive', MG, 985, { t0: tP, tam: 92 }); if (w) h.rotulo('y Xtrac', MG + w + 26, 985, { t0: tX, tam: 92 }); const m = marchaEn(u); for (let i = 1; i <= 6; i++) { const on = m === i ? 1 : 0; texto(h.c, String(i), 1330 + (i - 1) * 90, 985, ex(76, 680), on ? AZUL : 'rgba(12,28,51,.30)', pr(u, t0 + (i - 1) * 0.05, t0 + 0.6 + (i - 1) * 0.05), 0, { al: 'c' }); } });
+rot('cajaSec', 'c', (h) => { const { u } = h, t0 = h.en('de seis velocidades', 312) - 0.08, t1 = h.en('desarrollada junto', 315) - 0.05, tP = h.en('Prodrive', 318) - 0.08, tX = h.en('Xtrac', 318) - 0.08; h.rotulo('Seis velocidades', MG, 985, { t0, t1: tP - 0.05, tam: 92 }); const w = h.rotulo('Prodrive', MG, 985, { t0: tP, tam: 92 }); if (w) h.rotulo('y Xtrac', MG + w + 26, 985, { t0: tX, tam: 92 }); const m = marchaEn(u); for (let i = 1; i <= 6; i++) { const on = m === i ? 1 : 0; texto(h.c, String(i), 1346 + (i - 1) * 90, 150, ex(76, 680), on ? AZUL : 'rgba(12,28,51,.30)', pr(u, t0 + (i - 1) * 0.05, t0 + 0.6 + (i - 1) * 0.05), 0, { al: 'c' }); } });
 rot('foto_evoS5', 'g', (h) => tit(h, 'S5', h.en('S5', 320) - 0.10, { tam: 220, y: 950, peso: 720, l: 560, v: 0.8 }));
 rot('ese6', 'a', (h) => tit(h, 'S6', 0.02, { tam: 220, y: 950, peso: 720, l: 560, v: 0.8, d: 0.6 }));
 rot('foto_evo2004', 'g', (h) => { const t0 = h.en('principios de los dos mil', 325) - 0.10; tit(h, 'Principios de los 2000', t0, { l: 500 }); });
@@ -125,7 +125,7 @@ rot('pivota', 'a', (h) => tit(h, 'Ruedas delanteras', h.en('las ruedas delantera
 
 // ═════ suspensión. serie: titulares que se relevan en el mismo sitio, cada uno con su palabra
 const serie = (h, L, o = {}) => L.forEach(([s, t0, sub, ts], i) => h.rotulo(s, o.x ?? MG, o.y ?? 965, { tam: 96, tamSub: 46, ...o, t0, t1: (L[i + 1]?.[1] ?? 1e3) - 0.06, sub, ts, d: 0.62 }));
-rot('firmes', 'c', (h) => serie(h, [['Tierra rota', 'tierra rota'], ['Barro', 'barro'], ['Nieve', 'nieve'], ['Asfalto', 'asfalto']].map(([s, f]) => [s, h.en(f, 443) - 0.08]), { y: 232, tam: 124 }));
+rot('firmes', 'c', (h) => serie(h, [['Tierra rota', 'tierra rota'], ['Barro', 'barro'], ['Nieve', 'nieve'], ['Asfalto', 'asfalto']].map(([s, f]) => [s, h.en(f, 443) - 0.08]), { y: 228, tam: 112 }));
 rot('foto_arco', 'g', (h) => tit(h, 'McPherson', h.en('McPherson', 450) - 0.12, { tam: 124 }));
 rot('mcpherson', 'g', (h) => { const t0 = h.en('tanto en el eje', 455) - 0.05; h.velo('abajo', 0.85, 440, t0); serie(h, [['Eje delantero', h.en('el eje delantero', 455) - 0.10], ['Eje trasero', h.en('en el trasero', 456) - 0.05]]); });
 rot('unidad', 'c', (h) => h.rotulo('Amortiguación', MG, 232, { t0: h.en('amortiguación', 460) - 0.10, tam: 112 }));
@@ -141,9 +141,10 @@ rot('geometria', 'c', (h) => { const L = [['Caída', 'caída'], ['Avance', 'avan
 import { t355, t366, t18, t300, t15, tCab } from './planos/p6.js';
 rot('frenoDes', 'g', (h) => { const L = [['Discos ventilados', h.en('discos ventilados', 499) - 0.08, 'de acero', h.en('de acero de', 500) - 0.05], ['Pinzas monobloque', h.en('pinzas monobloque', 502) - 0.08, 'de aluminio', h.en('de aluminio', 503) - 0.05]]; h.velo('abajo', 0.92, 470, L[0][1]); serie(h, L, { y: 930 }); });
 rot('aguaAire', 'g', (h) => { const L = [['Agua', h.en('agua o aire', 505) - 0.08], ['Aire forzado', h.en('aire forzado', 505) - 0.08]]; h.velo('abajo', 0.9, 440, L[0][1]); serie(h, L, { tam: 120 }); });
-const medida = (h, sup, tS, C, ll, tL) => { h.rotulo(sup, MG, 210, { t0: tS, tam: 76 }); [...C, [ll, tL]].forEach(([n, t0], i, L) => h.cifra(n, MG - 6, 480, { t0, t1: L[i + 1] ? L[i + 1][1] - 0.02 : null, tam: 200 })); texto(h.c, 'milímetros', MG, 554, se(50, 580), h.k.tx, pr(h.u, C[0][1] + 0.2, C[0][1] + 0.9), pr(h.u, tL - 0.12, tL + 0.12)); texto(h.c, 'pulgadas', MG, 554, se(50, 580), h.k.tx, pr(h.u, tL + 0.2, tL + 0.9)); };
-rot('discoAsf', 'c', (h) => medida(h, 'Asfalto', h.en('en asfalto', 508) - 0.05, [['355', t355 - 0.10], ['366', t366 - 0.10]], '18', t18 - 0.10));
-rot('discoTie', 'c', (h) => medida(h, 'Tierra', h.en('en tierra se', 518) - 0.05, [['300', t300 - 0.10]], '15', t15 - 0.10));
+// tR: cuando la rueda empieza a cruzar por delante. Los textos se van antes y vuelven con la rueda ya puesta
+const medida = (h, sup, tS, C, ll, tL, tR, tV) => { h.rotulo(sup, MG, 210, { t0: tS, t1: tR, tam: 76 }); h.rotulo(sup, MG, 210, { t0: tV, tam: 76 }); C.forEach(([n, t0], i) => h.cifra(n, MG - 6, 480, { t0, t1: C[i + 1] ? C[i + 1][1] - 0.02 : tR, tam: 200 })); texto(h.c, 'milímetros', MG, 554, se(50, 580), h.k.tx, pr(h.u, C[0][1] + 0.2, C[0][1] + 0.9), h.sal(tR)); h.cifra(ll, MG - 6, 480, { t0: Math.max(tV, tL), tam: 200 }); texto(h.c, 'pulgadas', MG, 554, se(50, 580), h.k.tx, pr(h.u, Math.max(tV, tL) + 0.2, Math.max(tV, tL) + 0.9)); };
+rot('discoAsf', 'c', (h) => medida(h, 'Asfalto', h.en('en asfalto', 508) - 0.05, [['355', t355 - 0.10], ['366', t366 - 0.10]], '18', t18 - 0.10, t18 - 0.42, t18 + 0.20));
+rot('discoTie', 'c', (h) => medida(h, 'Tierra', h.en('en tierra se', 518) - 0.05, [['300', t300 - 0.10]], '15', t15 - 0.10, tCab - 0.36, tCab + 0.42));
 rot('mando', 'c', (h) => tit(h, 'Repartidor de frenada', h.en('un repartidor de', 530) - 0.05, { v: 0.94, l: 470 }));
 rot('equilibrio2', 'g', (h) => { const L = [['Equilibrio entre ejes', h.en('el equilibrio entre', 535) - 0.05], ['Zona seca', h.en('una zona seca', 537) - 0.05], ['Curva húmeda', h.en('una curva húmeda', 538) - 0.05]]; h.velo('abajo', 0.85, 440, L[0][1]); serie(h, L); });
 
