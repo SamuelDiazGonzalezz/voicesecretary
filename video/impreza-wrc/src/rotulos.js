@@ -131,7 +131,7 @@ rot('firmes', 'c', (h) => h.lista(MG, 196, [['Tierra rota', 'tierra rota'], ['Ba
 rot('foto_arco', 'g', (h) => tit(h, 'McPherson', h.en('McPherson', 450) - 0.12, { tam: 124 }));
 rot('mcpherson', 'g', (h) => { const t0 = h.en('tanto en el eje', 455) - 0.05; h.velo('abajo', 0.85, 440, t0); fila(h, [['Eje delantero', h.en('el eje delantero', 455) - 0.12], ['Eje trasero', h.en('en el trasero', 456) - 0.08]]); });
 rot('unidad', 'c', (h) => h.rotulo('Amortiguación', MG, 232, { t0: h.en('amortiguación', 460) - 0.10, tam: 112 }));
-rot('interiorA', 'g', (h) => { const L = [['Muelles helicoidales', h.en('muelles helicoidales', 463) - 0.08], ['Depósitos de gas externos', h.en('depósitos de gas', 465) - 0.34], ['Topes hidráulicos progresivos', h.en('topes hidráulicos', 467) - 0.08]]; h.velo('abajo', 0.93, 470, L[0][1]); serie(h, L, { tam: 88 }); });
+rot('interiorA', 'g', (h) => { const L = [['Muelles helicoidales', h.en('muelles helicoidales', 463) - 0.08], ['Amortiguadores', h.en('amortiguadores', 465) - 0.12], ['Depósitos de gas externos', h.en('depósitos de gas', 465) - 0.06], ['Topes hidráulicos progresivos', h.en('topes hidráulicos', 467) - 0.08]]; h.velo('abajo', 0.93, 470, L[0][1]); serie(h, L, { tam: 88 }); });
 rot('recorridoL', 'c', (h) => { const t0 = h.en('recorridos muy amplios', 469) - 0.05; h.rotulo('Recorridos', MG, 224, { t0, tam: 90 }); h.rotulo('muy amplios', MG, 326, { t0: t0 + 0.18, tam: 90 }); });
 rot('aterriza', 'g', (h) => tit(h, 'Impactos brutales', h.en('impactos brutales', 473) - 0.30, { v: 0.8 }));
 rot('tope', 'a', (h) => { const t0 = h.en('hacer tope metálico', 475) - 0.25; h.rotulo('Sin tope', 1230, 520, { t0, tam: 104 }); h.rotulo('metálico', 1230, 636, { t0: t0 + 0.14, tam: 104 }); });

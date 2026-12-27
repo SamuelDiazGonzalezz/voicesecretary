@@ -19,7 +19,7 @@ Documental 16:9, 1920 × 1080 a 24 fps, 10:50. Todo es código: un trazador de r
 - **El coche sale de los planos y de las fotos.** La carrocería se ajustó vista a vista hasta que la silueta coincidió. En el cierre hay una vista lateral exacta para comprobarlo.
 - **Tres estudios.** Grafito para lo que ocurre por dentro, claro para las piezas sueltas y azul Subaru para las comparaciones y las vistas desde arriba. Los colores salen de la decoración del coche: azul y amarillo pálido.
 - **La pieza se enciende en amarillo cuando la voz la nombra.** No hace falta buscarla.
-- **Las caras cortadas van pintadas de amarillo**, como en los motores seccionados de exposición.
+- **Las caras cortadas van pintadas de amarillo**, como en los motores seccionados de exposición. Cuando el amarillo señala otra cosa, el corte se deja en metal.
 - **Una sola transición con carácter:** una arista amarilla cruza la pantalla como un plano de sección y deja al otro lado el capítulo siguiente. Solo se usa en los cambios de capítulo.
 - **La entrada:** el logotipo metálico aparece con un fundido y un único reflejo. El título, en dos líneas, se descubre de una pasada al ritmo de la voz.
 - **Los nombres de David Richards y David Lapworth** van sobre el plano del coche y no sobre la foto del equipo, para no señalar a nadie en ella.
@@ -70,6 +70,9 @@ Lo que se mueve se calcula; no está animado a ojo.
 10. Sentido de giro medido con programa en todas las piezas. Los discos de freno iban al revés que su buje, y las coronas de los diferenciales, al revés que las ruedas. Se corrigieron y se recalcularon los planos afectados.
 11. Primera secuencia real: se añadió el coche cruzado en la horquilla y el encuadre lo acompaña, para que no se salga nunca de cuadro.
 12. Lectura de los rótulos comprobada con programa: tiempo en pantalla, márgenes, solapes y contraste con lo que tienen detrás. Se alargaron unos treinta.
+13. Revisión con programa, cuadro a cuadro, de cada plano terminado: saltos, parpadeos y cuadros negros. Salieron piezas que aparecían de golpe (ahora se funden), cuatro cuadros con un recuadro negro y una gota que desaparecía al chocar.
+14. Diferenciales rehechos: las lengüetas de los discos no caían en sus ranuras y el pistón se salía de su cilindro. Ahora el recorrido del pistón es la suma de las holguras entre discos. Los tornillos tienen vástago y rosca, y en el corte se ven enteros, como manda el dibujo técnico.
+15. Cortes limpios: donde dos piezas se tocan quedaban rendijas. Cada punto del plano de corte se asigna ahora a la pieza que lo contiene.
 
 ## Tiempo total
 
@@ -85,4 +88,4 @@ Pendiente de cerrar.
 - `motor/`: el trazador, el generador de piezas y el túnel de viento.
 - `audio/`: música y efectos.
 - `vo/`: la voz y sus tiempos.
-- `scripts/`: render (`render3d.mjs`, `reparte.sh`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py` para el sonido, `saltos.py` y `cortes.py` para la imagen, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro).
+- `scripts/`: render (`render3d.mjs`, `funde.py`, `reparte.sh`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`alta.sh`, `ligera.sh`) y comprobaciones (`sincronia.py` para el sonido, `sueltos.py`, `negros.py`, `saltos.py` y `cortes.py` para la imagen, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro).
