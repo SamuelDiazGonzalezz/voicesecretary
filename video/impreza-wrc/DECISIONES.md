@@ -73,6 +73,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 13. Revisión con programa, cuadro a cuadro, de cada plano terminado: saltos, parpadeos y cuadros negros. Salieron piezas que aparecían de golpe (ahora se funden), cuatro cuadros con un recuadro negro y una gota que desaparecía al chocar.
 14. Diferenciales rehechos: las lengüetas de los discos no caían en sus ranuras y el pistón se salía de su cilindro. Ahora el recorrido del pistón es la suma de las holguras entre discos. Los tornillos tienen vástago y rosca, y en el corte se ven enteros, como manda el dibujo técnico.
 15. Cortes limpios: donde dos piezas se tocan quedaban rendijas. Cada punto del plano de corte se asigna ahora a la pieza que lo contiene.
+16. Coche cerrado revisado con todo lo interior pintado de colores vivos, para ver qué asoma. El conducto de los frenos atravesaba el paragolpes: ahora nace en la toma triangular, como en el coche. Las puertas y el portón llevan burlete de goma, y la chapa ya no se refleja en sí misma con los rótulos.
 
 ## Tiempo total
 

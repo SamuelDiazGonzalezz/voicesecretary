@@ -99,7 +99,7 @@ static inline float rnd(const Scene* uniform sc, int px, int py, uniform int s, 
 }
 
 // ───── intersección
-struct Hit { float t; int inst, prim; float u, v; vec3 ng; int cap; vec3 cn; };
+struct Hit { float t; int inst, prim; float u, v; vec3 ng; int cap; vec3 cn; int liso; };
 
 static inline void isect(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, uniform unsigned int mask, Hit &h, uniform bool coh) {
   RTCRayHit q;
@@ -188,12 +188,12 @@ static void sonda(const Scene* uniform sc, vec3 o, vec3 d, float t0, float tf, f
   if (hay) { g.t = t0; g.cap = r + 1; g.cn = nb; }
 }
 static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, Hit &h, uniform bool coh, uniform bool camara = false) {
-  isect(sc, o, d, tn, tf, time, 1, h, coh);
+  h.liso = 0; isect(sc, o, d, tn, tf, time, 1, h, coh);
   for (uniform int r = 0; r < sc->nreg; r++) {
     float ta, tb; vec3 nb; spanU(sc, r, o, d, ta, tb, nb);
     uniform unsigned int m = 2u << r; float lim = h.inst >= 0 ? h.t : tf; Hit g;
     bool vacio = ta >= tb || tb <= tn;
-    float f1 = vacio ? lim : min(lim, ta); g.inst = -1; g.cap = 0; g.t = lim;
+    float f1 = vacio ? lim : min(lim, ta); g.inst = -1; g.cap = 0; g.liso = 0; g.t = lim;
     if (f1 > tn) isect(sc, o, d, tn, f1, time, m, g, coh);
     if (g.inst < 0 && !vacio && tb < lim) {
       float t0 = max(tb, tn); // se mira un cuarto de milímetro más allá de lo macizo: un eje del mismo diámetro que su taladro no debe abrir rendijas en la sección
@@ -275,7 +275,7 @@ static inline vec3 fondo(const Scene* uniform sc, float sx, float sy) {
 }
 
 // ───── superficie
-struct Surf { vec3 po, p, ng, ns, nb, alb, col2; float rough, metal, spec, coat, coatR, eps; vec3 em; float cav; };
+struct Surf { vec3 po, p, ng, ns, nb, alb, col2; float rough, metal, spec, coat, coatR, eps; vec3 em; float cav; bool librea; };
 
 static inline vec3 triN(const Scene* uniform sc, const MeshS* varying m, int prim, float u, float v, vec3 &po, vec2 &uv, float &val) {
   const uniform int* varying ip = m->idx; int i0 = ip[prim * 3], i1 = ip[prim * 3 + 1], i2 = ip[prim * 3 + 2]; float w = 1 - u - v;
@@ -312,7 +312,7 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
   const Inst* varying ins = &sc->inst[h.inst]; int mi = ins->mat; const Mat* varying M = &sc->mat[mi];
   vec3 po; vec2 uv; float val; const MeshS* varying ms = &sc->mesh[ins->mesh];
   vec3 no = norm(triN(sc, ms, h.prim, h.u, h.v, po, uv, val));
-  s.po = po; s.p = p; s.ng = toWorldN(sc, h.inst, h.ng); s.em = V3(0, 0, 0); s.cav = 1;
+  s.po = po; s.p = p; s.ng = toWorldN(sc, h.inst, h.ng); s.em = V3(0, 0, 0); s.cav = 1; s.librea = M->type == 6;
   vec3 ns = toWorldN(sc, h.inst, no);
   if (dot(s.ng, d) > 0) { s.ng = s.ng * -1.0f; ns = ns * -1.0f; no = no * -1.0f; }
   float nd = dot(ns, d); if (nd > -0.02f) ns = norm(ns - d * (nd + 0.02f));
@@ -396,6 +396,7 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
       else if (an.x > an.z * 0.75f && X > 2.6f) { tk = M->tex[3]; tu = (Y + P[5]) / (2 * P[5]); tv = 1 + (P[3] - Z) / P[2]; tl = fp / (2 * P[5]); }
       else { tk = M->tex[2]; tu = (X - P[0]) / P[1]; tv = (Y + P[5]) / (2 * P[5]); tl = fp / P[1]; }
       if (tk == M->tex[3]) { tv *= 0.5f; }
+      if (h.liso != 0) tk = -1; // reflejo de la chapa en la chapa: solo el color, sin rótulos
     } else {
       vec3 q = po - og; vec3 bx = V3(M->col2[0], M->col2[1], M->col2[2]); vec3 by = cross(ax, bx); tu = dot(q, bx) / M->par[0] + 0.5f; tv = 0.5f - dot(q, by) / M->par[1]; tl = fp / M->par[0]; if (dot(no, ax) > 0.35f || M->par[2] > 0) tk = M->tex[0];
       if (M->par[3] > 0) { tu = uv.x; tv = uv.y; tk = M->tex[0]; tl = fp * M->par[3]; }
@@ -506,7 +507,7 @@ static void sombrea(const Scene* uniform sc, Surf &s, vec3 v, float time, int px
   bool mate = ro > 0.46f && s.metal < 0.3f; // mates: su reflejo se apaga con la oclusión, sin rayo propio
   o.sh = V3(0, 0, 0); o.sv = mate ? min(o.ao, 1.0f) : 1.0f;
   if (!mate) {
-  Hit h; traza(sc, po, r, 0.0f, 50.0f, time, h, true);
+  Hit h; traza(sc, po, r, 0.0f, 50.0f, time, h, true); h.liso = s.librea ? 1 : 0;
   float gt = 1e30f; if (sc->ground && r.z < -1e-3f) gt = (sc->gz - po.z) / r.z;
   if (h.inst >= 0 && h.t < gt) { o.sv = 0; o.sh = Ft * secund(sc, h, po, r, time, SF[smp & 7][0], SF[smp & 7][1], true) * s.cav; }
   else if (gt < 1e29f) { o.sv = 0; o.sh = Ft * sueloRad(sc, po, r, time, rnd(sc, px, py, smp, 16), rnd(sc, px, py, smp, 17)) * s.cav; }
