@@ -27,7 +27,7 @@ planos('frenoDes aguaAire discoAsf discoTie mando', { frenoDes: { entra: CO } })
 // aerodinámica
 planos('kevlar pasosA derrape', { kevlar: { entra: CO } }); clip(PL.derrape.fin, 'N1'); planos('tomas branquias alaDoble'); clips(PL.alaDoble.fin, 'O1 O2');
 // final
-planos('metalA metalB metalC gota milis objetivo'); clips(PL.objetivo.fin, 'Q1 Q2 Q3'); planos('precision recompone'); dib(PL.recompone.fin, cierre, { tono: 'g', entra: fu(12) }); { const n = TRAMOS.Z1.n + TRAMOS.Z2.n; clips(DURACION - n / FPS, 'Z1 Z2'); }
+planos('metalA metalB metalC gota milis objetivo'); clips(PL.objetivo.fin, 'Q1 Q2 Q3'); planos('precision recompone'); dib(PL.recompone.fin, cierre, { tono: 'g', entra: fu(10) }); { const n = TRAMOS.Z1.n + TRAMOS.Z2.n; clips(DURACION - n / FPS, 'Z1 Z2'); }
 L.sort((a, b) => a.f0 - b.f0); L.forEach((e, i) => { e.f1 = i + 1 < L.length ? L[i + 1].f0 : fot(DURACION); e.i = i; }); export const CORTES = L;
 
 // ───── imágenes: se piden por dirección y se guardan las últimas
