@@ -50,7 +50,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 
 ## Qué se descartó
 
-- **Barras de nivel** para el grado de bloqueo, la caída de los gases y el peso mínimo: parecían barras de progreso. En su lugar hay flechas y una suma escrita.
+- **Barras de nivel** para el grado de bloqueo, la caída de los gases, la longitud de los colectores y el peso mínimo: parecían barras de progreso. En su lugar hay flechas, trazos sobre la propia pieza y una suma escrita.
 - **Cinco nombres en el despiece.** Con cuatro, cada línea llega a su pieza sin cruzarse con otra.
 - **Palabras que se sustituían unas a otras** («tierra rota», «barro», «nieve», «asfalto»). Duraban menos de medio segundo; ahora se acumulan.
 - **Una toma en la que el coche se iba** y dejaba más de un segundo de carretera vacía.
@@ -81,6 +81,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 21. Trenes: los semiejes llegan a su cubo, los brazos traseros nacen en las orejas de la cuna y la pedalera mueve de verdad la mariposa, con su balancín y su cable.
 22. Cables y tubos: un programa mide si alguno atraviesa otra pieza y busca el paso libre más corto. El tubo de carga cruzaba el conducto de carbono y los manguitos, la distribución; se trazaron de nuevo.
 23. Grupo hidráulico de los diferenciales rehecho: los cables acababan en el aire y el acumulador se metía en el bloque. Ahora va montado sobre su placa, con conectores, racores y la bomba de engranajes a la vista.
+24. Último repaso de rótulos sobre la imagen definitiva: la cifra del ángulo interrumpe su arco, como en un plano acotado; los de la curva pasan al interior del trazado para no cruzar las líneas; la longitud de los colectores se dibuja sobre los propios tubos, y todos entran más rápido para que se lean más tiempo.
 
 ## Tiempo total
 
