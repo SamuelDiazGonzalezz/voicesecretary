@@ -86,6 +86,15 @@ Lo que se mueve se calcula; no está animado a ojo.
 26. Última pasada con los planos ya calculados. El pistón que aprieta los discos va fijo a la carcasa y se separa deslizando por su eje: antes giraba con el diferencial, cosa imposible con un tubo de aceite conectado. El coche sale completo, con cristales, asientos y jaula, también en los planos del motor y de los radiadores. El salpicadero ya no asoma por el cortafuegos. La marca del vértice, que quedaba cortada por el borde, se ve entera junto a la rueda. El canto de los pasos de rueda salía desflecado y ahora es limpio, y los círculos de agarre del suelo avanzan con el coche en vez de quedarse atrás.
 27. Repaso a tamaño completo de todos los planos mecánicos. Al abrirse la carcasa trasera, el piñón del diferencial terminaba en el aire: ahora lleva su eje, dos rodamientos de rodillos cónicos y la brida atornillada a la junta del árbol. Al encenderse los tres diferenciales, el central quedaba escondido en la carcasa trasera de la caja, que ahora también se retira. En el plano de la fibra, los intermitentes salían moteados porque había dos copias de cada tulipa en el mismo sitio, y ahora va una sola; además, la última pegatina desaparece con la pintura, como las demás. Y el plano a línea del principio empieza a dibujarse con el corte, sin el instante de pantalla vacía que tenía.
 
+## Tráiler vertical de 30 segundos
+
+- **Formato.** 1080×1920, 24 fotogramas por segundo, 30 segundos justos. Está en `trailer/impreza-wrc-trailer.mp4`.
+- **Imagen.** Solo mecánica en 3D, como se pidió para el tráiler del Polo R. Aprovecha los planos del documental: las secciones vistas de frente o desde arriba se giran 90 grados y llenan la pantalla del móvil, y el resto se encuadra en vertical. Seis planos se han vuelto a calcular en vertical, con la misma escena, porque el recorte les quitaba nitidez o les cortaba el fondo: la brida, la gota, las toberas, los tres diferenciales, el coche en la curva y el despiece. El plano final es nuevo: el coche despiezado se monta al compás de la música y enciende los faros.
+- **Ritmo.** 96 pulsaciones por minuto: todos los cortes caen en un tiempo, y las seis marchas entran en seis golpes iguales.
+- **Sonido.** La idea musical del documental, dos vibráfonos que hacen siempre el movimiento contrario, más viva y con cuerda pulsada. Lo único grabado, además de la voz, es el motor del coche, que sale del vídeo del cliente y suena muy bajo al principio y en la curva.
+- **Cierre.** El logotipo metálico, el coche y las dos frases del guion, cada una cuando se dice. Las tres líneas miden lo mismo que el logotipo.
+- **Cómo se genera.** `node scripts/render3d.mjs trFinal v_brida v_gota v_rocia v_trio v_rota v_despiece --extra trailer/planos.js` calcula los planos propios y `bash trailer/exporta.sh` hace el resto.
+
 ## Tiempo total
 
 Unas 18 horas de trabajo, entre las 20:15 del 26 de diciembre y las 20:40 del 27 (hora de Madrid), sin contar algo más de seis horas de parada. El cálculo de los 12.516 fotogramas en 3D ocupó unas doce de esas horas, a la vez que se diseñaba, se revisaba y se montaba.

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tráiler: la ingeniería detrás del Subaru Impreza rally</title>
+<style>
+  @font-face { font-family: Archivo; src: url(../assets/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
+  html, body { margin: 0; background: #12161c; } canvas { display: block; height: 100vh; margin: auto; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+  import { seek, preload, prepara, anchos } from './montaje.js'; import { DUR } from './linea.js';
+  const canvas = document.getElementById('c');
+  window.ready = (async () => {
+    await Promise.all([600, 700, 800].flatMap((w) => ['normal', 'semi-expanded', 'expanded'].map((e) => document.fonts.load(`${w} ${e} 98px Archivo`, 'ÁÉÓñ¿8')))); await prepara();
+    Object.assign(window, { canvas, preload, seek: (t) => seek(canvas, t), anchos: () => anchos(canvas.getContext('2d')) });
+    if (!location.search.includes('still')) { const t0 = performance.now(); const bucle = async () => { const t = ((performance.now() - t0) / 1000) % DUR; await preload(t); seek(canvas, t); requestAnimationFrame(bucle); }; bucle(); }
+    return true;
+  })();
+</script>
+</body>
+</html>
