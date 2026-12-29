@@ -43,4 +43,4 @@ Si el cliente da una imagen de portada (ejemplo: `video/polo-r/scripts/zernio-sc
 - **Sin fundido desde negro**: el primer fotograma ya lleva imagen y título, porque las redes lo usan a veces de vista previa.
 - Entre el comienzo del clip y la primera palabra, unos 0,3 s.
 - Los subtítulos no acaban en artículo o preposición ni cruzan una coma (`grupos()`, `PEGA` y `CORTA`).
-- `scripts/programa-clips.py HORA` enseña el plan y solo sube y programa con `--hazlo`. El cliente dice cuándo; para el Impreza pidió **uno cada 3 horas**.
+- `scripts/programa-clips.py HORA REDES` enseña el plan y solo sube y programa con `--hazlo`. **La hora es la de Canarias.** El cliente dice cuándo y en qué redes; para el Impreza pidió **uno cada 3 horas**, con Facebook aparte.
