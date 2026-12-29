@@ -37,3 +37,10 @@ Si el cliente da una imagen de portada (ejemplo: `video/polo-r/scripts/zernio-sc
 - **YouTube y Facebook**: `mediaItems[0].thumbnail` con la URL pública de la imagen.
 - **TikTok**: `tiktokSettings.video_cover_image_url`, y de reserva `video_cover_timestamp_ms` apuntando a la imagen final del clip.
 - La portada solo se puede confirmar cuando el clip ya está publicado.
+
+## Mejoras desde el Impreza (`video/impreza-wrc/scripts/make-reels.py`)
+- Con el cierre incluido, **ningún clip pasa de 90 s**: es el tope de los Reels de Facebook por API.
+- **Sin fundido desde negro**: el primer fotograma ya lleva imagen y título, porque las redes lo usan a veces de vista previa.
+- Entre el comienzo del clip y la primera palabra, unos 0,3 s.
+- Los subtítulos no acaban en artículo o preposición ni cruzan una coma (`grupos()`, `PEGA` y `CORTA`).
+- `scripts/programa-clips.py HORA` enseña el plan y solo sube y programa con `--hazlo`. El cliente dice cuándo; para el Impreza pidió **uno cada 3 horas**.

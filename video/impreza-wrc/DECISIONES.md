@@ -95,6 +95,20 @@ Lo que se mueve se calcula; no está animado a ojo.
 - **Cierre.** El logotipo metálico, el coche y las dos frases del guion, cada una cuando se dice. Las tres líneas miden lo mismo que el logotipo.
 - **Cómo se genera.** `node scripts/render3d.mjs trFinal v_brida v_gota v_rocia v_trio v_rota v_despiece --extra trailer/planos.js` calcula los planos propios y `bash trailer/exporta.sh` hace el resto.
 
+## Clips verticales
+
+Ocho clips de 9:16 (1080 × 1920, 24 fps, entre 72 y 90 segundos) con el formato del canal: el documental nítido en el centro, el mismo vídeo difuminado alrededor, título en recuadro blanco los cinco primeros segundos, subtítulos blancos y la imagen del cliente al final. Se montan con `scripts/make-reels.py`.
+
+- **Cada corte cae al acabar una frase y en un cambio de plano.** Ninguna palabra queda a medias.
+- **Ninguno pasa de 90 segundos**, el tope de los Reels de Facebook cuando se publican por API.
+- **El primero arranca en el motor**, sin el logotipo, para que la primera imagen ya enseñe algo.
+- **Los que empiezan en un cambio de capítulo** llevan los primeros fotogramas recalculados sin la transición (`scripts/clips-entrada.mjs`): no asoma el capítulo anterior.
+- **Un respiro antes de la primera palabra** y ningún fotograma negro al empezar, porque las redes lo usan a veces de vista previa.
+- **Los subtítulos salen de la voz alineada**, de una a tres palabras. No cruzan una coma ni una pausa, y no acaban en artículo o preposición si cabe en el siguiente.
+- **La imagen final suena con la música del logotipo** del propio documental, muy por debajo de la voz.
+- **La portada es la misma imagen**, en `reels/portada.jpg`.
+- **La publicación está preparada, pero parada:** `scripts/programa-clips.py` solo enseña el plan. Con la hora que diga el cliente y `--hazlo`, sube y programa uno cada 3 horas en YouTube, Facebook y TikTok.
+
 ## Tiempo total
 
 Unas 18 horas de trabajo, entre las 20:15 del 26 de diciembre y las 20:40 del 27 (hora de Madrid), sin contar algo más de seis horas de parada. El cálculo de los 12.516 fotogramas en 3D ocupó unas doce de esas horas, a la vez que se diseñaba, se revisaba y se montaba.
@@ -110,6 +124,7 @@ Unas 18 horas de trabajo, entre las 20:15 del 26 de diciembre y las 20:40 del 27
 - `audio/`: música y efectos.
 - `vo/`: la voz y sus tiempos.
 - `scripts/`: render (`render3d.mjs`, `funde.py`, `reparte.sh`, `monta.sh`), mezcla (`mezcla.mjs`), exportación (`codifica.sh`, `entrega.sh`) y comprobaciones (`sincronia.py` para el sonido, `sueltos.py`, `negros.py`, `saltos.py` y `cortes.py` para la imagen, `legible.mjs` y `contraste.mjs` para los rótulos, `ruedas.mjs` para el sentido de giro).
+- `reels/`: los ocho clips verticales, con sus textos (`posts.json`) y su portada.
 
 ## Cómo volver a generarlo
 

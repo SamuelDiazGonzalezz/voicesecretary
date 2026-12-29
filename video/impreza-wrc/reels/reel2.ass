@@ -1,0 +1,179 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Glow,Red Hat Display Black,104,&HFFFFFFFF,&HFFFFFFFF,&H40FFFFFF,&HFF000000,0,0,0,0,100,100,2,0,1,9,0,2,40,40,420,1
+Style: Sub,Red Hat Display Black,104,&H00FFFFFF,&H00FFFFFF,&H50202020,&H80000000,0,0,0,0,100,100,2,0,1,1.5,3,2,40,40,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.49,0:00:00.92,Glow,,0,0,0,,{\blur14\fad(30,30)}SI ABRIMOS
+Dialogue: 1,0:00:00.49,0:00:00.92,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SI ABRIMOS
+Dialogue: 0,0:00:00.92,0:00:01.40,Glow,,0,0,0,,{\blur14\fad(30,30)}EL CAPÓ
+Dialogue: 1,0:00:00.92,0:00:01.40,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL CAPÓ
+Dialogue: 0,0:00:01.40,0:00:03.32,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx95\fscy95}DEL IMPREZA WRC
+Dialogue: 1,0:00:01.40,0:00:03.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx95\fscy95}DEL IMPREZA WRC
+Dialogue: 0,0:00:03.32,0:00:04.12,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx84\fscy84}NOS ENCONTRAMOS
+Dialogue: 1,0:00:03.32,0:00:04.12,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx84\fscy84}NOS ENCONTRAMOS
+Dialogue: 0,0:00:04.12,0:00:04.68,Glow,,0,0,0,,{\blur14\fad(30,30)}CON SU SEÑA
+Dialogue: 1,0:00:04.12,0:00:04.68,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CON SU SEÑA
+Dialogue: 0,0:00:04.68,0:00:05.48,Glow,,0,0,0,,{\blur14\fad(30,30)}DE IDENTIDAD
+Dialogue: 1,0:00:04.68,0:00:05.48,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE IDENTIDAD
+Dialogue: 0,0:00:05.48,0:00:06.38,Glow,,0,0,0,,{\blur14\fad(30,30)}INCONFUNDIBLE
+Dialogue: 1,0:00:05.48,0:00:06.38,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INCONFUNDIBLE
+Dialogue: 0,0:00:06.67,0:00:08.28,Glow,,0,0,0,,{\blur14\fad(30,30)}EL MOTOR EJ20
+Dialogue: 1,0:00:06.67,0:00:08.28,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL MOTOR EJ20
+Dialogue: 0,0:00:08.28,0:00:09.24,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx94\fscy94}BÓXER DE CUATRO
+Dialogue: 1,0:00:08.28,0:00:09.24,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx94\fscy94}BÓXER DE CUATRO
+Dialogue: 0,0:00:09.24,0:00:09.80,Glow,,0,0,0,,{\blur14\fad(30,30)}CILINDROS
+Dialogue: 1,0:00:09.24,0:00:09.80,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CILINDROS
+Dialogue: 0,0:00:09.80,0:00:10.36,Glow,,0,0,0,,{\blur14\fad(30,30)}OPUESTOS
+Dialogue: 1,0:00:09.80,0:00:10.36,Sub,,0,0,0,,{\blur0.6\fad(30,30)}OPUESTOS
+Dialogue: 0,0:00:10.36,0:00:11.32,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx87\fscy87}HORIZONTALMENTE
+Dialogue: 1,0:00:10.36,0:00:11.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx87\fscy87}HORIZONTALMENTE
+Dialogue: 0,0:00:11.32,0:00:12.36,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx79\fscy79}CON UNA CILINDRADA
+Dialogue: 1,0:00:11.32,0:00:12.36,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx79\fscy79}CON UNA CILINDRADA
+Dialogue: 0,0:00:12.36,0:00:14.20,Glow,,0,0,0,,{\blur14\fad(30,30)}DE 1.994
+Dialogue: 1,0:00:12.36,0:00:14.20,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE 1.994
+Dialogue: 0,0:00:14.20,0:00:14.92,Glow,,0,0,0,,{\blur14\fad(30,30)}CENTÍMETROS
+Dialogue: 1,0:00:14.20,0:00:14.92,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CENTÍMETROS
+Dialogue: 0,0:00:14.92,0:00:15.47,Glow,,0,0,0,,{\blur14\fad(30,30)}CÚBICOS
+Dialogue: 1,0:00:14.92,0:00:15.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CÚBICOS
+Dialogue: 0,0:00:16.26,0:00:16.59,Glow,,0,0,0,,{\blur14\fad(30,30)}EN LUGAR
+Dialogue: 1,0:00:16.26,0:00:16.59,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN LUGAR
+Dialogue: 0,0:00:16.59,0:00:17.07,Glow,,0,0,0,,{\blur14\fad(30,30)}DE TENER
+Dialogue: 1,0:00:16.59,0:00:17.07,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE TENER
+Dialogue: 0,0:00:17.07,0:00:17.71,Glow,,0,0,0,,{\blur14\fad(30,30)}LOS PISTONES
+Dialogue: 1,0:00:17.07,0:00:17.71,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LOS PISTONES
+Dialogue: 0,0:00:17.71,0:00:18.35,Glow,,0,0,0,,{\blur14\fad(30,30)}MOVIÉNDOSE
+Dialogue: 1,0:00:17.71,0:00:18.35,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MOVIÉNDOSE
+Dialogue: 0,0:00:18.35,0:00:18.99,Glow,,0,0,0,,{\blur14\fad(30,30)}VERTICALMENTE
+Dialogue: 1,0:00:18.35,0:00:18.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}VERTICALMENTE
+Dialogue: 0,0:00:18.99,0:00:19.71,Glow,,0,0,0,,{\blur14\fad(30,30)}HACIA ARRIBA
+Dialogue: 1,0:00:18.99,0:00:19.71,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HACIA ARRIBA
+Dialogue: 0,0:00:19.71,0:00:20.51,Glow,,0,0,0,,{\blur14\fad(30,30)}Y HACIA ABAJO
+Dialogue: 1,0:00:19.71,0:00:20.51,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y HACIA ABAJO
+Dialogue: 0,0:00:20.51,0:00:21.23,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx95\fscy95}COMO UN BLOQUE
+Dialogue: 1,0:00:20.51,0:00:21.23,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx95\fscy95}COMO UN BLOQUE
+Dialogue: 0,0:00:21.23,0:00:21.95,Glow,,0,0,0,,{\blur14\fad(30,30)}EN LÍNEA
+Dialogue: 1,0:00:21.23,0:00:21.95,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN LÍNEA
+Dialogue: 0,0:00:21.95,0:00:23.15,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx83\fscy83}EN UN MOTOR BÓXER
+Dialogue: 1,0:00:21.95,0:00:23.15,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx83\fscy83}EN UN MOTOR BÓXER
+Dialogue: 0,0:00:23.15,0:00:23.87,Glow,,0,0,0,,{\blur14\fad(30,30)}LOS CILINDROS
+Dialogue: 1,0:00:23.15,0:00:23.87,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LOS CILINDROS
+Dialogue: 0,0:00:23.87,0:00:24.51,Glow,,0,0,0,,{\blur14\fad(30,30)}SE ENFRENTAN
+Dialogue: 1,0:00:23.87,0:00:24.51,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SE ENFRENTAN
+Dialogue: 0,0:00:24.51,0:00:25.47,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx89\fscy89}A CIENTO OCHENTA
+Dialogue: 1,0:00:24.51,0:00:25.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx89\fscy89}A CIENTO OCHENTA
+Dialogue: 0,0:00:25.47,0:00:25.79,Glow,,0,0,0,,{\blur14\fad(30,30)}GRADOS
+Dialogue: 1,0:00:25.47,0:00:25.79,Sub,,0,0,0,,{\blur0.6\fad(30,30)}GRADOS
+Dialogue: 0,0:00:25.79,0:00:26.43,Glow,,0,0,0,,{\blur14\fad(30,30)}EN EL PLANO
+Dialogue: 1,0:00:25.79,0:00:26.43,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN EL PLANO
+Dialogue: 0,0:00:26.43,0:00:27.13,Glow,,0,0,0,,{\blur14\fad(30,30)}HORIZONTAL
+Dialogue: 1,0:00:26.43,0:00:27.13,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HORIZONTAL
+Dialogue: 0,0:00:27.47,0:00:28.11,Glow,,0,0,0,,{\blur14\fad(30,30)}A NIVEL
+Dialogue: 1,0:00:27.47,0:00:28.11,Sub,,0,0,0,,{\blur0.6\fad(30,30)}A NIVEL
+Dialogue: 0,0:00:28.11,0:00:28.99,Glow,,0,0,0,,{\blur14\fad(30,30)}DE INGENIERÍA
+Dialogue: 1,0:00:28.11,0:00:28.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE INGENIERÍA
+Dialogue: 0,0:00:28.99,0:00:30.02,Glow,,0,0,0,,{\blur14\fad(30,30)}DE COMPETICIÓN
+Dialogue: 1,0:00:28.99,0:00:30.02,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE COMPETICIÓN
+Dialogue: 0,0:00:30.02,0:00:30.83,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx94\fscy94}ESTA DISPOSICIÓN
+Dialogue: 1,0:00:30.02,0:00:30.83,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx94\fscy94}ESTA DISPOSICIÓN
+Dialogue: 0,0:00:30.83,0:00:31.31,Glow,,0,0,0,,{\blur14\fad(30,30)}OFRECE
+Dialogue: 1,0:00:30.83,0:00:31.31,Sub,,0,0,0,,{\blur0.6\fad(30,30)}OFRECE
+Dialogue: 0,0:00:31.31,0:00:32.03,Glow,,0,0,0,,{\blur14\fad(30,30)}DOS VENTAJAS
+Dialogue: 1,0:00:31.31,0:00:32.03,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DOS VENTAJAS
+Dialogue: 0,0:00:32.03,0:00:32.59,Glow,,0,0,0,,{\blur14\fad(30,30)}FÍSICAS
+Dialogue: 1,0:00:32.03,0:00:32.59,Sub,,0,0,0,,{\blur0.6\fad(30,30)}FÍSICAS
+Dialogue: 0,0:00:32.59,0:00:33.42,Glow,,0,0,0,,{\blur14\fad(30,30)}INMEDIATAS
+Dialogue: 1,0:00:32.59,0:00:33.42,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INMEDIATAS
+Dialogue: 0,0:00:33.64,0:00:34.49,Glow,,0,0,0,,{\blur14\fad(30,30)}LA PRIMERA
+Dialogue: 1,0:00:33.64,0:00:34.49,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA PRIMERA
+Dialogue: 0,0:00:34.49,0:00:35.42,Glow,,0,0,0,,{\blur14\fad(30,30)}ES LA ALTURA
+Dialogue: 1,0:00:34.49,0:00:35.42,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ES LA ALTURA
+Dialogue: 0,0:00:35.85,0:00:36.65,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx91\fscy91}AL SER UN BLOQUE
+Dialogue: 1,0:00:35.85,0:00:36.65,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx91\fscy91}AL SER UN BLOQUE
+Dialogue: 0,0:00:36.65,0:00:37.77,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx69\fscy69}EXTRAORDINARIAMENTE
+Dialogue: 1,0:00:36.65,0:00:37.77,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx69\fscy69}EXTRAORDINARIAMENTE
+Dialogue: 0,0:00:37.77,0:00:38.95,Glow,,0,0,0,,{\blur14\fad(30,30)}PLANO Y ANCHO
+Dialogue: 1,0:00:37.77,0:00:38.95,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PLANO Y ANCHO
+Dialogue: 0,0:00:38.95,0:00:39.93,Glow,,0,0,0,,{\blur14\fad(30,30)}EL CIGÜEÑAL
+Dialogue: 1,0:00:38.95,0:00:39.93,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL CIGÜEÑAL
+Dialogue: 0,0:00:39.93,0:00:40.65,Glow,,0,0,0,,{\blur14\fad(30,30)}LAS CULATAS
+Dialogue: 1,0:00:39.93,0:00:40.65,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LAS CULATAS
+Dialogue: 0,0:00:40.65,0:00:41.53,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx79\fscy79}Y LOS COMPONENTES
+Dialogue: 1,0:00:40.65,0:00:41.53,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx79\fscy79}Y LOS COMPONENTES
+Dialogue: 0,0:00:41.53,0:00:42.17,Glow,,0,0,0,,{\blur14\fad(30,30)}PESADOS
+Dialogue: 1,0:00:41.53,0:00:42.17,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PESADOS
+Dialogue: 0,0:00:42.17,0:00:43.21,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx90\fscy90}QUEDAN SITUADOS
+Dialogue: 1,0:00:42.17,0:00:43.21,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx90\fscy90}QUEDAN SITUADOS
+Dialogue: 0,0:00:43.21,0:00:43.93,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx88\fscy88}MUCHO MÁS CERCA
+Dialogue: 1,0:00:43.21,0:00:43.93,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx88\fscy88}MUCHO MÁS CERCA
+Dialogue: 0,0:00:43.93,0:00:44.65,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL ASFALTO
+Dialogue: 1,0:00:43.93,0:00:44.65,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL ASFALTO
+Dialogue: 0,0:00:44.65,0:00:45.37,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx94\fscy94}QUE EN UN MOTOR
+Dialogue: 1,0:00:44.65,0:00:45.37,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx94\fscy94}QUE EN UN MOTOR
+Dialogue: 0,0:00:45.37,0:00:46.25,Glow,,0,0,0,,{\blur14\fad(30,30)}CONVENCIONAL
+Dialogue: 1,0:00:45.37,0:00:46.25,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CONVENCIONAL
+Dialogue: 0,0:00:46.25,0:00:46.81,Glow,,0,0,0,,{\blur14\fad(30,30)}REBAJANDO
+Dialogue: 1,0:00:46.25,0:00:46.81,Sub,,0,0,0,,{\blur0.6\fad(30,30)}REBAJANDO
+Dialogue: 0,0:00:46.81,0:00:47.69,Glow,,0,0,0,,{\blur14\fad(30,30)}DRÁSTICAMENTE
+Dialogue: 1,0:00:46.81,0:00:47.69,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DRÁSTICAMENTE
+Dialogue: 0,0:00:47.69,0:00:48.09,Glow,,0,0,0,,{\blur14\fad(30,30)}EL CENTRO
+Dialogue: 1,0:00:47.69,0:00:48.09,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL CENTRO
+Dialogue: 0,0:00:48.09,0:00:48.73,Glow,,0,0,0,,{\blur14\fad(30,30)}DE GRAVEDAD
+Dialogue: 1,0:00:48.09,0:00:48.73,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE GRAVEDAD
+Dialogue: 0,0:00:48.73,0:00:49.85,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx83\fscy83}DEL EJE DELANTERO
+Dialogue: 1,0:00:48.73,0:00:49.85,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx83\fscy83}DEL EJE DELANTERO
+Dialogue: 0,0:00:50.67,0:00:51.14,Glow,,0,0,0,,{\blur14\fad(30,30)}LA SEGUNDA
+Dialogue: 1,0:00:50.67,0:00:51.14,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA SEGUNDA
+Dialogue: 0,0:00:51.14,0:00:51.70,Glow,,0,0,0,,{\blur14\fad(30,30)}VENTAJA
+Dialogue: 1,0:00:51.14,0:00:51.70,Sub,,0,0,0,,{\blur0.6\fad(30,30)}VENTAJA
+Dialogue: 0,0:00:51.70,0:00:52.58,Glow,,0,0,0,,{\blur14\fad(30,30)}ES EL EQUILIBRIO
+Dialogue: 1,0:00:51.70,0:00:52.58,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ES EL EQUILIBRIO
+Dialogue: 0,0:00:52.58,0:00:53.06,Glow,,0,0,0,,{\blur14\fad(30,30)}NATURAL
+Dialogue: 1,0:00:52.58,0:00:53.06,Sub,,0,0,0,,{\blur0.6\fad(30,30)}NATURAL
+Dialogue: 0,0:00:53.06,0:00:53.62,Glow,,0,0,0,,{\blur14\fad(30,30)}DE LAS MASAS
+Dialogue: 1,0:00:53.06,0:00:53.62,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE LAS MASAS
+Dialogue: 0,0:00:53.62,0:00:54.47,Glow,,0,0,0,,{\blur14\fad(30,30)}EN MOVIMIENTO
+Dialogue: 1,0:00:53.62,0:00:54.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN MOVIMIENTO
+Dialogue: 0,0:00:54.92,0:00:55.54,Glow,,0,0,0,,{\blur14\fad(30,30)}CADA PISTÓN
+Dialogue: 1,0:00:54.92,0:00:55.54,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CADA PISTÓN
+Dialogue: 0,0:00:55.54,0:00:56.18,Glow,,0,0,0,,{\blur14\fad(30,30)}DE UN LADO
+Dialogue: 1,0:00:55.54,0:00:56.18,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE UN LADO
+Dialogue: 0,0:00:56.18,0:00:56.74,Glow,,0,0,0,,{\blur14\fad(30,30)}COMPENSA
+Dialogue: 1,0:00:56.18,0:00:56.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}COMPENSA
+Dialogue: 0,0:00:56.74,0:00:57.22,Glow,,0,0,0,,{\blur14\fad(30,30)}EL MOMENTO
+Dialogue: 1,0:00:56.74,0:00:57.22,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL MOMENTO
+Dialogue: 0,0:00:57.22,0:00:57.86,Glow,,0,0,0,,{\blur14\fad(30,30)}DE INERCIA
+Dialogue: 1,0:00:57.22,0:00:57.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE INERCIA
+Dialogue: 0,0:00:57.86,0:00:58.82,Glow,,0,0,0,,{\blur14\fad(30,30)}DE SU OPUESTO
+Dialogue: 1,0:00:57.86,0:00:58.82,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE SU OPUESTO
+Dialogue: 0,0:00:58.82,0:00:59.46,Glow,,0,0,0,,{\blur14\fad(30,30)}REDUCIENDO
+Dialogue: 1,0:00:58.82,0:00:59.46,Sub,,0,0,0,,{\blur0.6\fad(30,30)}REDUCIENDO
+Dialogue: 0,0:00:59.46,0:01:00.02,Glow,,0,0,0,,{\blur14\fad(30,30)}VIBRACIONES
+Dialogue: 1,0:00:59.46,0:01:00.02,Sub,,0,0,0,,{\blur0.6\fad(30,30)}VIBRACIONES
+Dialogue: 0,0:01:00.02,0:01:00.82,Glow,,0,0,0,,{\blur14\fad(30,30)}PARÁSITAS
+Dialogue: 1,0:01:00.02,0:01:00.82,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PARÁSITAS
+Dialogue: 0,0:01:00.82,0:01:01.62,Glow,,0,0,0,,{\blur14\fad(30,30)}Y PERMITIENDO
+Dialogue: 1,0:01:00.82,0:01:01.62,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y PERMITIENDO
+Dialogue: 0,0:01:01.62,0:01:02.50,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx95\fscy95}UNA ESTRUCTURA
+Dialogue: 1,0:01:01.62,0:01:02.50,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx95\fscy95}UNA ESTRUCTURA
+Dialogue: 0,0:01:02.50,0:01:03.16,Glow,,0,0,0,,{\blur14\fad(30,30)}COMPACTA
+Dialogue: 1,0:01:02.50,0:01:03.16,Sub,,0,0,0,,{\blur0.6\fad(30,30)}COMPACTA
+Dialogue: 0,0:01:03.93,0:01:04.58,Glow,,0,0,0,,{\blur14\fad(30,30)}SIN EMBARGO
+Dialogue: 1,0:01:03.93,0:01:04.58,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SIN EMBARGO
+Dialogue: 0,0:01:04.58,0:01:05.46,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx92\fscy92}LA ARQUITECTURA
+Dialogue: 1,0:01:04.58,0:01:05.46,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx92\fscy92}LA ARQUITECTURA
+Dialogue: 0,0:01:05.46,0:01:06.42,Glow,,0,0,0,,{\blur14\fad(30,30)}BÓXER TAMBIÉN
+Dialogue: 1,0:01:05.46,0:01:06.42,Sub,,0,0,0,,{\blur0.6\fad(30,30)}BÓXER TAMBIÉN
+Dialogue: 0,0:01:06.42,0:01:06.90,Glow,,0,0,0,,{\blur14\fad(30,30)}IMPONÍA
+Dialogue: 1,0:01:06.42,0:01:06.90,Sub,,0,0,0,,{\blur0.6\fad(30,30)}IMPONÍA
+Dialogue: 0,0:01:06.90,0:01:07.86,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx78\fscy78}UN DOLOR DE CABEZA
+Dialogue: 1,0:01:06.90,0:01:07.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx78\fscy78}UN DOLOR DE CABEZA
+Dialogue: 0,0:01:07.86,0:01:08.83,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx81\fscy81}EN EL EMPAQUETADO
+Dialogue: 1,0:01:07.86,0:01:08.83,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx81\fscy81}EN EL EMPAQUETADO
