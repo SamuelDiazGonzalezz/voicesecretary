@@ -34,7 +34,7 @@ plano('amortiguador', AM0, BA0, { tres: (u, D) => { const e = estudio('grafito',
 
 // ───── estabilizadora: una rueda sube, la otra baja y la barra se retuerce
 export const FOT0 = P('con regulación desde', 320) - 0.12, tAj = P('ajustables', 320) - BA0;
-plano('barra', BA0, FOT0, { cola: 0.2, tres: (u, D) => { const e = estudio('claro', [0.05, 0, 0.35], 0.95, 1.0, { pos: { ao: 0.25 }, suelo: { ...PLATO.claro.suelo, z: -0.12 } }); const a = 0.062 * Math.sin(u * 2.5), k = pe(u, 0.1, 0.6); ejeSusp(e, 'del', { dz: [a, -a], sin: ['conducto', 'latig', 'rueda', 'pinza', 'disco'], gira: 0, mat: (g, n, m) => (g === 'estab' ? (k > 0.01 ? 'marca' : m) : m) }); return camara(e, [[0, -1.55, -1.45, 0.92, 0.10, 0, 0.42, 27], [D, -1.75, -0.55, 0.80, 0.12, 0, 0.42, 25]], u, { v0: 0.7, v1: 0.5 }); } });
+plano('barra', BA0, FOT0, { cola: 0.2, tres: (u, D) => { const e = estudio('claro', [0.05, 0, 0.35], 0.95, 1.0, { pos: { ao: 0.25 }, suelo: { ...PLATO.claro.suelo, z: -0.12 } }); const a = 0.062 * Math.sin(u * 2.5), k = pe(u, 0.1, 0.6); ejeSusp(e, 'del', { dz: [a, -a], sin: ['conducto', 'latig', 'rueda', 'pinza', 'disco'], gira: 0, mat: (g, n, m) => (g === 'estab' ? 'marca' : m), op: (g, n) => (g === 'estab' && n !== 'tirante' ? { tinte: [mez(0.07, 1, k), mez(0.7, 1, k), mez(0.7, 1, k)] } : {}) }); return camara(e, [[0, -1.55, -1.45, 0.92, 0.10, 0, 0.42, 27], [D, -1.75, -0.55, 0.80, 0.12, 0, 0.42, 25]], u, { v0: 0.7, v1: 0.5 }); } });
 
 // ───── recorrido largo: siluetas de los dos extremos
 export const RC0 = P('permitían adaptar', 328) - 0.10, SA0 = P('para absorber', 330) - 0.06; export const RT = 0.25; const REC = (u) => 0.5 * RT * Math.sin(Math.max(0, u - 0.15) * 2.15);
