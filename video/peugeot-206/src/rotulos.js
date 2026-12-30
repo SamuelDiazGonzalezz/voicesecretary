@@ -21,7 +21,7 @@ const flecha2 = (h, A, B, col, g = 6, a = 1) => { const n = [B[0] - A[0], B[1] -
 const cdg = (h, p, r, a = 1, col = h.k.ac) => { if (a <= 0) return; const c = h.c; c.save(); c.globalAlpha *= a; c.translate(p[0], p[1]); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.fillStyle = col; for (const q of [0, 2]) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, (q * Math.PI) / 2, ((q + 1) * Math.PI) / 2); c.fill(); } c.strokeStyle = col; c.lineWidth = Math.max(3, r * 0.13); c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); c.restore(); };
 
 // ═════ presentación
-rot('transversal', 'g', (h) => releva(h, [['Cuatro cilindros en línea', h.en('cuatro cilindros', 7) - 0.10], ['Motor transversal', h.en('posición transversal', 8) - 0.10]]));
+rot('transversal', 'g', (h) => releva(h, [['Cuatro cilindros en línea', h.en('cuatro cilindros', 7) - 0.10], ['Motor transversal', h.en('posición transversal', 8) - 0.10]], { y: 1004 }));
 rot('longitud', 'g', (h) => { const p = h.P([1.122, -1.36, 0.42]); h.cifra('4.005', p[0], p[1] - 26, { t0: A1.tLo - 0.10, uni: 'mm', tam: 104, tamU: 0.46, al: 'c' }); });
 rot('batalla', 'c', (h) => tit(h, 'Batalla corta', h.en('batalla corta', 14) - 0.10));
 rot('A1', 'g', (h) => tit(h, 'Peugeot 206 WRC', h.en('Peugeot 206 WRC', 19) - 0.10, { tam: 104 }));
@@ -41,7 +41,7 @@ rot('peso', 'r', (h) => { const t0 = 0.72; h.velo('abajo', 0.55, 420, t0); h.cif
 rot('desmonta', 'c', (h) => tit(h, 'Desmontaje completo', h.en('desmontaba por', 96) + 0.50, { y: 996, tam: 76, v: 0 }));
 rot('foto_monocascoG', 'g', (h) => tit(h, 'Sin material innecesario', h.en('material innecesario', 98) - 0.36));
 rot('soldadura', 'g', (h) => tit(h, 'Soldadura de refuerzo', h.en('soldadura de refuerzo', 101) - 0.30));
-rot('jaula', 'g', (h) => releva(h, [['Jaula antivuelco', h.en('jaula antivuelco', 105) - 0.10], ['Torretas de suspensión', h.en('las torretas', 109) - 0.10]], { arriba: 1, tam: 66, v: 0.7 }));
+rot('jaula', 'g', (h) => releva(h, [['Jaula antivuelco', h.en('jaula antivuelco', 105) - 0.10], ['Torretas de suspensión', h.en('las torretas', 109) - 0.10]], { arriba: 1, y: 172, tam: 62, v: 0.7 }));
 rot('entreejes', 'c', (h) => { const { u } = h, tD = h.en('distancia entre ejes', 113) - 0.10, t68 = A2.t68 - 0.10, t86 = A2.t86, tz = t86 - 0.62; tit(h, 'Distancia entre ejes', tD, { t1: t68, v: 0, y: 1000 }); const m = h.P([1.2375, -1.72, 0]); h.cifra('2.468', m[0], m[1] + 128, { t0: t68, t1: tz + 0.10, uni: 'mm', tam: 118, tamU: 0.46, al: 'c' });
   if (u > tz) { const zs = [2.468, 2.486].map((x) => h.P([x, -0.905, 0.305 + 0.155])), t0 = t86 + 0.15; const p = (s, x, al, t) => { const F = ex(92, 700), w = ancho(h.c, s, F, -0.55), x0 = al === 'd' ? x - w : x, a = pr(u, t, t + 0.35); h.c.save(); h.c.globalAlpha *= a * 0.90; h.c.fillStyle = '#ffffff'; h.c.fillRect(x0 - 26, 250 - 88, w + 52, 118); h.c.restore(); texto(h.c, s, x, 250, F, '#14181e', pr(u, t + 0.05, t + 0.7), 0, { al }); }; p('2.468', zs[0][0] - 64, 'd', t0); p('2.486 mm', zs[1][0] + 64, 'i', t0 + 0.12); } });
 rot('horquilla', 'g', (h) => { const t0 = h.en('respuesta de giro', 124) - 0.10, x = 944, y = 640; ['Respuesta', 'de giro', 'inmediata'].forEach((s, i) => h.rotulo(s, x, y + i * 92, { t0: t0 + i * 0.10, tam: 78 })); });
@@ -115,10 +115,10 @@ rot('derrape', 'c', (h) => { const { u } = h, t0 = h.en('ángulo de derrape', 39
 // ═════ pilotos
 rot('foto_temporada2000G', 'g', (h) => tit(h, 'Marcus Grönholm', 0.10, { tam: 104 }));
 rot('heroe', 'r', (h) => { const tA = h.en('2000', 415) - 0.12, tB = h.en('rematando', 415) - 0.05; h.velo('abajo', 0.62, 470, h.en('primer título', 413) - 0.05); [['2000', 'Primer título', MG, tA, h.en('primer título', 413) - 0.05], ['2002', 'Segundo título', 940, tB, tB + 0.10]].forEach(([n, s, x, t0, ts], i) => { const op = i ? 1 : mez(1, 0.62, pe(h.u, tB - 0.05, tB + 0.4)); h.cifra(n, x, 908, { t0, tam: 200, peso: 740, op }); texto(h.c, s, x, 984, no(50, 460), h.k.tx, pr(h.u, ts, ts + 0.7), 0, { esp: 0, op }); }); });
-rot('madurez', 'g', (h) => lista(h, [['Madurez electrónica', h.en('madurez electrónica', 419) - 0.05], ['y aerodinámica', h.en('aerodinámica', 420) - 0.15]], { tam: 78, baja: 1 }));
+rot('madurez', 'g', (h) => lista(h, [['Madurez electrónica', h.en('madurez electrónica', 419) - 0.05], ['y aerodinámica', h.en('aerodinámica', 420) - 0.15]], { tam: 72, y: 1004, baja: 1 }));
 rot('N1', 'g', (h) => { const t0 = h.en('Cataluña', 436) - 0.12; h.velo('abajo', 0.9, 420, t0); fila(h, [['Cataluña', t0], ['San Remo', h.en('San Remo', 437) - 0.12], ['Córcega', h.en('Córcega', 438) - 0.24]], { tam: 92 }); });
 rot('foto_auriol', 'g', (h) => tit(h, 'Didier Auriol', 0.10, { tam: 104, sub: 'Veteranía y consistencia', tamSub: 46, ts: h.en('veteranía', 441) - 0.55, l: 480 }));
 rot('foto_rovanpera2', 'g', (h) => tit(h, 'Harri Rovanperä', h.en('Harri', 444) - 0.10, { tam: 104, sub: 'Puntos de constructores', tamSub: 46, ts: h.en('suma de puntos', 446) - 0.30, l: 480 }));
 
 // ═════ final
-rot('recap', 'g', (h) => { const [tMt, tTr, tCh, tPl] = A7.RCH; const tP = h.en('precisión quirúrgica', 466) - 0.10; lista(h, [['Motor turbo inclinado', tMt - 0.08], ['Electrónica de tracción', tTr - 0.08], ['Chasis corto', tCh - 0.08]], { tam: 62, t1: tP - 0.30 }); h.rotulo('Precisión quirúrgica', MG, Y1, { t0: tP, tam: 92 }); });
+rot('recap', 'g', (h) => { const [tMt, tTr, tCh, tPl] = A7.RCH; const tP = h.en('precisión quirúrgica', 466) - 0.10; lista(h, [['Motor turbo inclinado', tMt - 0.08], ['Electrónica de tracción', tTr - 0.08], ['Chasis corto', tCh - 0.08]], { tam: 58, y: 1004, t1: tP - 0.30 }); h.rotulo('Precisión quirúrgica', MG, Y1, { t0: tP, tam: 92 }); });
