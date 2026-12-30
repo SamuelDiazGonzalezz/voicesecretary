@@ -22,7 +22,7 @@ const cdg = (h, p, r, a = 1, col = h.k.ac) => { if (a <= 0) return; const c = h.
 
 // ═════ presentación
 rot('transversal', 'g', (h) => releva(h, [['Cuatro cilindros en línea', h.en('cuatro cilindros', 7) - 0.10], ['Motor transversal', h.en('posición transversal', 8) - 0.10]]));
-rot('longitud', 'g', (h) => { const p = h.P([1.122, -1.36, 0.42]); h.cifra('4.005', p[0], p[1] + 132, { t0: A1.tLo - 0.10, uni: 'mm', tam: 118, tamU: 0.46, al: 'c' }); });
+rot('longitud', 'g', (h) => { const p = h.P([1.122, -1.36, 0.42]); h.cifra('4.005', p[0], p[1] - 26, { t0: A1.tLo - 0.10, uni: 'mm', tam: 104, tamU: 0.46, al: 'c' }); });
 rot('batalla', 'c', (h) => tit(h, 'Batalla corta', h.en('batalla corta', 14) - 0.10));
 rot('A1', 'g', (h) => tit(h, 'Peugeot 206 WRC', h.en('Peugeot 206 WRC', 19) - 0.10, { tam: 104 }));
 rot('paquete', 'g', (h) => lista(h, [['Empaquetado extremo', h.en('empaquetado extremo', 22) - 0.10], ['Gestión electrónica', h.en('gestión electrónica', 24) - 0.16]], { tam: 76 }));
@@ -70,7 +70,7 @@ rot('als', 'g', (h) => tit(h, 'Presión de soplado', h.en('la presión de soplad
 rot('castigo', 'g', (h) => { const tT = h.en('turbina y tuberías', 228) - 0.10, tU = h.en('tuberías', 229) - 0.10; h.velo('abajo', 0.88, 420, tT); fila(h, [['Turbina', tT], ['Tuberías', tU]], { tam: 92 }); });
 rot('G1', 'g', (h) => tit(h, 'Refrigeración', h.en('la refrigeración exigía', 232) - 0.02));
 rot('inter', 'g', (h) => { h.velo('izq', 0.6, 900, 0); columna(h, [[['Intercooler', 'aire-aire'], h.en('intercooler aire-aire', 236) - 0.02], [['Radiadores', 'inclinados'], h.en('radiadores inclinados', 238) - 0.10]], { y: 893, tam: 66 }); });
-rot('aceite', 'c', (h) => { const t1 = h.en('refrigeración de aceite', 240) - 0.02, t2 = h.en('cárter trabajado', 241) - 0.12; [['Refrigeración', 640, t1], ['de aceite', 712, t1 + 0.10], ['Cárter', 818, t2], ['trabajado', 890, t2 + 0.10]].forEach(([q, y, t0]) => h.rotulo(q, 1340, y, { t0, tam: 62 })); });
+rot('aceite', 'c', (h) => { const t1 = h.en('refrigeración de aceite', 240) - 0.02, t2 = h.en('cárter trabajado', 241) - 0.12; [['Refrigeración', 640, t1], ['de aceite', 712, t1 + 0.10], ['Cárter', 818, t2], ['trabajado', 890, t2 + 0.10]].forEach(([q, y, t0]) => h.rotulo(q, 1308, y, { t0, tam: 62 })); });
 rot('evacua', 'g', (h) => tit(h, 'Evacuación térmica', h.en('evacuación térmica', 243) - 0.05));
 
 // ═════ transmisión
@@ -108,7 +108,7 @@ rot('balanza', 'g', (h) => { const { u } = h, tE = h.en('entre ejes', 367) - 0.1
 // ═════ carrocería
 rot('musculo', 'g', (h) => tit(h, 'Paragolpes ensanchados', h.en('paragolpes ensanchados', 373) - 0.05, { tam: 80, y: 1000, v: 0.7 }));
 rot('frente', 'g', (h) => { tit(h, 'Radiadores y frenos', h.en('radiadores y frenos', 383) - 0.45, { arriba: 1, v: 0.6 }); });
-rot('calor', 'c', (h) => tit(h, 'Evacuar el calor', h.en('evacuar el calor', 385) - 0.02, { arriba: 1, v: 0, tam: 70 }));
+rot('calor', 'c', (h) => columna(h, [[['Evacuar', 'el calor'], h.en('evacuar el calor', 385) - 0.02]], { y: YA, tam: 70 })); // en dos líneas, para no cruzarse con el aire caliente
 rot('ala', 'g', (h) => tit(h, 'Apoyo aerodinámico', h.en('generar apoyo', 387) - 0.02, {}));
 rot('derrape', 'c', (h) => { const { u } = h, t0 = h.en('ángulo de derrape', 392) - 0.15, g = A7.GUI7(u), O = [1.12, 0, 1.2], a = pe(u, t0 - 0.35, t0 + 0.45, cur.es), L = 2.62; const Q = (an, l) => h.P([O[0] - l * Math.cos((an * Math.PI) / 180), O[1] - l * Math.sin((an * Math.PI) / 180), O[2]]); if (a > 0) { const O0 = h.P(O), A = Q(0, L * a), B = Q(g, L * a); h.linea([O0, A], 'rgba(20,24,30,.85)', 4, 1, [18, 12]); h.linea([O0, B], ROC, 6); const n = 30, r = 2.30, pts = []; for (let i = 0; i <= n; i++) pts.push(Q(mez(0, g, i / n), r)); h.trazo(pts, pr(a, 0.5, 1), ROC, 6); } h.rotulo('Ángulo de derrape', MG, 990, { t0, tam: 70 }); });
 
