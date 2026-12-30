@@ -69,7 +69,7 @@ rot('chispa', 'g', (h) => lista(h, [['Chispa retrasada', h.en('retrasando la chi
 rot('als', 'g', (h) => tit(h, 'Presión de soplado', h.en('la presión de soplado', 224) - 0.40));
 rot('castigo', 'g', (h) => { const tT = h.en('turbina y tuberías', 228) - 0.10, tU = h.en('tuberías', 229) - 0.10; h.velo('abajo', 0.88, 420, tT); fila(h, [['Turbina', tT], ['Tuberías', tU]], { tam: 92 }); });
 rot('G1', 'g', (h) => tit(h, 'Refrigeración', h.en('la refrigeración exigía', 232) - 0.02));
-rot('inter', 'g', (h) => { h.velo('izq', 0.6, 900, 0); columna(h, [[['Intercooler', 'aire-aire'], h.en('intercooler aire-aire', 236) - 0.02], [['Radiadores', 'inclinados'], h.en('radiadores inclinados', 238) - 0.10]], { y: 882, tam: 76 }); });
+rot('inter', 'g', (h) => { h.velo('izq', 0.6, 900, 0); columna(h, [[['Intercooler', 'aire-aire'], h.en('intercooler aire-aire', 236) - 0.02], [['Radiadores', 'inclinados'], h.en('radiadores inclinados', 238) - 0.10]], { y: 893, tam: 66 }); });
 rot('aceite', 'c', (h) => { const t1 = h.en('refrigeración de aceite', 240) - 0.02, t2 = h.en('cárter trabajado', 241) - 0.12; [['Refrigeración', 640, t1], ['de aceite', 712, t1 + 0.10], ['Cárter', 818, t2], ['trabajado', 890, t2 + 0.10]].forEach(([q, y, t0]) => h.rotulo(q, 1340, y, { t0, tam: 62 })); });
 rot('evacua', 'g', (h) => tit(h, 'Evacuación térmica', h.en('evacuación térmica', 243) - 0.05));
 

@@ -75,6 +75,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 9. **Extremos sueltos.** Al ver los planos ya terminados había mangueras y cables que acababan en el aire. Se comprobaron todos los tubos del vídeo contra las piezas que tienen al lado y cada uno llega ahora a la suya: aceite y agua al bloque, bobinas e inyectores a su caja de conexiones, el aire del anti-lag al colector de escape. De paso se completaron el eje de los pedales, el anclaje del brazo trasero y los tubos bajos de la jaula.
 10. **Encuadre del recorrido.** El giro completo de la rueda se cortaba por abajo. Se abrió el plano.
 11. **Cambios de golpe.** Había piezas que aparecían, se iban o cambiaban de color en un solo fotograma: las ruedas al montar la carrocería, los paneles al desmontarla, los conductos de freno, los cables del motor, los tubos de la jaula y la barra estabilizadora. También un giro brusco de la cámara al mirar el coche a plomo y el aire caliente del capó, que asomaba de una vez. Ahora todo entra y sale en movimiento y el color cambia poco a poco. `scripts/golpes.mjs` lo comprueba en todos los planos sin renderizarlos.
+12. **Últimos detalles del 3D.** Con todo renderizado aún quedaban tres fallos pequeños. Las bombillas del faro y el pie del alerón se veían rojos en el plano del morro, porque el motor los tomaba por un corte. El cristal de ese faro desaparecía de golpe. Y dos tornillos del diferencial quedaban flotando al retirar media carcasa. Se corrigieron en el motor y en las piezas y se repitieron esos planos.
 
 ## Estructura del código
 
