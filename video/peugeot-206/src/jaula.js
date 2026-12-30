@@ -28,7 +28,7 @@ const P = [ // cotas interiores del 206: pies en el suelo, montante del parabris
 ];
 const esp = (p) => p.map((q) => [q[0], -q[1], q[2]]);
 export const TUBOS = []; for (const [n, p, r, R, e, o] of P) { const pts = doblado(p, R, 0.045); TUBOS.push({ n: n + (e ? 'I' : ''), pts, r, o, g: n }); if (e) TUBOS.push({ n: n + 'D', pts: esp(pts), r, o: o + 0.18, g: n }); }
-export const DURA = 10.6; // unidades de montaje: cada tubo tarda 1
+export const DURA = 11.2; // unidades de montaje: cada tubo tarda 1 y el último empieza en 10.18
 // Punto más cercano entre un punto y una línea
 const cerca = (q, p) => { let b = { d: 1e9 }; for (let i = 1; i < p.length; i++) { const a = p[i - 1], v = V.sub(p[i], a), l = V.dot(v, v), t = Math.max(0, Math.min(1, V.dot(V.sub(q, a), v) / l)), c = V.add(a, V.mul(v, t)), d = V.len(V.sub(q, c)); if (d < b.d) b = { d, i, t, c, dir: V.norm(v) }; } return b; };
 // Cada extremo se lleva al eje del tubo que lo recibe: así ninguna boca queda al aire
@@ -65,4 +65,5 @@ export function jaula(e, { a = 1, m = I, mat = 'tuboAcero', caso = null, k = 1, 
   const t = a * DURA, f = caso ? fem()[caso] : null; const ea = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
   TUBOS.forEach((q, i) => { if (solo && !solo(q)) return; const g = ea(t - q.o); if (g <= 0.002) return; let p = q.pts, v = null; if (f) { const s = (esc / f.umax) * k; p = p.map((c, j) => V.add(c, V.mul(f[i][j].u, s))); v = f[i].map((c) => Math.min(1, (c.s / f.smax) * Math.abs(k))); } if (g < 0.999) { const n = q.g === 'arco' || (!q.n.endsWith('I') && !q.n.endsWith('D')) ? [0.5 - g / 2, 0.5 + g / 2] : [0, g]; p = tramo(p, ...n); v = v && null; } if (p.length < 2) return; const M = resalta ? resalta(q) ?? mat : mat; e.tubo(p, q.r, f && color > 0 ? 'fem' : M, m, { seg, v: v ?? (f ? p.map(() => 0) : undefined), ...op, ...(f ? { par: [1, 0, color, 1] } : {}) }); });
   if (!solo && !f) for (const p of PIES) { const g = ea(t * 1.5); if (g > 0.02) e.pon('u_cubo', mat, mm(m, T(p[0], p[1], p[2] - 0.004), S(1.25 * g, 1.05 * g, 0.045)), op); }
+  if (!f) for (const q of TUBOS) { if (q.g !== 'delBaja' || (solo && !solo(q))) continue; const g = ea((t - q.o - 0.8) * 4); if (g > 0.02) { const b = q.pts.at(-1), d = V.norm(V.sub(b, q.pts.at(-2))); e.tubo([V.sub(b, V.mul(d, 0.002)), V.add(b, V.mul(d, 0.009))], 0.037 * g, resalta?.(q) ?? mat, m, { seg: 40, ...op }); } } // placa de anclaje de los tubos bajos delanteros
   if (cordones && !f) for (const c of CORDONES) { const g = ea((t - c.o) * 2.5); if (g > 0.01) { const p = g < 0.999 ? tramo([...c.pts, c.pts[0]], 0, g) : c.pts; if (p.length > 2) e.tubo(p, 0.0042, resalta || mat === 'tuboBlanco' ? (mat === 'tuboBlanco' ? mat : 'cordon') : 'cordon', m, { seg: 8, cerrado: g >= 0.999, ...op }); } } }
