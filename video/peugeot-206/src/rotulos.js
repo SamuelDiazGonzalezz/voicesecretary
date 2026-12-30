@@ -62,7 +62,7 @@ rot('brida', 'g', (h) => { const { u } = h, t0 = h.en('34 milímetros', 173) - 0
 
 // ═════ sobrealimentación
 rot('turbo', 'c', (h) => tit(h, 'Garrett TR30R', h.en('Garrett', 191) - 0.12, { sub: 'Turbocompresor', ts: h.en('turbocompresor', 190) - 0.08, tv: h.en('turbocompresor', 190) - 0.1, l: 480 }));
-rot('ecu', 'r', (h) => tit(h, 'Magneti Marelli', h.en('Magneti', 195) - 0.24, { sub: 'Gestión electrónica', ts: h.en('gestión electrónica', 193) - 0.02, tv: 0, v: 0.55 }));
+rot('ecu', 'r', (h) => { const t0 = h.en('Magneti', 195) - 0.24; h.velo('abajo', 0.55, 460, 0); h.rotulo('Magneti', MG, 826, { t0, tam: 88 }); h.rotulo('Marelli', MG, 922, { t0: t0 + 0.08, tam: 88, sub: 'Gestión electrónica', tamSub: 44, ts: h.en('gestión electrónica', 193) - 0.02 }); }); // en dos líneas, para no llegar a los cables
 rot('pie', 'g', (h) => h.llamada([-0.020, 0.105, 0.545], [170, -70], 'Acelerador', { t0: h.en('levantaba el pie', 214) - 0.35, tam: 52 }));
 rot('senales', 'g', (h) => { const tA = h.en('anti-lag', 215) - 0.10, tE = h.en('encendido', 218) - 0.12, tI = h.en('inyección', 219) - 0.12; h.velo('abajo', 0.88, 420, tA); h.rotulo('Anti-lag', MG, Y1, { t0: tA, t1: tE - 0.02, tam: 104 }); fila(h, [['Encendido', tE + 0.02], ['Inyección', tI - 0.16]], { tam: 88 }); });
 rot('chispa', 'g', (h) => lista(h, [['Chispa retrasada', h.en('retrasando la chispa', 219) - 0.02], ['Combustible sin quemar', h.en('combustible sin quemar', 221) - 0.14]], { tam: 70, y: 996 }));
