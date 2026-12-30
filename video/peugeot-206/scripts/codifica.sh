@@ -4,7 +4,7 @@
 echo 19 > /proc/self/autogroup 2>/dev/null # cada sesión recibe su parte del procesador: esta cede ante el 3D
 cd "$(dirname "$0")/.."; mkdir -p out/alta out/ligera
 MX="in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv"; BT="setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709"
-C="-an -pix_fmt yuv420p -c:v libx264 -threads 2 -preset slow -profile:v high -level 4.2 -x264-params keyint=48:min-keyint=24:aq-mode=3 -colorspace bt709 -color_primaries bt709 -color_trc bt709"
+C="-an -pix_fmt yuv420p -c:v libx264 -threads 2 -preset slow -profile:v high -level 4.2 -x264-params keyint=50:min-keyint=25:aq-mode=3 -colorspace bt709 -color_primaries bt709 -color_trc bt709"
 una() { # versión, filtro, calidad y tope: codifica los tramos que falten o hayan cambiado
   for f in out/trozos/t??.mp4; do n=$(basename $f); [ out/$1/$n -nt $f ] && continue
     while [ "$(jobs -rp | wc -l)" -ge "${PAR:-1}" ]; do wait -n; done

@@ -5,10 +5,10 @@ echo 8 > /proc/self/autogroup 2>/dev/null # cada sesión recibe su parte del pro
 cd "$(dirname "$0")/.."
 mkdir -p out/trozos
 NF=$(node -e "import('./src/linea.js').then((m) => console.log(Math.round(m.DURACION * m.FPS)))"); k=0; : > out/trozos/lista.txt; falta=0
-for ((a = 0; a < NF; a += 480)); do
-  b=$((a + 480)); [ $b -gt $NF ] && b=$NF; f=out/trozos/t$(printf %02d $k).mp4; n=$((b - a)); sa=$((a / 24)); sb=$(node -p "$b / 24")
+for ((a = 0; a < NF; a += 500)); do
+  b=$((a + 500)); [ $b -gt $NF ] && b=$NF; f=out/trozos/t$(printf %02d $k).mp4; n=$((b - a)); sa=$((a / 25)); sb=$(node -p "$b / 25")
   cuenta() { [ -s $f ] && [ "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 $f 2>/dev/null)" = "$n" ]; }
-  if [ $b -le $((${HASTA:-99999} * 24)) ] && ! cuenta && { [ -z "$LISTOS" ] || node scripts/listo.mjs $sa $sb; }; then
+  if [ $b -le $((${HASTA:-99999} * 25)) ] && ! cuenta && { [ -z "$LISTOS" ] || node scripts/listo.mjs $sa $sb; }; then
     for intento in 1 2 3; do
       node scripts/render.mjs --desde $sa --hasta $sb --out $f.tmp.mp4 --paginas ${PAGINAS:-3} > out/trozos/t$k.log 2>&1 && mv $f.tmp.mp4 $f && echo "trozo $k ($sa-$sb) $(date -u +%T)" && break
       echo "trozo $k intento $intento falló: $(grep -v '^$' out/trozos/t$k.log | tail -1 | cut -c1-200)"
