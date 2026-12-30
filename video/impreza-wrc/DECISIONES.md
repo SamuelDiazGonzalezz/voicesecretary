@@ -107,7 +107,7 @@ Ocho clips de 9:16 (1080 × 1920, 24 fps, entre 72 y 90 segundos) con el formato
 - **Los subtítulos salen de la voz alineada**, de una a tres palabras. No cruzan una coma ni una pausa, y no acaban en artículo o preposición si cabe en el siguiente.
 - **La imagen final suena con la música del logotipo** del propio documental, muy por debajo de la voz.
 - **La portada es la misma imagen**, en `reels/portada.jpg`.
-- **La publicación** se hace con `scripts/programa-clips.py`, uno cada 3 horas y con la hora de Canarias. YouTube y TikTok salen desde el 29 de diciembre a las 15:00. Facebook espera a que avise el cliente: es la misma orden con `facebook` en lugar de `youtube,tiktok`.
+- **La publicación** se hace con `scripts/programa-clips.py`, uno cada 3 horas y con la hora de Canarias. YouTube y TikTok salieron desde el 29 de diciembre a las 15:00, y Facebook, cuando avisó el cliente, desde el 30 a las 11:45. Los identificadores están en `reels/scheduled.json`.
 
 ## Tiempo total
 
