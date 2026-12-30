@@ -207,7 +207,7 @@ static void traza(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
     if (g.inst < 0 && !vacio && tb < lim) {
       float t0 = max(tb, tn); // se mira un cuarto de milímetro más allá de lo macizo: un eje del mismo diámetro que su taladro no debe abrir rendijas en la sección
       isect(sc, o, d, t0, h.inst >= 0 ? min(tf, h.t + 2.5e-4f) : tf, time, m, g, coh);
-      if (g.inst >= 0) { vec3 od = objDir(sc, g.inst, d); if (dot(g.ng, od) > 0) { g.t = t0; g.cap = r + 1; g.cn = nb; } else if (camara) sonda(sc, o, d, t0, h.inst >= 0 ? min(tf, h.t + 2.5e-4f) : tf, time, m, r, nb, g); }
+      if (g.inst >= 0) { vec3 od = objDir(sc, g.inst, d); if (dot(g.ng, od) > 0 && (sc->inst[g.inst].tint & 2) == 0) { g.t = t0; g.cap = r + 1; g.cn = nb; } else if (camara) sonda(sc, o, d, t0, h.inst >= 0 ? min(tf, h.t + 2.5e-4f) : tf, time, m, r, nb, g); }
       else if (camara) { if (h.inst >= 0) { Hit q; isect(sc, o, d, h.t, tf, time, m, q, coh); if (q.inst >= 0) { vec3 od = objDir(sc, q.inst, d); if (dot(q.ng, od) > 0) if (dentroDe(sc, o + d * t0, d, time, q.inst)) { g = q; g.liso = 0; g.t = t0; g.cap = r + 1; g.cn = nb; } } } } // la punta de un espárrago metida en la fundición queda dentro del metal: manda la sección
     }
     if (g.inst >= 0 && g.t < (h.inst >= 0 ? h.t : 1e30f)) h = g;
@@ -604,8 +604,8 @@ static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
           }
           L = luz * (ins->emis * op); a = acum * op * M->par[3];
         }
-        if ((M->type == 8 || M->type == 10) && ins->par[1] != 0) { bool en = enRegion(sc, (int)abs(ins->par[1]), p); if (en == (ins->par[1] > 0)) { a = 0; L = V3(0, 0, 0); tr = V3(1, 1, 1); } } // par[1] > 0: se recorta con esa región; < 0: solo se ve dentro de ella
-        C = C + T * L; T = T * tr * (1 - a); t = h.t + 1e-5f + 1e-6f * h.t; if (max(T.x, max(T.y, T.z)) < 0.01f) viva = false;
+        bool fuera = false; if ((M->type == 8 || M->type == 10) && ins->par[1] != 0) { bool en = enRegion(sc, (int)abs(ins->par[1]), p); if (en == (ins->par[1] > 0)) { a = 0; L = V3(0, 0, 0); tr = V3(1, 1, 1); fuera = true; } } // par[1] > 0: se recorta con esa región; < 0: solo se ve dentro de ella
+        m.t[j] = -1; C = C + T * L; T = T * tr * (1 - a); t = fuera ? h.t : h.t + 1e-5f + 1e-6f * h.t; if (max(T.x, max(T.y, T.z)) < 0.01f) viva = false; // una capa recortada no debe tapar a otra que coincida con ella (el cristal del coche entero y el del transparente)
       }
     }
   }
