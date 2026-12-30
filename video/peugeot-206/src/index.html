@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La ingeniería detrás del Peugeot 206 WRC: cómo un coche corto dominó el Mundial</title>
+<style>
+  @font-face { font-family: Archivo; src: url(../assets/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; }
+  @font-face { font-family: Archivo; src: url(../assets/fonts/archivo-italic.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; }
+  html, body { margin: 0; background: #14181e; } canvas { display: block; width: 100vw; height: auto; max-height: 100vh; object-fit: contain; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+  import { seek, preload, prepara, borrador } from './montaje.js'; import { DURACION } from './linea.js';
+  const canvas = document.getElementById('c'), q = new URLSearchParams(location.search);
+  window.ready = (async () => {
+    await Promise.all([420, 440, 520, 560, 580, 620, 640, 680, 700, 720, 760].flatMap((w) => ['normal', 'semi-expanded', 'expanded', 'italic expanded'].map((e) => document.fonts.load(`${e.replace(/(italic )?(.*)/, (m, i, x) => `${i ?? ''}${w} ${x}`)} 40px Archivo`, 'Áñ¿8'))));
+    borrador(q.has('borrador')); await prepara(); window.canvas = canvas; window.preload = preload; window.seek = (t) => seek(canvas, t);
+    if (!q.has('still')) { const t0 = performance.now(), d0 = +(q.get('t') ?? 0); const bucle = async () => { const t = (d0 + (performance.now() - t0) / 1000) % DURACION; await preload(t); seek(canvas, t); requestAnimationFrame(bucle); }; bucle(); }
+    return true;
+  })();
+</script>
+</body>
+</html>

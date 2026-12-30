@@ -57,7 +57,7 @@ const flujo = (e, c, u, mat, o = {}) => e.tubo(c, o.r ?? 0.0385, mat, I, { seg: 
 defMat('cargaCal', { ...MAT.pulso, col: [1.0, 0.30, 0.06], par: [0.7, 1.0, 0, 0.55, 0, 0, 0, 0] }); defMat('cargaFria', { ...MAT.pulso, col: [0.25, 0.62, 1.0], par: [0.7, 1.0, 0, 0.55, 0, 0, 0, 0] });
 plano('inter', IN0, P('refrigeración de aceite') - 0.06, { tres: (u, D) => { const e = estudio('grafito', [-0.35, 0, 0.55], 0.9, 1.05, { pos: { ao: 0.16 } }); todo(e, { sin: ['cuerpo', 'casco', 'jaula', 'interior', 'transmision', 'suspension', 'escape'], th: 40 + u * 200, turbo: u * 900, sinVano: ['als'] }); const q = pe(u, 0.1, 0.8), r = pe(u, INR - 0.1, INR + 0.6); flujo(e, CARGA, u, 'cargaCal', { op: 0.9 * q }); flujo(e, SALIDA, u, 'cargaFria', { op: 0.9 * pe(u, 0.7, 1.4) });
   hilos(e, HINT, u, { mat: 'aireCal2', r: 0.0022, vel: 1.5, per: 0.42, op: 0.9 * pe(u, 0.9, 1.7), emis: 1.1, punta: 0.10 }); if (r > 0.01) hilos(e, HRAD, u, { mat: 'aireCal2', r: 0.0022, vel: 1.5, per: 0.42, op: 0.9 * r, emis: 1.1, punta: 0.10, sem: 50 });
-  return camara(e, [[0, -2.10, -0.80, 1.42, -0.34, -0.02, 0.58, 27], [D, -1.72, 1.62, 0.98, -0.42, 0.02, 0.50, 25]], u, { v0: 0.6, v1: 0.5 }); } });
+  return camara(e, [[0, -2.10, -0.80, 1.42, -0.34, -0.02, 0.58, 27], [D, -1.72, 1.62, 0.98, -0.42, 0.02, 0.50, 25]], u, { v0: 0.6, v1: 0.5, sx: -0.20 }); } });
 
 // ───── aceite: del cárter al intercambiador y vuelta
 const AC0 = P('refrigeración de aceite') - 0.06, ACC = P('cárter trabajado') - AC0;
