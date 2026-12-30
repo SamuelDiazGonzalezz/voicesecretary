@@ -101,6 +101,8 @@ static inline float rnd(const Scene* uniform sc, int px, int py, uniform int s, 
 // ───── intersección
 struct Hit { float t; int inst, prim; float u, v; vec3 ng; int cap; vec3 cn; int liso; };
 
+// Normal geométrica en ejes de la pieza: las que van fundidas en un grupo guardan su propio giro
+static inline vec3 normalG(const Scene* uniform sc, int inst, vec3 g) { const Inst* varying I = &sc->inst[inst]; if (I->grp) { const uniform float* varying m = &I->ngm[0]; g = V3(m[0] * g.x + m[1] * g.y + m[2] * g.z, m[3] * g.x + m[4] * g.y + m[5] * g.z, m[6] * g.x + m[7] * g.y + m[8] * g.z); } return g; }
 static inline void isect(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, unsigned int mask, Hit &h, uniform bool coh) {
   RTCRayHit q;
   q.ray.org_x = o.x; q.ray.org_y = o.y; q.ray.org_z = o.z; q.ray.dir_x = d.x; q.ray.dir_y = d.y; q.ray.dir_z = d.z;
@@ -111,8 +113,7 @@ static inline void isect(const Scene* uniform sc, vec3 o, vec3 d, float tn, floa
   h.inst = -1; h.cap = 0; h.t = tf;
   if (q.hit.geomID != RTC_INVALID_GEOMETRY_ID) {
     h.t = q.ray.tfar; h.inst = sc->glist[sc->gbase[(int)q.hit.instID[0]] + (int)q.hit.geomID]; h.prim = (int)q.hit.primID; h.u = q.hit.u; h.v = q.hit.v;
-    h.ng = V3(q.hit.Ng_x, q.hit.Ng_y, q.hit.Ng_z);
-    const Inst* varying I = &sc->inst[h.inst]; if (I->grp) { const uniform float* varying m = &I->ngm[0]; h.ng = V3(m[0] * h.ng.x + m[1] * h.ng.y + m[2] * h.ng.z, m[3] * h.ng.x + m[4] * h.ng.y + m[5] * h.ng.z, m[6] * h.ng.x + m[7] * h.ng.y + m[8] * h.ng.z); }
+    h.ng = normalG(sc, h.inst, V3(q.hit.Ng_x, q.hit.Ng_y, q.hit.Ng_z));
   }
 }
 static inline bool occl(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, uniform unsigned int mask) {
@@ -544,12 +545,35 @@ static vec3 agua(const Scene* uniform sc, vec3 p, vec3 n, vec3 d, vec3 col, floa
   return L * T;
 }
 // Capas transparentes (rayos X, cristal, flujos, gases): se recorren de delante a atrás.
+// Capas transparentes en un solo recorrido: el filtro apunta cada choque y lo rechaza, así el rayo sigue hasta el fondo. Luego se sombrean por orden de distancia
+#define NCAP 16
+struct Monton { int n; float t[NCAP], u[NCAP], v[NCAP], gx[NCAP], gy[NCAP], gz[NCAP]; int prim[NCAP], geo[NCAP], ins[NCAP]; };
+struct CtxMonton { RTCRayQueryContext c; varying Monton* uniform m; };
+unmasked void apunta(const RTCFilterFunctionNArguments* uniform a) {
+  varying int* uniform val = (varying int* uniform)a->valid;
+  if (*val == -1) {
+    varying Monton* uniform m = ((const CtxMonton* uniform)a->context)->m; const varying RTCRay* uniform q = (const varying RTCRay* uniform)a->ray; const varying RTCHit* uniform h = (const varying RTCHit* uniform)a->hit;
+    float t = q->tfar; int i = m->n;
+    if (i >= NCAP) { int l = 0; float tl = m->t[0]; for (uniform int k = 1; k < NCAP; k++) if (m->t[k] > tl) { tl = m->t[k]; l = k; } i = t < tl ? l : -1; } else m->n = i + 1; // lleno: sale el más lejano
+    if (i >= 0) { m->t[i] = t; m->u[i] = h->u; m->v[i] = h->v; m->gx[i] = h->Ng_x; m->gy[i] = h->Ng_y; m->gz[i] = h->Ng_z; m->prim[i] = (int)h->primID; m->geo[i] = (int)h->geomID; m->ins[i] = (int)h->instID[0]; }
+    *val = 0;
+  }
+}
+static inline void recoge(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, uniform unsigned int mask, varying Monton* uniform m) {
+  RTCRayHit q; m->n = 0;
+  q.ray.org_x = o.x; q.ray.org_y = o.y; q.ray.org_z = o.z; q.ray.dir_x = d.x; q.ray.dir_y = d.y; q.ray.dir_z = d.z; q.ray.tnear = tn; q.ray.tfar = tf; q.ray.time = time; q.ray.mask = mask; q.ray.id = 0; q.ray.flags = 0;
+  q.hit.geomID = RTC_INVALID_GEOMETRY_ID; q.hit.instID[0] = RTC_INVALID_GEOMETRY_ID;
+  uniform CtxMonton x; rtcInitRayQueryContext(&x.c); x.m = m; uniform RTCIntersectArguments a; rtcInitIntersectArguments(&a); a.flags = (uniform RTCRayQueryFlags)(RTC_RAY_QUERY_FLAG_COHERENT | RTC_RAY_QUERY_FLAG_INVOKE_ARGUMENT_FILTER); a.context = &x.c; a.filter = apunta;
+  rtcIntersectV((RTCScene)sc->top, &q, &a);
+}
 static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, float pxA, float jit, vec3 &T) {
+  Monton m; recoge(sc, o, d, tn, tf, time, 16, &m); if (!any(m.n > 0)) { T = V3(1, 1, 1); return V3(0, 0, 0); }
   vec3 C = V3(0, 0, 0); T = V3(1, 1, 1); float t = tn; bool viva = true;
   for (uniform int k = 0; k < sc->layers; k++) {
     if (!any(viva)) break;
     if (viva) {
-      Hit h; isect(sc, o, d, t, tf, time, 16, h, true);
+      Hit h; h.inst = -1; h.cap = 0; int j = -1; float tj = 1e30f; for (uniform int q = 0; q < NCAP; q++) if (q < m.n && m.t[q] >= t && m.t[q] < tj) { tj = m.t[q]; j = q; }
+      if (j >= 0) { h.t = tj; h.inst = sc->glist[sc->gbase[m.ins[j]] + m.geo[j]]; h.prim = m.prim[j]; h.u = m.u[j]; h.v = m.v[j]; h.ng = normalG(sc, h.inst, V3(m.gx[j], m.gy[j], m.gz[j])); }
       if (h.inst < 0) viva = false;
       else {
         const Inst* varying ins = &sc->inst[h.inst]; const Mat* varying M = &sc->mat[ins->mat]; vec3 po; vec2 uv; float val;
@@ -669,29 +693,43 @@ export void render_tile(const Scene* uniform sc, uniform int x0, uniform int y0,
 }
 
 // ───── filtrado de la visibilidad (wavelet à trous guiado por normal, distancia y rugosidad)
-export void atrous(uniform int w, uniform int h, uniform int y0, uniform int y1, uniform int st, uniform float sigL, uniform int modo,
-                   const uniform float* uniform IN, uniform float* uniform OUT, const uniform float* uniform NZ, const uniform float* uniform RO, const uniform float* uniform MK) {
-  static const uniform float K[3] = { 0.375f, 0.25f, 0.0625f };
+// Todo va en planos sueltos, N valores por canal, para leer de una vez los vecinos de una tira de píxeles.
+// G: normal (3 planos), distancia, rugosidad y permiso (0 en los contornos, que se dejan sin filtrar)
+export void guia(uniform int w, uniform int h, uniform int y0, uniform int y1, const uniform float* uniform NZ, const uniform float* uniform SH, const uniform float* uniform AU, uniform float* uniform G) {
+  uniform int N = w * h; foreach (i = y0 * w ... y1 * w) { G[i] = NZ[i * 4]; G[i + N] = NZ[i * 4 + 1]; G[i + 2 * N] = NZ[i * 4 + 2]; G[i + 3 * N] = NZ[i * 4 + 3]; G[i + 4 * N] = SH[i * 4 + 3]; G[i + 5 * N] = AU[i * 4 + 3]; }
+}
+export void separa(uniform int N, uniform int i0, uniform int i1, const uniform float* uniform A, const uniform float* uniform B, uniform float* uniform X) { foreach (i = i0 ... i1) { X[i] = A[i * 4]; X[i + N] = A[i * 4 + 1]; X[i + 2 * N] = A[i * 4 + 2]; X[i + 3 * N] = B[i * 4 + 3]; } }
+export void atrous(uniform int w, uniform int h, uniform int y0, uniform int y1, uniform int st, uniform float sigL, uniform int modo, const uniform float* uniform IN, uniform float* uniform OUT, const uniform float* uniform G) {
+  static const uniform float K[3] = { 0.375f, 0.25f, 0.0625f }; uniform int N = w * h;
+  const uniform float* uniform NX = G, * uniform NY = G + N, * uniform NW = G + 2 * N, * uniform ZZ = G + 3 * N, * uniform RO = G + 4 * N, * uniform MK = G + 5 * N;
+  const uniform float* uniform I0 = IN, * uniform I1 = IN + N, * uniform I2 = IN + 2 * N, * uniform I3 = IN + 3 * N;
   for (uniform int y = y0; y < y1; y++) foreach (x = 0 ... w) {
-    int i = y * w + x; vec3 n = V3(NZ[i * 4], NZ[i * 4 + 1], NZ[i * 4 + 2]); float z = NZ[i * 4 + 3]; float ro = RO[i * 4 + 3]; float c0 = IN[i * 4], c1 = IN[i * 4 + 1], c2 = IN[i * 4 + 2], c3 = IN[i * 4 + 3];
-    float s0 = 0, s1 = 0, s2 = 0, s3 = 0, sw = 0; float ln = dot(n, n); float l0 = modo == 0 ? (c0 + c1 + c2) * 0.3333f : c3;
-    float gx = abs(NZ[(y * w + min(x + 1, w - 1)) * 4 + 3] - NZ[(y * w + max(x - 1, 0)) * 4 + 3]) * 0.5f; int yu = max(y - 1, 0), yd = min(y + 1, h - 1); float gy = abs(NZ[(yd * w + x) * 4 + 3] - NZ[(yu * w + x) * 4 + 3]) * 0.5f;
-    float gr = min(max(gx, gy), z * 0.02f) + z * 0.0006f; float lim = modo == 0 ? 1.0f : sat((ro - 0.10f) * 5.0f);
-    if ((modo == 1 && lim <= 0) || MK[i * 4 + 3] < 0.5f) { OUT[i * 4] = c0; OUT[i * 4 + 1] = c1; OUT[i * 4 + 2] = c2; OUT[i * 4 + 3] = c3; }
+    int i = y * w + x; vec3 n = V3(NX[i], NY[i], NW[i]); float z = ZZ[i]; float ro = RO[i]; float c0 = I0[i], c1 = I1[i], c2 = I2[i], c3 = I3[i];
+    float ln = dot(n, n); float lim = modo == 0 ? 1.0f : sat((ro - 0.10f) * 5.0f);
+    if ((modo == 1 && lim <= 0) || MK[i] < 0.5f || ln == 0) { OUT[i] = c0; OUT[i + N] = c1; OUT[i + 2 * N] = c2; OUT[i + 3 * N] = c3; } // el fondo no tiene luz que filtrar
     else {
+      float s0 = 0, s1 = 0, s2 = 0, s3 = 0, sw = 0; float l0 = modo == 0 ? (c0 + c1 + c2) * 0.3333f : c3;
+      float gx = abs(ZZ[y * w + min(x + 1, w - 1)] - ZZ[y * w + max(x - 1, 0)]) * 0.5f; uniform int yu = max(y - 1, 0), yd = min(y + 1, h - 1); float gy = abs(ZZ[yd * w + x] - ZZ[yu * w + x]) * 0.5f;
+      float ig = 1.0f / (min(max(gx, gy), z * 0.02f) + z * 0.0006f); float ot = modo == 1 ? lim * ex(-st * (1.0f - min(ro * 1.6f, 1.0f)) * 0.55f) : 1.0f; bool fino = modo == 1 || ln > 0.9f;
       for (uniform int dy = -2; dy <= 2; dy++) { uniform int yy = y + dy * st; if (yy < 0 || yy >= h) continue;
         for (uniform int dx = -2; dx <= 2; dx++) {
-          int xx = x + dx * st; if (xx < 0 || xx >= w) continue; int j = yy * w + xx; vec3 m = V3(NZ[j * 4], NZ[j * 4 + 1], NZ[j * 4 + 2]); float zj = NZ[j * 4 + 3];
-          float dd = dot(n, m); float ww = K[abs(dx)] * K[abs(dy)] * MK[j * 4 + 3]; float e = max(dd, 0.0f) / max(max(ln, dot(m, m)), 1e-4f); e = e * e; e = e * e; e = e * e; e = e * e; if (modo == 1 || ln > 0.9f) e = e * e; ww *= ln < 0.01f && dot(m, m) < 0.01f ? 1.0f : e;
-          ww *= ex(-abs(z - zj) / (gr * (st * (abs(dx) + abs(dy)) + 1))); float a = IN[j * 4], b = IN[j * 4 + 1], c = IN[j * 4 + 2], q = IN[j * 4 + 3];
-          float l1 = modo == 0 ? (a + b + c) * 0.3333f : q; ww *= ex(-abs(l1 - l0) * sigL);
-          if (modo == 1) { ww *= ex(-abs(RO[j * 4 + 3] - ro) * 12.0f); if (dx != 0 || dy != 0) ww *= lim * ex(-st * (1.0f - min(ro * 1.6f, 1.0f)) * 0.55f); }
-          s0 += a * ww; s1 += b * ww; s2 += c * ww; s3 += q * ww; sw += ww;
+          int xx = x + dx * st;
+          if (xx >= 0 && xx < w) {
+            int j = yy * w + xx; vec3 m = V3(NX[j], NY[j], NW[j]); float lm = dot(m, m), a = I0[j], b = I1[j], c = I2[j], q = I3[j]; uniform float k = K[abs(dx)] * K[abs(dy)], id = 1.0f / (st * (abs(dx) + abs(dy)) + 1);
+            float e = max(dot(n, m), 0.0f) / max(max(ln, lm), 1e-4f); e = e * e; e = e * e; e = e * e; e = e * e; if (fino) e = e * e; if (ln < 0.01f && lm < 0.01f) e = 1.0f;
+            float l1 = modo == 0 ? (a + b + c) * 0.3333f : q; float ax = -abs(z - ZZ[j]) * ig * id - abs(l1 - l0) * sigL; if (modo == 1) ax -= abs(RO[j] - ro) * 12.0f;
+            float ww = k * MK[j] * e * ex(ax); if (modo == 1 && (dx != 0 || dy != 0)) ww *= ot;
+            s0 += a * ww; s1 += b * ww; s2 += c * ww; s3 += q * ww; sw += ww;
+          }
         } }
       float r = 1 / max(sw, 1e-8f); if (sw < 1e-6f) { s0 = c0; s1 = c1; s2 = c2; s3 = c3; r = 1; }
-      OUT[i * 4] = s0 * r; OUT[i * 4 + 1] = s1 * r; OUT[i * 4 + 2] = s2 * r; OUT[i * 4 + 3] = modo == 0 ? c3 : s3 * r;
+      OUT[i] = s0 * r; OUT[i + N] = s1 * r; OUT[i + 2 * N] = s2 * r; OUT[i + 3 * N] = modo == 0 ? c3 : s3 * r;
     }
   }
+}
+// Suma de luces ya filtradas: difusa × oclusión + brillo × visibilidad + reflejos + emisión
+export void suma(uniform int N, uniform int i0, uniform int i1, const uniform float* uniform AU, const uniform float* uniform A, const uniform float* uniform SU, const uniform float* uniform U, const uniform float* uniform EM, uniform float* uniform HDR) {
+  foreach (i = i0 ... i1) { float v = U[i + 3 * N]; for (uniform int c = 0; c < 3; c++) { float t = AU[i * 4 + c] * A[i + c * N] + SU[i * 4 + c] * v + max(U[i + c * N], -10.0f) + EM[i * 4 + c]; HDR[i * 4 + c] = t > 0 ? t : 0.0f; } }
 }
 
 // ───── limpieza de los desenfoques: recoge vecinos dentro del círculo de confusión y a lo largo del movimiento
