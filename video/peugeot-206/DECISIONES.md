@@ -72,8 +72,9 @@ Lo que se mueve se calcula; no está animado a ojo.
 6. **Vídeo real.** Muchas tomas traían un filo negro del original en un lado. Se cerró un poco el encuadre y se sacaron las 27 otra vez.
 7. **Rótulos.** Se apartaron de las piezas, se comprobó que ninguno pisa a otro y que todos se leen sobre su fondo, y las enumeraciones pasaron a sumarse.
 8. **Trazador.** Con el render final en marcha se midió dónde se iba el tiempo y se aceleró sin cambiar la imagen: las transparencias se recorren de una vez y el filtrado tarda un tercio.
-9. **Extremos sueltos.** Al ver los planos ya terminados había mangueras y cables que acababan en el aire. Se comprobaron todos los tubos del vídeo contra las piezas que tienen al lado y cada uno llega ahora a la suya: aceite y agua al bloque, bobinas e inyectores a su caja de conexiones, el aire del anti-lag al colector de escape.
+9. **Extremos sueltos.** Al ver los planos ya terminados había mangueras y cables que acababan en el aire. Se comprobaron todos los tubos del vídeo contra las piezas que tienen al lado y cada uno llega ahora a la suya: aceite y agua al bloque, bobinas e inyectores a su caja de conexiones, el aire del anti-lag al colector de escape. De paso se completaron el eje de los pedales, el anclaje del brazo trasero y los tubos bajos de la jaula.
 10. **Encuadre del recorrido.** El giro completo de la rueda se cortaba por abajo. Se abrió el plano.
+11. **Cambios de golpe.** Había piezas que aparecían, se iban o cambiaban de color en un solo fotograma: las ruedas al montar la carrocería, los paneles al desmontarla, los conductos de freno, los cables del motor, los tubos de la jaula y la barra estabilizadora. Ahora entran y salen en movimiento y el color cambia poco a poco. `scripts/golpes.mjs` lo comprueba en todos los planos sin renderizarlos.
 
 ## Estructura del código
 
