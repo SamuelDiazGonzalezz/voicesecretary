@@ -47,7 +47,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 
 ### Vídeo real y sonido
 
-- **27 trozos del vídeo de Drive y 15 fotografías**, repartidos por todo el documental detrás de la voz. El vídeo va siempre a su velocidad.
+- **27 trozos del vídeo de Drive y 14 fotografías de la carpeta**, repartidos por todo el documental detrás de la voz. Los planos y las hojas de pegatinas sirvieron de referencia. El vídeo va siempre a su velocidad.
 - **En las pausas de la voz se oye el coche.** El resto del tiempo su sonido queda muy por debajo.
 - **La música es tranquila, sin percusión**, en Sol menor. La idea sale del coche, corto y ancho: un arpegio que empieza abierto y se va recogiendo hacia el centro. Cada capítulo la mueve como la pieza que se explica: cuatro notas en el orden de encendido, seis notas para las marchas, tres voces para los diferenciales, un golpe que se amortigua para la suspensión.
 - **Cada efecto cae en el fotograma en que se mueve la pieza**, porque los tiempos salen del mismo código que la anima.
