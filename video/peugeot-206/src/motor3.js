@@ -102,7 +102,7 @@ export class Escena {
   termico(focos, o = {}) { this.calor = { f: focos, k: o.k ?? 1, base: o.base ?? 0.10, suave: o.suave ?? 0.004, plano: o.plano ?? [0, 0, 0, 1] }; return this; }
   region(planos, o = {}) { this.reg.push({ p: planos, col: o.col ?? [0.62, 0.64, 0.66], rough: o.rough ?? 0.30, metal: o.metal ?? 0.9, mezcla: o.mezcla ?? 0.65, trama: o.trama ?? 0, term: o.term ?? [0, 0, 0, 0, 0, 0], une: [o.une?.[0] ?? 0, o.une?.[1] ?? 0] }); return this; }
 }
-export const baseCam = (c) => { const f = V.norm(V.sub(c.t, c.p)); let r = V.norm(V.cross(f, [0, 0, 1])); if (Math.abs(f[2]) > 0.9999) r = [1, 0, 0]; let u = V.cross(r, f); if (c.roll) { const a = c.roll * D, r2 = V.add(V.mul(r, Math.cos(a)), V.mul(u, Math.sin(a))); u = V.cross(r2, f); r = r2; } return { p: c.p, r, u, f }; };
+export const baseCam = (c) => { const f = V.norm(V.sub(c.t, c.p)); let r = V.norm(V.cross(f, [0, 0, 1])); if (Math.abs(f[2]) > 0.9999999) r = [1, 0, 0]; let u = V.cross(r, f); if (c.roll) { const a = c.roll * D, r2 = V.add(V.mul(r, Math.cos(a)), V.mul(u, Math.sin(a))); u = V.cross(r2, f); r = r2; } return { p: c.p, r, u, f }; };
 // Proyección de un punto del mundo a píxeles, igual que la del trazador
 export const proyecta = (c, q, W = 1920, H = 1080) => { const b = baseCam(c), d = V.sub(q, c.p), z = V.dot(d, b.f), ty = Math.tan((c.fov / 2) * D), tx = (ty * W) / H; return [((V.dot(d, b.r) / z / tx - c.sx) * 0.5 + 0.5) * W, (0.5 - (V.dot(d, b.u) / z / ty - c.sy) * 0.5) * H, z]; };
 const n5 = (x) => (Math.abs(x) < 1e-7 ? '0' : Number(x.toFixed(6)).toString()); const js = (a) => a.map(n5).join(' ');
