@@ -38,7 +38,7 @@ rot('familia', 'g', (h) => tit(h, 'Monocasco de acero reforzado', h.en('monocasc
 rot('ancho', 'c', (h) => { const a = h.P([0, 0, 1.52]); h.cifra('1.770', a[0], a[1] - 30, { t0: A2.tAn - 0.05, uni: 'mm', tam: 104, tamU: 0.46, al: 'c' }); });
 rot('alto', 'c', (h) => { const a = h.P([3.55, 0, 1.30]); h.cifra('1.300', Math.min(W - MG, a[0] + 60), a[1] - 40, { t0: A2.tAl - 0.10, uni: 'mm', tam: 104, tamU: 0.46, al: 'd' }); });
 rot('peso', 'r', (h) => { const t0 = 0.72; h.velo('abajo', 0.55, 420, t0); h.cifra(Math.round(A2.LEC(h.u)), MG, 930, { t0, fin: '1', uni: 'kg', tam: 190, tamU: 0.40, sub: 'Peso mínimo reglamentario', tamSub: 44, ts: h.en('peso mínimo', 90) - 0.05 }); });
-rot('desmonta', 'c', (h) => tit(h, 'Desmontaje completo', h.en('desmontaba por', 96) - 0.05, { arriba: 1, v: 0 }));
+rot('desmonta', 'c', (h) => tit(h, 'Desmontaje completo', h.en('desmontaba por', 96) + 0.50, { y: 996, tam: 76, v: 0 }));
 rot('foto_monocascoG', 'g', (h) => tit(h, 'Sin material innecesario', h.en('material innecesario', 98) - 0.36));
 rot('soldadura', 'g', (h) => tit(h, 'Soldadura de refuerzo', h.en('soldadura de refuerzo', 101) - 0.30));
 rot('jaula', 'g', (h) => releva(h, [['Jaula antivuelco', h.en('jaula antivuelco', 105) - 0.10], ['Torretas de suspensión', h.en('las torretas', 109) - 0.10]], { arriba: 1, tam: 66, v: 0.7 }));
