@@ -272,8 +272,8 @@ PIEZA(c_rotAla) { return rotAla("pfsA", 908); }
 PIEZA(c_rotAlaA) { return rotAla("pfin", 678); }
 // Tiras negras de Michelin del coche de asfalto: delante sobre la boca, detrás centrada en el paragolpes
 static float tiraF(V p) { return caja2(V2(p.y, p.z - 406), V2(292, 36), 2); } static float tiraT(V p) { return caja2(V2(p.y - 6, p.z - 420), V2(328, 46), 2); }
-PIEZA(c_tiraMich) { Malla m = par([](V p) { return std::max(vin(p, tiraF(p), 0, 0.4f), p.x + 500); }, V(-900, -300, 364), V(-600, 300, 448), 1.8f); m.une(par([](V p) { return std::max(vin(p, tiraT(p), 0, 0.4f), 2700 - p.x); }, V(2900, -330, 368), V(3180, 340, 472), 1.8f)); return m; }
-PIEZA(c_rotMich) { const Letras& L = letras("michT"); const float e = 0.955f, g = 1.10f; Malla m = mallar([&](V p) { return std::max(vin(p, L((280 - p.y) / e, (p.z - 376) / e) * e, 0.35f, 0.4f), p.x + 500); }, V(-900, -300, 368), V(-600, 300, 444), 0.9f); m.une(mallar([&](V p) { return std::max(vin(p, L((p.y - 6 + 318) / g, (p.z - 384) / g) * g, 0.35f, 0.4f), 2700 - p.x); }, V(2900, -330, 372), V(3180, 340, 466), 1.0f)); return m; }
+PIEZA(c_tiraMich) { Malla m = par([](V p) { return std::max(vin(p, tiraF(p), 0, 1.2f), p.x + 500); }, V(-900, -300, 364), V(-600, 300, 448), 1.8f); m.une(par([](V p) { return std::max(vin(p, tiraT(p), 0, 1.2f), 2700 - p.x); }, V(2900, -330, 368), V(3180, 340, 472), 1.8f)); return m; }
+PIEZA(c_rotMich) { const Letras& L = letras("michT"); const float e = 0.955f, g = 1.10f; Malla m = mallar([&](V p) { return std::max(vin(p, L((280 - p.y) / e, (p.z - 376) / e) * e, 0.35f, 1.35f), p.x + 500); }, V(-900, -300, 368), V(-600, 300, 444), 0.9f); m.une(mallar([&](V p) { return std::max(vin(p, L((p.y - 6 + 318) / g, (p.z - 384) / g) * g, 0.35f, 1.35f), 2700 - p.x); }, V(2900, -330, 372), V(3180, 340, 466), 1.0f)); return m; }
 static Malla rotLuneta(const char* n) { const Letras& L = letras(n); return mallar([&](V p) { V q = A(p); return std::max(vin(p, L((p.y - 420) / 1.2f, (p.z - 1078) / 1.2f) * 1.2f, -3), 2400 - q.x); }, V(2440, 340, 1050), V(2960, 500, 1230), 1.2f); }
 PIEZA(c_rotLuneta) { return rotLuneta("dos"); }
 PIEZA(c_rotLunetaA) { return rotLuneta("tres"); }
