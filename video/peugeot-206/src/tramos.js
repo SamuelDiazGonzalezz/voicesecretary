@@ -1,6 +1,6 @@
 // Tramos del vídeo del cliente, a velocidad real: la fuente va a 50 imágenes por segundo y se toma una de cada dos. Imagen y sonido salen de aquí, así que siempre van juntos.
 // Cada hueco del montaje se llena con sus tomas en orden; la última dura lo que falte hasta el plano siguiente, de modo que nunca sobra ni falta un fotograma aunque cambie la voz.
-// f: primer fotograma (a 25 por segundo), n: cuántos, y: altura del recorte 16:9 de 1440 × 810 sobre la imagen 4:3 (de 142 a 270: por encima quedan las dos marcas), g: retoque [brillo, contraste, saturación, gamma]
+// f: primer fotograma (a 25 por segundo), n: cuántos, y: altura del encuadre 16:9 de 1440 × 810 sobre la imagen 4:3 (de 142 a 270: por encima quedan las dos marcas; clips.mjs lo cierra unos píxeles para dejar fuera el filo negro), g: retoque [brillo, contraste, saturación, gamma]
 import { P, PAUSAS, DURACION, FPS } from './linea.js';
 import { BT1, PQ0, PQ1, RV0, RV1, AN1 } from './planos/p1.js'; import { CS0, EN1, HO0, FH0, TO0, EQA } from './planos/p2.js'; import { V0 } from './planos/p3.js'; import { TN0 } from './planos/p5.js'; import { FOT0, RC0, DE0, F30 } from './planos/p6.js'; import { PD0, RE0 } from './planos/p7.js'; import { PLANOS } from './planos/base.js';
 const ini = (id) => PLANOS.find((p) => p.id === id).ini, OSC = [0.035, 1.02, 0.92, 1.14], AZ = [0.015, 1.02, 0.80, 1.06], NOR = [0.0, 1.03, 0.93, 1.0], CLA = [-0.03, 1.05, 0.95, 0.94];
