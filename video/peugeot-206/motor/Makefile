@@ -16,5 +16,5 @@ bin/piezas: $(OB)
 	$(CXX) $(OB) -o bin/piezas -lpthread
 obj/tunel.o obj/tunel_ispc.h: tunel.ispc
 	$(ISPC) tunel.ispc -o obj/tunel.o -h obj/tunel_ispc.h -O3 --target=avx512skx-x16 --opt=fast-math --pic --addressing=64 --woff
-bin/tunel: tunel.cpp obj/tunel.o obj/cuerpo.o
-	$(CXX) $(CF) tunel.cpp obj/tunel.o obj/cuerpo.o -o bin/tunel -lpthread
+bin/tunel: tunel.cpp obj/tunel.o obj/cuerpo.o obj/coche.o
+	$(CXX) $(CF) tunel.cpp obj/tunel.o obj/cuerpo.o obj/coche.o -o bin/tunel -lpthread

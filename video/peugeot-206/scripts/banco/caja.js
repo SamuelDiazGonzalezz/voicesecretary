@@ -1,0 +1,10 @@
+import { Escena, PLATO, luces, mm, T, RX, RY, RZ, S, I, ap, defMat } from '../../src/motor3.js'; import { motor, EM } from '../../src/propulsor.js'; import { cajaL, estado, embrague, XV, XD, XC, S6, FI } from '../../src/caja.js'; import { ejeSusp } from '../../src/suspension.js';
+export const MOTOR = mm(T(-0.205, 0.165, 0.320), RY(22), S(EM)), CAJA = T(-0.240, -0.205, 0.320);
+const e0 = (c = 'claro', o = [0.1, 0, 0.3]) => new Escena({ plato: { ...PLATO[c] }, luz: luces(o, 0.9, 1), suelo: { ...PLATO[c].suelo, z: o[2] - 0.36 }, pos: { ao: 0.6, vin: 0, bloom: 0 } });
+const s = estado(0.3, { wS: 200, marcha: 3 });
+export const cj = () => { const e = e0('claro', [0.35, 0, 0]); cajaL(e, s, {}); return e.camara([0.95, -1.25, 0.75], [0.34, 0.02, -0.02], 30); };
+export const cjD = () => { const e = e0('claro', [0.35, 0, 0]); cajaL(e, s, {}); return e.camara([-0.75, 1.25, 0.65], [0.30, 0.02, -0.02], 30); };
+export const cjI = () => { const e = e0('claro', [0.35, 0, 0]); cajaL(e, s, { sin: ['carcasa', 'trasera'] }); return e.camara([0.95, -1.25, 0.75], [0.34, 0.02, -0.02], 30); };
+export const cjI2 = () => { const e = e0('claro', [0.35, 0, 0]); cajaL(e, s, { sin: ['carcasa', 'trasera'] }); return e.camara([-0.75, 1.15, 0.65], [0.30, 0.02, -0.02], 30); };
+export const todo = () => { const e = e0('claro', [0, 0, 0.4]); motor(e, 40, { m: MOTOR, sin: ['cables', 'accesorios'] }); cajaL(e, s, { m: CAJA }); return e.camara([1.5, -1.45, 1.35], [0.05, -0.05, 0.36], 32); };
+export const todoP = () => { const e = e0('claro', [0, 0, 0.4]); motor(e, 40, { m: MOTOR, sin: ['cables', 'accesorios'] }); cajaL(e, s, { m: CAJA }); return e.camara([0.10, 0.001, 2.6], [0.10, 0, 0.36], 34); };

@@ -1,0 +1,14 @@
+import { Escena, PLATO, luces, mm, T, RX, RY, RZ, S, I, ap, defMat } from '../../src/motor3.js'; import { motor, turbo, EM, TURBO } from '../../src/propulsor.js'; import { vano } from '../../src/vano.js'; import { cajaL, estado as estadoCaja } from '../../src/caja.js'; import { ejeSusp } from '../../src/suspension.js'; import { jaula } from '../../src/jaula.js'; import { carroceria, rueda, coche } from '../../src/coche.js';
+export const MOTOR = mm(T(-0.205, 0.165, 0.320), RY(22), S(EM)), CAJA = T(-0.240, -0.205, 0.320);
+defMat('cuerpoB', { type: 0, col: '#d9dcdd', rough: 0.45, coat: 0.5, coatR: 0.12 });
+const e0 = (c = 'claro') => new Escena({ plato: { ...PLATO[c] }, luz: luces([-0.15, 0.1, 0.5], 1.1, 1), suelo: { ...PLATO[c].suelo, z: 0 }, pos: { ao: 0.6, vin: 0, bloom: 0 } });
+const M = (o = {}) => { const e = e0(); if (!o.sinMotor) motor(e, 40, { m: MOTOR, sin: ['cables', ...(o.sin ?? [])] }); vano(e, { sin: o.sinV }); if (o.casco !== false) e.pon('b_frente', 'cuerpoB', I); if (o.torreT) e.pon('b_torreT', 'cuerpoB', I); if (o.jaula) jaula(e, { mat: 'tuboBlanco' }); return e; };
+export const vanoA = () => M().camara([-1.02, 0.52, 1.25], [-0.20, 0.10, 0.62], 36);
+export const vanoG = () => M().camara([-1.55, 0.02, 1.45], [-0.24, 0.0, 0.58], 38);
+export const frente = () => M().camara([-2.2, -0.05, 0.72], [-0.30, 0.0, 0.50], 34);
+export const planta = () => M().camara([-0.20, 0.001, 3.0], [-0.20, 0, 0.6], 34);
+export const izq = () => M().camara([-0.45, -1.6, 0.98], [-0.20, 0.0, 0.52], 38);
+export const casco = () => M({ sinMotor: 1, sinV: ['inter', 'radia', 'carga', 'salida', 'als', 'toma', 'conducto', 'panel', 'oro', 'manguitos', 'depositos'], jaula: 1, torreT: 1 }).camara([-2.6, -2.1, 1.75], [0.55, 0, 0.62], 34);
+export const atras = () => M({ casco: false }).camara([1.0, -0.85, 1.10], [-0.02, 0.05, 0.50], 36);
+export const bloque = () => M({ casco: false, sinV: ['toma', 'carga', 'conducto', 'depositos'] }).camara([0.95, -1.05, 0.62], [-0.10, 0.05, 0.42], 26);
+export const bloqueI = () => M({ casco: false, sinV: ['toma', 'carga', 'conducto', 'depositos', 'inter', 'radia', 'oro', 'panel', 'manguitos'] }).camara([-1.4, -0.35, 0.52], [-0.15, 0.10, 0.45], 26);

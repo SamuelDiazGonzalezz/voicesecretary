@@ -75,10 +75,10 @@ const TIRAS = {
 export const PLATO = {
   // Estudio claro, como las fotos oficiales de prensa: fondo gris luminoso sin costuras
   claro: { dz: [0.60, 0.62, 0.65], dh: [0.30, 0.315, 0.335], dn: [0.20, 0.205, 0.215], bgA: hex('#c3c8ce'), bgB: hex('#989fa7'), bgC: hex('#f3f5f6'), bgp: [0, 0.10, 0.80, 0.95, -0.7, 0.9], suelo: { z: 0, rough: 0.26, refl: 0.16, sombra: 1, rebote: [0.34, 0.35, 0.37] }, k: 1, tiras: TIRAS.claro },
-  // Estudio azul de la marca: ciclorama azul profundo, para abrir capítulos y cifras
-  azul: { dz: [0.30, 0.36, 0.46], dh: [0.10, 0.135, 0.20], dn: [0.035, 0.05, 0.085], bgA: hex('#0b2f66'), bgB: hex('#061c40'), bgC: hex('#1c5cb4'), bgp: [0, 0.06, 0.80, 0.85, -0.7, 0.9], suelo: { z: 0, rough: 0.22, refl: 0.30, sombra: 1, rebote: [0.04, 0.08, 0.17] }, k: 1, tiras: TIRAS.grafito },
-  // Estudio grafito: el metal recorta contra un gris azulado oscuro
-  grafito: { dz: [0.34, 0.37, 0.41], dh: [0.13, 0.145, 0.165], dn: [0.05, 0.055, 0.065], bgA: hex('#1a1f26'), bgB: hex('#14171c'), bgC: hex('#3a434e'), bgp: [0, 0.02, 0.85, 0.75, -0.7, 0.9], suelo: { z: 0, rough: 0.24, refl: 0.30, sombra: 1, rebote: [0.115, 0.125, 0.14] }, k: 1, tiras: TIRAS.grafito },
+  // Estudio rojo de la marca: para abrir capítulos y ver la plata recortada
+  rojo: { dz: [0.46, 0.40, 0.39], dh: [0.17, 0.115, 0.115], dn: [0.070, 0.034, 0.034], bgA: hex('#8c0d15'), bgB: hex('#4c060b'), bgC: hex('#c21a24'), bgp: [0, 0.06, 0.80, 0.85, -0.7, 0.9], suelo: { z: 0, rough: 0.22, refl: 0.30, sombra: 1, rebote: [0.16, 0.030, 0.032] }, k: 1, tiras: TIRAS.grafito },
+  // Estudio grafito: el metal recorta contra un gris oscuro neutro
+  grafito: { dz: [0.36, 0.37, 0.385], dh: [0.138, 0.143, 0.150], dn: [0.053, 0.055, 0.058], bgA: hex('#1d1e21'), bgB: hex('#141517'), bgC: hex('#43464b'), bgp: [0, 0.02, 0.85, 0.75, -0.7, 0.9], suelo: { z: 0, rough: 0.24, refl: 0.30, sombra: 1, rebote: [0.122, 0.125, 0.130] }, k: 1, tiras: TIRAS.grafito },
 };
 export const luces = (c, s, k = 1, o = {}) => { const p = (x, y, z) => [c[0] + x * s, c[1] + y * s, c[2] + z * s], L = [];
   L.push(caja(p(-0.7, -1.3, 2.5), c, 2.6 * s, 1.8 * s, 3.0 * k * (o.clave ?? 1), 0.35));

@@ -3,7 +3,7 @@ import { V, I, mm, T, S, doblado, largo, tramo, remuestra, defMat } from './moto
 defMat('tuboAcero', { type: 2, col: '#8b8f94', rough: 0.30, metal: 1, bump: 0.05, scale: 3000 });
 defMat('tuboBlanco', { type: 0, col: '#dfe2e3', rough: 0.36, metal: 0, coat: 0.8, coatR: 0.08 });
 defMat('cordon', { type: 1, col: '#a7a39b', rough: 0.34, metal: 1, bump: 0.5, scale: 900 });
-defMat('fem', { type: 14, col: '#8b8f94', rough: 0.45, metal: 0.2, par: [16, 8, 0, 0, 0, 0, 0, 0] });
+defMat('fem', { type: 14, col: '#8b8f94', rough: 0.45, metal: 0.2, par: [16, 8, 1, 0, 0, 0, 0, 0] });
 defMat('femLiso', { type: 14, col: '#8f9492', rough: 0.45, metal: 0.1 });
 // [nombre, puntos (m), radio exterior (m), radio de doblado, espejo, orden de montaje]
 const RP = 0.0225, RS = 0.019; const y = (v) => -v;

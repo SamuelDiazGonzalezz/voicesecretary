@@ -1,0 +1,3 @@
+import { Escena, PLATO, luces } from '../../src/motor3.js'; import { MD, HAB } from '../../src/planos/p6.js'; import { todo } from '../../src/conjunto.js';
+const p = (cam, mira, f) => { const e = new Escena({ plato: { ...PLATO.claro }, luz: luces([0.95, -0.2, 0.7], 0.9, 1), suelo: { ...PLATO.claro.suelo, z: 0 }, pos: { ao: 0.3, vin: 0, bloom: 0 } }); todo(e, { ...HAB, sinInterior: ['asientoD', 'asientoI'], int: { reparto: 0 } }); return e.camara(cam, mira ?? MD, f); };
+export const a = () => p([1.30, -0.22, 1.00], null, 34); export const b = () => p([1.22, -0.20, 0.86], null, 34); export const c = () => p([1.18, 0.20, 0.98], null, 30); export const d = () => p([1.02, -0.14, 1.02], null, 32);

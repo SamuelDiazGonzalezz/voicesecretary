@@ -391,7 +391,7 @@ static void material(const Scene* uniform sc, const Hit &h, vec3 p, vec3 d, floa
     dn = V3(M->col2[0], M->col2[1], M->col2[2]) * ((fr(y) - 0.5f) * 1.6f * tubo * k2);
   }
   cif (type == 14) { // elementos finitos: valor por vértice → color, con la malla de cálculo
-    float x = sat(val * ins->par[0] + ins->par[1]); vec3 c = calor(x); s.alb = mix3(s.alb, c, ins->par[2]); s.rough = 0.45f; s.metal = mixf(s.metal, 0.0f, ins->par[2]); s.em = c * (0.10f * ins->par[2]);
+    float x = sat(val * ins->par[0] + ins->par[1]); vec3 c; if (M->par[2] > 0.5f) c = mix3(mix3(V3(0.27f, 0.285f, 0.31f), V3(0.74f, 0.025f, 0.04f), sstep(0.10f, 0.55f, x)), V3(0.24f, 0.0f, 0.012f), sstep(0.62f, 1.0f, x)); else c = calor(x); /* par[2]: escala de un solo tono, gris → rojo → granate */ s.alb = mix3(s.alb, c, ins->par[2]); s.rough = 0.45f; s.metal = mixf(s.metal, 0.0f, ins->par[2]); s.em = c * (0.10f * ins->par[2]);
     if (M->par[0] > 0) { float a = abs(fr(uv.x * M->par[0]) - 0.5f), b = abs(fr(uv.y * M->par[1]) - 0.5f); float l = max(sstep(0.44f, 0.49f, a), sstep(0.44f, 0.49f, b)); s.alb = s.alb * (1 - 0.45f * l * ins->par[2]); }
   }
   float a6m = 1; // 1 = plata metalizada, 0 = color liso (lo dice el alfa de la librea)

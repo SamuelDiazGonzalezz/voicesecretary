@@ -1,0 +1,64 @@
+// Transmisión: recorrido completo, diferencial mecánico frente a activo, los tres diferenciales y su mando hidráulico, reparto, embrague, caja longitudinal, mando tras el volante, bloqueo y trabajo en curva.
+import { T, mm, I, S, RX, RY, RZ, ap, defMat, MAT, V as Ve, suave, tramo, luces, caja as luzCaja, entre, hex } from '../motor3.js';
+import { P, F, PAUSAS } from '../linea.js'; import { sat, mez, pr, cur, pe, ida, camara, azar } from '../curvas.js'; import { plano, estudio, CORTE, plan, medio, lado } from './base.js'; import { hilos, fluyePar, ruedasX } from './comun.js';
+import { motor, EM } from '../propulsor.js'; import { cajaL, embrague, difActivo, difCentral, estado, RCON, ZCIL, XV } from '../caja.js'; import { diferencial, conico } from '../transmision.js'; import { todo, tren, MOTOR, CAJA, DD, DC, DT, SALC } from '../conjunto.js'; import { interior, LUG } from '../interior.js'; import { volanteI } from '../mandos.js'; import { EJE } from '../coche.js'; import { calzada, rodadas, pose, eje_, rumbo, lateral } from '../pista.js';
+// pieza que se enciende en rojo al nombrarla
+export const enc = (k, em = 0.55) => ({ tinte: [1, mez(1, 0.10, k), mez(1, 0.11, k)], emis: em * k });
+const TRANSP = { todoCuerpo: 'piel', vidrio: 'piel', sin: ['casco', 'jaula', 'interior', 'vano', 'escape'], sinPieza: ['c_bajos', 'c_fondoF', 'c_condCapo', 'c_pasos'], sinSusp: ['latig', 'conducto'] };
+const ECU = [LUG.ecu[0], LUG.ecu[1] - 0.10, LUG.ecu[2] + 0.03]; export const HILO = [[ECU, [0.72, 0.16, 0.42], [0.40, 0.02, 0.44], [0.14, -0.08, 0.42], [DD[0], DD[1] + 0.02, DD[2] + 0.09]], [ECU, [0.74, 0.15, 0.40], [0.58, -0.02, 0.42], [DC[0] + 0.02, DC[1] + 0.01, DC[2] + 0.11]], [ECU, [1.10, 0.18, 0.36], [1.60, 0.16, 0.40], [2.15, 0.10, 0.44], [2.38, 0.03, 0.46], [DT[0], 0, DT[2] + 0.13]]].map((c) => suave(c, 14));
+
+// ───── la transmisión completa dentro del coche: la cámara la recorre de delante a atrás
+export const TN0 = P('La transmisión es', 247) - 0.12, ME0 = P('A diferencia de los', 250) - 0.10;
+plano('tren', TN0, ME0, { tres: (u, D) => { const e = estudio('grafito', [1.1, 0, 0.45], 2.0, 1.05, { pos: { ao: 0.5, bloom: 0.07 } }); const s = estado(u, { wS: -210, marcha: 3 }); todo(e, { ...TRANSP, s, dentroT: true, op: (g) => (g === 'cuerpo' ? { par: [0, 0, 0, 0.62] } : {}), sinMotor: ['dorso'] }); fluyePar(e, u, { k: [pe(u, 0.7, 1.6), pe(u, 0.4, 1.3)] }); return camara(e, [[0, -2.7, -2.5, 1.55, 0.15, -0.05, 0.42, 26], [D * 0.55, 0.4, -2.9, 1.65, 0.95, -0.05, 0.36, 26], [D, 2.9, -2.6, 1.55, 1.55, 0, 0.36, 26]], u, { v0: 0.6, v1: 0.5 }); } });
+
+// ───── diferencial mecánico de rampas: el de la época posterior, para comparar
+export const TR0 = P('el 206 WRC operaba', 258) - 0.10; const AB = (u) => pe(u, 3.55, 4.6, cur.es);
+plano('mecanico', ME0, TR0, { tres: (u, D) => { const e = estudio('claro', [0, 0, 0], 0.26, 1, { pos: { ao: 0.07 } }); const x = 1 - pe(u, 0.7, 3.0, cur.es), k = AB(u), M = mm(T(-0.03 + 0.05 * x, 0, 0), RY(90), RZ(45)); if (k > 0.002) e.region([plan([0, -1, 0], [0, mez(-0.14, 0, k), 0])], CORTE); diferencial(e, { m: M, x: x * 0.9, gi: u * 34, gd: -u * 20, corte: k > 0.002 ? 1 : 0 }); return camara(e, [[0, -0.42, -1.22, 0.52, 0, 0, 0.0, 28], [3.0, -0.28, -0.66, 0.30, 0, 0, 0.0, 25], [D, 0.12, -0.60, 0.22, 0, 0, 0.0, 23]], u, { v0: 0.6, v1: 0.5 }); } });
+
+// ───── los tres diferenciales del 206, mandados por electrónica
+export const HI0 = P('mediante gestión', 262) - 0.10; const t3 = P('con tres diferenciales', 262) - TR0, tE = P('controlados electrónicamente', 262) - TR0;
+export const tTres = { t3, tE }; const caj = (kd, kc, o = {}) => ({ difD: { op: () => enc(kd) }, difC: { op: () => enc(kc) }, ...o });
+plano('tres', TR0, HI0, { tres: (u, D) => { const e = estudio('grafito', [1.2, 0, 0.45], 2.1, 1.05, { pos: { ao: 0.5, bloom: 0.09 } }); const s = estado(u, { wS: -210, marcha: 3 }), kd = [0, 1, 2].map((i) => pe(u, t3 - 0.15 + i * 0.30, t3 + 0.25 + i * 0.30)), kE = pe(u, tE - 0.35, tE + 0.15); todo(e, { ...TRANSP, sin: [...TRANSP.sin, 'motor'], s, dentroT: true, sinCarter: true, sinTren: ['caja', 'embrague'], op: (g) => (g === 'cuerpo' ? { par: [0, 0, 0, 0.55] } : {}), difT: { op: () => enc(kd[2]) } });
+  cajaL(e, s, { m: CAJA, sin: ['carcasa', 'trasera'], op: (g) => (g === 'delantero' ? enc(kd[0]) : g === 'central' ? enc(kd[1]) : {}), ...caj(kd[0], kd[1]) }); interior(e, { solo: ['ecu'], op: () => ({ tinte: [1, mez(1, 0.2, kE), mez(1, 0.2, kE)], emis: 0.5 * kE }) });
+  HILO.forEach((c, i) => { const a = pe(u, tE - 0.10 + i * 0.12, tE + 0.70 + i * 0.12, cur.su); if (a > 0.01) { e.tubo(tramo(c, 0, Math.max(0.03, a)), 0.0085, 'pulsoBl', I, { seg: 12, par: [u * 2.2 + i * 0.3, 0.30, 0, 0.95], emis: 1.7, maxCapas: 16 }); } });
+  return camara(e, [[0, -1.9, -3.0, 1.9, 0.85, 0, 0.40, 26], [t3 + 0.2, 0.6, -2.5, 3.5, 1.15, 0, 0.32, 27], [D, 1.5, -2.3, 3.3, 1.22, 0, 0.32, 26]], u, { v0: 0.6, v1: 0.5 }); } });
+
+// ───── gestión hidráulica: el pistón cierra el paquete de discos
+export const RE0 = P('y un reparto base', 265) - 0.10; const EJX = mm(RY(90), RZ(90)), TOR = 0.012;
+const CARA = (h) => ({ col: hex(h), metal: 0.35, rough: 0.42, mezcla: 1 });
+// El diferencial activo cortado por la mitad: carcasa en gris claro, pistón y cilindro en gris oscuro y el paquete de discos en rojo cuando lo aprieta la presión
+const seccion = (e, u, p, w) => { const pl = plan([0, -1, 0], [0, 0, 0]); e.region([pl], CARA('#8b9096')); e.region([plan([0, -1, 0], [0, -TOR, 0])], CARA('#55595f')); e.region([pl], CARA('#4a4e55')); e.region([pl], { ...CARA('#c4101a'), col: hex('#6b6f75').map((v, i) => mez(v, hex('#d3131e')[i], sat(p * 1.15))) }); const M = mm(T(-0.02, 0, 0), EJX);
+  difActivo(e, { m: M, x: 0, p, gi: w, gd: -w, corte: 1, corteTor: 2, corteG: (g) => ({ carcasa: 1, tapa: 1, apoyo: 1, discos: 4, aceros: 4, presion: 3, empuje: 3, piston: 3, cilindro: 2, agujas: 3 })[g] }); const L = [[0.115, 0.006], [0.150, 0.006], [0.20, 0.02], [0.27, 0.07], [0.33, 0.17], [0.37, 0.32], [0.39, 0.50], [0.40, 0.75], [0.40, 1.0]].map(([r, z]) => ap(M, [r, 0.003, ZCIL + z - 0.004])), l = suave(L, 10); e.tubo(l, 0.0052, 'mallaNeg', I, { seg: 18 }); e.tubo(l, 0.0064, 'pulsoCR', I, { seg: 14, par: [-u * 1.4, 0.13, 0, 0.95 * sat(p * 1.4)], emis: 1.7, maxCapas: 12 }); };
+plano('hidro', HI0, RE0, { tres: (u, D) => { const e = estudio('claro', [0, 0, 0], 0.26, 1.0, { pos: { ao: 0.07 } }); e.suelo = null; seccion(e, u, pe(u, 0.45, 1.15, cur.es), u * 24); return camara(e, [[0, -0.22, -0.66, 0.24, 0.02, 0, 0.0, 25], [D, -0.06, -0.60, 0.19, 0.03, 0, 0.0, 23.5]], u, { v0: 0.7, v1: 0.6 }); } });
+
+// ───── reparto al cincuenta por ciento
+export const EM0 = P('La potencia pasaba', 270) - 0.10;
+plano('reparto', RE0, EM0, { tres: (u, D) => { const e = estudio('claro', [1.2, 0, 0.3], 2.6, 1, { pos: { ao: 0.5 } }); const s = estado(u, { wS: -210, marcha: 3 }); todo(e, { ...TRANSP, todoCuerpo: 'pielClara', vidrio: 'pielClara', sin: [...TRANSP.sin, 'motor'], s, dentroT: true, op: (g) => (g === 'cuerpo' ? { par: [0, 0, 0, 0.7] } : {}) }); const k = pe(u, 0.25, 1.1); fluyePar(e, u, { k: [k, k], op: 0.95, r: 0.034 }); return camara(e, [[0, 0.9, -0.55, 6.9, 1.17, 0, 0.30, 27], [D, 1.17, -0.02, 6.7, 1.17, 0, 0.30, 26]], u, { v0: 0.7, v1: 0.3 }); } });
+
+// ───── embrague multidisco de carbono
+export const CL0 = P('hacia una caja secuencial', 270) - 0.10;
+plano('embrague', EM0, CL0, { tres: (u, D) => { const e = estudio('grafito', [0.15, 0, 0], 0.26, 1.15, { pos: { ao: 0.07 } }); e.suelo = null; const x = pe(u, 0.05, 1.35, cur.es) * (1 - 0.12 * pe(u, 1.35, D)); embrague(e, 40 + u * 110, { x, volante: true, thS: 20 + u * 110 }); return camara(e, [[0, -0.42, -0.52, 0.22, 0.03, 0, 0, 24], [1.5, -0.46, -0.98, 0.34, 0.155, 0, -0.005, 25], [D, -0.30, -1.02, 0.30, 0.165, 0, -0.005, 24]], u, { v0: 0.7, v1: 0.6 }); } });
+
+// ───── la caja, longitudinal, junto al motor transversal; la carcasa se vuelve cristal
+export const MA0 = P('con arquitecturas', 275) - 0.10; const tJ = P('junto al motor', 270) - CL0, VC = (u) => pr(u, tJ + 0.9, tJ + 1.7);
+plano('cajaJunto', CL0, MA0, { funde: (u) => { const v = VC(u); return medio(v) ? v : null; }, tres: (u, D, c) => { const e = estudio('grafito', [0.0, 0, 0.38], 0.95, 1.05, { pos: { ao: 0.2, bloom: 0.06 } }); const s = estado(u, { wS: -190, marcha: 3 }), cr = lado(VC(u), c); motor(e, s.thE, { m: MOTOR, sin: ['cables', 'dorso'], turbo: u * 600 }); embrague(e, s.thE, { m: mm(T(-0.205, -0.073, 0.320), RZ(-90)) }); cajaL(e, s, { m: CAJA, mat: (g, n, m) => (cr && ['l6_carcasa', 'l6_trasera', 'l6_tornillos'].includes(n) ? 'vidrioMot' : m), op: (g) => (cr && (g === 'carcasa' || g === 'trasera') ? { maxCapas: 10 } : {}) });
+  return camara(e, [[0, -1.75, -1.10, 1.25, -0.08, -0.04, 0.42, 26], [tJ + 0.3, -0.75, -1.35, 1.55, 0.03, -0.06, 0.38, 26], [D, 0.52, -1.78, 1.16, 0.06, -0.06, 0.43, 27]], u, { v0: 0.7, v1: 0.6 }); } });
+
+// ───── cinco o seis velocidades: los pares de engranajes en sección
+export const LE0 = P('además del icónico', 280) - 0.10; const t5 = P('cinco o', 280) - MA0, t6 = P('seis velocidades', 280) - MA0; export const tVel = { t5, t6 };
+plano('marchas', MA0, LE0, { tres: (u, D) => { const e = estudio('claro', [0.30, 0, 0.18], 0.52, 1, { pos: { ao: 0.14 } }); const s = estado(u, { wS: -170, marcha: 4 }); const k = (q) => (q < 5 ? pe(u, t5 - 0.55 + q * 0.13, t5 - 0.25 + q * 0.13) : pe(u, t6 - 0.10, t6 + 0.25)); e.region([plan([0, -1, 0], [0, 0, 0])], CORTE); const M = T(0, 0, 0.215); cajaL(e, s, { m: M, corte: 1, sin: ['tornillos'], col: () => 'aceroPul', op: (g, n) => { const m = /^g_(ent|sal)(\d)$/.exec(n); return m ? { tinte: [mez(1, 0.80, k(+m[2] - 1)), mez(1, 0.022, k(+m[2] - 1)), mez(1, 0.035, k(+m[2] - 1))] } : {}; } }); return camara(e, [[0, -0.36, -1.40, 0.66, 0.30, 0, 0.17, 25], [D, 0.62, -1.18, 0.52, 0.36, 0, 0.165, 22]], u, { v0: 0.6, v1: 0.5 }); } });
+
+// ───── mando detrás del volante
+export const BL0 = P('La capacidad de programar', 288) - 0.10; const tL = P('detrás del volante', 285) - LE0; export const LEVA = (u) => ida(u, tL + 0.10, tL + 0.26, tL + 0.42, tL + 0.72, cur.es) - ida(u, tL + 1.25, tL + 1.40, tL + 1.56, tL + 1.86, cur.es);
+plano('leva', LE0, BL0, { tres: (u, D) => { const e = estudio('grafito', [0, 0, 0], 0.27, 1.45, { pos: { ao: 0.08 } }); e.suelo = null; const k = pe(u, tL - 0.55, tL - 0.05); volanteI(e, RX(90), { leva: LEVA(u), matLeva: k > 0.001 ? 'marca' : undefined, op: (g, n) => (n === 'm_leva' && k < 0.999 && k > 0.001 ? { tinte: [k, k, k] } : {}) }); return camara(e, [[0, -0.42, -1.02, 0.30, 0.01, 0, 0.0, 26], [tL, 0.52, -0.70, 0.36, 0.045, 0.01, 0.015, 26], [D, 0.70, -0.16, 0.30, 0.070, 0.050, 0.015, 25]], u, { v0: 0.6, v1: 0.4 }); } });
+
+// ───── grado de bloqueo programable: la presión sube y baja y el paquete responde
+export const CV0 = P('permitía combinar', 290) - 0.10; export const PRE = (u) => 0.5 - 0.5 * Math.cos(Math.max(0, u - 0.7) * 2.6);
+plano('bloqueo', BL0, CV0, { tres: (u, D) => { const e = estudio('grafito', [0, 0, 0], 0.26, 1.15, { pos: { ao: 0.07, bloom: 0.09 } }); e.suelo = null; seccion(e, u, PRE(u), u * 26); return camara(e, [[0, -0.05, -0.62, 0.20, 0.02, 0, 0.0, 24], [D, 0.10, -0.46, 0.11, 0.034, 0, 0.0, 21]], u, { v0: 0.6, v1: 0.5, sx: -0.14 }); } });
+
+// ───── en la curva: diferenciales sueltos al entrar, cerrados al abrir gas
+export const CV1 = PAUSAS[3].t0 - 0.02, tEn = P('en la entrada', 295) - CV0, tTr = P('con una tracción', 298) - CV0, tVe = P('en el vértice', 298) - CV0; export const tCur = { tEn, tTr, tVe };
+export const bloqC = (u) => mez(0.10, 1, pe(u, tTr - 0.15, tTr + 0.75, cur.es)); const sC = (t) => -7.5 + 3.55 * t + 0.10 * Math.max(0, t - tTr) ** 2, gui = (t) => 15 * pe(t, tEn - 1.5, tEn + 0.4, cur.su) * (1 - pe(t, tTr + 0.4, tVe + 1.6, cur.su)) / 57.3;
+plano('curva', CV0, CV1, { cola: 0.35, tres: (u, D) => { const s = sC(u), q = pose(s, gui(u)), c = q.p, cL = [c[0], c[1], 0.4], e = estudio('grafito', cL, 2.9, 1.15, { pos: { ao: 0.6, bloom: 0.08 } }); calzada(e, -26, 60); rodadas(e, (k) => pose(sC(u - k), gui(Math.max(0, u - k))).M, { lon: 2.4 }); const k = bloqC(u), sE = estado(u, { wS: -230, marcha: 2 }), giro = -((s + 7.5) / 0.305) * 57.3;
+  todo(e, { m: q.M, ...TRANSP, sin: [...TRANSP.sin, 'motor'], s: sE, dentroT: true, sinCarter: true, sinTren: ['caja', 'embrague'], gir: giro, vira: mez(0, 15, pr(s, -4, 2)) * (1 - 0.75 * pr(u, tTr, tVe + 1)), op: (g) => (g === 'cuerpo' ? { par: [0, 0, 0, 0.8] } : {}), difT: { op: () => enc(k) } }); cajaL(e, sE, { m: mm(q.M, CAJA), sin: ['carcasa', 'trasera'], op: (g) => (g === 'delantero' || g === 'central' ? enc(k) : {}), ...caj(k, k) }); const f = pe(u, tTr, tTr + 0.7); if (f > 0.01) fluyePar(e, u, { m: q.M, k: [f, f], op: 0.95, vel: 1.6, r: 0.034 });
+  const g = pe(u, 0, D, cur.sin); return camara(e, [[0, c[0] + mez(4.6, 2.6, g), c[1] - mez(3.6, 4.6, g), mez(4.6, 5.0, g), c[0] - mez(0.9, 0.2, g), c[1] + mez(0.3, 0.7, g), 0.3, 31]], 0, {}); } });

@@ -5,7 +5,7 @@ export const PLATA = '#aeb2b8', PLATA2 = hex('#5c6168');
 defMat('librea', { type: 6, col: PLATA, col2: PLATA2, tex: ['lizq', 'lder', 'lsup', 'lft'], rough: 0.36, coat: 1, coatR: 0.024, par: [-0.95, 4.5, 1.5, 1.5, 0, 1, 1, 0] });
 defMat('libreaA', { type: 6, col: PLATA, col2: PLATA2, tex: ['lizqA', 'lderA', 'lsupA', 'lft'], rough: 0.36, coat: 1, coatR: 0.024, par: [-0.95, 4.5, 1.5, 1.5, 0, 1, 1, 0] });
 defMat('plata', { type: 18, col: PLATA, col2: PLATA2, rough: 0.36, coat: 1, coatR: 0.025, par: [1, 0, 0, 0, 0, 0, 0, 0] });
-defMat('tinaPlata', { type: 18, col: PLATA, col2: PLATA2, rough: 0.42, coat: 0.8, coatR: 0.06, par: [1, 0.80, 0.80, 0.79, 1, 0, 0, 0] });
+defMat('tinaPlata', { type: 18, col: '#989ca2', col2: PLATA2, rough: 0.44, coat: 0.7, coatR: 0.08, par: [1, 0.66, 0.67, 0.68, 1, 0, 0, 0] });
 defMat('pasosPlata', { type: 18, col: '#7d8187', col2: PLATA2, rough: 0.5, coat: 0.5, coatR: 0.12, par: [0.4, 0.80, 0.80, 0.79, 1, 0.30, 0, 0] });
 defMat('negroBrillo', { type: 0, col: '#0c0d0f', rough: 0.35, coat: 1, coatR: 0.03 }); defMat('negroSat', { type: 0, col: '#0f1012', rough: 0.42, coat: 0.35, coatR: 0.22 });
 defMat('cromo', { type: 0, col: '#d5d8da', rough: 0.06, metal: 1 }); defMat('cromoSat', { type: 0, col: '#c9ccd0', rough: 0.16, metal: 1 });
