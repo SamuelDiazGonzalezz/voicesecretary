@@ -1,4 +1,4 @@
-// Rótulos como campo de distancias en mm (scripts/sdf-letras.mjs): letras("subaru")(u, v), origen en la línea base
+// Rótulos como campo de distancias en mm (scripts/sdf-letras.mjs): letras("total")(u, v), origen en la línea base
 #pragma once
 #include "sdf.h"
 #include <mutex>

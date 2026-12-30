@@ -1,4 +1,4 @@
-// Transmisión del Polo R: caja secuencial de seis marchas, diferenciales de rampas, toma de fuerza, árbol y embrague del freno de mano.
+// Transmisión: caja secuencial de seis marchas, diferenciales de rampas, toma de fuerza y árbol longitudinal.
 import { defMat, mm, T, RX, RY, RZ, S, I, V, ap, entre } from './motor3.js';
 defMat('bronce', { type: 2, col: '#9c8354', rough: 0.24, metal: 1, bump: 0.07, scale: 5200 });
 defMat('sinter', { type: 0, col: '#8a6a4c', rough: 0.55, metal: 0.45 });
@@ -6,7 +6,7 @@ defMat('aceroDisco', { type: 2, col: '#b9bbbd', rough: 0.26, metal: 1, bump: 0.0
 defMat('grisCaja', { type: 1, col: '#b9bdc0', rough: 0.46, metal: 1, bump: 0.22, scale: 1500 });
 const D = Math.PI / 180; const k = 0.001;
 export const ZE = [17, 21, 25, 28, 31, 34], ZS = [47, 43, 39, 36, 33, 30]; export const YG = [-128, -176, -196, -244, -264, -312].map((v) => v * k), YA = [-152, -220, -288].map((v) => v * k);
-export const SEC = [0.060, -0.064], DIF = [0.170, -0.020], BAR = [-0.032, -0.112], RAIL = [-0.004, -0.092]; const YP = -0.100;
+export const SEC = [0.060, -0.064], DIF = [0.170, -0.020], BAR = [-0.032, -0.112]; const YP = -0.100;
 const B1 = Math.atan2(SEC[0], SEC[1]) / D, B2 = Math.atan2(DIF[0] - SEC[0], DIF[1] - SEC[1]) / D;
 const sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export const pista = (q, g) => { const u = Math.min(5, Math.max(0, g / 50)), i = Math.min(4, Math.floor(u)), f = u - i; const pos = (m) => (Math.floor(m / 2) === q ? (m % 2 ? -5.2 : 5.2) : 0); const a = pos(i), b = pos(i + 1); return (a !== 0 && b !== 0 ? a + (b - a) * sst(0.12, 0.88, f) : a * (1 - sst(0.10, 0.46, f)) + b * sst(0.54, 0.90, f)) * k; };
@@ -41,9 +41,6 @@ export function diferencial(e, o = {}) {
 export const RCON = 41 / 13;
 export function conico(e, w, o = {}) { const M0 = o.m ?? I, dir = o.dir ?? 1, sc = o.s ?? 1; const pon = (n, mat, m, ex = {}) => e.pon(n, mat, mm(M0, S(sc), m), { ...(o.op ?? {}), ...ex }); pon('d_conCor', 'acero', mm(RX(-90), RZ((dir * w) / RCON + 180 / 41))); if (o.pinon !== false) pon('d_conPin', 'acero', mm(RY(90 * dir), RZ(w))); }
 // Embrague del freno de mano en ejes propios (X hacia atrás). ab: 0 cerrado, 1 abierto; we, ws: giros de entrada y salida
-export function embragueFM(e, ab, we, ws, o = {}) { const M0 = o.m ?? I, sin = new Set(o.sin ?? []), x = o.x ?? 0; const pon = (g, n, mat, m, ex = {}) => { if (!sin.has(g)) e.pon(n, o.mat?.(g, n, mat) ?? mat, mm(M0, m), { ...(o.op?.(g, n) ?? {}), ...ex }); }; const c = o.corte ? { corte: o.corte } : {};
-  pon('campana', 'h_campana', 'aluMec', mm(T(-0.10 * x, 0, 0), RX(we)), c); pon('cubo', 'h_cubo', 'acero', mm(T(0.10 * x, 0, 0), RX(ws))); const N = 7, z0 = -0.021, p = 0.0031 + ab * 0.0012 + x * 0.010; for (let q = 0; q < N * 2 - 1; q++) { const d = q % 2 === 1; pon(d ? 'discos' : 'aceros', d ? 'h_disco' : 'h_acero', d ? 'sinter' : 'aceroDisco', mm(T(z0 + q * p + (x ? -N * 0.010 * x : 0), 0, 0), RX(d ? ws : we))); }
-  const zp = z0 + (N * 2 - 1) * 0.0031 + 0.0075 + ab * 0.016 + x * 0.09; pon('piston', 'h_piston', 'aluMec', mm(T(zp, 0, 0), RX(we))); pon('piston', 'h_muelles', 'aceroOsc', mm(T(zp + 0.0085, 0, 0), RX(we), S(1 - ab * 0.45, 1, 1))); }
 // Semieje de a a b con sus juntas; w: giro
 export function semieje(e, a, b, w, o = {}) { const L = V.len(V.sub(b, a)); const op = o.op ?? {}; const M = entre(a, b); const pon = (n, mat, m) => e.pon(n, mat, mm(o.m ?? I, m), op); const lj = 0.105; pon('j_semieje', 'acero', mm(M, T(0, 0, lj), S(1, 1, L - 2 * lj), RZ(w))); const N = entre(b, a); for (const [Q, s] of [[M, 1], [N, -1]]) { pon('j_fuelle', 'goma', mm(Q, T(0, 0, 0.118 + 0.080 - 0), RX(180), S(0.9, 0.9, 1), T(0, 0, 0))); pon('j_junta', 'aceroOsc', mm(Q, T(0, 0, 0.198), RX(180), S(0.9, 0.9, 1), RZ(s * w))); } }
 // Árbol longitudinal de a a b en dos tramos con apoyo central

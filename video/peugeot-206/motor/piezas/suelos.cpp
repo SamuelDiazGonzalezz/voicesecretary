@@ -10,10 +10,7 @@ static float fb(float x, float y, int s, int n = 3) { float a = 0, k = 1, q = 0;
 static const float BA[][3] = { { -900, 34, 130 }, { -2150, 46, 150 }, { -3350, -34, 170 }, { -4450, 52, 150 }, { -5700, 38, 120 }, { -6500, 44, 140 }, { -7500, -30, 160 } };
 static float baches(float x) { float h = 0; for (auto& b : BA) h += b[1] * std::exp(-((x - b[0]) / b[2]) * ((x - b[0]) / b[2])); return h; }
 static float rodera(float y, float an, float ho) { float a = std::fabs(y); return -ho * (1 - sst(an - 26, an + 10, a)) + ho * 0.55f * std::exp(-((a - an - 24) / 26) * ((a - an - 24) / 26)); } // surco con el material apartado a los lados
-static float dibujo(float x, float y, float an, float re) { float a = std::fabs(y); if (a > an - 8) return 0; float p = 46, u = (x + a * 0.55f) / p; u -= std::floor(u); float t = sst(0.10f, 0.20f, u) * (1 - sst(0.62f, 0.72f, u)), c = sst(9, 15, a) * (1 - sst(an - 24, an - 16, a)); return re * t * c; } // huella del taco
 static float hT(float x, float y) { return baches(x) * (0.88f + 0.12f * vn(x / 90, y / 160, 3)) + 13 * fb(x / 210, y / 210, 1) + 5.5f * fb(x / 48, y / 48, 2) + rodera(y, 118, 15); }
-static float hB(float x, float y) { return -7 + 9 * fb(x / 240, y / 170, 31) + 2.2f * fb(x / 40, y / 40, 33) + rodera(y, 112, 24) + rodera(y - 330, 100, 20) + dibujo(x, y, 112, 6) + dibujo(x + 17, y - 330, 100, 6); }
-static float hN(float x, float y) { float s = 26 + 15 * fb(x / 330, y / 260, 51) + 3 * fb(x / 60, y / 60, 53, 2), r = std::fabs(y), k = 1 - sst(108, 134, r); return mix(s, -6 + 2 * fb(x / 70, y / 70, 57, 2) + dibujo(x, y, 112, 7), k); }
 static float hA(float x, float y) { return 0.7f * fb(x / 16, y / 16, 71, 2); }
 template <class F> static Malla losa(F f, float xa, float xb, float d, float hondo) { // techo con relieve y costados rectos
   Malla m; int nx = std::max(2, (int)std::ceil((xa - xb) / d)), ny = (int)std::ceil(2 * YS / d); float dx = (xa - xb) / nx, dy = 2 * YS / ny; auto X = [&](int i) { return xb + i * dx; }; auto Y = [&](int j) { return -YS + j * dy; }; auto bo = [&](float x, float y) { float e = std::min(std::min(xa - x, x - xb), YS - std::fabs(y)); return f(x, y) - 5.f * (1 - sst(0, 7, e)); };
@@ -22,9 +19,6 @@ template <class F> static Malla losa(F f, float xa, float xb, float d, float hon
   auto pared = [&](std::vector<V> t, V n) { int b = m.nv(); for (auto& p : t) for (int k = 0; k < 2; k++) { m.pos.push_back(p.x); m.pos.push_back(p.y); m.pos.push_back(k ? -hondo : p.z); m.nrm.push_back(n.x); m.nrm.push_back(n.y); m.nrm.push_back(n.z); } for (int i = 0; i + 1 < (int)t.size(); i++) { int a = b + i * 2; for (int v : { a, a + 1, a + 3, a, a + 3, a + 2 }) m.idx.push_back(v); } };
   std::vector<V> p; for (int s : { -1, 1 }) { p.clear(); for (int i = 0; i <= nx; i++) p.push_back(V(X(i), s * YS, bo(X(i), s * YS))); pared(p, V(0, s, 0)); p.clear(); float x = s < 0 ? xb : xa; for (int j = 0; j <= ny; j++) p.push_back(V(x, Y(j), bo(x, Y(j)))); pared(p, V(s, 0, 0)); } return m; }
 PIEZA(t_tierra) { return enM(losa(hT, X0, XB1 + JUN, 6.5f, 95)); }
-PIEZA(t_barro) { return enM(losa(hB, XB1 - JUN, XB2 + JUN, 5.0f, 95)); }
-PIEZA(t_agua) { Malla m; for (int k = 0; k < 2; k++) { float x0 = XB1 - 40, x1 = XB2 + 40, y0 = k ? 238.f : -104.f, y1 = k ? 424.f : 104.f, z = k ? -22.5f : -26.5f; int b = m.nv(); for (float x : { x0, x1 }) for (float y : { y0, y1 }) { for (float v : { x, y, z }) m.pos.push_back(v); for (float v : { 0.f, 0.f, 1.f }) m.nrm.push_back(v); } for (int v : { 0, 1, 3, 0, 3, 2 }) m.idx.push_back(b + v); } return enM(m); }
-PIEZA(t_nieve) { return enM(losa(hN, XB2 - JUN, XB3 + JUN, 5.0f, 95)); }
 PIEZA(t_asfalto) { return enM(losa(hA, XB3 - JUN, X4, 5.0f, 95)); }
 PIEZA(t_linea) { Malla m; float y0 = -430, y1 = -330, z = 1.6f; int b = 0; for (float x : { XB3 - JUN - 8, X4 }) for (float y : { y0, y1 }) { for (float v : { x, y, z }) m.pos.push_back(v); for (float v : { 0.f, 0.f, 1.f }) m.nrm.push_back(v); } for (int v : { 0, 1, 3, 0, 3, 2 }) m.idx.push_back(b + v); return enM(m); }
 // piedra: elipsoide irregular con facetas suaves
@@ -35,4 +29,3 @@ static Malla piedras(int cual) { Malla m; int k = 0; const float CE = 68; for (i
 PIEZA(t_piedrasA) { return enM(piedras(0)); } PIEZA(t_piedrasB) { return enM(piedras(1)); } PIEZA(t_piedrasC) { return enM(piedras(2)); }
 PIEZA(t_canto) { return enM(piedra(V(0, 0, 0), 10, 77, 0)); } PIEZA(t_cantoB) { return enM(piedra(V(0, 0, 0), 10, 191, 0)); }
 // Esfera de 10 mm de radio, fina, para gotas de agua
-PIEZA(t_esfera) { return mallar([](V p) { return len(p) - 10; }, V(-11, -11, -11), V(11, 11, 11), 0.35f); }

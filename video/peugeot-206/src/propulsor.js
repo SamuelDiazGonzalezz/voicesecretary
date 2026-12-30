@@ -11,14 +11,13 @@ defMat('niebla', { type: 17, col: [0.86, 0.92, 0.98], col2: [0.62, 0.74, 0.88], 
 defMat('aguaCal', { type: 14, col: '#c6c9cb', rough: 0.4, metal: 1 });
 defMat('negroBrillo2', { type: 0, col: '#0e0f11', rough: 0.25, coat: 1, coatR: 0.08 }); defMat('gomaNeg', { type: 0, col: '#141517', rough: 0.48, spec: 0.8 });
 export const DIR = -1; // el motor transversal gira en el mismo sentido que las ruedas
-const D = Math.PI / 180; const mod = (a, n) => ((a % n) + n) % n; export const EM = 85 / 83; export const RC = 0.04297, LB = 0.1419, PASO = 0.088, IA = 11, IE = 12, TAPA = 0.214;
+const D = Math.PI / 180; const mod = (a, n) => ((a % n) + n) % n; export const EM = 85 / 83; export const RC = 0.04297, LB = 0.1419, PASO = 0.088, IA = 11, IE = 12;
 export const yCil = (i) => (1.5 - i) * PASO; export const ENC = [0, 540, 180, 360]; // cilindros 1..4
 const dif = (a) => mod(a + 180, 360) - 180;
 export const fase = (i, th) => mod(th - ENC[i], 720); // 0 = PMS de encendido
 export const alza = (g) => (Math.abs(g) < 86 ? 0.005 * (1 + Math.cos((Math.PI * g) / 86)) : 0);
 export const lvA = (i, th) => alza(dif((fase(i, th) - 470) / 2)), lvE = (i, th) => alza(dif((fase(i, th) - 250) / 2));
 export const zBulon = (i, th) => { const f = (th - ENC[i]) * D; return RC * Math.cos(f) + Math.sqrt(LB * LB - (RC * Math.sin(f)) ** 2); };
-const ejeV = (s, inc) => (inc > 0 ? RY(inc) : RY(inc)); // +Z local a lo largo de la válvula
 export const VALV = [[-0.019, 0.0185, -IA, 'A'], [0.0185, 0.017, IE, 'E']];
 // Correa dentada (paso 8): cigüeñal de 16 dientes, dos poleas de árbol de 32, rodillo en el ramal tenso y tensor en el flojo. El tensor se coloca donde la correa cierra con un número entero de dientes
 export const PC = 0.008, R1 = (16 * PC) / (2 * Math.PI), R2 = (32 * PC) / (2 * Math.PI), YCOR = 0.2275; export const CA = [-0.0425, 0.339], CE = [0.0441, 0.339]; const RT = 0.024 + 0.0018;

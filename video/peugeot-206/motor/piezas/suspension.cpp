@@ -26,8 +26,6 @@ PIEZA(s_anclajeTor) { Malla m; for (int i = 0; i < 6; i++) m.une(mueve(gira(torn
 PIEZA(s_rotulaSup) { Malla m = torno(redondea({ V2(0, 14), V2(13, 14), V2(13, -14), V2(8, -20), V2(8, -34), V2(0, -34) }, { 0, 2, 3, 1, 1, 0 }, false, 4), 40); std::vector<V2> e; for (int i = 0; i <= 20; i++) { float a = -1.05f + 2.1f * i / 20; e.push_back(V2(24 * std::cos(a), 24 * std::sin(a))); } m.une(torno(e, 64)); return alS(m, DT); }
 PIEZA(s_reguladores) { return alS(torno(redondea({ V2(0, -36.6f), V2(21, -36.6f), V2(21, -44), V2(18.6f, -44), V2(18.6f, -46.6f), V2(21, -46.6f), V2(21, -54), V2(0, -54) }, { 0, 0.9f, 0.7f, 0.4f, 0.4f, 0.7f, 0.9f, 0 }, false, 4), 96), DT); } // mando rojo de dos anillos
 PIEZA(s_reguladorN) { Malla m = torno(redondea({ V2(0, -28), V2(15, -28), V2(15, -36), V2(17, -37.4f), V2(0, -37.4f) }, { 0, 0.5f, 1, 0.5f, 0 }, false, 3), 48); m.une(torno(redondea({ V2(0, -62), V2(8, -62), V2(8, -58.5f), V2(12, -58.5f), V2(12, -53.8f), V2(0, -53.8f) }, { 0, 1, 0.8f, 0.8f, 0, 0 }, false, 3), 48)); return alS(m, DT); } // cuello y tapa negros
-PIEZA(s_muelle) { return muelle(50, 6.1f, 240, 6.4f, 22, 0.9f); } // natural 240, se escala entre copelas
-PIEZA(s_muelleAux) { return muelle(50, 4.2f, 60, 4.4f, 16, 0.9f); }
 PIEZA(s_separador) { return torno(redondea({ V2(37, -7), V2(58, -7), V2(58, -2), V2(43, 0), V2(58, 2), V2(58, 7), V2(37, 7) }, { 1, 1.5f, 1, 2, 1, 1.5f, 1 }, true, 3), 96, true); }
 static const V DE0(-137, 632, 452), DE1(-167, 640, 262); // depósito externo, paralelo a la columna
 PIEZA(s_deposito) { float L = len(DE1 - DE0); std::vector<V2> p{ V2(0, 0), V2(22, 0), V2(29, 4), V2(29, 16) }; std::vector<float> r{ 0, 3, 2, 1 }; for (int i = 0; i < 13; i++) { float z = 22 + i * 8.6f; p.push_back(V2(27.0f, z - 2.2f)); p.push_back(V2(27.0f, z)); p.push_back(V2(30.5f, z + 1.2f)); p.push_back(V2(30.5f, z + 5)); r.insert(r.end(), { 0.6f, 0.6f, 0.6f, 0.6f }); } for (V2 q : { V2(29, L - 40), V2(29, L - 10), V2(24, L), V2(0, L), V2(0, L - 7), V2(24, L - 7), V2(24, 7), V2(0, 7) }) p.push_back(q); r.insert(r.end(), { 1, 3, 2, 0, 0, 2, 2, 0 }); return haciaD(torno(redondea(p, r, true, 3), 72, true), DE1 - DE0, DE0); } // hueco: nitrógeno arriba, aceite abajo
@@ -57,7 +55,6 @@ PIEZA(s_esparragos) { Malla m; for (int i = 0; i < 5; i++) { float a = 2 * PI * 
 // ───── Triángulo inferior tubular
 static float brazo(V p, V r, V a, V b, float R) { V q = p - V(0, 12, 0) * 0.f; float d = capsula(q, r + V(0, -26, 0), a, R); d = un(d, capsula(q, r + V(0, -26, 0), b, R), 7); d = un(d, tubo(p, r + V(0, 0, 18), r + V(0, 0, -16), 27, 3), 9); V m1 = mix(r, a, 0.62f), m2 = mix(r, b, 0.62f); d = un(d, capsula(p, m1, m2, R * 0.72f), 5); V n1 = mix(r, a, 0.30f), n2 = mix(r, b, 0.30f); float ch = in(std::max(std::fabs(p.z - mix(r.z, a.z, 0.3f)) - 2.4f, -1e3f), 0.f); (void)ch; (void)n1; (void)n2; for (V c : { a, b }) { V u(1, 0, 0); d = un(d, tubo(p, c - u * 24.f, c + u * 24.f, 25, 2.5f), 6); d = re(d, tubo(p, c - u * 50.f, c + u * 50.f, 17), 1); } return re(d, tubo(p, r + V(0, 0, 40), r + V(0, 0, -40), 15), 1); }
 PIEZA(s_brazo) { return mallar([](V p) { return brazo(p, RO, PI1, PI2, 14.5f); }, V(-198, 340, 180), V(216, 762, 242), 0.9f); }
-PIEZA(s_brazoT) { return mallar([](V p) { return brazo(p, RO, V(-205, 330, 212), V(70, 300, 212), 14.5f); }, V(-238, 268, 180), V(104, 762, 242), 1.5f); }
 PIEZA(s_silent) { Malla m; for (V c : { PI1, PI2 }) m.une(mueve(aX(torno(redondea({ V2(7, -30), V2(16.6f, -30), V2(16.6f, 30), V2(7, 30) }, { 0, 1, 1, 0 }, true), 40, true)), c)); return m; }
 PIEZA(s_rotula) { Malla m; std::vector<V2> e; for (int i = 0; i <= 20; i++) { float a = -1.0f + 2.0f * i / 20; e.push_back(V2(14.6f * std::cos(a), 14.6f * std::sin(a))); } m.une(torno(e, 40)); m.une(torno(redondea({ V2(0, -18), V2(7, -18), V2(7, 34), V2(11, 34), V2(11, 44), V2(0, 44) }, { 0, 1, 0, 1, 1, 0 }, false), 30)); return mueve(m, RO); }
 // ───── Dirección, estabilizadora y bieletas
@@ -94,8 +91,6 @@ static float pinza(V p, float R) { V q(std::fabs(p.x), p.y, p.z); float X = q.x,
   // Conductos internos, tornillos y tapones
   d = re(d, capsula(V(p.x, s, p.z), V(-c.x, 60, c.z + 8), V(c.x, 60, c.z + 8), 2.2f)); d = re(d, std::hypot(X - TPX, p.z - TPZ) - 6.5f, 0.8f); d = re(d, std::max(std::hypot(X - 73, p.z - 131) - 5.4f, 63.5f - s), 0.8f); d = re(d, std::max(std::hypot(X - 126, p.z - 138) - 3.6f, 40 - s), 0.6f); return d; }
 // letras y emblema en relieve sobre la cara plana: campo de distancias hecho por scripts/alcon.mjs
-static float letrero(float u, float v) { return letras("apracing")(u, v); }
-PIEZA(f_pinzaTxt) { return mallar([](V p) { return in(0.84f * letrero((p.x + 38) / 0.84f, (p.z - 143.5f) / 0.84f), std::fabs(p.y - 70.1f) - 0.45f, 0.12f); }, V(-48, 69.2f, 131), V(50, 71, 163), 0.22f, 2.0f); }
 PIEZA(f_pinza355) { return mallar([](V p) { return pinza(p, 177.5f); }, V(-147, -73, 114), V(147, 73, 204), 0.6f, 4.2f); } // el escalón de anchura es muy empinado: margen mayor para no saltarse bloques
 static Malla pistones(float s) { Malla m; for (float t : { -1.f, 1.f }) { Malla k = torno(redondea({ V2(0, 8), V2(15, 8), V2(15, -10), V2(20, -10), V2(20, 15), V2(0, 15) }, { 0, 2, 0.5f, 1, 1.5f, 0 }, false, 3), 64); k = s > 0 ? aY(k) : gira(aY(k), 'x', 180); m.une(mueve(k, V(t * RP * std::sin(AP), s * 40, RP * std::cos(AP)))); } return m; }
 PIEZA(f_pistD) { return pistones(1); } PIEZA(f_pistI) { return pistones(-1); }
@@ -132,6 +127,3 @@ PIEZA(s_orejas) { return mallar([](V p) { float d = 1e3; for (V c : { V(-70, 704
   { V c(58, 700, 256), q = p - c; float e = un(capsula2(p, c + V(-4, 6, -4), RO + V(8, -4, 46), 14, 20), tubo(p, c + V(0, -15, 0), c + V(0, 15, 0), 17, 3), 6); e = re(e, std::max(std::fabs(q.y) - 10.5f, std::max(-q.x - 8, q.x - 30)), 1); e = re(e, hp2(q.x, q.z) - 6, 0.6f); d = std::min(d, e); } // la del tirante longitudinal, con el tornillo a través
   return d; }, V(-104, 664, 190), V(100, 746, 296), 0.9f); }
 // «FRONT» grabado en la campana del disco, como en la foto; la versión I va reflejada para el lado izquierdo
-static float rotFr(V p, float s) { float r = std::hypot(p.x, p.z), a = std::atan2(p.x * s, p.z); return std::max(std::fabs(p.y - 45.2f) - 0.6f, 0.6f * letras("front")((a - 0.63f) * 70 / 0.6f, (r - 67.5f) / 0.6f)); }
-PIEZA(f_rotFront) { return mallar([](V p) { return rotFr(p, -1); }, V(-84, 44, -84), V(84, 46.6f, 84), 0.3f, 2.0f); }
-PIEZA(f_rotFrontI) { return mallar([](V p) { return rotFr(p, 1); }, V(-84, 44, -84), V(84, 46.6f, 84), 0.3f, 2.0f); }
