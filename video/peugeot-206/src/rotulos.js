@@ -33,7 +33,7 @@ rot('gt', 'c', (h) => tit(h, 'Límite de longitud', h.en('límite de longitud', 
 rot('despiece', 'r', (h) => tit(h, 'Anatomía completa', h.en('anatomía completa', 66) - 0.10, { t1: 2.35, tv1: 2.35, v: 0.6 }));
 
 // ═════ estructura
-rot('casco', 'g', (h) => tit(h, 'Base estructural', h.en('base estructural', 76) - 0.10, { arriba: 1, v: 0 }));
+rot('casco', 'g', (h) => tit(h, 'Base estructural', h.en('base estructural', 76) - 0.10, { y: 142, tam: 80, v: 0 }));
 rot('familia', 'g', (h) => tit(h, 'Monocasco de acero reforzado', h.en('monocasco de acero', 80) - 0.10, { tam: 80, y: 990 }));
 rot('ancho', 'c', (h) => { const a = h.P([0, 0, 1.52]); h.cifra('1.770', a[0], a[1] - 30, { t0: A2.tAn - 0.05, uni: 'mm', tam: 104, tamU: 0.46, al: 'c' }); });
 rot('alto', 'c', (h) => { const a = h.P([3.55, 0, 1.30]); h.cifra('1.300', Math.min(W - MG, a[0] + 60), a[1] - 40, { t0: A2.tAl - 0.10, uni: 'mm', tam: 104, tamU: 0.46, al: 'd' }); });
