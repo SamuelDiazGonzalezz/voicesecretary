@@ -60,6 +60,18 @@ Lo que se mueve se calcula; no está animado a ojo.
 - **La toma de la rampa de salida**, por los carteles de otras marcas, y otra que acababa en un primer plano del público.
 - **El nombre del fabricante en la pinza de freno:** no se lee en las fotos.
 - **Los nombres de los dos ingenieros sobre fotos de personas sin identificar.**
+- **Dos barras de nivel**, en el grado de bloqueo y en el reparto de frenada: parecían barras de progreso. El bloqueo se ve en los discos que se aprietan y el reparto, en una flecha de fuerza sobre cada bomba.
+
+## Iteraciones
+
+1. **Forma del coche.** Cada vista se superpuso al plano y a las fotos, se corrigió la carrocería y se volvió a comparar, hasta que la silueta cuadró en todas.
+2. **Decoración.** Primero las franjas y los números, después cada patrocinador medido sobre su foto, y al final las dos versiones: tierra y asfalto.
+3. **Los 67 planos 3D a media resolución.** Se revisaron uno a uno antes de lanzar el render final: encuadres, piezas que asomaban y momentos que no coincidían con la frase.
+4. **Gases del anti-lag.** Atravesaban el metal de la culata. Se rehízo el recorrido por el conducto de escape real.
+5. **Par en la transmisión.** Era un trazo rojo quieto que tapaba los palieres. Ahora son impulsos que avanzan desde la caja hasta las ruedas.
+6. **Vídeo real.** Muchas tomas traían un filo negro del original en un lado. Se cerró un poco el encuadre y se sacaron las 27 otra vez.
+7. **Rótulos.** Se apartaron de las piezas, se comprobó que ninguno pisa a otro y que todos se leen sobre su fondo, y las enumeraciones pasaron a sumarse.
+8. **Trazador.** Con el render final en marcha se midió dónde se iba el tiempo y se aceleró sin cambiar la imagen: las transparencias se recorren de una vez y el filtrado tarda un tercio.
 
 ## Estructura del código
 
@@ -72,3 +84,17 @@ Lo que se mueve se calcula; no está animado a ojo.
 - `audio/`: música y efectos.
 - `vo/`: la voz y sus tiempos.
 - `scripts/`: render, mezcla, exportación y comprobaciones.
+
+## Cómo volver a generarlo
+
+Hace falta Linux con Node 22, Python 3 con NumPy y Pillow, ffmpeg y un compilador de C++. Todo se lanza desde esta carpeta.
+
+1. `npm install`, `npm run sdk` y `npm run motor`: dependencias y motor.
+2. `bash scripts/piezas.sh`, `node scripts/sdf-letras.mjs`, `node scripts/librea.mjs` y `python3 scripts/pinta.py`: piezas y decoración. El volumen de comparación sale de `python3 scripts/rival.py ../impreza-wrc/build/mallas build/mallas`, así que antes hay que generar las piezas de ese proyecto.
+3. `motor/bin/tunel 0 3200 2400 build/aero/y0.bin`, lo mismo con `20` e `y20.bin`, y `node scripts/aero.mjs`: túnel de viento, recto y cruzado. `node scripts/plano-lineas.mjs` y `node scripts/plano-foto.mjs`: dibujos a línea.
+4. `node scripts/clips.mjs <vídeo de Drive>`: los trozos del vídeo real.
+5. `bash scripts/reparte.sh`: los 67 planos 3D. Se puede cortar y relanzar; sigue por donde iba.
+6. `node audio/musica.mjs`, `node audio/efectos.mjs` y `node scripts/mezcla.mjs`: sonido.
+7. `bash scripts/monta.sh`, `bash scripts/codifica.sh`, `bash scripts/entrega.sh` y `bash scripts/hoja.sh`: montaje, las dos calidades y la hoja de contactos.
+
+Para ver un fotograma suelto: `node scripts/render.mjs --fotos 150,300 --dir out/ver`.
