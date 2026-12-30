@@ -98,10 +98,10 @@ rot('salto', 'g', (h) => fila(h, [['Finlandia', h.en('Finlandia', 336) - 0.12], 
 
 // ═════ frenos
 rot('K1', 'g', (h) => { const t0 = h.en('1.230', 339) - 0.12; h.velo('abajo', 0.88, 430, t0); h.cifra('1.230', MG, Y1, { t0, uni: 'kg', tam: 176, tamU: 0.42 }); });
-rot('freno355', 'c', (h) => h.cifra('355', 1400, 590, { t0: A6.t355 - 0.10, uni: 'mm', tam: 126, tamU: 0.40, sub: 'Discos ventilados', tamSub: 48, ts: h.en('discos ventilados', 345) + 0.05 }));
+rot('freno355', 'c', (h) => h.cifra('355', 1424, 590, { t0: A6.t355 - 0.10, uni: 'mm', tam: 126, tamU: 0.40, sub: 'Discos ventilados', tamSub: 48, ts: h.en('discos ventilados', 345) + 0.05 }));
 rot('pinza', 'g', (h) => { tit(h, 'Pinza monobloque de aluminio', h.en('pinzas monobloque', 351) - 0.05, { tam: 76, y: 912, l: 480 }); fila(h, [['Múltiples pistones', h.en('múltiples pistones', 353) - 0.12], ['Refrigeración dedicada', h.en('refrigeración dedicada', 354) - 0.12]], { tam: 52, y: 996 }); });
 rot('freno300', 'c', (h) => { h.cifra('300', MG, 590, { t0: A6.t300 - 0.10, t1: A6.tCab - 0.10, uni: 'mm', tam: 134, tamU: 0.40, sub: 'En tierra', tamSub: 50, ts: A6.t300 + 0.20 }); columna(h, [[['Llantas', 'de quince', 'pulgadas'], h.en('llantas reforzadas', 361) - 0.10], [['Mayor', 'perfil', 'de goma'], A6.tGo - 0.10]], { x: 1470, y: 220, tam: 60 }); });
-rot('mando', 'c', (h) => h.llamada(A6.MD, [-250, 210], ['Repartidor', 'de frenada'], { t0: h.en('repartidor de frenada', 364) + 0.10, tam: 62, lado: -1 }));
+rot('mando', 'g', (h) => tit(h, 'Repartidor de frenada', h.en('repartidor de frenada', 364) + 0.10, { v: 0.92 }));
 // Reparto entre ejes: la fuerza que recibe cada bomba, en flechas que crecen y menguan con el mando
 rot('balanza', 'g', (h) => { const { u } = h, tE = h.en('entre ejes', 367) - 0.10, b = A6.BAL(u); [['Eje trasero', 1 - b, 0.0375, '#f2f4f6'], ['Eje delantero', b, -0.0375, RO]].forEach(([s, k, y3, col], i) => { const t0 = tE + (1 - i) * 0.18, a = pe(u, t0 + 0.05, t0 + 0.75, cur.es), p = h.P([0.004, y3, 0.070]), x = 1418; h.rotulo(s, x, p[1] + 18, { t0, tam: 50, peso: 640 }); flecha2(h, [x - 34, p[1]], [x - 34 - (470 * k - 60) * a, p[1]], col, 11, pr(a, 0, 0.3)); }); });
 
