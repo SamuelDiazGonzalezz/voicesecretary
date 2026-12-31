@@ -118,10 +118,12 @@ export function cabecera(raiz = '') { const id = ids(); let s = ''; for (const [
 const det3 = (A, B) => { const m = (k) => (A[k] + B[k]) / 2; return m(0) * (m(5) * m(10) - m(6) * m(9)) - m(1) * (m(4) * m(10) - m(6) * m(8)) + m(2) * (m(4) * m(9) - m(5) * m(8)); };
 const lejos = (q, r) => Math.hypot(r.M[3] - q.M[3], r.M[7] - q.M[7], r.M[11] - q.M[11]);
 const cierre = (q, r) => { if (r === q || lejos(q, r) > 0.6) return q; const [A, B] = [q.M, r.M]; return Math.abs(det3(A, B)) < 0.5 * Math.min(Math.abs(det3(A, A)), Math.abs(det3(B, B))) ? { ...r, M: [A[0], A[1], A[2], B[3], A[4], A[5], A[6], B[7], A[8], A[9], A[10], B[11]] } : r; };
+// Los muelles cambian de malla según su largo: para emparejarlos cuenta la familia, no el escalón
+const fam = (m) => m.replace(/^(f_m[a-z]+)\d+$/, '$1');
 export function parejas(e0, e1) {
-  const m = new Map(), n = new Map(), v = new Map(), c = new Map(); for (const q of e1.inst) { let l = m.get(q.malla); if (!l) m.set(q.malla, (l = [])); l.push(q); if (q.clave != null) c.set(q.malla + '#' + q.clave, q); }
+  const m = new Map(), n = new Map(), v = new Map(), c = new Map(); for (const q of e1.inst) { let l = m.get(q.malla); if (!l) m.set(q.malla, (l = [])); l.push(q); if (q.clave != null) c.set(fam(q.malla) + '#' + q.clave, q); }
   for (const q of e0.inst) n.set(q.malla, (n.get(q.malla) ?? 0) + 1);
-  return e0.inst.map((q) => { const l = m.get(q.malla), k = v.get(q.malla) ?? 0; v.set(q.malla, k + 1); if (!l) return q; if (q.clave != null) return cierre(q, c.get(q.malla + '#' + q.clave) ?? q); if (l.length === n.get(q.malla)) return cierre(q, l[k]); let b = q, d = 0.35; const V = Math.abs(det3(q.M, q.M)); for (const r of l) { const g = lejos(q, r), W = Math.abs(det3(r.M, r.M)); if (g < d && W < 2.5 * V && V < 2.5 * W) { d = g; b = r; } } return cierre(q, b); });
+  return e0.inst.map((q) => { const l = m.get(q.malla), k = v.get(q.malla) ?? 0; v.set(q.malla, k + 1); if (q.clave != null) return cierre(q, c.get(fam(q.malla) + '#' + q.clave) ?? q); if (!l) return q; if (l.length === n.get(q.malla)) return cierre(q, l[k]); let b = q, d = 0.35; const V = Math.abs(det3(q.M, q.M)); for (const r of l) { const g = lejos(q, r), W = Math.abs(det3(r.M, r.M)); if (g < d && W < 2.5 * V && V < 2.5 * W) { d = g; b = r; } } return cierre(q, b); });
 }
 export function cuadro(e0, e1, { out, w = 1920, h = 1080, spp = 6, frame = 0, t = 0, mate = null, grupos = null }) {
   const id = ids(); e1 = e1 ?? e0; const a = baseCam(e0.cam), b = baseCam(e1.cam), ty = Math.tan((e0.cam.fov / 2) * D), P = e0.pos, L = e0.luz, G = e0.suelo, B = e0.plato;
