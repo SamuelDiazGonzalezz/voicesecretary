@@ -82,7 +82,11 @@ static const float G = 2.2f; // media holgura entre paneles
 PIEZA(k_capo) { return panel(entera(B().capo), 4.0f, 2); }
 PIEZA(k_techo) { Hoja H = entera(recorta(recorta(B().techo, [](V p) { return -boca()(p.x, p.y); }), [](V p) { return p.x - 2222 + G; })); return panel(H, 3.6f, 2); }
 PIEZA(k_tapa) { Hoja H = entera(recorta(B().techo, [](V p) { return 2222 + G - p.x; })); return panel(H, 3.6f, 2); }
-PIEZA(k_luna) { return panel(entera(recorta(hLuna(0), [](V p) { return -1.f; })), 5.0f, 2); }
+// orla serigrafiada: distancia al borde del parabrisas en coordenadas de la propia luna
+static V2 enLuna(V p) { float y = std::fabs(p.y), lo = -0.05f, hi = 1.05f, f = 0; for (int i = 0; i < 22; i++) { float s = (lo + hi) / 2; float yb = std::max(500.f, luna(cl(s), 1).y); f = std::min(1.f, y / yb); if (luna(cl(s), f).x < p.x) lo = s; else hi = s; } return V2(cl((lo + hi) / 2), f); }
+static float orla(V p, V) { V2 q = enLuna(p); return std::max({ 58 - q.x * 1150, (q.x - 1) * 1150 + 26, 40 - (1 - q.y) * 700 }); }
+PIEZA(k_luna) { return panel(entera(recorta(hLuna(0), [](V p) { return -1.f; })), 5.0f, 2, orla); }
+PIEZA(k_visera) { return panel(entera(recorta(hLuna(0.9f), [](V p) { V2 q = enLuna(p); float d = (1 - q.x) * 1150; return std::max(d - 118, 7 - d) ; })), 0.5f, 2); }
 static Hoja rail() { return recorta(recorta(B().costado, [](V p) { return -(cPuerta()(p.x, p.z) - G); }), [](V p) { return std::max(676 - p.x, std::max(1235 - p.z + (p.x > 1000 ? 0.f : 0.f), p.x - (2105 + (1704 - p.z) * 0.328f))); }); }
 PIEZA(k_marco) { return doble(panel(rail(), 3.6f, 1)); }
 PIEZA(k_montante) { return doble(panel(recorta(B().costado, XZ(cMontante)), 3.6f, 1)); }
@@ -93,12 +97,22 @@ static Hoja vidrio() { Hoja H = recorta(B().costado, [](V p) { return cVent()(p.
 static float borde(V p, V) { return -cVent()(p.x, p.z) - 26; }
 PIEZA(k_vidrio) { return panel(vidrio(), 3.0f, 1, borde); }
 PIEZA(k_vidrioI) { return panel(simetrica(vidrio()), 3.0f, 1, borde); }
+// trampilla corredera y aireador del cristal de la puerta: tiras de 3 mm pegadas por fuera
+static float rec(float x, float z, float x0, float x1, float z0, float z1, float r) { return caja2({ x - (x0 + x1) / 2, z - (z0 + z1) / 2 }, { (x1 - x0) / 2, (z1 - z0) / 2 }, r); }
+static Hoja sobreV(float e) { Hoja H = recorta(B().costado, [](V p) { return cVent()(p.x, p.z) - 2; }); for (size_t i = 0; i < H.p.size(); i++) H.p[i] = H.p[i] + H.n[i] * (e - 4.2f); return H; }
+static float trampilla(V p) { float m = std::fabs(rec(p.x, p.z, 1440, 1590, 1340, 1480, 14) + 6) - 6; float ra = std::min(std::max(std::fabs(p.z - 1484) - 5, std::fabs(p.x - 1635) - 195), std::max(std::fabs(p.z - 1336) - 5, std::fabs(p.x - 1635) - 195)); return std::min(m, ra); }
+static float aireador(V p) { return rec(p.x, p.z, 1860, 2006, 1452, 1568, 16); }
+PIEZA(k_tramp) { return doble(panel(recorta(sobreV(3), trampilla), 3.0f, 1)); }
+PIEZA(k_aireA) { return doble(panel(recorta(sobreV(7), [](V p) { return std::fabs(std::hypot(p.x - 1932, p.z - 1512) - 47) - 7; }), 5.0f, 1)); }
+PIEZA(k_aire) { return doble(panel(recorta(sobreV(2.4f), aireador), 2.4f, 1)); }
 PIEZA(k_flanco) { return doble(panel(recorta(recorta(B().flanco, XZ(cFlanco)), [](V p) { float a = (p.x - 2965) / 635, yi = mix(824, 736, a) + 10, yo = mix(930, 886, a); return p.x < 2965 || p.x > 3600 ? -1.f : -std::max(std::max(yi - p.y, p.y - yo), std::max(2985 - p.x + (p.y - yi) * 0.9f, p.x - 3596)); }), 3.6f, 1)); }
 PIEZA(k_aleta) { return doble(panel(recorta(B().aleta, XZ(cAleta)), 4.0f, 1)); }
 PIEZA(k_garra) { return doble(panel(recorta(B().aleta, [](V p) { return cGarra()(p.x, p.z) + G * 0; }), 4.0f, 1)); }
 PIEZA(k_estribo) { return doble(panel(recorta(B().bajo, XZ(cEstribo)), 4.0f, 1)); }
 PIEZA(k_negro) { return doble(panel(recorta(B().bajo, XZ(cNegro)), 4.0f, 1)); }
 // superficies sin recortar, para medir sobre las fotos
+// rejilla del hombro: recoge aire entre el pilar y el flanco
+PIEZA(k_toma) { return doble(panel(recorta(B().flanco, [](V p) { return cEstante()(p.x, p.z) - 14; }), 3.0f, 0)); }
 PIEZA(x_aleta) { return panel(entera(B().aleta), 0.1f, 1); }
 PIEZA(x_bajo) { return panel(entera(B().bajo), 0.1f, 1); }
 PIEZA(x_costado) { return panel(entera(B().costado), 0.1f, 1); }

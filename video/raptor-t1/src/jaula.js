@@ -1,7 +1,7 @@
 // Jaula antivuelco: tubos doblados, cordones de soldadura en cada unión y cálculo por elementos finitos (vigas 3D de 12 grados de libertad)
 import { V, I, mm, T, S, doblado, largo, tramo, remuestra, defMat } from './motor3.js';
 defMat('tuboAcero', { type: 2, col: '#8b8f94', rough: 0.30, metal: 1, bump: 0.05, scale: 3000 });
-defMat('tuboBlanco', { type: 0, col: '#c9cccf', rough: 0.38, metal: 0.12, coat: 0.55, coatR: 0.14 }); // T45 pintado en gris claro, como en las fotos del vivac
+defMat('tuboBlanco', { type: 0, col: '#8b8f94', rough: 0.34, metal: 0.45, coat: 0.7, coatR: 0.10 }); // T45 pintado en gris claro, como en las fotos del vivac
 defMat('cordon', { type: 1, col: '#a7a39b', rough: 0.34, metal: 1, bump: 0.5, scale: 900 });
 defMat('fem', { type: 14, col: '#8b8f94', rough: 0.45, metal: 0.2, par: [16, 8, 1, 0, 0, 0, 0, 0] });
 defMat('femLiso', { type: 14, col: '#8f9492', rough: 0.45, metal: 0.1 });
@@ -39,6 +39,8 @@ const P = [ // celda del habitáculo, tren trasero y tren delantero; torretas a 
   ['delS', [[-0.230, y(0.272), 0.430], [-0.378, y(0.400), 0.930]], RS, 0, 1, 8.8], ['delP', [[-0.380, y(0.400), 0.940], [-0.380, 0.400, 0.940]], RS, 0, 0, 9], ['delQ', [[-0.440, y(0.320), 0.560], [-0.440, 0.320, 0.560]], RS, 0, 0, 9.2], ['delF', [[-0.230, y(0.272), 0.425], [-0.230, 0.272, 0.425]], RS, 0, 0, 9.4],
   ['salpD', [[0.640, y(0.696), 1.020], [0.640, y(0.350), 0.436]], RS, 0, 1, 9.6],
 ];
+// hueco lateral para las ruedas de repuesto: el bastidor se estrecha entre el arco y el tren trasero
+const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, pod = ([x, v, z]) => [x, v * (1 - 0.12 * ss(1.55, 1.70, x) * (1 - ss(2.62, 2.75, x)) * (1 - ss(1.25, 1.50, z))), z]; for (const t of P) t[1] = t[1].map(pod);
 const esp = (p) => p.map((q) => [q[0], -q[1], q[2]]);
 export const TUBOS = []; for (const [n, p, r, R, e, o] of P) { const pts = doblado(p, R, 0.045); TUBOS.push({ n: n + (e ? 'I' : ''), pts, r, o, g: n }); if (e) TUBOS.push({ n: n + 'D', pts: esp(pts), r, o: o + 0.18, g: n }); }
 export const DURA = 11.2; // unidades de montaje: cada tubo tarda 1 y el último empieza en 10.18

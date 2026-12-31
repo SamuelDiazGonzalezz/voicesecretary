@@ -1,0 +1,14 @@
+import { Escena, PLATO, luces } from '../../src/motor3.js'; import { raptor } from '../../src/conjunto.js';
+const E = (c = [1.5, 0, 0.9], k = 1) => new Escena({ plato: PLATO.claro, luz: luces(c, 3.2, k), pos: { ao: 0.6 } });
+export const tras = () => { const e = E(); raptor(e, {}); return e.camara([8.2, -2.3, 1.9], [2.2, 0, 0.95], 30); };
+export const lat = () => { const e = E(); raptor(e, {}); return e.camara([1.55, -11, 1.1], [1.5, 0, 0.92], 25); };
+export const alto = () => { const e = E(); raptor(e, {}); return e.camara([-3.4, -4.2, 4.2], [1.3, 0, 0.9], 32); };
+export const del = () => { const e = E(); raptor(e, {}); return e.camara([-5.2, -2.9, 1.25], [0.9, 0, 0.95], 32); };
+import fs from 'node:fs'; const F = JSON.parse(fs.readFileSync(new URL('./camaras.json', import.meta.url))); export const TAM = Object.fromEntries(Object.entries(F).map(([n, c]) => [n, [c.w, c.h]]));
+const foto = (n, o = {}) => { const c = F[n]; const e = E(); raptor(e, o); return e.camara(c.p, c.t, c.fov, { roll: c.roll, sx: c.sx ?? 0, sy: c.sy ?? 0 }); };
+export const r20 = () => foto('r20'), v88 = () => foto('v88'), v89 = () => foto('v89'), v96 = () => foto('v96'), v25 = () => foto('v25');
+const Eo = (c = [1.5, 0, 0.9], k = 1) => new Escena({ plato: PLATO.grafito, luz: luces(c, 3.2, k), pos: { ao: 0.6 } });
+export const osc = () => { const e = Eo(); raptor(e, { vira: 14 }); return e.camara([-4.6, -3.6, 1.35], [1.0, 0, 0.90], 34); };
+export const osct = () => { const e = Eo(); raptor(e, {}); return e.camara([7.2, -3.6, 1.6], [2.1, 0, 0.90], 34); };
+export const rued = () => { const e = E([0, -1, 0.5], 1); raptor(e, { vira: 24, sin: ['cabina'] }); return e.camara([-2.0, -2.1, 0.85], [0.02, -0.98, 0.5], 30); };
+export const nich = () => { const e = E([2, -1, 0.7], 1); raptor(e, {}); return e.camara([1.0, -4.0, 1.4], [2.0, -0.9, 0.95], 34); };
