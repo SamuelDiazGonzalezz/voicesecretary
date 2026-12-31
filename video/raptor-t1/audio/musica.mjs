@@ -5,7 +5,7 @@
 //   estructura: notas que se van uniendo, tubo a tubo · peso, geometría y arena: ondas largas de cuerda y vidrio · turbos ajenos: contratiempo · transmisión: seis notas que suben, seis marchas ·
 //   diferenciales: tres voces a tres velocidades · suspensión: un golpe que se amortigua · frenos: un compás que se frena · equipo: cinco notas, cinco coches · cierre: todo junto.
 // Escrita sobre la imagen: cada tramo empieza en un corte y el tempo se ajusta unas décimas para que quepan compases enteros. Sin percusión.
-import path from 'node:path'; import { createStudio } from '../../musica/synth.mjs'; import { instrumentos } from './instrumentos.mjs'; import { DURACION, PAUSAS, FPS, P } from '../src/linea.js'; import { CORTES } from '../src/montaje.js';
+import path from 'node:path'; import { createStudio } from '../../musica/synth.mjs'; import { instrumentos } from './instrumentos.mjs'; import { DURACION, PAUSAS, FPS, P } from '../src/linea.js'; import { CORTES } from '../src/montaje.js'; import { MUS } from '../src/planos/p4.js';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), FIN = +(process.env.HASTA ?? DURACION), S = createStudio(FIN, { pump: 0, room: 0.91, gains: { verb: 0.62 } }), J = instrumentos(S);
 const G = { baritona: 1.30, vidrio: 1.0, fieltro: 1.55, cuerda: 0.58, bajo: 0.32, aire: 0.50 }, I = Object.fromEntries(['baritona', 'fieltro'].map((n) => [n, (t, m, o) => J[n](t, m, { ...o, vel: o.vel * G[n] })])); I.vidrio = (a, b, m, o) => J.vidrio(a, b, m, { ...o, vel: o.vel * G.vidrio }); I.cuerda = (a, b, n, o) => J.cuerda(a, b, n, { ...o, vel: o.vel * G.cuerda }); I.bajo = (t, d, m, o) => J.bajo(t, d, m, { ...o, vel: o.vel * G.bajo }); I.aire = (a, b, n, o) => J.aire(a, b, n, { ...o, vel: o.vel * G.aire });
 const ini = {}; for (const c of CORTES) ini[c.tipo === 'foto' ? 'foto_' + c.id : c.id ?? c.fn.name] ??= c.f0 / FPS; const p = PAUSAS, de = (f) => P(f); // de(): el tramo de vídeo que empieza con esas palabras
@@ -37,8 +37,8 @@ tr(ini.ocho, ini.sobra + 6.6, 'orden', ['Lam9', 'ReFs', 'Sol'], { m: 0.92, cu: 1
 tr(ini.sobra + 6.6, ini.lineal, 'duna', ['Mim7', 'DoL'], { m: 0.70 });
 tr(ini.lineal, ini.tiempos, 'tema', ['Do7', 'Re', 'Lam'], { m: 0.66 });
 tr(ini.tiempos, ini.parMotor, 'orden', ['Lam', 'SolSi', 'Do7'], { m: 0.92 });
-tr(ini.parMotor, ini.musculo, 'orden', ['Re9', 'Mim7'], { m: 0.90, cu: 1 });
-tr(ini.musculo, p[5].t0, 'orden', ['Lam9', 'DoL'], { m: 0.90, cu: 1 });
+tr(ini.parMotor, MUS, 'orden', ['Re9', 'Mim7'], { m: 0.90, cu: 1 });
+tr(MUS, p[5].t0, 'orden', ['Lam9', 'DoL'], { m: 0.90, cu: 1 });
 tr(ini.cuatro, ini.terrenos, 'marchas', ['Lam', 'Re', 'Mim7'], { m: 0.86 });
 tr(ini.terrenos, ini.rampas, 'ruedas', ['Do7', 'Sol', 'Re9'], { m: 0.86 });
 tr(ini.rampas, p[6].t0, 'ruedas', ['Lam9', 'DoL', 'Mi7s'], { m: 0.86, cu: 1 });

@@ -19,7 +19,7 @@ function ocupa(q, pr) { const c = caja(q.malla); if (!c) return 0; const s = c.m
 function camara(c0, pr) { const b = baseCam(c0.cam), r = Math.hypot(...c0.cam.t.map((x, i) => x - b.p[i])) * 0.16, P = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => c0.cam.t.map((q, i) => q + (b.r[i] * x + b.u[i] * y) * r)), A = vista(c0); return Math.max(...P.map((p) => { const a = A(p), z = pr(p); return a && z ? Math.hypot(a[0] - z[0], a[1] - z[1]) : 0; })); }
 // Longitud a la vista de los tubos de un material, en píxeles; las corrientes solo cuentan hasta donde se han descubierto
 function tubos(e, pr) { const L = new Map(); for (const q of e.inst) { if (!q.malla.startsWith('~g')) continue; const t = e.geo[+q.malla.slice(2)].split(' '), cv = +t[5], n = +t[6], paso = 3 + (cv & 1) + (cv >> 1), fl = MAT[q.mat]?.type === 16, rev = fl && q.par?.[2] > 0 ? q.par[2] : Infinity, op = fl ? q.par?.[3] ?? 1 : 1; let a = null, sa = null, s = 0, l = 0; for (let i = 0; i < n && s < rev; i++) { const p = ap(q.M, [0, 1, 2].map((k) => +t[7 + i * paso + k])), z = pr(p); if (a) { s += Math.hypot(p[0] - a[0], p[1] - a[1], p[2] - a[2]); if (z && sa && z[0] > 0 && z[0] < 1920 && z[1] > 0 && z[1] < 1080) l += Math.hypot(z[0] - sa[0], z[1] - sa[1]); } a = p; sa = z; } L.set(q.mat, (L.get(q.mat) ?? 0) + l * op); } return L; }
-const muelle = /^s_m[ap]\d+$/; // los muelles cambian de malla según se comprimen
+const muelle = /^(s_m[ap]|f_m[tp])\d+$/; // los muelles cambian de malla según se comprimen
 let malos = 0;
 for (const p of PLANOS) {
   if (!p.tres || (pide.length && !pide.includes(p.id))) continue; const n = nFot(p), avisos = [];

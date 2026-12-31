@@ -14,7 +14,7 @@ planos('salto', { salto: { entra: CO } }); video('tercero'); planos('fatiga acce
 planos('tubos espacial acero aterriza impacto torsion paneles', { tubos: { entra: CO } }); foto(PAP, 'pista', [C(0.50, 0.47, 1.0), C(0.54, 0.44, 0.88)]); planos('polvo cambio'); video('primeros'); foto(MT.evo, 'ford2025', [C(0.50, 0.50, 1.0), C(0.52, 0.52, 0.90)]);
 planos('optimiza cura bascula orden tornillo capoTras lexan puertas camaras estela'); video('arbustos');
 // motor
-planos('abre coyote', { abre: { entra: CO } }); video('epoca'); planos('ocho sobra'); video('lentas'); planos('lineal'); video('cresta'); planos('instante tiempos potencia parMotor'); dib(DOS, curvaPico); planos('musculo radiadores cojinetes'); video('plena'); planos('rugido');
+planos('abre coyote', { abre: { entra: CO } }); video('epoca'); planos('ocho sobra'); video('lentas'); planos('lineal'); video('cresta'); planos('instante tiempos potencia parMotor'); dib(DOS, curvaPico); planos('radiadores cojinetes'); video('plena'); planos('rugido');
 // transmisión
 planos('cuatro caja integral terrenos tresDif', { cuatro: { entra: CO } }); pon(COL3, { tipo: 'trio', id: 'trio' }); planos('rampas'); video('polvo'); video('pausa6'); foto(MT.motor, 'vano', [C(0.50, 0.46, 1.0), C(0.58, 0.40, 0.80)]); foto(MT.campo, 'fox', [C(0.47, 0.50, 0.92), C(0.47, 0.60, 0.60)]);
 // suspensión

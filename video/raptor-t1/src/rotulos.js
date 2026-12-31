@@ -76,7 +76,6 @@ rot('instante', 'g', (h) => tit(h, 'Respuesta instantánea', h.en('respuesta ins
 rot('tiempos', 'c', (h) => tit(h, 'Categoría Ultimate', h.en('la categoría Ultimate') - 0.10, { sub: 'Equilibrio de rendimiento de la FIA', ts: h.en('sistema de equilibrio') - 0.05, tv: h.en('sistema de equilibrio') }));
 rot('potencia', 'c', (h) => { const t0 = h.en('los 360 caballos') - 0.05; h.cifra(Math.round(360 * pe(h.u, t0, t0 + 1.1, cur.su)), MG, 600, { t0, fin: '360', uni: 'CV', tam: 270, tamU: 0.30, sub: 'A 5.250 rpm', tamSub: 60, ts: h.en('a 5.250 revoluciones') - 0.05 }); });
 rot('parMotor', 'g', (h) => { const t0 = h.en('de 540 newton-metro') - 0.05; h.cifra(Math.round(540 * pe(h.u, t0, t0 + 1.1, cur.su)), MG + 10, 600, { t0, fin: '540', uni: 'Nm', tam: 270, tamU: 0.30, sub: 'A 4.250 rpm', tamSub: 60, ts: h.en('a 4.250 revoluciones') - 0.05 }); });
-rot('musculo', 'c', (h) => tit(h, 'Músculo constante', 0.06, { d: 0.42 }));
 rot('radiadores', 'b', (h) => tit(h, 'Refrigeración sobredimensionada', 0.0, { d: 0.38, tam: 80 }));
 rot('cojinetes', 'c', (h) => tit(h, 'Supervivencia mecánica', h.en('supervivencia mecánica') - 0.35, { d: 0.5 }));
 vid(4439, (h) => tit(h, 'A plena carga', h.en('a plena carga') - 0.10));
