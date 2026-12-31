@@ -1,0 +1,10 @@
+// Perfil de la duna por la que sube el coche (el mismo que motor/piezas/turbo.cpp, q_duna): devuelve la caja del coche y el recorrido de sus ruedas para un avance dado.
+import { mm, T, RY } from './motor3.js'; import { EJE } from './coche.js';
+const X0 = 9.0, XA = -1.60, R1 = 4.6, A = (64 * Math.PI) / 180, LP = 2.6, R2 = 2.2, LC = 3.0, RR = 0.467; const s1 = X0 - XA, s2 = s1 + R1 * A, s3 = s2 + LP, s4 = s3 + R2 * A, s5 = s4 + LC;
+export const DUNA = { s1, s2, s3, s4, s5, A };
+export function perfil(s) { if (s < s1) return { x: X0 - s, z: 0, t: 0 }; if (s < s2) { const t = (s - s1) / R1; return { x: XA - R1 * Math.sin(t), z: R1 * (1 - Math.cos(t)), t }; } const xb = XA - R1 * Math.sin(A), zb = R1 * (1 - Math.cos(A)); if (s < s3) return { x: xb - (s - s2) * Math.cos(A), z: zb + (s - s2) * Math.sin(A), t: A }; const xc = xb - LP * Math.cos(A), zc = zb + LP * Math.sin(A); if (s < s4) { const t = A - (s - s3) / R2; return { x: xc - R2 * (Math.sin(A) - Math.sin(t)), z: zc + R2 * (Math.cos(t) - Math.cos(A)), t }; } return { x: xc - R2 * Math.sin(A) - (s - s4), z: zc + R2 * (1 - Math.cos(A)), t: 0 }; }
+// centro de una rueda apoyada en el punto s del perfil
+const centro = (s, h = RR - 0.020) => { const p = perfil(s); return [p.x + h * Math.sin(p.t), p.z + h * Math.cos(p.t), p.t, p]; };
+// sF: punto del perfil bajo la rueda delantera; hd, ht: recorrido de cada eje. Devuelve la matriz del coche, el apoyo delantero y lo rodado
+export function trepa(sF, hd = 0, ht = 0) { const f = centro(sF); let lo = sF - EJE.tras * 1.25, hi = sF - 1.0; for (let i = 0; i < 44; i++) { const m = (lo + hi) / 2, c = centro(m); if (Math.hypot(c[0] - f[0], c[1] - f[1]) > EJE.tras) lo = m; else hi = m; } const r = centro((lo + hi) / 2); const cab = Math.atan2(f[1] - r[1], r[0] - f[0]); // positivo: morro arriba
+  const M = mm(T(f[0], 0, f[1]), RY((cab * 180) / Math.PI), T(0, 0, -0.457)); return { M, cab, f, r, sR: (lo + hi) / 2, caja: mm(T(0, 0, -(hd + ht) / 2), T(1.54, 0, 0), RY(((ht - hd) / EJE.tras) * 57.3), T(-1.54, 0, 0)) }; }
