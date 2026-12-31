@@ -2,15 +2,16 @@
 #include "letras.h"
 static float s5r(float a, float b, float x) { float t = cl((x - a) / (b - a)); return t * t * t * (t * (t * 6 - 15) + 10); }
 static const float RE = 467;
-static float barrilete(V p) { float r = std::hypot(p.x, p.y); V2 q(r, p.z); static const std::vector<V2> pf = redondea({ V2(222, -118), V2(237, -118), V2(237, -109), V2(219, -106), V2(217, -80), V2(217, -62), V2(196, -44), V2(196, 18), V2(217, 40), V2(218, 104), V2(237, 109), V2(238, 121), V2(226, 122), V2(212, 104), V2(210, 48), V2(189, 24), V2(189, -48), V2(210, -66), V2(211, -106) }, std::vector<float>(19, 3.0f), true, 3); return poli(pf, q); }
+static float barrilete(V p) { float r = std::hypot(p.x, p.y); V2 q(r, p.z); static const std::vector<V2> pf = redondea({ V2(222, -118), V2(237, -118), V2(237, -109), V2(219, -106), V2(217, -80), V2(217, -8), V2(196, 10), V2(196, 42), V2(217, 60), V2(218, 104), V2(237, 109), V2(238, 121), V2(226, 122), V2(212, 104), V2(210, 68), V2(189, 48), V2(189, 6), V2(210, -12), V2(211, -106) }, std::vector<float>(19, 3.0f), true, 3); return poli(pf, q); }
 PIEZA(r_llanta) { return mallar([](V p) {
   float r = std::hypot(p.x, p.y), d = barrilete(p); if (r < 214 && p.z > 20) {
     float zc = mix(58, 82, s5r(70, 205, r)); float pl = in(r - 213, std::fabs(p.z - zc + 9) - 11, 4); V s = rep(p, 12, 15); // ventana: arco redondo dentro, casi recta fuera, y sus flancos paralelos al radio de al lado
     float a = 15 * PI / 180, h = std::min(s.x * std::sin(a) - s.y * std::cos(a), s.x * std::sin(a) + s.y * std::cos(a)) - mix(9.5f, 7.0f, s5r(120, 180, s.x)); float w = in(in(-h, 131 - s.x, 17), s.x - 199.5f, 9); float bis = (p.z - zc) * 0.55f; pl = re(pl, w - cl(bis + 5, 0, 7), 2.0f);
     float ner = std::max(std::max(r - 214, 84 - r), std::max(std::fabs(rep(p, 12).y) - mix(5.5f, 8, s5r(150, 205, r)), std::max(zc - 46 - p.z, p.z - zc + 9))); pl = un(pl, ner, 5);
-    pl = re(pl, in(r - 71, zc - 7 - p.z, 3), 2.0f); pl = re(pl, in(r - 45, -200.f, 0), 1.5f); V b = rep(p, 6); pl = re(pl, std::hypot(b.x - 58, b.y) - 8.6f, 1); V c = rep(p, 6, 30); pl = re(pl, in(std::hypot(c.x - 58, c.y) - 8, zc - 14 - p.z, 1), 1.5f); d = un(d, pl, 6); }
+    pl = re(pl, in(r - 88, zc - 7 - p.z, 4), 2.0f); pl = re(pl, in(r - 45, -200.f, 0), 1.5f); d = un(d, pl, 6); }
+  if (r < 130) { float cu = in(in(r - 97, 45 - r, 3), std::fabs(p.z - 9) - 40, 3); d = un(d, cu, 8); V b = rep(p, 6); d = re(d, std::hypot(b.x - 69.85f, b.y) - 8.6f, 1); V c = rep(p, 6, 30); d = re(d, in(std::hypot(c.x - 71, c.y) - 12, std::min(34 - p.z, p.z + 14), 2), 1.5f); d = re(d, r - 45, 1); } // cubo de apoyo grueso contra la campana del freno
   return d; }, V(-240, -240, -120), V(240, 240, 124), 1.5f); }
-PIEZA(r_tuercas) { Malla m; for (int i = 0; i < 6; i++) { float a = 2 * PI * i / 6; Malla t = torno(redondea({ V2(0, 58), V2(6.5f, 58), V2(8.5f, 50), V2(14.5f, 40), V2(15, 36), V2(0, 36) }, { 0, 1, 1, 1, 0, 0 }, false), 30); m.une(mueve(t, V(58 * std::cos(a), 58 * std::sin(a), 6))); } return m; }
+PIEZA(r_tuercas) { Malla m; for (int i = 0; i < 6; i++) { float a = 2 * PI * i / 6; Malla t = torno(redondea({ V2(0, 58), V2(6.5f, 58), V2(8.5f, 50), V2(14.5f, 40), V2(15, 36), V2(0, 36) }, { 0, 1, 1, 1, 0, 0 }, false), 30); m.une(mueve(t, V(69.85f * std::cos(a), 69.85f * std::sin(a), 12))); } return m; }
 PIEZA(r_buje) { return torno(redondea({ V2(33, 20), V2(33, 118), V2(35, 121), V2(40, 121), V2(42, 118), V2(42, 60), V2(44, 56), V2(44, 20) }, { 0, 1, 1, 1, 1, 1, 1, 0 }, true), 90); }
 PIEZA(r_bujeI) { Malla m = torno(redondea({ V2(0, 74), V2(12, 74), V2(13, 72), V2(13, 64), V2(24, 62), V2(33, 62), V2(33, 58), V2(0, 58) }, { 0, 1, 1, 1, 1, 0, 0, 0 }, false), 60); return m; }
 // Banda de rodadura: bloques poligonales trabados; los surcos son las fronteras entre puntos de un patrón que se repite catorce veces

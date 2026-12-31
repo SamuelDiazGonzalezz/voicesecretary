@@ -8,6 +8,9 @@ export const L = {
   bf: [640, 76, 12, 14, 5, bfTx(W, 'none')],
   goodB: [640, 76, 12, 14, 5, bfTx('none', W, 'stroke="#fff" stroke-width="5" stroke-linejoin="round"')],
   goodA: [640, 76, 12, 14, 5, bfTx('none', W)],
+  alcon: [104, 28, 52, 6, 10, `<text font-family="A" font-weight="800" font-size="23" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" style="font-stretch:116%" fill="#fff">alcon</text>`],
+  foxV: [170, 46, 4, 23, 8, M.g('translate(0 0)', M.p('M0,-20H48L46,-8H18L17,-4H40L38,8H15L12,20H-3Z', W) + M.p('M74,-21C94,-21 104,-12 102,0C100,13 88,21 70,21C52,21 43,12 45,0C47,-13 58,-21 74,-21ZM73,-9C67,-9 63,-6 62,0C61,6 65,9 71,9C79,9 84,6 85,0C86,-6 81,-9 73,-9Z', W, 's', 'fill-rule="evenodd"') + M.p('M100,-20H121L128,-8L139,-20H161L140,0L153,20H132L125,8L113,20H91L113,0Z', W))],
+  factory: [64, 14, 2, 3, 16, `<text font-family="AI" font-weight="840" font-size="12" textLength="58" lengthAdjust="spacingAndGlyphs" style="font-stretch:125%" fill="#fff">FACTORY</text>`],
   raptorC: [400, 70, 200, 10, 6, `<g transform="translate(0 0) scale(0.415) translate(-671 135)">${['r1', 'ap', 'o', 'r2'].map((k) => M.p(M.RAP[k], W, 's', 'fill-rule="evenodd"')).join('')}</g>`],
 };
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
