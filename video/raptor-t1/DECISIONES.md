@@ -41,7 +41,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 - **Terreno:** en las piedras, en la arena, en la roca y en la duna, cada rueda sigue el suelo que pisa y el chasis se mueve lo que le toca.
 - **Recorrido de 350 milímetros, altura, ancho, largo y ángulo de ataque:** medidos sobre la maqueta, con las cotas pegadas a ella.
 - **Neumático y llanta:** el neumático se abre para ver la carcasa y la llanta de 17 pulgadas.
-- **Depósito de 520 litros:** se llena de verdad y el centro de gravedad se señala entre los ejes.
+- **Depósito de 520 litros:** se llena de verdad. Al vaciarse, el símbolo del centro de gravedad se mueve solo lo que le toca por el peso del combustible. Su punto de partida, a media batalla, es esquemático: el dato real no está publicado.
 - **Frenos Alcon:** la pinza se corta por los seis pistones. El líquido empuja, las pastillas muerden y el disco se pone al rojo mientras el aire lo atraviesa por dentro.
 - **Aerodinámica:** las líneas de aire salen de un túnel de viento calculado alrededor de la forma del coche. El retrovisor y la cámara se comparan con la misma corriente.
 - **Cinco reglajes:** los cinco amortiguadores pasan por la misma piedra. Cuando los equipos comparten datos, los cinco trazos acaban iguales.

@@ -110,7 +110,11 @@ rot('medidas', 'c', (h) => { const { u } = h, t1 = h.en('altura libre al') + 0.3
 rot('pared', 'a', (h) => tit(h, 'Arena casi vertical', h.en('arena casi verticales') - 0.10, { arriba: 1 }));
 seguido([3623, 1687], 'Etapas maratón', P('etapas maratón') - 0.25, null);
 rot('tanque', 'c', (h) => { const t0 = h.en('de 520 litros') - 0.05; h.velo('abajo', 0.88, 460, t0 - 0.6); h.cifra(Math.round(520 * pe(h.u, t0, t0 + 1.1, cur.su)), MG, 912, { t0, fin: '520', uni: 'litros', tam: 210, tamU: 0.32, sub: 'Depósito de combustible', tamSub: 44, ts: h.en('un depósito de') - 0.05 }); });
-rot('centro', 'c', (h) => releva(h, [['Ubicación central y baja', h.en('ubicación central y') - 0.05], ['Depósito lleno', A6.tSal - 0.05], ['En reserva', A6.tLle + 0.15]]));
+// Centro de gravedad de lado: el coche en seco más el combustible que queda, así el símbolo se mueve solo lo que le toca al vaciarse el depósito
+const cgCon = (z) => { const m = (390 * (z - 0.419)) / 0.731, M = 2010 + m; return [(2010 * 1.5 + m * 2.315) / M, 0, (2010 * 0.74 + (m * (0.419 + z)) / 2) / M]; };
+rot('centro', 'c', (h) => { releva(h, [['Ubicación central y baja', h.en('ubicación central y') - 0.05], ['Depósito lleno', A6.tSal - 0.05], ['En reserva', A6.tLle + 0.15]]); const t0 = h.en('es fundamental para') - 0.05, a = pe(h.u, t0, t0 + 0.6, cur.sal); if (a <= 0) return;
+  const q0 = cgCon(A6.nivel(0)), q = cgCon(A6.nivel(h.u)), p0 = h.P(q0), p = h.P(q), s = h.P([q[0], 0, 0]), g = pe(h.u, t0 + 0.2, t0 + 0.9, cur.es), y1 = mez(p[1], s[1], g), f = sat((Math.hypot(p[0] - p0[0], p[1] - p0[1]) - 3) / 12); h.linea([p, [mez(p[0], s[0], g), y1 - 16 * g]], h.k.ac, 3.5); h.punta([mez(p[0], s[0], g), y1], [0, 1], h.k.ac, 24, sat(g * 3));
+  if (f > 0) { const c = h.c; c.save(); c.globalAlpha *= 0.65 * f; c.strokeStyle = h.k.ac; c.lineWidth = 2.5; c.setLineDash([7, 7]); c.beginPath(); c.arc(p0[0], p0[1], 25, 0, 7); c.stroke(); c.restore(); } cdg(h, p, 27 * a, a); ['Centro', 'de gravedad'].forEach((x, i) => h.rotulo(x, p[0] + 24, s[1] - 68 + i * 43, { t0: t0 + 0.35 + i * 0.08, tam: 38, peso: 600 })); });
 
 // ═════ frenos
 rot('disco', 'g', (h) => { const t0 = h.en('de 355 milímetros') - 0.05; h.velo('izq', 0.5, 900, h.en('frenos Alcon') - 0.10); h.rotulo('Frenos Alcon', MG, 330, { t0: h.en('frenos Alcon') - 0.10, tam: 76 }); h.cifra('355', MG, 640, { t0, uni: 'mm', tam: 236, tamU: 0.32, sub: 'Discos ventilados en ambos ejes', tamSub: 46, ts: h.en('discos ventilados') - 0.05 }); });
