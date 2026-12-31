@@ -61,7 +61,8 @@ PIEZA(q_nudo) { return mallar([](V p) { const float R0 = 27.5f, E = 3.2f; float 
 // ───── perno del amortiguador, su arandela y la pletina roscada donde trabaja. Eje Z, la cabeza hacia +Z
 PIEZA(q_pernoT) { Malla m = perno(14, 58, 14, 2, false, false); return m; }
 PIEZA(q_arandT) { return torno(redondea({ V2(7.4f, -2.6f), V2(14.5f, -2.6f), V2(14.5f, 0), V2(7.4f, 0) }, { 0.3f, 0.5f, 0.5f, 0.3f }, true, 2), 64, true); }
-PIEZA(q_placaT) { return mallar([](V p) { float d = in(caja2({ p.x, p.y }, { 74, 46 }, 18), std::fabs(p.z + 14.6f) - 12, 1.2f); d = re(d, std::hypot(p.x, p.y) - 7.2f, 0.4f); for (float s : { -1.f, 1.f }) { d = re(d, std::hypot(p.x - s * 48, p.y) - 11, 0.8f); d = re(d, in(caja2({ p.x - s * 26, p.y }, { 5, 24 }, 5), -p.z - 9.5f), 0.8f); } d = re(d, in(std::fabs(std::hypot(p.x, p.y) - 17.5f) - 0.9f, -p.z - 3.6f), 0.3f); return d; }, V(-78, -50, -30), V(78, 50, 1), 0.6f, 1.7f); }
+PIEZA(q_placaT) { return mallar([](V p) { float d = in(caja2({ p.x, p.y }, { 74, 46 }, 18), std::fabs(p.z + 13.4f) - 12, 2.2f); d = re(d, std::hypot(p.x, p.y) - 7.2f, 1.0f); d = re(d, in(std::hypot(p.x, p.y) - 18.5f, -p.z - 2.6f), 1.2f); // avellanado plano donde asienta la arandela
+    for (float s : { -1.f, 1.f }) { d = re(d, std::hypot(p.x - s * 48, p.y) - 11, 1.6f); d = re(d, in(caja2({ p.x - s * 28, p.y }, { 4.5f, 22 }, 4.5f), -p.z - 8.3f, 2.0f), 1.6f); } return d; }, V(-78, -50, -30), V(78, 50, 1), 0.27f, 1.7f); }
 
 // ───── bloque de duna para subir una pared: perfil llano → arco → pared → cresta, con ondas de viento. Largo a lo largo del recorrido; la versión H lleva las dos rodadas.
 // El mismo perfil está en src/duna.js: si cambia aquí, cambia allí.
