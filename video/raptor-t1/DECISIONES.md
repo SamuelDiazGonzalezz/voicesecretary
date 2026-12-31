@@ -81,10 +81,19 @@ Lo que se mueve se calcula; no está animado a ojo.
 13. **Montaje definitivo.** Al ver los trozos ya montados se corrigió lo que no se nota en los planos sueltos: una lista que pisaba el escape, un título de reglamento con dos ideas (ahora son dos títulos seguidos), la pista de arena de la frenada, que se acababa dentro del plano, y cuatro tomas reales que terminaban unas décimas antes que su transición.
 14. **Jerarquía de las cifras.** El texto pequeño entraba antes que su número en cinco planos; ahora entran juntos. Y el depósito ganó el símbolo del centro de gravedad, que es lo que la voz está explicando.
 15. **Desenfoque de movimiento.** En algún fotograma una pieza salía nítida mientras el resto iba movido: la pista de la frenada, los granos de polvo y los muelles del aterrizaje. Un programa buscó ese fallo en los 77 planos y se rehicieron los afectados.
+16. **Un fotograma de cada segundo.** Con el vídeo entero montado se miraron 586 fotogramas, uno por segundo. El peso mínimo se lee ahora en grande antes de su cifra, las del neumático, la llanta y el ángulo de ataque están más tiempo en pantalla y la del par deja sitio a la flecha del cigüeñal.
 
 ## Tiempo total
 
-Desde el encargo, a las 12:40 del 31 de diciembre de 2026.
+**10 horas y 45 minutos de trabajo.** Desde el encargo, a las 12:40 del 31 de diciembre de 2026, hasta la entrega, a las 23:25.
+
+| Fase | Hora canaria |
+| --- | --- |
+| Material, voz, forma del coche y decoración | 12:40 – 13:50 |
+| Piezas de ingeniería y los 77 planos 3D aprobados en borrador | 13:50 – 15:42 |
+| Vídeo real, montaje, rótulos, gráficas, música y efectos | 15:42 – 16:34 |
+| Render final del 3D, con las revisiones y correcciones a la vez | 16:34 – 22:56 |
+| Montaje definitivo, repaso completo y exportación | 22:56 – 23:25 |
 
 ## Estructura del código
 
