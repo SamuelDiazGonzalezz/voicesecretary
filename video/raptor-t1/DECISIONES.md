@@ -80,6 +80,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 12. **Fotograma a fotograma.** `scripts/sueltos.py` compara cada fotograma terminado con el anterior y el siguiente. Así aparecieron dos fallos que duraban una sola imagen: el gas encendido de un cilindro se colaba en el de al lado, y un tubo del turbo aparecía de golpe al irse el intercooler.
 13. **Montaje definitivo.** Al ver los trozos ya montados se corrigió lo que no se nota en los planos sueltos: una lista que pisaba el escape, un título de reglamento con dos ideas (ahora son dos títulos seguidos), la pista de arena de la frenada, que se acababa dentro del plano, y cuatro tomas reales que terminaban unas décimas antes que su transición.
 14. **Jerarquía de las cifras.** El texto pequeño entraba antes que su número en cinco planos; ahora entran juntos. Y el depósito ganó el símbolo del centro de gravedad, que es lo que la voz está explicando.
+15. **Desenfoque de movimiento.** En algún fotograma una pieza salía nítida mientras el resto iba movido: la pista de la frenada, los granos de polvo y los muelles del aterrizaje. Un programa buscó ese fallo en los 77 planos y se rehicieron los afectados.
 
 ## Tiempo total
 

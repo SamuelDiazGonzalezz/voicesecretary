@@ -56,7 +56,7 @@ rot('cambio', 'c', (h) => tit(h, 'Sustitución rápida', h.en('sustitución ráp
 rot('foto_ford2025', 'g', (h) => tit(h, 'Ford Raptor T1+ 2025', h.en('respecto al coche') - 0.10));
 rot('optimiza', 'c', (h) => lista(h, [['Optimización del peso', 0.06], ['Ergonomía', h.en('la ergonomía') - 0.20]], { tam: 76 }));
 rot('cura', 'g', (h) => { const t0 = h.en('alrededor de cincuenta') - 0.10; h.velo('izq', 0.62, 980, t0); h.rotulo('Alrededor de', MG, 402, { t0, tam: 58, peso: 560 }); h.cifra(Math.round(50 * pe(h.u, t0 + 0.1, t0 + 1.2, cur.su)), MG, 640, { t0: t0 + 0.10, fin: '50', uni: 'kg menos', tam: 236, tamU: 0.30, sub: 'Frente al diseño inicial', tamSub: 44, ts: h.en('frente al diseño') - 0.05 }); });
-rot('bascula', 'c', (h) => { const t0 = h.en('2.010 kilogramos') - 0.35, t1 = h.en('peso mínimo reglamentario') - 0.10; h.velo('abajo', 0.88, 460, t1); h.cifra('2.010', MG, 912, { t0, uni: 'kg', tam: 190, tamU: 0.40, sub: 'Peso mínimo reglamentario de la FIA', tamSub: 44, ts: t1 }); });
+rot('bascula', 'c', (h) => { const t0 = h.en('2.010 kilogramos') - 0.35, t1 = h.en('peso mínimo reglamentario') - 0.10; h.velo('abajo', 0.88, 460, t1); h.rotulo('Peso mínimo reglamentario', MG, Y1, { t0: t1, t1: t0 - 0.12, tam: 88 }); h.cifra('2.010', MG, 912, { t0, uni: 'kg', tam: 190, tamU: 0.40, sub: 'Peso mínimo reglamentario de la FIA', tamSub: 44, ts: t0 + 0.30 }); });
 rot('orden', 'c', (h) => { const t0 = h.en('los 2.050 kilogramos') - 0.05; h.velo('abajo', 0.88, 460, t0); h.cifra('2.050', MG, 912, { t0, uni: 'kg', tam: 190, tamU: 0.40, sub: 'En orden de marcha', tamSub: 44, ts: h.en('en orden de marcha') - 0.05 }); });
 rot('capoTras', 'g', (h) => tit(h, 'Capó trasero', 0.04, { d: 0.45 }));
 rot('lexan', 'c', (h) => tit(h, 'Parabrisas de Lexan', h.en('Lexan más ligero') - 0.30, { sub: 'Más ligero y más resistente a los impactos', ts: h.en('más ligero') - 0.05 }));
@@ -74,8 +74,8 @@ rot('lineal', 'g', (h) => { lineal(h, 190, 800, 900, 250, 0.05); h.rotulo('Par c
 vid(3765, (h) => tit(h, 'Precisión milimétrica', 0.05));
 rot('instante', 'g', (h) => tit(h, 'Respuesta instantánea', h.en('respuesta instantánea') - 0.05, { sub: 'Sin turbo lag', ts: h.en('sin turbo lag') - 0.45 }));
 rot('tiempos', 'c', (h) => releva(h, [['Equilibrio de rendimiento', h.en('sistema de equilibrio') + 0.30, 'Reglamento de la FIA'], ['Categoría Ultimate', h.en('la categoría Ultimate') - 0.10]]));
-rot('potencia', 'c', (h) => { const t0 = h.en('los 360 caballos') - 0.05; h.cifra(Math.round(360 * pe(h.u, t0, t0 + 1.1, cur.su)), MG, 600, { t0, fin: '360', uni: 'CV', tam: 270, tamU: 0.30, sub: 'A 5.250 rpm', tamSub: 60, ts: h.en('a 5.250 revoluciones') - 0.05 }); });
-rot('parMotor', 'g', (h) => { const t0 = h.en('de 540 newton-metro') - 0.05; h.cifra(Math.round(540 * pe(h.u, t0, t0 + 1.1, cur.su)), MG + 10, 600, { t0, fin: '540', uni: 'Nm', tam: 270, tamU: 0.30, sub: 'A 4.250 rpm', tamSub: 60, ts: h.en('a 4.250 revoluciones') - 0.05 }); });
+rot('potencia', 'c', (h) => { const t0 = h.en('los 360 caballos') - 0.05; h.cifra(Math.round(360 * pe(h.u, t0, t0 + 1.1, cur.su)), MG, 600, { t0, fin: '360', uni: 'CV', tam: 244, tamU: 0.30, sub: 'A 5.250 rpm', tamSub: 60, ts: h.en('a 5.250 revoluciones') - 0.05 }); });
+rot('parMotor', 'g', (h) => { const t0 = h.en('de 540 newton-metro') - 0.05; h.cifra(Math.round(540 * pe(h.u, t0, t0 + 1.1, cur.su)), MG + 10, 600, { t0, fin: '540', uni: 'Nm', tam: 244, tamU: 0.30, sub: 'A 4.250 rpm', tamSub: 60, ts: h.en('a 4.250 revoluciones') - 0.05 }); });
 rot('radiadores', 'b', (h) => tit(h, 'Refrigeración sobredimensionada', 0.0, { d: 0.38, tam: 80 }));
 rot('cojinetes', 'c', (h) => tit(h, 'Supervivencia mecánica', h.en('supervivencia mecánica') - 0.35, { d: 0.5 }));
 vid(4439, (h) => tit(h, 'A plena carga', h.en('a plena carga') - 0.10));
@@ -100,11 +100,11 @@ seguido([9337, 9247], 'Puesta a punto específica', P('la puesta a punto especí
 rot('piedras', 'a', (h) => tit(h, 'Zonas rápidas de piedra', h.en('en zonas rápidas') - 0.05));
 
 // ═════ neumáticos, medidas y depósito
-rot('neumatico', 'c', (h) => { const t0 = h.en('de 37 pulgadas') - 0.05; h.cifra('37', MG, 600, { t0, uni: 'pulgadas', tam: 226, tamU: 0.26, sub: 'Neumáticos BFGoodrich', tamSub: 48, ts: t0 + 0.30 }); });
-rot('llanta', 'c', (h) => { const t0 = h.en('de 17 pulgadas') - 0.05; h.cifra('17', MG, 600, { t0, uni: 'pulgadas', tam: 226, tamU: 0.26, sub: 'Aluminio reforzado', tamSub: 48, ts: t0 + 0.30 }); });
+rot('neumatico', 'c', (h) => { const t0 = h.en('de 37 pulgadas') - 0.35; h.cifra('37', MG, 600, { t0, uni: 'pulgadas', tam: 226, tamU: 0.26, sub: 'Neumáticos BFGoodrich', tamSub: 48, ts: t0 + 0.30 }); });
+rot('llanta', 'c', (h) => { const t0 = h.en('de 17 pulgadas') - 0.35; h.cifra('17', MG, 600, { t0, uni: 'pulgadas', tam: 226, tamU: 0.26, sub: 'Aluminio reforzado', tamSub: 48, ts: t0 + 0.30 }); });
 // Cotas sobre el propio coche: altura libre, anchura, longitud y ángulo de ataque
 const tangente = (u) => { const m = A6.cajaM(u).m, C = ap(m, [-0.628, -0.538, 0.654]), R = 0.467; let a = 30, b = 89; for (let i = 0; i < 40; i++) { const g = (a + b) / 2, q = (g * Math.PI) / 180; if (-C[0] * Math.sin(q) + (R - C[2]) * Math.cos(q) < R) a = g; else b = g; } const q = (a * Math.PI) / 180; return { g: a, C, G: [C[0] + C[2] / Math.tan(q), 0] }; }; // recta que roza el neumático y la barra delantera: su ángulo con el suelo
-rot('medidas', 'c', (h) => { const { u } = h, t1 = h.en('altura libre al') + 0.35, e1 = A6.tAn - 0.38, t2 = h.en('de 2.300 milímetros') - 0.45, e2 = A6.tLa - 0.28, t3 = h.en('de 459 centímetros') - 0.20, e3 = A6.tAt - 0.25, t4 = A6.tAt + 0.55, t5 = h.en('a los 70 grados') - 0.20;
+rot('medidas', 'c', (h) => { const { u } = h, t1 = h.en('altura libre al') + 0.35, e1 = A6.tAn - 0.38, t2 = h.en('de 2.300 milímetros') - 0.45, e2 = A6.tLa - 0.28, t3 = h.en('de 459 centímetros') - 0.20, e3 = A6.tAt - 0.25, t4 = A6.tAt + 0.55, t5 = h.en('superior a los 70 grados') - 0.10;
   if (u < e1) h.cota([1.66, -1.02, 0], [1.66, -1.02, 0.40], [0, 0, 0], '400 mm', { t0: t1, t1: e1, tam: 84, al: 'd', dx: -36, dy: 30 }); else if (u < e2) h.cota([-0.10, -1.15, 0], [-0.10, 1.15, 0], [-0.85, 0, 0], '2.300 mm', { t0: t2, t1: e2, tam: 104, dy: 112 }); else if (u < e3) h.cota([-0.666, -1.15, 0], [3.952, -1.15, 0], [0, -0.75, 0], '459 cm', { t0: t3, t1: e3, tam: 104, dy: 112 });
   else if (u > t4) { const { g, C, G } = tangente(u), y = -1.16, q = (g * Math.PI) / 180, p = (r) => h.P([G[0] - Math.cos(q) * r, y, Math.sin(q) * r]), k = pe(u, t4, t4 + 0.7, cur.es); const O = h.P([G[0], y, 0]); h.linea([O, h.P([G[0] - 1.05 * k, y, 0])], h.k.ac, 4); h.trazo([O, p(1.28)], k, h.k.ac, 4); h.arco([G[0], y, 0], [-1, 0, 0], [0, 0, 1], 0, g, h.k.ac, 5, 1, pe(u, t4 + 0.35, t4 + 1.05, cur.es) , 0.62); h.cifra('> 70°', MG + 8, 470, { t0: t5, tam: 186, sub: 'Ángulo de ataque', tamSub: 52, ts: t5 + 0.30 }); } });
 rot('pared', 'a', (h) => tit(h, 'Arena casi vertical', h.en('arena casi verticales') - 0.10, { arriba: 1 }));
