@@ -547,7 +547,9 @@ static vec3 agua(const Scene* uniform sc, vec3 p, vec3 n, vec3 d, vec3 col, floa
 }
 // Capas transparentes (rayos X, cristal, flujos, gases): se recorren de delante a atrás.
 // Capas transparentes en un solo recorrido: el filtro apunta cada choque y lo rechaza, así el rayo sigue hasta el fondo. Luego se sombrean por orden de distancia
-#define NCAP 16
+#ifndef NCAP
+#define NCAP 16 // con -DNCAP=64 sale trazador64, para los planos que miran a través de muchas láminas
+#endif
 struct Monton { int n; float t[NCAP], u[NCAP], v[NCAP], gx[NCAP], gy[NCAP], gz[NCAP]; int prim[NCAP], geo[NCAP], ins[NCAP]; };
 struct CtxMonton { RTCRayQueryContext c; varying Monton* uniform m; };
 unmasked void apunta(const RTCFilterFunctionNArguments* uniform a) {
@@ -569,7 +571,7 @@ static inline void recoge(const Scene* uniform sc, vec3 o, vec3 d, float tn, flo
 }
 static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, float time, float pxA, float jit, vec3 &T) {
   Monton m; recoge(sc, o, d, tn, tf, time, 16, &m); if (!any(m.n > 0)) { T = V3(1, 1, 1); return V3(0, 0, 0); }
-  vec3 C = V3(0, 0, 0); T = V3(1, 1, 1); float t = tn; bool viva = true;
+  vec3 C = V3(0, 0, 0); T = V3(1, 1, 1); float t = tn; bool viva = true; int cu[2]; cu[0] = 0; cu[1] = 0;
   for (uniform int k = 0; k < sc->layers; k++) {
     if (!any(viva)) break;
     if (viva) {
@@ -605,7 +607,9 @@ static vec3 capas(const Scene* uniform sc, vec3 o, vec3 d, float tn, float tf, f
           }
           L = luz * (ins->emis * op); a = acum * op * M->par[3];
         }
-        bool fuera = false; if ((M->type == 8 || M->type == 10) && ins->par[1] != 0) { bool en = enRegion(sc, (int)abs(ins->par[1]), p); if (en == (ins->par[1] > 0)) { a = 0; L = V3(0, 0, 0); tr = V3(1, 1, 1); fuera = true; } } // par[1] > 0: se recorta con esa región; < 0: solo se ve dentro de ella
+        bool fuera = false; if ((M->type == 8 || M->type == 10) && ins->par[1] != 0) { bool en = enRegion(sc, (int)abs(ins->par[1]), p); if (en == (ins->par[1] > 0)) { a = 0; L = V3(0, 0, 0); tr = V3(1, 1, 1); fuera = true; } }
+        if (M->type == 10 && M->par[7] > 0) { int q = (int)M->par[6]; if (cu[q] >= M->par[7]) { a = 0; L = V3(0, 0, 0); } else cu[q] = cu[q] + 1; } // cupo de capas de cada piel (par[7]), con su cuenta (par[6]): un panal de láminas no gasta las de los tubos que tiene detrás
+        // par[1] > 0: se recorta con esa región; < 0: solo se ve dentro de ella
         m.t[j] = -1; C = C + T * L; T = T * tr * (1 - a); t = fuera ? h.t : h.t + 1e-5f + 1e-6f * h.t; if (max(T.x, max(T.y, T.z)) < 0.01f) viva = false; // una capa recortada no debe tapar a otra que coincida con ella (el cristal del coche entero y el del transparente)
       }
     }
