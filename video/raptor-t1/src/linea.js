@@ -7,6 +7,7 @@ export const PAUSAS_RAW = [[5.94, 2.4], [59.20, 3.2], [97.80, 4], [137.48, 3.6],
 export const mueve = (x) => PAUSAS_RAW.reduce((s, [c, d]) => s + (x >= c ? d : 0), 0); // desplazamiento acumulado de un instante de la toma
 export const q = (t) => Math.round(t * FPS) / FPS; // todo cae en un fotograma exacto
 export const R = (raw) => q(raw + VO_OFFSET + mueve(raw)); // instante de la toma → instante del vídeo
+export const crudo = (t) => PAUSAS_RAW.reduce((r, [c, d]) => (r >= c ? Math.max(c, r - d) : r), t - VO_OFFSET); // instante del vídeo → instante de la toma
 export const PAUSAS = PAUSAS_RAW.map(([c, d]) => ({ c, d, t0: q(c + VO_OFFSET + mueve(c) - d), t1: q(c + VO_OFFSET + mueve(c)) }));
 export const FIN_VOZ = PAL.at(-1)[1]; export const DURACION = q(FIN_VOZ + VO_OFFSET + mueve(1e9) + 3.6);
 // Instante en que la voz dice un fragmento del guion: P('bloque de aluminio') al empezar, F('bloque de aluminio') al terminar; n: aparición (0 = la primera), a partir del segundo `desde` de la toma

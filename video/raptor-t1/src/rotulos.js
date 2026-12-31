@@ -1,9 +1,8 @@
 // Rótulos de cada plano. Un mensaje por plano, con las palabras que dice la voz y en el momento en que las dice.
-import { W, H, P } from './linea.js'; import { sat, mez, pr, cur, pe, ida } from './curvas.js'; import { T, mm, ap, V as Ve } from './motor3.js';
-import { texto, ancho, ex, re, se, no, RO, ROC, TONO, MG } from './dib.js';
-import { DD, DC, DT } from './conjunto.js'; import { INTER, RADI } from './vano.js'; import { yCil } from './propulsor.js'; import { LUG } from './interior.js';
-import * as A1 from './planos/p1.js'; import * as A2 from './planos/p2.js'; import * as A3 from './planos/p3.js'; import * as A4 from './planos/p4.js'; import * as A5 from './planos/p5.js'; import * as A6 from './planos/p6.js'; import * as A7 from './planos/p7.js';
-export const ROT = {}; const rot = (id, tono, dib) => { ROT[id] = { tono, dib }; };
+import { W, H, P } from './linea.js'; import { sat, mez, pr, cur, pe } from './curvas.js'; import { ap } from './motor3.js';
+import { ancho, ex, MG } from './dib.js'; import { portada, lineal, cierre } from './graficas.js'; import { TRAMOS } from './tramos.js';
+import * as A2 from './planos/p2.js'; import * as A3 from './planos/p3.js'; import * as A5 from './planos/p5.js'; import * as A6 from './planos/p6.js'; import * as A7 from './planos/p7.js';
+export const ROT = {}; const rot = (id, tono, dib) => { ROT[id] = { tono, dib }; }; const vid = (f, dib) => { if (!TRAMOS['v' + f]) throw new Error('no hay toma ' + f); rot('v' + f, 'g', dib); };
 const Y1 = 968, YA = 196; // línea base de los titulares: al pie o, si abajo está la pieza, arriba
 // Titular al pie o arriba, con el velo del estudio por detrás
 const tit = (h, s, t0, o = {}) => { const ar = o.arriba; if (o.v !== 0) h.velo(ar ? 'arriba' : 'abajo', o.v ?? 0.88, o.l ?? (ar ? 360 : 400), o.tv ?? t0, o.tv1); h.rotulo(s, o.x ?? MG, o.y ?? (ar ? YA : o.sub ? 922 : Y1), { t0, tam: 88, tamSub: 44, ...o }); };
@@ -14,111 +13,125 @@ const columna = (h, L, o = {}) => { const tam = o.tam ?? 72; L.forEach(([ls, t0]
 // Palabras que se suman en la misma línea, cada una cuando la voz la dice; las anteriores bajan de intensidad
 const fila = (h, L, o = {}) => { const tam = o.tam ?? 88, g = o.g ?? tam * 0.62, F = ex(tam, 660), w = L.map(([s]) => ancho(h.c, s, F, -tam * 0.006)); let x = o.x ?? MG; L.forEach(([s, t0], i) => { const sig = L[i + 1]?.[1]; h.rotulo(s, x, o.y ?? Y1, { t0, t1: o.t1, tam, d: 0.62, op: sig == null ? 1 : mez(1, o.baja ?? 0.5, pe(h.u, sig - 0.05, sig + 0.4)) }); x += w[i] + g; }); };
 // Lista que se va sumando, una línea debajo de otra; cada línea entra con la voz, se queda y cede intensidad a la siguiente. La última línea queda en y
-const lista = (h, L, o = {}) => { const tam = o.tam ?? 72, ar = o.arriba, y1 = o.y ?? (ar ? YA + (L.length - 1) * tam * 1.16 : Y1); if (o.v !== 0) h.velo(ar ? 'arriba' : 'abajo', o.v ?? 0.88, o.l ?? 330 + L.length * tam, L[0][1]); L.forEach(([s, t0], i) => { const sig = L[i + 1]?.[1]; h.rotulo(s, o.x ?? MG, y1 - (L.length - 1 - i) * tam * 1.16, { t0, t1: o.t1, tam, op: sig == null ? 1 : mez(1, o.baja ?? 0.62, pe(h.u, sig - 0.05, sig + 0.4)) }); }); };
+const lista = (h, L, o = {}) => { const F0 = ex(o.tam ?? 72, 640); const tam = o.tam ?? 72, ar = o.arriba, y1 = o.y ?? (ar ? YA + (L.length - 1) * tam * 1.16 : Y1); if (o.v !== 0) h.velo(ar ? 'arriba' : 'abajo', o.v ?? 0.88, o.l ?? 330 + L.length * tam, L[0][1]); L.forEach(([s, t0], i) => { const sig = L[i + 1]?.[1]; h.rotulo(s, o.x ?? MG, y1 - (L.length - 1 - i) * tam * 1.16, { t0, t1: o.t1, tam, op: sig == null ? 1 : mez(1, o.baja ?? 0.62, pe(h.u, sig - 0.05, sig + 0.4)) }); if (o.tacha) { const w = ancho(h.c, s, F0, -tam * 0.006), yy = y1 - (L.length - 1 - i) * tam * 1.16 - tam * 0.27, x = o.x ?? MG, q = pe(h.u, t0 + o.tacha, t0 + o.tacha + 0.45, cur.es); if (q > 0) h.linea([[x - 8, yy], [x - 8 + (w + 16) * q, yy]], h.k.ac, 5); } }); };
+// Un mismo rótulo que se mantiene al cambiar de toma: entra en `a` y sale en `b`, instantes del vídeo
+const seguido = (fs, s, a, b, o = {}) => fs.forEach((f) => vid(f, (h) => { const z = h.t - h.u; tit(h, s, a - z, { ...o, t1: b == null ? null : b - z, tv1: b == null ? undefined : b - z }); }));
 // Flecha de pantalla de A a B
 const flecha2 = (h, A, B, col, g = 6, a = 1) => { const n = [B[0] - A[0], B[1] - A[1]], l = Math.hypot(...n); if (l < 6 || a <= 0) return; const t = Math.min(32, l * 0.55), e = [B[0] - (n[0] / l) * t * 0.7, B[1] - (n[1] / l) * t * 0.7]; h.linea([A, e], col, g, a); h.punta(B, n, col, t, a); };
 // Centro de gravedad, como en los planos: un círculo en cuartos
 const cdg = (h, p, r, a = 1, col = h.k.ac) => { if (a <= 0) return; const c = h.c; c.save(); c.globalAlpha *= a; c.translate(p[0], p[1]); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.fillStyle = col; for (const q of [0, 2]) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, (q * Math.PI) / 2, ((q + 1) * Math.PI) / 2); c.fill(); } c.strokeStyle = col; c.lineWidth = Math.max(3, r * 0.13); c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); c.restore(); };
 
 // ═════ presentación
-rot('transversal', 'g', (h) => releva(h, [['Cuatro cilindros en línea', h.en('cuatro cilindros', 7) - 0.10], ['Motor transversal', h.en('posición transversal', 8) - 0.10]], { y: 1004 }));
-rot('longitud', 'g', (h) => { const p = h.P([1.122, -1.36, 0.42]); h.cifra('4.005', p[0], p[1] - 26, { t0: A1.tLo - 0.10, uni: 'mm', tam: 104, tamU: 0.46, al: 'c' }); });
-rot('batalla', 'c', (h) => tit(h, 'Batalla corta', h.en('batalla corta', 14) - 0.10));
-rot('A1', 'g', (h) => tit(h, 'Peugeot 206 WRC', h.en('Peugeot 206 WRC', 19) - 0.10, { tam: 104 }));
-rot('paquete', 'g', (h) => lista(h, [['Empaquetado extremo', h.en('empaquetado extremo', 22) - 0.10], ['Gestión electrónica', h.en('gestión electrónica', 24) - 0.16]], { tam: 76 }));
-rot('rivales', 'c', (h) => h.llamada([3.44, 2.15, 1.0], [52, -46], ['Chasis', 'más largos'], { t0: h.en('chasis más largos', 28) + 0.35, tam: 50, rep: 18 }));
-rot('C2', 'g', (h) => tit(h, 'Compacto acortado', h.en('compacto acortado', 42) - 0.10));
-rot('foto_gt', 'g', (h) => { const t0 = h.en('206 GT', 45) - 0.12, t1 = h.en('homologación especial', 43) - 0.05; h.velo('abajo', 0.9, 460, t1); h.rotulo('206 GT', MG, 922, { t0, tam: 118, sub: 'Homologación especial', tamSub: 46, ts: t1 }); });
-rot('gt', 'c', (h) => tit(h, 'Límite de longitud', h.en('límite de longitud', 47) - 0.10));
-rot('despiece', 'r', (h) => tit(h, 'Anatomía completa', h.en('anatomía completa', 66) - 0.10, { t1: 2.35, tv1: 2.35, v: 0.6 }));
+rot('portada', 'g', portada);
+rot('arranque', 'g', (h) => releva(h, [['V8 atmosférico de cinco litros', h.en('V8 atmosférico de') - 0.10], ['Chasis tubular de acero T45', h.en('chasis tubular de') - 0.10], ['Dos amortiguadores FOX por rueda', h.en('y suspendido sobre') + 0.15], ['350 mm de recorrido', h.en('trescientos cincuenta milímetros') - 0.10]], { tam: 78 }));
+vid(2945, (h) => tit(h, 'Ford Raptor T1+', h.en('Ford Raptor T1+') - 0.10, { tam: 108 }));
+vid(3942, (h) => tit(h, 'Fiabilidad térmica', 0.12)); vid(2155, (h) => tit(h, 'Dakar 2027', h.en('para el Dakar') - 0.05, { tam: 108 }));
+rot('turbos', 'c', (h) => tit(h, 'Bloques turboalimentados', h.en('bloques turboalimentados') - 0.35));
+rot('electrica', 'g', (h) => tit(h, 'Soluciones electrificadas', h.en('soluciones electrificadas') - 0.05));
+seguido([6029, 6558], 'Ford Racing y M-Sport', P('Ford Racing y M-Sport apostaron') - 0.08, P('Ford Racing y M-Sport apostaron') + 2.3, { d: 0.45 }); vid(8686, (h) => tit(h, 'Mecánica honesta', 0.10));
+for (const f of [3473, 1661, 917, 3169]) vid(f, (h) => { const z = h.t - h.u; h.velo('abajo', 0.88, 400, P('kilómetros, arena y') - z); fila(h, [['Kilómetros', P('kilómetros, arena y') - 0.08 - z], ['Arena', P('arena y fallos') - 0.06 - z], ['Fallos corregidos', P('fallos corregidos en') - 0.05 - z]], { tam: 72, baja: 0.62 }); });
+rot('anatomia', 'c', (h) => tit(h, 'Anatomía completa', h.en('la anatomía completa') - 0.10, { tam: 96 }));
 
-// ═════ estructura
-rot('casco', 'g', (h) => tit(h, 'Base estructural', h.en('base estructural', 76) - 0.10, { y: 142, tam: 80, v: 0 }));
-rot('familia', 'g', (h) => tit(h, 'Monocasco de acero reforzado', h.en('monocasco de acero', 80) - 0.10, { tam: 80, y: 990 }));
-rot('ancho', 'c', (h) => { const a = h.P([0, 0, 1.52]); h.cifra('1.770', a[0], a[1] - 30, { t0: A2.tAn - 0.05, uni: 'mm', tam: 104, tamU: 0.46, al: 'c' }); });
-rot('alto', 'c', (h) => { const a = h.P([3.55, 0, 1.30]); h.cifra('1.300', Math.min(W - MG, a[0] + 60), a[1] - 40, { t0: A2.tAl - 0.10, uni: 'mm', tam: 104, tamU: 0.46, al: 'd' }); });
-rot('peso', 'r', (h) => { const t0 = 0.72; h.velo('abajo', 0.55, 420, t0); h.cifra(Math.round(A2.LEC(h.u)), MG, 930, { t0, fin: '1', uni: 'kg', tam: 190, tamU: 0.40, sub: 'Peso mínimo reglamentario', tamSub: 44, ts: h.en('peso mínimo', 90) - 0.05 }); });
-rot('desmonta', 'c', (h) => tit(h, 'Desmontaje completo', h.en('desmontaba por', 96) + 0.50, { y: 996, tam: 76, v: 0 }));
-rot('foto_monocascoG', 'g', (h) => tit(h, 'Sin material innecesario', h.en('material innecesario', 98) - 0.36));
-rot('soldadura', 'g', (h) => tit(h, 'Soldadura de refuerzo', h.en('soldadura de refuerzo', 101) - 0.30));
-rot('jaula', 'g', (h) => releva(h, [['Jaula antivuelco', h.en('jaula antivuelco', 105) - 0.10], ['Torretas de suspensión', h.en('las torretas', 109) - 0.10]], { arriba: 1, y: 172, tam: 62, v: 0.7 }));
-rot('entreejes', 'c', (h) => { const { u } = h, tD = h.en('distancia entre ejes', 113) - 0.10, t68 = A2.t68 - 0.10, t86 = A2.t86, tz = t86 - 0.62; tit(h, 'Distancia entre ejes', tD, { t1: t68, v: 0, y: 1000 }); const m = h.P([1.2375, -1.72, 0]); h.cifra('2.468', m[0], m[1] + 128, { t0: t68, t1: tz + 0.10, uni: 'mm', tam: 118, tamU: 0.46, al: 'c' });
-  if (u > tz) { const zs = [2.468, 2.486].map((x) => h.P([x, -0.905, 0.305 + 0.155])), t0 = t86 + 0.15; const p = (s, x, al, t) => { const F = ex(92, 700), w = ancho(h.c, s, F, -0.55), x0 = al === 'd' ? x - w : x, a = pr(u, t, t + 0.35); h.c.save(); h.c.globalAlpha *= a * 0.90; h.c.fillStyle = '#ffffff'; h.c.fillRect(x0 - 26, 250 - 88, w + 52, 118); h.c.restore(); texto(h.c, s, x, 250, F, '#14181e', pr(u, t + 0.05, t + 0.7), 0, { al }); }; p('2.468', zs[0][0] - 64, 'd', t0); p('2.486 mm', zs[1][0] + 64, 'i', t0 + 0.12); } });
-rot('horquilla', 'g', (h) => { const t0 = h.en('respuesta de giro', 124) - 0.10, x = 944, y = 640; ['Respuesta', 'de giro', 'inmediata'].forEach((s, i) => h.rotulo(s, x, y + i * 92, { t0: t0 + i * 0.10, tam: 78 })); });
-rot('torsion', 'c', (h) => tit(h, 'Rigidez torsional', h.en('rigidez torsional', 131) - 0.34, { v: 0 }));
+// ═════ de 2026 a 2027
+rot('salto', 'g', (h) => { const a = h.en('de 2026 a') - 0.05, b = h.en('a 2027 hay') - 0.05, y = Y1; h.velo('abajo', 0.88, 420, a); const F = ex(120, 700), w = h.rotulo('2026', MG, y, { t0: a, tam: 120, peso: 700, op: mez(1, 0.6, pe(h.u, b, b + 0.5)) }) || ancho(h.c, '2026', F, -0.72); const k = pe(h.u, b - 0.15, b + 0.45, cur.es), x0 = MG + w + 44; flecha2(h, [x0, y - 42], [x0 + 130 * k, y - 42], h.k.ac, 7, sat(k * 3)); h.rotulo('2027', x0 + 130 + 44, y, { t0: b + 0.10, tam: 120, peso: 700 }); });
+seguido([5786, 5839], 'Tercer año en pista', P('marca el tercer año') - 0.05, null);
+vid(1177, (h) => tit(h, 'Dos semanas de raid', 0.20));
+rot('fatiga', 'g', (h) => releva(h, [['Fatiga de los materiales', h.en('la fatiga de sus') - 0.85], ['Peso en orden de marcha', h.en('el peso en orden') - 0.30]]));
+rot('acceso', 'c', (h) => tit(h, 'Acceso mecánico', h.en('acceso mecánico') - 0.10));
+seguido([9315, 1105], 'Cura de adelgazamiento', P('la cura de adelgazamiento') - 0.75, null);
+rot('aero', 'g', (h) => tit(h, 'Rediseño aerodinámico', h.en('rediseño aerodinámico') - 0.05, { d: 0.5 }));
+rot('cinco', 'c', (h) => tit(h, 'Cinco unidades oficiales', h.en('cinco unidades oficiales') - 0.60));
+rot('decoracion', 'g', (h) => tit(h, 'Nivel de detalle', h.en('nivel de detalle') - 0.10));
+
+// ═════ chasis y carrocería
+rot('tubos', 'g', (h) => tit(h, 'Chasis tubular de acero T45', h.en('el chasis tubular') - 0.05));
+rot('espacial', 'c', (h) => tit(h, 'Jaula espacial', h.en('jaula espacial') - 0.95));
+rot('acero', 'c', (h) => tit(h, 'Acero al carbono-manganeso', h.en('acero al carbono-manganeso') - 0.10, { sub: 'De alta resistencia', ts: h.en('de alta resistencia') - 0.75 }));
+rot('aterriza', 'g', (h) => tit(h, 'Aterrizajes violentos', h.en('aterrizajes violentos') - 0.10));
+rot('impacto', 'g', (h) => tit(h, 'Impactos laterales', h.en('impactos laterales') - 0.02));
+rot('torsion', 'b', (h) => tit(h, 'Torsión continua', h.en('de torsión continua') - 0.10));
+rot('paneles', 'c', (h) => tit(h, 'Paneles de fibra de carbono', h.en('los paneles de carrocería') + 0.10));
+rot('polvo', 'a', (h) => lista(h, [['Protección térmica', 0.02], ['Evacuación de polvo', h.en('evacuación de polvo') - 0.35]], { tam: 76 }));
+rot('cambio', 'c', (h) => tit(h, 'Sustitución rápida', h.en('sustitución rápida') - 0.15));
+rot('foto_ford2025', 'g', (h) => tit(h, 'Ford Raptor T1+ 2025', h.en('respecto al coche') - 0.10));
+rot('optimiza', 'c', (h) => lista(h, [['Optimización del peso', 0.06], ['Ergonomía', h.en('la ergonomía') - 0.20]], { tam: 76 }));
+rot('cura', 'g', (h) => { const t0 = h.en('alrededor de cincuenta') - 0.10; h.velo('izq', 0.62, 980, t0); h.rotulo('Alrededor de', MG, 402, { t0, tam: 58, peso: 560 }); h.cifra(Math.round(50 * pe(h.u, t0 + 0.1, t0 + 1.2, cur.su)), MG, 640, { t0: t0 + 0.10, fin: '50', uni: 'kg menos', tam: 236, tamU: 0.30, sub: 'Frente al diseño inicial', tamSub: 44, ts: h.en('frente al diseño') - 0.05 }); });
+rot('bascula', 'c', (h) => { const t0 = h.en('2.010 kilogramos') - 0.35, t1 = h.en('peso mínimo reglamentario') - 0.10; h.velo('abajo', 0.88, 460, t1); h.cifra('2.010', MG, 912, { t0, uni: 'kg', tam: 190, tamU: 0.40, sub: 'Peso mínimo reglamentario de la FIA', tamSub: 44, ts: t1 }); });
+rot('orden', 'c', (h) => { const t0 = h.en('los 2.050 kilogramos') - 0.05; h.velo('abajo', 0.88, 460, t0); h.cifra('2.050', MG, 912, { t0, uni: 'kg', tam: 190, tamU: 0.40, sub: 'En orden de marcha', tamSub: 44, ts: h.en('en orden de marcha') - 0.05 }); });
+rot('capoTras', 'g', (h) => tit(h, 'Capó trasero', 0.04, { d: 0.45 }));
+rot('lexan', 'c', (h) => tit(h, 'Parabrisas de Lexan', h.en('Lexan más ligero') - 0.30, { sub: 'Más ligero y más resistente a los impactos', ts: h.en('más ligero') - 0.05 }));
+rot('puertas', 'c', (h) => tit(h, 'Puertas tipo ala de gaviota', h.en('puertas tipo ala') - 0.10));
+rot('camaras', 'c', (h) => tit(h, 'Sistema de cámaras', h.en('un sistema de cámaras') - 0.45));
+rot('estela', 'g', (h) => { h.velo('izq', 0.75, 620, 0.1); const a = h.P([-0.10, 0, 0.165]), b = h.P([-0.10, 0, -0.175]); const F = { tam: 50, peso: 580 }; h.rotulo('Retrovisor', MG, a[1] + 16, { ...F, t0: 0.10 }); h.rotulo('Cámara', MG, b[1] + 16, { ...F, t0: 0.30 }); tit(h, 'Menos resistencia aerodinámica', h.en('la resistencia aerodinámica') - 0.80, { tam: 76, y: 1000 }); });
 
 // ═════ motor
-rot('bloque', 'g', (h) => { const tA = h.en('de aluminio', 137) - 0.05, tX = h.en('familia XU', 138) - 0.10; h.rotulo('XU', MG - 4, 620, { t0: tX, tam: 176, peso: 740 }); texto(h.c, 'Familia', MG, 470, no(46, 440), h.k.sub, pr(h.u, tX - 0.05, tX + 0.60), 0, { esp: 0 }); texto(h.c, 'Bloque de aluminio', MG, 698, no(46, 440), h.k.sub, pr(h.u, tA, tA + 0.75), 0, { esp: 0 }); });
-rot('cilindrada', 'g', (h) => { const v = A3.VOL(h.u).reduce((a, b) => a + b, 0) / 4; h.cifra(1997.5 * v, MG, 600, { t0: 0.10, dec: 1, fin: '1', tam: 144, sub: 'centímetros cúbicos', tamSub: 48, ts: h.en('centímetros cúbicos', 142) - 0.10 }); });
-rot('valvulas', 'c', (h) => { h.rotulo('16 válvulas', 1110, 152, { t0: h.en('dieciséis válvulas', 145) - 0.10, tam: 58 }); h.rotulo('Doble árbol de levas', 1110, 230, { t0: h.en('doble árbol', 146) - 0.12, tam: 58 }); });
-rot('compresion', 'g', (h) => h.cifra('8,5:1', MG, 620, { t0: h.en('8,5:1', 151) - 0.12, tam: 206, sub: 'Relación de compresión', tamSub: 48, ts: h.en('relación de compresión', 148) + 0.05 }));
-rot('inclina', 'c', (h) => { const { u } = h, k = h.k, tI = h.en('inclinación hacia atrás', 161) - 0.10, tC = h.en('bajar el centro', 165) - 0.36, g = A3.GI(u); const O = h.P(ap(A3.MOTI(u), [0, 0, 0])), V0 = h.P(ap(mm(A3.MOTI(0)), [0, 0, 0.53])), V1 = h.P(ap(A3.MOTI(u), [0, 0, 0.53])); const a = pr(u, tI + 0.15, tI + 0.75), b = h.sal(tC, 0.4); if (a > 0) { h.c.save(); h.c.globalAlpha *= 1 - b; h.trazo([O, V0], cur.es(a), 'rgba(20,24,30,.75)', 4, 1, [18, 12]); h.trazo([O, V1], cur.es(a), k.ac, 7); if (g > 2) { const r = Math.hypot(V0[0] - O[0], V0[1] - O[1]) * 0.94, a0 = Math.atan2(V0[1] - O[1], V0[0] - O[0]), a1 = Math.atan2(V1[1] - O[1], V1[0] - O[0]), L = []; for (let i = 0; i <= 30; i++) { const q = mez(a0, a1, i / 30); L.push([O[0] + r * Math.cos(q), O[1] + r * Math.sin(q)]); } h.linea(L, k.ac, 7); const s = sat((g - 2) / 6), e = L.at(-1), f = L.at(-3); h.punta([e[0] + (e[0] - f[0]) * 0.2, e[1] + (e[1] - f[1]) * 0.2], [e[0] - f[0], e[1] - f[1]], k.ac, 34, s); } h.c.restore(); }
-  releva(h, [['Motor inclinado hacia atrás', tI], ['Centro de gravedad más bajo', tC]], { tam: 80 }); if (u > tC) { const q = pe(u, tC + 0.1, tC + 0.6, cur.sal), c0 = h.P(ap(A3.MOTI(0), A3.CGM)), c1 = h.P(ap(A3.MOTI(9), A3.CGM)), m = pe(u, tC + 0.55, tC + 1.35, cur.es), p = [mez(c0[0], c1[0], m), mez(c0[1], c1[1], m)]; cdg(h, c0, 40, 0.35 * q * pr(m, 0, 0.2)); cdg(h, p, 40 * q, 1); const fl = pe(u, tC + 0.75, tC + 1.30, cur.es); flecha2(h, [p[0], p[1] + 58], [p[0], p[1] + 58 + 130 * fl], k.ac, 9, pr(fl, 0, 0.2)); } });
-rot('guinada', 'g', (h) => { const { u } = h, tM = h.en('desplazar masa', 167) - 0.10, tG = h.en('eje de guiñada', 170) - 0.12, G = (z) => h.P([A3.GUI[0], A3.GUI[1], z]); const f = pe(u, tM + 0.35, tM + 1.35, cur.es), b = h.sal(tG + 0.2, 0.4); if (f > 0) { const A = h.P([-0.02, 0, 0.52]), B = h.P([mez(-0.02, 0.92, f), 0, 0.52]); flecha2(h, A, B, '#ffffff', 9, 1 - b); }
-  const a = pe(u, tG - 0.55, tG + 0.25, cur.es); if (a > 0) { const A0 = G(0.0), B0 = G(1.46); h.linea([A0, [mez(A0[0], B0[0], a), mez(A0[1], B0[1], a)]], RO, 6, 1, [24, 13]); const an = pe(u, tG - 0.15, tG + 0.65, cur.es), Q = h.arco([A3.GUI[0], A3.GUI[1], 0.86], [0.52, 0, 0], [0, 0.52, 0], -160, 120, RO, 7, 1, an), k = pr(an, 0.85, 1); h.punta(Q.at(-1), [Q.at(-1)[0] - Q.at(-3)[0], Q.at(-1)[1] - Q.at(-3)[1]], RO, 36, k); }
-  releva(h, [['Masa hacia el centro', tM], ['Eje de guiñada', tG]]); });
-rot('brida', 'g', (h) => { const { u } = h, t0 = h.en('34 milímetros', 173) - 0.12, tB = h.en('la brida restrictora', 173) - 0.05, r = 0.017, z = 0.0635; // garganta de la brida, en los ejes del turbo
-  h.velo('izq', 0.97, 1240, tB); h.cifra('34', MG, 300, { t0, uni: 'mm', tam: 216, tamU: 0.42 }); texto(h.c, 'Brida restrictora', MG, 372, no(48, 440), h.k.sub, pr(u, tB, tB + 0.8), 0, { esp: 0 }); const a = pr(u, t0 + 0.15, t0 + 0.9); if (a > 0) { const pA = h.P(ap(A3.TB, [r, 0, z])), pB = h.P(ap(A3.TB, [-r, 0, z])), e = cur.es(a), m = [(pA[0] + pB[0]) / 2, (pA[1] + pB[1]) / 2]; h.linea([[mez(m[0], pA[0], e), mez(m[1], pA[1], e)], [mez(m[0], pB[0], e), mez(m[1], pB[1], e)]], '#ffffff', 7); const n = [pB[0] - pA[0], pB[1] - pA[1]], f = pr(e, 0.6, 1); h.punta(pA, [-n[0], -n[1]], '#ffffff', 24, f); h.punta(pB, n, '#ffffff', 24, f); } });
-
-// ═════ sobrealimentación
-rot('turbo', 'c', (h) => tit(h, 'Garrett TR30R', h.en('Garrett', 191) - 0.12, { sub: 'Turbocompresor', ts: h.en('turbocompresor', 190) - 0.08, tv: h.en('turbocompresor', 190) - 0.1, l: 480 }));
-rot('ecu', 'r', (h) => { const t0 = h.en('Magneti', 195) - 0.24; h.velo('abajo', 0.55, 460, 0); h.rotulo('Magneti', MG, 826, { t0, tam: 88 }); h.rotulo('Marelli', MG, 922, { t0: t0 + 0.08, tam: 88, sub: 'Gestión electrónica', tamSub: 44, ts: h.en('gestión electrónica', 193) - 0.02 }); }); // en dos líneas, para no llegar a los cables
-rot('pie', 'g', (h) => h.llamada([-0.020, 0.105, 0.545], [170, -70], 'Acelerador', { t0: h.en('levantaba el pie', 214) - 0.35, tam: 52 }));
-rot('senales', 'g', (h) => { const tA = h.en('anti-lag', 215) - 0.10, tE = h.en('encendido', 218) - 0.12, tI = h.en('inyección', 219) - 0.12; h.velo('abajo', 0.88, 420, tA); h.rotulo('Anti-lag', MG, Y1, { t0: tA, t1: tE - 0.02, tam: 104 }); fila(h, [['Encendido', tE + 0.02], ['Inyección', tI - 0.16]], { tam: 88 }); });
-rot('chispa', 'g', (h) => lista(h, [['Chispa retrasada', h.en('retrasando la chispa', 219) - 0.02], ['Combustible sin quemar', h.en('combustible sin quemar', 221) - 0.14]], { tam: 70, y: 996 }));
-rot('als', 'g', (h) => tit(h, 'Presión de soplado', h.en('la presión de soplado', 224) - 0.40));
-rot('castigo', 'g', (h) => { const tT = h.en('turbina y tuberías', 228) - 0.10, tU = h.en('tuberías', 229) - 0.10; h.velo('abajo', 0.88, 420, tT); fila(h, [['Turbina', tT], ['Tuberías', tU]], { tam: 92 }); });
-rot('G1', 'g', (h) => tit(h, 'Refrigeración', h.en('la refrigeración exigía', 232) - 0.02));
-rot('inter', 'g', (h) => { h.velo('izq', 0.6, 900, 0); columna(h, [[['Intercooler', 'aire-aire'], h.en('intercooler aire-aire', 236) - 0.02], [['Radiadores', 'inclinados'], h.en('radiadores inclinados', 238) - 0.10]], { y: 893, tam: 66 }); });
-rot('aceite', 'c', (h) => { const t1 = h.en('refrigeración de aceite', 240) - 0.02, t2 = h.en('cárter trabajado', 241) - 0.12; [['Refrigeración', 640, t1], ['de aceite', 712, t1 + 0.10], ['Cárter', 818, t2], ['trabajado', 890, t2 + 0.10]].forEach(([q, y, t0]) => h.rotulo(q, 1308, y, { t0, tam: 62 })); });
-rot('evacua', 'g', (h) => tit(h, 'Evacuación térmica', h.en('evacuación térmica', 243) - 0.05));
+rot('abre', 'g', (h) => tit(h, 'El corazón del Raptor T1+', h.en('el corazón que') - 0.10));
+rot('coyote', 'g', (h) => tit(h, 'Ford Coyote V8', h.en('Ford Coyote V8') - 0.10, { tam: 104, sub: 'Atmosférico, 5,0 litros', ts: h.en('atmosférico de 5,0') - 0.05 }));
+rot('ocho', 'c', (h) => tit(h, 'Ocho cilindros atmosférico', h.en('ocho cilindros atmosférico') - 0.10));
+rot('sobra', 'c', (h) => lista(h, [['Intercoolers', h.en('los intercoolers de') - 0.10], ['Tuberías de sobrealimentación', h.en('las tuberías de') - 0.10], ['Válvulas de descarga', h.en('las válvulas de') - 0.10], ['Carga térmica extrema', h.en('la carga térmica') - 0.10]], { tam: 62, tacha: 0.95 }));
+vid(1301, (h) => h.cifra('40', MG, 940, { t0: h.en('cuarenta grados') - 0.10, uni: '°C', tam: 190, tamU: 0.44 }));
+rot('lineal', 'g', (h) => { lineal(h, 190, 800, 900, 250, 0.05); h.rotulo('Par completamente lineal', MG, 1000, { t0: h.en('completamente lineal') - 0.70, tam: 76 }); });
+vid(3765, (h) => tit(h, 'Precisión milimétrica', 0.05));
+rot('instante', 'g', (h) => tit(h, 'Respuesta instantánea', h.en('respuesta instantánea') - 0.05, { sub: 'Sin turbo lag', ts: h.en('sin turbo lag') - 0.45 }));
+rot('tiempos', 'c', (h) => tit(h, 'Categoría Ultimate', h.en('la categoría Ultimate') - 0.10, { sub: 'Equilibrio de rendimiento de la FIA', ts: h.en('sistema de equilibrio') - 0.05, tv: h.en('sistema de equilibrio') }));
+rot('potencia', 'c', (h) => { const t0 = h.en('los 360 caballos') - 0.05; h.cifra(Math.round(360 * pe(h.u, t0, t0 + 1.1, cur.su)), MG, 600, { t0, fin: '360', uni: 'CV', tam: 270, tamU: 0.30, sub: 'A 5.250 rpm', tamSub: 60, ts: h.en('a 5.250 revoluciones') - 0.05 }); });
+rot('parMotor', 'g', (h) => { const t0 = h.en('de 540 newton-metro') - 0.05; h.cifra(Math.round(540 * pe(h.u, t0, t0 + 1.1, cur.su)), MG + 10, 600, { t0, fin: '540', uni: 'Nm', tam: 270, tamU: 0.30, sub: 'A 4.250 rpm', tamSub: 60, ts: h.en('a 4.250 revoluciones') - 0.05 }); });
+rot('musculo', 'c', (h) => tit(h, 'Músculo constante', 0.06, { d: 0.42 }));
+rot('radiadores', 'b', (h) => tit(h, 'Refrigeración sobredimensionada', 0.0, { d: 0.38, tam: 80 }));
+rot('cojinetes', 'c', (h) => tit(h, 'Supervivencia mecánica', h.en('supervivencia mecánica') - 0.35, { d: 0.5 }));
+vid(4439, (h) => tit(h, 'A plena carga', h.en('a plena carga') - 0.10));
 
 // ═════ transmisión
-rot('tren', 'g', (h) => tit(h, 'Transmisión', h.en('La transmisión', 247) - 0.02, { tam: 104 }));
-rot('mecanico', 'c', (h) => { const tW = h.en('World Rally Cars', 250) - 0.10, tA = h.en('de la era', 250) + 0.25, tD = h.en('diferenciales mecánicos', 252) - 0.24; texto(h.c, 'World Rally Cars', MG, 850, no(50, 460), h.k.tx, pr(h.u, tW, tW + 0.75), h.sal(tD), { esp: 0 }); h.rotulo('2011 – 2016', MG, Y1, { t0: tA, t1: tD, tam: 104 }); h.rotulo('Diferenciales mecánicos', MG, Y1, { t0: tD + 0.04, tam: 88 }); });
-rot('tres', 'g', (h) => { const { u } = h, { t3, tE } = A5.tTres, z = 0.045; const L = [[DD, 'Delantero', [-60, 190]], [DC, 'Central', [70, 250]], [DT, 'Trasero', [-90, 210]]]; L.forEach(([p, s, d], i) => h.llamada([p[0], p[1], p[2] + z], d, s, { t0: t3 + i * 0.30, tam: 48, rep: 26, lado: i === 1 ? 1 : -1 })); tit(h, 'Control electrónico', tE - 0.10, { arriba: 1, v: 0.7 }); });
-rot('hidro', 'c', (h) => tit(h, 'Gestión hidráulica', h.en('gestión hidráulica', 264) - 0.36, { v: 0 }));
-rot('reparto', 'c', (h) => { const { u } = h, t0 = h.en('50/50', 267) - 0.12, tR = h.en('reparto base', 265) - 0.05; const p = h.P([1.20, 0, 0.35]); h.cifra('50/50', p[0], p[1] - 78, { t0, tam: 176, al: 'c' }); const a = h.P([0.6, 0, 0.35]), b = h.P([1.9, 0, 0.35]), l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(a[1] - b[1]) / l, (b[0] - a[0]) / l], d = 100 + 170 * Math.abs(n[0]); texto(h.c, 'Reparto base', p[0] + n[0] * d, p[1] + n[1] * d + 28, no(52, 460), h.k.tx, pr(u, tR, tR + 0.75), 0, { al: 'c', esp: 0 }); }); // siempre al lado de la transmisión, gire como gire el coche
-rot('embrague', 'g', (h) => tit(h, 'Embrague multidisco de carbono', h.en('embrague multidisco', 271) - 0.20, { tam: 76 }));
-rot('cajaJunto', 'g', (h) => { const tC = h.en('caja secuencial', 273) - 0.05, tX = h.en('desarrollada', 275) - 0.05; tit(h, 'Caja secuencial', tC, { sub: 'Desarrollada con Xtrac', ts: tX, l: 460 }); });
-rot('marchas', 'c', (h) => { const { t5, t6 } = A5.tVel, tV = h.en('velocidades', 281) - 0.05, y = 962; h.velo('abajo', 0.8, 420, t5 - 0.1); h.cifra('5', MG, y, { t0: t5 - 0.10, tam: 190 }); const F = ex(190, 640), a5 = ancho(h.c, '5', F) + 54, ao = ancho(h.c, 'o', se(80, 560)) + 54; texto(h.c, 'o', MG + a5, y, se(80, 560), h.k.tx, pr(h.u, t6 - 0.25, t6 + 0.3), 0, {}); h.cifra('6', MG + a5 + ao, y, { t0: t6 - 0.10, tam: 190 }); texto(h.c, 'velocidades', MG + a5 + ao + ancho(h.c, '6', F) + 60, y, se(76, 600), h.k.tx, pr(h.u, tV, tV + 0.7), 0, {}); });
-rot('leva', 'g', (h) => { const tA = h.en('accionamiento hidráulico', 284) - 0.10, tD = h.en('detrás del volante', 285) - 0.10; lista(h, [['Accionamiento hidráulico', tA], ['Detrás del volante', tD]], { tam: 74 }); });
-rot('bloqueo', 'g', (h) => tit(h, 'Grado de bloqueo', h.en('grado de bloqueo', 290) - 0.10));
-rot('curva', 'g', (h) => { const tR = h.en('rotación rápida', 291) - 0.10, { tTr } = A5.tCur; releva(h, [['Rotación rápida', tR], ['Tracción limpia', tTr - 0.02]]); });
+rot('caja', 'c', (h) => tit(h, 'Caja secuencial SADEV', h.en('secuencial SADEV') - 0.40, { sub: 'Seis velocidades', ts: h.en('seis velocidades') - 0.65 }));
+rot('integral', 'c', (h) => tit(h, 'Tracción integral 4x4', h.en('tracción integral') - 0.10));
+rot('terrenos', 'g', (h) => { h.velo('abajo', 0.88, 400, A5.tAs - 0.9); fila(h, [['Asfalto', A5.tAs - 0.9], ['Arena suelta', A5.tAr - 0.12], ['Roca volcánica', A5.tRo - 0.10]], { tam: 72, baja: 0.55 }); });
+rot('tresDif', 'c', (h) => tit(h, 'Tres diferenciales autoblocantes', h.en('tres diferenciales autoblocantes') - 0.25, { tam: 82, t1: h.D - 0.02, tv1: h.D }));
+rot('rampas', 'c', (h) => releva(h, [['Simplicidad mecánica', h.en('simplicidad mecánica') - 0.10], ['Sin diferenciales activos', h.en('diferenciales activos') - 0.15, 'Restringidos por la normativa FIA']], { y: 922 }));
+seguido([3855, 3814], 'Polvo y vibración', P('polvo y vibración') - 0.15, P('polvo y vibración') + 2.2);
 
 // ═════ suspensión
-rot('mcpherson', 'g', (h) => { const tM = h.en('McPherson', 305) - 0.10, tB = h.en('brazos inferiores', 304) - 0.10, tU = h.en('muelles helicoidales', 304) - 0.10; h.velo('arriba', 0.6, 300, tM); fila(h, [['McPherson', tM], ['Brazos inferiores', tB], ['Muelles helicoidales', tU]], { y: 158, tam: 55, baja: 0.62 }); });
-rot('huella', 'c', (h) => { columna(h, [[['Huella', 'controlada'], h.en('la huella', 312) - 0.02]], { x: 1340, y: 250, tam: 72 }); lista(h, [['Gravilla rota', h.en('gravilla rota', 314) - 0.10], ['Asfalto abrasivo', h.en('asfalto abrasivo', 315) - 0.10]], { x: 1340, y: 512, tam: 48, v: 0 }); });
-rot('amortiguador', 'g', (h) => tit(h, 'Depósito externo', h.en('depósitos externos', 317) - 0.10, { sub: 'Alta capacidad', ts: h.en('alta capacidad', 318) - 0.40, l: 460 }));
-rot('barra', 'c', (h) => columna(h, [[['Barra', 'estabilizadora'], h.en('barras estabilizadoras', 319) - 0.05]], { x: 640, y: 300, tam: 76 })); // en el hueco entre los dos amortiguadores
-rot('foto_mando', 'g', (h) => tit(h, 'Regulación desde el habitáculo', h.en('regulación desde', 321) - 0.02, { tam: 78 }));
-rot('J1', 'g', (h) => tit(h, 'Soluciones activas en asfalto', h.en('soluciones activas', 324) - 0.05, { tam: 80 }));
-rot('recorrido', 'c', (h) => { const { u } = h, t0 = h.en('el recorrido', 330) - 0.10, a = pe(u, t0, t0 + 0.7, cur.es), y = -0.80; const A = h.P([0.52, y, 0.305 + A6.RT / 2]), B = h.P([0.52, y, 0.305 - A6.RT / 2]), m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; if (a > 0) { const p = [mez(m[0], A[0], a), mez(m[1], A[1], a)], q = [mez(m[0], B[0], a), mez(m[1], B[1], a)]; h.linea([p, q], ROC, 6); const f = pr(a, 0.5, 0.9), n = [B[0] - A[0], B[1] - A[1]]; h.punta(p, [-n[0], -n[1]], ROC, 30, f); h.punta(q, n, ROC, 30, f); } tit(h, 'Recorrido', t0 + 0.05, { v: 0, tam: 76 }); });
-rot('salto', 'g', (h) => fila(h, [['Finlandia', h.en('Finlandia', 336) - 0.12], ['Rally Acrópolis', h.en('Rally Acrópolis', 337) - 0.12]], { tam: 92 }));
+rot('foto_fox', 'g', (h) => tit(h, 'La suspensión', h.en('es la suspensión') - 0.05, { tam: 104 }));
+rot('triangulo', 'c', (h) => tit(h, 'Doble triángulo', h.en('doble triángulo') - 0.70, { sub: 'Suspensión independiente', ts: h.en('doble triángulo') - 0.80 }));
+rot('ejes', 'c', (h) => tit(h, 'Desarrollada junto a FOX', h.en('desarrollado junto a') - 0.30));
+rot('dos', 'g', (h) => tit(h, 'Dos amortiguadores por rueda', h.en('dos amortiguadores') - 0.10));
+rot('deposito', 'c', (h) => releva(h, [['Depósitos externos', h.en('depósitos externos') - 0.10], ['Compresión y rebote', h.en('compresión y rebote') - 0.55]]));
+rot('recorrido', 'g', (h) => { const { u, k } = h, t0 = h.en('350 milímetros') - 0.75, y = -1.32, x = 0, A = [x, y, 0.457 - 0.200], B = [x, y, 0.457 + 0.150]; h.cota(A, B, [0, 0, 0], '', { t0 }); const z = h.P([x, y, 0.457 + A5.RECO(u)]), a = pe(u, t0 + 0.3, t0 + 0.8); if (a > 0) { const c = h.c; c.save(); c.globalAlpha *= a; c.fillStyle = '#ffffff'; c.beginPath(); c.arc(z[0], z[1], 12, 0, 7); c.fill(); c.restore(); } tit(h, '350 mm de recorrido útil', h.en('350 milímetros') - 0.10); });
+rot('aceite', 'c', (h) => releva(h, [['Disipar energía térmica', h.en('la energía térmica') - 0.30], ['Cientos de veces por minuto', h.en('cientos de veces') - 0.10], ['Aceite sin ebullición', h.en('el aceite entre') - 0.10]]));
+seguido([9337, 9247], 'Puesta a punto específica', P('la puesta a punto específica') + 0.35, null);
+rot('piedras', 'a', (h) => tit(h, 'Zonas rápidas de piedra', h.en('en zonas rápidas') - 0.05));
+
+// ═════ neumáticos, medidas y depósito
+rot('neumatico', 'c', (h) => { const t0 = h.en('de 37 pulgadas') - 0.05, t1 = h.en('unos neumáticos BFGoodrich') + 0.05; h.cifra('37', MG, 600, { t0, uni: 'pulgadas', tam: 226, tamU: 0.26, sub: 'Neumáticos BFGoodrich', tamSub: 48, ts: t1 }); });
+rot('llanta', 'c', (h) => { const t0 = h.en('de 17 pulgadas') - 0.05, t1 = h.en('aluminio reforzado') - 0.10; h.cifra('17', MG, 600, { t0, uni: 'pulgadas', tam: 226, tamU: 0.26, sub: 'Aluminio reforzado', tamSub: 48, ts: t1 }); });
+// Cotas sobre el propio coche: altura libre, anchura, longitud y ángulo de ataque
+const tangente = (u) => { const m = A6.cajaM(u).m, C = ap(m, [-0.628, -0.538, 0.654]), R = 0.467; let a = 30, b = 89; for (let i = 0; i < 40; i++) { const g = (a + b) / 2, q = (g * Math.PI) / 180; if (-C[0] * Math.sin(q) + (R - C[2]) * Math.cos(q) < R) a = g; else b = g; } const q = (a * Math.PI) / 180; return { g: a, C, G: [C[0] + C[2] / Math.tan(q), 0] }; }; // recta que roza el neumático y la barra delantera: su ángulo con el suelo
+rot('medidas', 'c', (h) => { const { u } = h, t1 = h.en('altura libre al') + 0.35, e1 = A6.tAn - 0.38, t2 = h.en('de 2.300 milímetros') - 0.45, e2 = A6.tLa - 0.28, t3 = h.en('de 459 centímetros') - 0.20, e3 = A6.tAt - 0.25, t4 = A6.tAt + 0.55, t5 = h.en('a los 70 grados') - 0.20;
+  if (u < e1) h.cota([1.66, -1.02, 0], [1.66, -1.02, 0.40], [0, 0, 0], '400 mm', { t0: t1, t1: e1, tam: 84, al: 'd', dx: -36, dy: 30 }); else if (u < e2) h.cota([-0.10, -1.15, 0], [-0.10, 1.15, 0], [-0.85, 0, 0], '2.300 mm', { t0: t2, t1: e2, tam: 104, dy: 112 }); else if (u < e3) h.cota([-0.666, -1.15, 0], [3.952, -1.15, 0], [0, -0.75, 0], '459 cm', { t0: t3, t1: e3, tam: 104, dy: 112 });
+  else if (u > t4) { const { g, C, G } = tangente(u), y = -1.16, q = (g * Math.PI) / 180, p = (r) => h.P([G[0] - Math.cos(q) * r, y, Math.sin(q) * r]), k = pe(u, t4, t4 + 0.7, cur.es); const O = h.P([G[0], y, 0]); h.linea([O, h.P([G[0] - 1.05 * k, y, 0])], h.k.ac, 4); h.trazo([O, p(1.28)], k, h.k.ac, 4); h.arco([G[0], y, 0], [-1, 0, 0], [0, 0, 1], 0, g, h.k.ac, 5, 1, pe(u, t4 + 0.35, t4 + 1.05, cur.es) , 0.62); h.cifra('> 70°', MG + 8, 470, { t0: t5, tam: 186, sub: 'Ángulo de ataque', tamSub: 52, ts: t4 + 0.1 }); } });
+rot('pared', 'a', (h) => tit(h, 'Arena casi vertical', h.en('arena casi verticales') - 0.10, { arriba: 1 }));
+seguido([3623, 1687], 'Etapas maratón', P('etapas maratón') - 0.25, null);
+rot('tanque', 'c', (h) => { const t0 = h.en('de 520 litros') - 0.05; h.velo('abajo', 0.88, 460, t0 - 0.6); h.cifra(Math.round(520 * pe(h.u, t0, t0 + 1.1, cur.su)), MG, 912, { t0, fin: '520', uni: 'litros', tam: 210, tamU: 0.32, sub: 'Depósito de combustible', tamSub: 44, ts: h.en('un depósito de') - 0.05 }); });
+rot('centro', 'c', (h) => releva(h, [['Ubicación central y baja', h.en('ubicación central y') - 0.05], ['Depósito lleno', A6.tSal - 0.05], ['En reserva', A6.tLle + 0.15]]));
 
 // ═════ frenos
-rot('K1', 'g', (h) => { const t0 = h.en('1.230', 339) - 0.12; h.velo('abajo', 0.88, 430, t0); h.cifra('1.230', MG, Y1, { t0, uni: 'kg', tam: 176, tamU: 0.42 }); });
-rot('freno355', 'c', (h) => h.cifra('355', 1424, 590, { t0: A6.t355 - 0.10, uni: 'mm', tam: 126, tamU: 0.40, sub: 'Discos ventilados', tamSub: 48, ts: h.en('discos ventilados', 345) + 0.05 }));
-rot('pinza', 'g', (h) => { tit(h, 'Pinza monobloque de aluminio', h.en('pinzas monobloque', 351) - 0.05, { tam: 76, y: 912, l: 480 }); fila(h, [['Múltiples pistones', h.en('múltiples pistones', 353) - 0.12], ['Refrigeración dedicada', h.en('refrigeración dedicada', 354) - 0.12]], { tam: 52, y: 996 }); });
-rot('freno300', 'c', (h) => { h.cifra('300', MG, 590, { t0: A6.t300 - 0.10, t1: A6.tCab - 0.10, uni: 'mm', tam: 134, tamU: 0.40, sub: 'En tierra', tamSub: 50, ts: A6.t300 + 0.20 }); columna(h, [[['Llantas', 'de quince', 'pulgadas'], h.en('llantas reforzadas', 361) - 0.10], [['Mayor', 'perfil', 'de goma'], A6.tGo - 0.10]], { x: 1470, y: 220, tam: 60 }); });
-rot('mando', 'g', (h) => tit(h, 'Repartidor de frenada', h.en('repartidor de frenada', 364) + 0.10, { v: 0.92 }));
-// Reparto entre ejes: la fuerza que recibe cada bomba, en flechas que crecen y menguan con el mando
-rot('balanza', 'g', (h) => { const { u } = h, tE = h.en('entre ejes', 367) - 0.10, b = A6.BAL(u); [['Eje trasero', 1 - b, 0.0375, '#f2f4f6'], ['Eje delantero', b, -0.0375, RO]].forEach(([s, k, y3, col], i) => { const t0 = tE + (1 - i) * 0.18, a = pe(u, t0 + 0.05, t0 + 0.75, cur.es), p = h.P([0.004, y3, 0.070]), x = 1418; h.rotulo(s, x, p[1] + 18, { t0, tam: 50, peso: 640 }); flecha2(h, [x - 34, p[1]], [x - 34 - (470 * k - 60) * a, p[1]], col, 11, pr(a, 0, 0.3)); }); });
+rot('disco', 'g', (h) => { const t0 = h.en('de 355 milímetros') - 0.05; h.velo('izq', 0.5, 900, h.en('frenos Alcon') - 0.10); h.rotulo('Frenos Alcon', MG, 330, { t0: h.en('frenos Alcon') - 0.10, tam: 76 }); h.cifra('355', MG, 640, { t0, uni: 'mm', tam: 236, tamU: 0.32, sub: 'Discos ventilados en ambos ejes', tamSub: 46, ts: h.en('discos ventilados') - 0.05 }); });
+rot('pinza6', 'c', (h) => tit(h, 'Seis pistones', h.en('de seis pistones') - 0.10, { sub: 'Pinza monobloque', ts: h.en('pinzas monobloque') - 0.05, tv: h.en('pinzas monobloque') }));
+rot('fading', 'g', (h) => releva(h, [['Resistencia al fading', h.en('resistencia al fading') - 0.28], ['Refrigeración estudiada', h.en('una refrigeración muy') - 0.05]]));
+seguido([659, 6695], 'Barro y arena abrasiva', P('el barro o') - 0.15, null);
 
-// ═════ carrocería
-rot('musculo', 'g', (h) => tit(h, 'Paragolpes ensanchados', h.en('paragolpes ensanchados', 373) - 0.05, { tam: 80, y: 1000, v: 0.7 }));
-rot('frente', 'g', (h) => { tit(h, 'Radiadores y frenos', h.en('radiadores y frenos', 383) - 0.45, { arriba: 1, v: 0.6 }); });
-rot('calor', 'c', (h) => columna(h, [[['Evacuar', 'el calor'], h.en('evacuar el calor', 385) - 0.02]], { y: YA, tam: 70 })); // en dos líneas, para no cruzarse con el aire caliente
-rot('ala', 'g', (h) => tit(h, 'Apoyo aerodinámico', h.en('generar apoyo', 387) - 0.02, {}));
-rot('derrape', 'c', (h) => { const { u } = h, t0 = h.en('ángulo de derrape', 392) - 0.15, g = A7.GUI7(u), O = [1.12, 0, 1.2], a = pe(u, t0 - 0.35, t0 + 0.45, cur.es), L = 2.62; const Q = (an, l) => h.P([O[0] - l * Math.cos((an * Math.PI) / 180), O[1] - l * Math.sin((an * Math.PI) / 180), O[2]]); if (a > 0) { const O0 = h.P(O), A = Q(0, L * a), B = Q(g, L * a); h.linea([O0, A], 'rgba(20,24,30,.85)', 4, 1, [18, 12]); h.linea([O0, B], ROC, 6); const n = 30, r = 2.30, pts = []; for (let i = 0; i <= n; i++) pts.push(Q(mez(0, g, i / n), r)); h.trazo(pts, pr(a, 0.5, 1), ROC, 6); } h.rotulo('Ángulo de derrape', MG, 990, { t0, tam: 70 }); });
-
-// ═════ pilotos
-rot('foto_temporada2000G', 'g', (h) => tit(h, 'Marcus Grönholm', 0.10, { tam: 104 }));
-rot('heroe', 'r', (h) => { const tA = h.en('2000', 415) - 0.12, tB = h.en('rematando', 415) - 0.05; h.velo('abajo', 0.62, 470, h.en('primer título', 413) - 0.05); [['2000', 'Primer título', MG, tA, h.en('primer título', 413) - 0.05], ['2002', 'Segundo título', 940, tB, tB + 0.10]].forEach(([n, s, x, t0, ts], i) => { const op = i ? 1 : mez(1, 0.62, pe(h.u, tB - 0.05, tB + 0.4)); h.cifra(n, x, 908, { t0, tam: 200, peso: 740, op }); texto(h.c, s, x, 984, no(50, 460), h.k.tx, pr(h.u, ts, ts + 0.7), 0, { esp: 0, op }); }); });
-rot('madurez', 'g', (h) => lista(h, [['Madurez electrónica', h.en('madurez electrónica', 419) - 0.05], ['y aerodinámica', h.en('aerodinámica', 420) - 0.15]], { tam: 72, y: 1004, baja: 1 }));
-rot('N1', 'g', (h) => { const t0 = h.en('Cataluña', 436) - 0.12; h.velo('abajo', 0.9, 420, t0); fila(h, [['Cataluña', t0], ['San Remo', h.en('San Remo', 437) - 0.12], ['Córcega', h.en('Córcega', 438) - 0.24]], { tam: 92 }); });
-rot('foto_auriol', 'g', (h) => tit(h, 'Didier Auriol', 0.10, { tam: 104, sub: 'Veteranía y consistencia', tamSub: 46, ts: h.en('veteranía', 441) - 0.55, l: 480 }));
-rot('foto_rovanpera2', 'g', (h) => tit(h, 'Harri Rovanperä', h.en('Harri', 444) - 0.10, { tam: 104, sub: 'Puntos de constructores', tamSub: 46, ts: h.en('suma de puntos', 446) - 0.30, l: 480 }));
+// ═════ habitáculo y equipo
+rot('habita', 'g', (h) => tit(h, 'Dentro del habitáculo', h.en('dentro del habitáculo') - 0.42));
+seguido([946, 977], 'Carlos Sainz', P('Carlos Sainz afronta') - 0.02, null, { tam: 104, d: 0.5 });
+rot('copiloto', 'c', (h) => tit(h, 'Dani Oliveras', A7.tDa - 0.05, { tam: 104, sub: 'Copiloto', ts: h.en('como copiloto') - 0.05 }));
+rot('foto_dupla', 'g', (h) => tit(h, 'Carlos Sainz y Dani Oliveras', 0.0, { tam: 76, d: 0.45 }));
+vid(3886, (h) => tit(h, 'Mundial 2026', h.en('Mundial 2026') - 0.10));
+rot('notas', 'g', (h) => lista(h, [['Ritmo de notas', h.en('ritmo de notas') - 0.10], ['Navegación', A7.tNav - 0.10], ['Gestión mecánica', A7.tGes - 0.25]], { tam: 68, v: 0.97, l: 700, baja: 0.7 }));
+seguido([6060, 9489], 'Cinco Raptor T1+ en pista', P('cinco Raptor T1+', 430) - 0.12, null);
+rot('foto_nasser', 'g', (h) => tit(h, 'Nasser Al-Attiyah', 0.35, { d: 0.5, sub: 'Junto a Carlos Sainz', ts: 0.50 }));
+vid(1050, (h) => tit(h, 'Mattias Ekström', 0.0, { d: 0.36 })); vid(789, (h) => tit(h, 'Nani Roma', 0.04, { d: 0.42 }));
+rot('reglajes', 'g', (h) => releva(h, [['Recopilar datos', h.en('recopilar datos') - 0.60], ['Comparar reglajes', A7.tCm - 0.10], ['Acelerar la puesta a punto', A7.tAc - 0.10]]));
 
 // ═════ final
-rot('recap', 'g', (h) => { const [tMt, tTr, tCh, tPl] = A7.RCH; const tP = h.en('precisión quirúrgica', 466) - 0.10; lista(h, [['Motor turbo inclinado', tMt - 0.08], ['Electrónica de tracción', tTr - 0.08], ['Chasis corto', tCh - 0.08]], { tam: 58, y: 1004, t1: tP - 0.30 }); h.rotulo('Precisión quirúrgica', MG, Y1, { t0: tP, tam: 92 }); });
+rot('conjunto', 'g', (h) => tit(h, 'Ford Raptor T1+', h.en('Ford Raptor T1+') - 0.10, { tam: 108, sub: 'Dakar 2027', ts: h.en('este Dakar 2027') - 0.05, t1: h.en('No han intentado') + 0.6, tv1: h.en('No han intentado') + 0.6 }));
+rot('repaso', 'c', (h) => releva(h, [['Chasis T45 indestructible', h.en('chasis T45 indestructible') - 0.10], ['Conjunto aligerado', A7.tLg - 0.05], ['Suspensión FOX afinada', A7.tFx - 0.05], ['V8 atmosférico de cinco litros', h.en('un V8 atmosférico') - 0.10]]));
+rot('fin', 'g', cierre);

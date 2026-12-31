@@ -1,9 +1,10 @@
 // Dibujo 2D del montaje: textos con máscara, llamadas, cotas en perspectiva, cifras y la transición de corte. Todo depende solo del tiempo que se le pasa.
-import { W, H, P } from './linea.js'; import { sat, mez, pr, cur, pe } from './curvas.js'; import { V as Ve } from './motor3.js';
+import { W, H, P, crudo } from './linea.js'; import { sat, mez, pr, cur, pe } from './curvas.js'; import { V as Ve } from './motor3.js';
 export const MG = 120; // margen
-export const RO = '#f02d36', ROC = '#c4101a', PLA = '#cdd2d8'; // rojo sobre oscuro, rojo sobre claro y plata: los tres colores del coche
-// g: estudio grafito, c: estudio claro, r: estudio rojo
-export const TONO = { g: { tx: '#ffffff', sub: '#c9ced4', li: 'rgba(255,255,255,.80)', ac: RO, pu: 'rgba(14,17,21,.72)', v: '14,17,21' }, c: { tx: '#14181e', sub: '#3b424b', li: 'rgba(20,24,30,.72)', ac: ROC, pu: 'rgba(255,255,255,.88)', v: '228,230,232' }, r: { tx: '#ffffff', sub: '#ffe3e2', li: 'rgba(255,255,255,.88)', ac: '#ffffff', pu: 'rgba(84,3,8,.74)', v: '98,3,9' } };
+// Colores del coche: el azul de la carrocería, el blanco de sus ondas y el rojo de las letras de la parrilla. AZ y RO van sobre oscuro; AZC y ROC, sobre claro
+export const AZ = '#6da0ff', AZC = '#0c3fa3', RO = '#ff4a4e', ROC = '#c5161d', BL = '#ffffff';
+// g: estudio grafito y vídeo, c: estudio claro, b: estudio azul, a: estudio arena
+export const TONO = { g: { tx: '#ffffff', sub: '#cdd3da', li: 'rgba(255,255,255,.82)', ac: AZ, pu: 'rgba(12,15,20,.74)', v: '12,15,20' }, c: { tx: '#10151d', sub: '#39414b', li: 'rgba(16,21,29,.74)', ac: AZC, pu: 'rgba(255,255,255,.90)', v: '224,228,232' }, b: { tx: '#ffffff', sub: '#dbe6ff', li: 'rgba(255,255,255,.88)', ac: '#ffffff', pu: 'rgba(5,18,52,.78)', v: '6,22,62' }, a: { tx: '#1a120b', sub: '#4b3825', li: 'rgba(26,18,11,.76)', ac: AZC, pu: 'rgba(255,248,238,.92)', v: '240,219,192' } };
 // Tipografía: Archivo, con su eje de anchura. «ex» ancha y en cursiva para titulares y cifras, como el número del coche; «se» algo ancha para llamadas; «no» normal para el texto de apoyo
 const F_ = (e, it = '') => (p, w) => ({ f: `${it}${w} ${p}px Archivo`, e, p }); export const ex = (p, w = 700) => F_('expanded', 'italic ')(p, w), re = (p, w = 660) => F_('expanded')(p, w), se = (p, w = 560) => F_('semi-expanded')(p, w), no = (p, w = 420) => F_('normal')(p, w);
 export const fija = (c, F, esp = 0) => { c.font = F.f; c.fontStretch = F.e; c.letterSpacing = esp + 'px'; };
@@ -19,7 +20,7 @@ export function texto(c, s, x, y, F, col, ent, sal = 0, o = {}) {
 // Contexto de un plano: tiempo local, proyección con la cámara del propio plano y los dibujos ya con su tono
 export class Hoja {
   constructor(c, o) { Object.assign(this, o); this.c = c; this.k = TONO[o.tono ?? 'g']; }
-  en(frag, desde, n) { return P(frag, desde, n) - (this.t - this.u); } // cuándo se dice algo, en tiempo local del plano
+  en(frag, desde, n) { const t0 = this.t - this.u; return P(frag, desde ?? Math.max(0, crudo(t0) - 0.4), n) - t0; } // cuándo se dice algo, en tiempo local del plano
   ent(t0, d = 0.6) { return pr(this.u, t0, t0 + d); } sal(t1, d = 0.28) { return t1 == null ? 0 : pr(this.u, t1 - d, t1); }
   linea(pts, col = this.k.li, g = 2, a = 1, disc = null) { if (a <= 0) return; const c = this.c; c.save(); c.globalAlpha *= a; c.strokeStyle = col; c.lineWidth = g; c.lineCap = disc ? 'butt' : 'round'; c.lineJoin = 'round'; if (disc) c.setLineDash(disc); c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke(); c.restore(); }
   // Trazo que se dibuja hasta la fracción r de su longitud
@@ -42,11 +43,12 @@ export class Hoja {
     if (Math.hypot(sA[0] - pA[0], sA[1] - pA[1]) > 4) for (const [p, s0] of [[pA, sA], [pB, sB]]) { const v = [s0[0] - p[0], s0[1] - p[1]], l = Math.hypot(...v) || 1, z = [s0[0] + (v[0] / l) * ext, s0[1] + (v[1] / l) * ext]; this.linea([p, [mez(p[0], z[0], e1), mez(p[1], z[1], e1)]], q, 1.8, 0.75); }
     const m = [(sA[0] + sB[0]) / 2, (sA[1] + sB[1]) / 2], a1 = [mez(m[0], sA[0], e2), mez(m[1], sA[1], e2)], b1 = [mez(m[0], sB[0], e2), mez(m[1], sB[1], e2)], n = [sB[0] - sA[0], sB[1] - sA[1]]; this.linea([a1, b1], q, 2.8); const f = pr(e2, 0.5, 0.85); if (f > 0) { this.punta(a1, [-n[0], -n[1]], q, 20, f); this.punta(b1, n, q, 20, f); } c.restore(); if (s) texto(c, s, m[0] + dx, m[1] + dy, F ?? ex(tam, 620), k.tx, pr(this.u, t0 + 0.30, t0 + 1.0), b, { al }); return m; }
   // Arco en 3D: centro, dos vectores del plano y ángulos en grados
-  arco(o3, ux, uy, a0, a1, col, g, a = 1, r = 1) { const n = 48, p = []; for (let i = 0; i <= n; i++) { const q = (mez(a0, a1, i / n) * Math.PI) / 180; p.push(this.P(Ve.add(o3, Ve.add(Ve.mul(ux, Math.cos(q)), Ve.mul(uy, Math.sin(q)))))); } this.trazo(p, r, col, g, a); return p; }
+  arco(o3, ux, uy, a0, a1, col, g, a = 1, r = 1, R = 1) { const n = 48, p = []; for (let i = 0; i <= n; i++) { const q = (mez(a0, a1, i / n) * Math.PI) / 180; p.push(this.P(Ve.add(o3, Ve.mul(Ve.add(Ve.mul(ux, Math.cos(q)), Ve.mul(uy, Math.sin(q))), R)))); } this.trazo(p, r, col, g, a); return p; }
   // Lista que se va llenando: cada línea entra con la voz y la anterior baja de intensidad
   lista(x, y, L, o = {}) { const { tam = 64, inter = 1.42, t1 = null, al = 'i' } = o; L.forEach(([t0, s, sub], i) => { const sig = L[i + 1]?.[0]; const q = sig == null ? 1 : mez(1, o.baja ?? 0.42, pe(this.u, sig - 0.1, sig + 0.4)); this.rotulo(s, x, y + i * tam * inter, { t0, t1, tam, sub, tamSub: tam * 0.5, al, op: q, peso: o.peso ?? 640 }); }); }
 }
 
-// ───── Transición de capítulo: la franja roja del coche cruza la pantalla con su filete de plata y deja detrás el plano siguiente. dir: 1 hacia la derecha, −1 hacia la izquierda
-export const corte = (c, p, A, B, dir = 1) => { const an = 0.30, g = (q) => cur.es(sat(q)), x0 = -H * an * 0.5 - 60, x1 = W + H * an * 0.5 + 60, pos = (k) => (dir > 0 ? mez(x0, x1, k) : mez(x1, x0, k)), del = pos(g(p * 1.22)), tra = pos(g((p - 0.18) * 1.22)); const X = (q, y) => q + (H / 2 - y) * an; const lado = (q, s) => { c.beginPath(); c.moveTo(X(q, -10), -10); c.lineTo(X(q, H + 10), H + 10); c.lineTo(s * 4000, H + 10); c.lineTo(s * 4000, -10); c.closePath(); }; const banda = (a, b, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(X(a, -10), -10); c.lineTo(X(b, -10), -10); c.lineTo(X(b, H + 10), H + 10); c.lineTo(X(a, H + 10), H + 10); c.fill(); };
-  A(); c.save(); lado(tra, -dir); c.clip(); B(); c.restore(); if (Math.abs(del - tra) > 1) { banda(tra, del, '#d8141f'); banda(del, del + dir * 16, '#e9ecef'); banda(tra - dir * 7, tra, '#e9ecef'); } };
+// ───── Transición de capítulo: las ondas del capó cruzan la pantalla, azul oscuro, blanco y azul, y dejan detrás el plano siguiente. dir: 1 hacia la derecha, −1 hacia la izquierda
+export const corte = (c, p, A, B, dir = 1) => { const an = 0.30, g = (q) => cur.es(sat(q)), x0 = -H * an * 0.5 - 120, x1 = W + H * an * 0.5 + 120, pos = (k) => (dir > 0 ? mez(x0, x1, k) : mez(x1, x0, k)), del = pos(g(p * 1.22)), tra = pos(g((p - 0.18) * 1.22)); const X = (q, y) => q + (H / 2 - y) * an + Math.sin((y / H) * Math.PI * 1.15 + 0.35) * 46; const N = 40; const filo = (q, abre) => { for (let i = 0; i <= N; i++) { const y = -10 + ((H + 20) * i) / N; if (i || !abre) c.lineTo(X(q, y), y); else c.moveTo(X(q, y), y); } }; const vuelta = (q) => { for (let i = N; i >= 0; i--) { const y = -10 + ((H + 20) * i) / N; c.lineTo(X(q, y), y); } };
+  const lado = (q, s) => { c.beginPath(); filo(q, true); c.lineTo(s * 4000, H + 10); c.lineTo(s * 4000, -10); c.closePath(); }; const banda = (a, b, col) => { c.fillStyle = col; c.beginPath(); filo(a, true); vuelta(b); c.closePath(); c.fill(); };
+  A(); c.save(); lado(tra, -dir); c.clip(); B(); c.restore(); const an2 = Math.abs(del - tra); if (an2 > 1) { const k = Math.min(1, an2 / 420), q = (d) => mez(tra, del, d); banda(tra, del, '#0c1b4a'); banda(q(0), q(0.46), '#0f49cc'); banda(q(0.46), q(0.46) + dir * 34 * k, '#ffffff'); banda(q(0.72), q(0.72) + dir * 15 * k, '#ffffff'); banda(del - dir * 10 * k, del, '#1552d8'); banda(tra - dir * 5, tra + dir * 5 * k, '#ffffff'); } };
