@@ -13,7 +13,7 @@ static float bloque(V p) { float ay = std::fabs(p.y); static const Cont cart({ {
     float co = std::fabs(dc(p.x, x0)); b = un(b, in(in(q.y - 71, std::fabs(q.z - 168) - 34, 8), co - 30, 10), 8); d = un(d, b, 9); }
   { float r = h2(p.y, p.z - 34); float br = in(in(r - 196, std::fabs(p.x - 440) - 10, 3), -p.z - 74, 3); br = re(br, in(r - 172, 436 - p.x), 4); d = un(d, br, 7); for (int i = 0; i < 9; i++) { float a = (-30 + i * 30) * PI / 180; V2 c(186 * std::cos(a), 34 + 186 * std::sin(a)); float t = h2(p.y - c.x, p.z - c.y); d = un(d, in(t - 13, std::fabs(p.x - 436) - 14, 3), 4); d = re(d, t - 5.4f); } } // brida de la campana
   d = un(d, in(in(std::fabs(p.y) - 52, std::fabs(p.z - 134) - 8, 5), std::fabs(p.x - 226) - 214, 4), 8); // techo del valle
-  d = un(d, in(in(ay - 58, std::fabs(p.z - 110) - 34, 4), std::fabs(p.x - 226) - 219, 3), 6);
+  d = un(d, in(in(ay - 58, std::fabs(p.z - 152) - 66, 4), std::fabs(p.x - 226) - 219, 3), 6);
   // interior: bancada del cigüeñal, con tabiques en los apoyos
   float cav = un(h2(p.y, p.z) - 90, in(ay - 138, std::max(p.z - 8, -p.z - 90), 14), 12); float tab = std::fabs(dm(p.x)) - 11.5f; cav = in(cav, -tab, 5); cav = in(cav, std::fabs(p.x - 226) - 212, 4); d = re(d, cav, 3); d = re(d, in(ay - 74, p.z, 3), 1); d = re(d, h2(p.y, p.z) - 36.2f, 0.6f);
   for (float s : { 1.f, -1.f }) { V q = loc(p, s); float x0 = s > 0 ? 66 : 86; float xc = dc(p.x, x0), r = h2(xc, q.y); d = re(d, in(r - RB - 2.4f, 48 - q.z), 0.8f); // cilindros

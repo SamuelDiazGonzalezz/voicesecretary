@@ -1,26 +1,37 @@
-// Túnel de viento por cálculo: método de Boltzmann en red (D3Q19) sobre la forma del 206 WRC, con suelo móvil y ruedas girando.
+// Túnel de viento por cálculo: método de Boltzmann en red (D3Q19) sobre la forma del Raptor T1+, con suelo móvil y ruedas girando.
 // Uso: bin/tunel guiñada° pasos_previos pasos_media salida.bin
-#include "piezas/cuerpo.h"
+#include <vector>
+#include <array>
+#include <string>
+#include <cmath>
+#include <cstring>
+#include <algorithm>
+#include <cstdio>
 #include "malla.h"
 #include "obj/tunel_ispc.h"
 #include <chrono>
 #include <thread>
 #include <barrier>
-Piezas& registro() { static Piezas p; return p; }
+static const float PI = 3.14159265f; struct V { float x, y, z; V(float a = 0, float b = 0, float c = 0) : x(a), y(b), z(c) {} };
+template <class F> void paralelo(int n, F f) { for (int i = 0; i < n; i++) f(i); }
 static const int C[19][3] = { {0,0,0},{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1},{1,1,0},{-1,-1,0},{1,-1,0},{-1,1,0},{1,0,1},{-1,0,-1},{1,0,-1},{-1,0,1},{0,1,1},{0,-1,-1},{0,1,-1},{0,-1,1} };
 static float Wt(int i) { return i == 0 ? 1.f / 3 : i < 7 ? 1.f / 18 : 1.f / 36; } static int op(int i) { return i == 0 ? 0 : (i % 2 ? i + 1 : i - 1); }
 int main(int ac, char** av) {
-  float yaw = atof(av[1]) * PI / 180; int N0 = atoi(av[2]), N1 = atoi(av[3]); const char* out = av[4]; const float h = 32, U = ac > 5 ? atof(av[5]) : 0.06f, CS = 0.17f; const V o(-2900 + h / 2, -2304 + h / 2, h / 2); const int nx = 302, ny = 146, nz = 82; // con una capa de borde
+  float yaw = atof(av[1]) * PI / 180; int N0 = atoi(av[2]), N1 = atoi(av[3]); const char* out = av[4]; const float h = 40, U = ac > 5 ? atof(av[5]) : 0.06f, CS = 0.17f; const int nx = 250, ny = 152, nz = 92; const V o(-3000 + h / 2, -(ny - 2) / 2 * h + h / 2, h / 2); // con una capa de borde
   size_t N = (size_t)nx * ny * nz; const int sy = nx, sz = nx * ny; auto id = [&](int x, int y, int z) { return (size_t)z * sz + (size_t)y * sy + x; }; auto P = [&](int x, int y, int z) { return V(o.x + (x - 1) * h, o.y + (y - 1) * h, o.z + (z - 1) * h); };
   std::vector<uint8_t> S(N, 0); // 1 cuerpo, 2/3 rueda delantera/trasera, 9 borde
-  const Campo& c = cuerpo(); int nt = 4;
-  paralelo(nz, [&](int z) { for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) { size_t k = id(x, y, z); if (x == 0 || y == 0 || z == 0 || x == nx - 1 || y == ny - 1 || z == nz - 1) { S[k] = 9; continue; } V p = P(x, y, z); if (p.x < -960 || p.x > 3560 || std::fabs(p.y) > 1000 || p.z > 1480) continue; V q(p.x, std::fabs(p.y), p.z);
-    bool s = c(p) < 0 && p.z > 160; if (s) { float a = std::hypot(q.x - cz::AXF, q.z - cz::AZF), b = std::hypot(q.x - cz::AXT, q.z - cz::AZT); if (q.y > 600 && (a < cz::ARF || b < cz::ART)) s = false;
-      if (q.x < -560 && q.y < 540 && q.z > 186 && q.z < 380) s = false; if (q.x > -760 && q.x < -290 && q.y < 480 && q.z > 215 && q.z < 690) s = false; if (q.x > -480 && q.x < -300 && q.y < 480 && q.z > 420) s = false; if (q.x > -520 && q.x < -430 && q.y < 128 && q.z > 420) s = false; } // conducto: boca del paragolpes, radiadores y rejillas del capó
-    if (getenv("SINC")) continue; if (s) S[k] = 1; if (std::fabs(q.y - 757) < 108) { if (std::hypot(q.x, q.z - 306) < 306) S[k] = 2; else if (std::hypot(q.x - 2475, q.z - 306) < 306) S[k] = 3; } } });
-  if (!getenv("SINC")) for (const char* n : { "c_aleron", "c_labio", "c_espejosI", "c_espejosD" }) { Malla m; if (!m.lee(std::string("../build/mallas/") + n + ".msh")) { printf("falta %s\n", n); return 1; } for (int i = 0; i < m.nv(); i++) { int x = (int)std::floor((m.pos[i * 3] * 1000 - o.x) / h + 1.5f), y = (int)std::floor((m.pos[i * 3 + 1] * 1000 - o.y) / h + 1.5f), z = (int)std::floor((m.pos[i * 3 + 2] * 1000 - o.z) / h + 1.5f); if (S[id(x, y, z)] == 0) S[id(x, y, z)] = 1; } }
+  int nt = 4;
+  // Volumen macizo del coche: contorno lateral y altura de la carrocería tomados de las mallas reales; los pasos de rueda y los bajos quedan abiertos
+  const int GX = 130, GZ = 50, GY = 32; const float gr = 40; auto ix = [&](float v) { return (int)std::floor((v + 900) / gr); }; std::vector<float> anc(GX * GZ, 0), alt(GX * GY, 0);
+  for (const char* n : { "k_capo", "k_techo", "k_marco", "k_montante", "k_tapa", "k_puerta", "k_puertaI", "k_aleta", "k_garra", "k_flanco", "k_estribo", "k_negro", "k_luna", "k_vidrio", "k_vidrioI", "k_boca", "k_visera", "n_bisel", "n_tapaF", "n_barra" }) { Malla m; if (!m.lee(std::string("../build/mallas/") + n + ".msh")) { printf("falta %s\n", n); return 1; }
+    auto pone = [&](float x, float y, float z) { x *= 1000; y *= 1000; z *= 1000; int i = ix(x), k = (int)(z / gr), j = (int)(std::fabs(y) / gr); if (i < 0 || i >= GX || k < 0 || k >= GZ || j >= GY) return; anc[i * GZ + k] = std::max(anc[i * GZ + k], std::fabs(y)); alt[i * GY + j] = std::max(alt[i * GY + j], z); };
+    for (size_t t = 0; t + 2 < m.idx.size(); t += 3) { const float *A = &m.pos[m.idx[t] * 3], *B = &m.pos[m.idx[t + 1] * 3], *D = &m.pos[m.idx[t + 2] * 3]; float l = 0; for (int q = 0; q < 3; q++) l = std::max({ l, std::fabs(A[q] - B[q]), std::fabs(A[q] - D[q]), std::fabs(B[q] - D[q]) }); int s_ = std::max(1, (int)std::ceil(l * 1000 / 18)); for (int a = 0; a <= s_; a++) for (int b = 0; a + b <= s_; b++) { float u = a / (float)s_, v = b / (float)s_, w = 1 - u - v; pone(A[0] * w + B[0] * u + D[0] * v, A[1] * w + B[1] * u + D[1] * v, A[2] * w + B[2] * u + D[2] * v); } } }
+  for (int i = 0; i < GX; i++) { for (int k = GZ - 2; k >= 0; k--) if (anc[i * GZ + k] == 0) anc[i * GZ + k] = anc[i * GZ + k + 1]; float m = 0; for (int j = GY - 1; j >= 0; j--) { m = std::max(m, alt[i * GY + j]); if (alt[i * GY + j] == 0) alt[i * GY + j] = m; } }
+  for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) { size_t k = id(x, y, z); if (x == 0 || y == 0 || z == 0 || x == nx - 1 || y == ny - 1 || z == nz - 1) { S[k] = 9; continue; } if (getenv("SINC")) continue; V p = P(x, y, z); float ay = std::fabs(p.y); int i = ix(p.x), q = (int)(p.z / gr), j = (int)(ay / gr);
+    if (i >= 0 && i < GX && q < GZ && j < GY && p.z > (p.x < -300 ? 400 + (-300 - p.x) * 0.9f : p.x > 3300 ? 430 + (p.x - 3300) * 0.8f : 400)) { bool s_ = ay < anc[i * GZ + q] + 8 && p.z < alt[i * GY + j] + 8; float a = std::hypot(p.x, p.z - 500), b = std::hypot(p.x - 3080, p.z - 500); if (ay > 560 && ((a < 640 && p.z < 1000) || (b < 640 && p.z < 1020))) s_ = false; if (s_) S[k] = 1; }
+    if (std::fabs(ay - 990) < 165) { if (std::hypot(p.x, p.z - 457) < 467) S[k] = 2; else if (std::hypot(p.x - 3080, p.z - 457) < 467) S[k] = 3; } }
   std::vector<uint32_t> M(N, 0); struct Pared { size_t k; int i; float c; }; std::vector<Pared> mov; const float ux = U * std::cos(yaw), uy = U * std::sin(yaw); size_t fl = 0;
-  for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) { size_t k = id(x, y, z); if (S[k]) { M[k] = 0x80000000u; continue; } fl++; for (int i = 1; i < 19; i++) { int X = x - C[i][0], Y = y - C[i][1], Z = z - C[i][2]; size_t q = id(X, Y, Z); int s = S[q]; if (Z == 0 && s == 9) { /* suelo que acompaña al aire: reflexión especular en la capa fantasma */ } else if (s && s != 9) { M[k] |= 1u << i; if (s > 1) { V p = (P(x, y, z) + P(X, Y, Z)) * 0.5f; float xc = s == 2 ? 0 : 2475; float vx = -ux * (p.z - 306) / 306, vz = ux * (p.x - xc) / 306; mov.push_back({ k, op(i), 6 * Wt(i) * (C[i][0] * vx + C[i][2] * vz) }); } } } }
+  for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) { size_t k = id(x, y, z); if (S[k]) { M[k] = 0x80000000u; continue; } fl++; for (int i = 1; i < 19; i++) { int X = x - C[i][0], Y = y - C[i][1], Z = z - C[i][2]; size_t q = id(X, Y, Z); int s = S[q]; if (Z == 0 && s == 9) { /* suelo que acompaña al aire: reflexión especular en la capa fantasma */ } else if (s && s != 9) { M[k] |= 1u << i; if (s > 1) { V p1 = P(x, y, z), p2 = P(X, Y, Z), p((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, (p1.z + p2.z) / 2); float xc = s == 2 ? 0 : 3080; float vx = -ux * (p.z - 457) / 467, vz = ux * (p.x - xc) / 467; mov.push_back({ k, op(i), 6 * Wt(i) * (C[i][0] * vx + C[i][2] * vz) }); } } } }
   printf("celdas %zu, aire %zu, paredes móviles %zu\n", N, fl, mov.size()); fflush(stdout);
   std::vector<float> A[2][19]; float *F[2][19]; auto eq = [&](int i, float r, float u, float v, float w) { float d = 3 * (C[i][0] * u + C[i][1] * v + C[i][2] * w); return Wt(i) * r * (1 + d + 0.5f * d * d - 1.5f * (u * u + v * v + w * w)); };
   for (int b = 0; b < 2; b++) for (int i = 0; i < 19; i++) { A[b][i].resize(N + 32); F[b][i] = A[b][i].data() + ((i * 7) % 16); float e = eq(i, 1, ux, uy, 0); std::fill(F[b][i], F[b][i] + N, e); }

@@ -1,0 +1,40 @@
+// Presentación: el motor en marcha, el chasis que crece a su alrededor, la suspensión, las otras soluciones y la anatomía completa.
+import { T, mm, I, S, RX, RY, RZ, ap, defMat, MAT, V as Ve, suave, luces, caja as area, PLATO } from '../motor3.js'; import { P, F, PAUSAS } from '../linea.js'; import { sat, mez, pr, cur, pe, ida, camara, rui, azar } from '../curvas.js'; import { plano, estudio, CORTE, CORTEM, plan } from './base.js'; import { hilos, tira } from './comun.js';
+import { motor } from '../v8.js'; import { mecanica, V8M } from '../mecanica.js'; import { jaula } from '../jaula.js'; import { esquina, cinematica } from '../suspension.js'; import { raptor } from '../conjunto.js'; import { turbo, electrico, intercooler } from '../extra.js'; import { despiezado } from '../despiece.js';
+
+// ───── una sola toma: motor en marcha, chasis que crece y cámara que baja hasta los dos amortiguadores
+export const ARR = PAUSAS[0].t1, tCh = P('encapsulado en un') - ARR, tSu = P('y suspendido sobre') - ARR, tRe = P('trescientos cincuenta') - ARR, DES = P('así es como') - 0.10;
+const LADO = [['di', 'del', 'I', 0], ['dd', 'del', 'D', 0.10], ['ti', 'tras', 'I', 0.18], ['td', 'tras', 'D', 0.28]];
+export const recorre = (u, t0) => { const k = pe(u, t0 - 1.1, t0 - 0.3, cur.sin), w = (u - t0 + 0.3) * 2.6; return -0.200 * k * (0.5 + 0.5 * Math.cos(w)) + 0.150 * k * (0.5 - 0.5 * Math.cos(w)); };
+plano('arranque', ARR, DES, { tres: (u, D) => { const e = estudio('grafito', [1.0 - 0.5 * pe(u, tSu, tSu + 1.6), 0, 0.7], 1.9, 1, { pos: { ao: 0.30 } }); motor(e, 20 + u * 250, { m: V8M, sin: ['mensula'] }); const a = pe(u, tCh - 0.05, tSu + 0.25, cur.sin); if (a > 0) jaula(e, { a, cordones: false, seg: 20 }); const dz = recorre(u, tRe);
+  for (const [n, eje, lado, r] of LADO) { const k = pe(u, tSu - 0.25 + r, tSu + 0.75 + r, cur.sal); if (k <= 0) continue; const s = lado === 'I' ? -1 : 1; esquina(e, { eje, lado, dz: n === 'di' ? dz : 0, m: T(0, s * 1.6 * (1 - k), 0.0) }); }
+  return camara(e, [[0, -0.42, -0.62, 1.28, 0.36, 0.0, 0.90, 32], [tCh - 0.2, -0.95, -1.35, 1.42, 0.46, 0, 0.72, 32], [tSu - 0.1, -3.35, -3.5, 2.25, 1.30, 0, 0.72, 31], [tSu + 1.6, -2.35, -2.05, 1.18, 0.02, -0.62, 0.74, 30], [D, -1.72, -1.52, 0.98, 0.03, -0.66, 0.70, 29]], u, { v0: 0.6, v1: 0.5 }); } });
+
+// ───── la otra vía: bloques sobrealimentados… y máquinas eléctricas
+export const DEB = P('Mientras el debate') - 0.10, SOL = P('y soluciones electrificadas') - 0.06, HON = P('Ford Racing y M-Sport apostaron') - 0.10;
+const TA = mm(T(0.02, -0.02, 0.36), RX(90), RZ(0)), TB = mm(T(0.02, 0.36, 0.36), RX(90), RZ(0));
+plano('turbos', DEB, SOL, { tres: (u, D) => { const e = estudio('claro', [0, 0.05, 0.34], 0.42, 1.0, { suelo: { ...PLATO.claro.suelo, z: 0.13 }, pos: { ao: 0.05 } }); const k = pe(u, D * 0.36, D * 0.36 + 1.2, cur.es), w = u * 1500; const c = ap(TA, [0, 0, 0]); if (k > 0.001) e.region([plan([1, 0, 0], [mez(0.12, 0, k) + c[0], 0, 0])], CORTE); turbo(e, w, { m: TA, corte: k > 0.001 ? 1 : 0 }); turbo(e, w * 0.98, { m: TB }); intercooler(e, { m: mm(T(-0.16, 0.30, 0.38), RZ(0)) });
+  return camara(e, [[0, 0.62, -0.62, 0.62, 0.02, 0.10, 0.36, 30], [D * 0.5, 0.66, -0.30, 0.50, 0.03, 0.0, 0.36, 26], [D, 0.60, -0.10, 0.46, 0.02, -0.01, 0.36, 22]], u, { v0: 0.6, v1: 0.5 }); } });
+plano('electrica', SOL, HON, { tres: (u, D) => { const e = estudio('grafito', [0, 0, 0.30], 0.42, 1.0, { suelo: { ...PLATO.grafito.suelo, z: 0.12 }, pos: { ao: 0.06 } }); const M = mm(T(0, 0, 0.30), RY(90)); const k = pe(u, 0.2, 1.7, cur.es); e.region([plan([0, -1, 0.55], [0, mez(-0.30, 0.0, k), 0.30])], CORTE); const k2 = pe(u, 0.9, 2.3, cur.es); e.region([plan([0, -1, 0.18], [0, 0, 0.30]), plan([0, 0.30, 1], [0, 0, mez(0.46, 0.30, k2)])], CORTEM); electrico(e, u * 220, { m: M, corte: 1, corteE: 2 });
+  return camara(e, [[0, -0.62, -0.62, 0.56, 0, 0, 0.30, 32], [D, -0.44, -0.66, 0.60, 0.02, 0, 0.31, 27]], u, { v0: 0.6, v1: 0.5 }); } });
+
+// ───── la anatomía completa: cada panel sale en su dirección y queda a la vista lo que hay debajo
+export const ANA = P('Esta es la anatomía') - 0.10, EVO = P('y cómo ha evolucionado') - 0.06;
+plano('anatomia', ANA, EVO, { tres: (u, D) => { const e = estudio('claro', [1.5, 0, 0.9], 2.8, 1, { pos: { ao: 0.35 } }); const k = (r) => pe(u, 0.35 + r * 6, 2.6 + r * 6, cur.es); despiezado(e, k, { th: 30 + u * 180 });
+  return camara(e, [[0, -4.6, -4.2, 2.1, 1.35, 0, 0.72, 31], [2.8, -5.0, -5.6, 3.3, 1.35, 0, 0.98, 32], [D, -1.6, -7.4, 3.0, 1.5, 0, 0.98, 30]], u, { v0: 0.5, v1: 0.5 }); } });
+
+// ═════ la madurez del proyecto
+export const SAL = P('Para entender el salto') - 0.14, TER = P('El Dakar 2027 marca') - 0.10, PRO = P('En un raid de dos') - 0.10, FAT = P('sino el prototipo') - 0.08, VIV = P('y el acceso mecánico') - 0.08, TOD = P('Todo lo que Ford') - 0.10, AER = P('y rediseño aerodinámico') - 0.08, CON = P('se ha consolidado') - 0.08, DET = P('y un nivel de') - 0.08;
+plano('salto', SAL, TER, { tres: (u, D) => { const e = estudio('grafito', [1.5, 0, 0.8], 2.7, 0.78, { pos: { ao: 0.35 } }); tira(e, mez(-3.2, 5.2, pe(u, 0, D, cur.su)), 1.0, { w: 0.55 }); raptor(e, { luz: 1, segJ: 12 }); return camara(e, [[0, -3.9, -2.9, 0.86, 1.0, -0.15, 0.86, 33], [D, -4.5, -1.55, 0.98, 1.0, 0.0, 0.88, 32]], u, { v0: 0.8, v1: 0.7 }); } });
+// fatiga: el chasis trabaja a torsión y la carga se reparte por los tubos
+plano('fatiga', FAT, VIV, { tres: (u, D) => { const e = estudio('grafito', [1.4, 0, 0.8], 2.2, 1, { pos: { ao: 0.30 } }); const k = Math.sin(u * 3.1) * pe(u, 0, 0.5, cur.sin); jaula(e, { caso: 'tor', k, esc: 0.05, cordones: false }); return camara(e, [[0, -1.7, -3.1, 1.7, 0.7, 0, 0.72, 34], [D, -0.2, -2.6, 1.55, 1.0, 0, 0.76, 32]], u, { v0: 0.7, v1: 0.6 }); } });
+// acceso: rueda fuera, capó arriba y las tuercas saliendo
+plano('acceso', VIV, TOD, { tres: (u, D) => { const e = estudio('claro', [0.4, -0.5, 0.8], 2.2, 1, { pos: { ao: 0.30 } }); const k = pe(u, 0.15, 1.5, cur.es), r = pe(u, 0.75, 2.1, cur.es); const caja = raptor(e, { alza: 0.16, sin: ['esquinas'], off: (g) => (g === 'capo' ? [-0.12 * k, 0, 0.44 * k] : [0, 0, 0]), gir: (g) => (g === 'capo' ? mm(T(0.45, 0, 1.25), RY(-17 * k), T(-0.45, 0, -1.25)) : I) }); mecanica(e, { m: caja, th: 40, sin: ['deposito'] });
+  for (const [n, eje, lado] of LADO) esquina(e, { eje, lado, dz: -0.15, m: caja, off: (g) => (g === 'rueda' && n === 'di' ? [0, 0.72 * r, 0] : [0, 0, 0]) }); return camara(e, [[0, -2.5, -3.6, 1.25, 0.15, -0.5, 0.82, 32], [D, -1.5, -3.3, 1.55, 0.15, -0.6, 0.86, 31]], u, { v0: 0.6, v1: 0.5 }); } });
+// cinco unidades oficiales
+export const FORMA = [[0, 0], [1.5, -2.45], [1.5, 2.45], [3.0, -4.9], [3.0, 4.9]];
+plano('cinco', CON, DET, { grupos: false, tres: (u, D) => { const e = estudio('claro', [2.4, 0, 0.8], 4.8, 1, { pos: { ao: 0.45 } }); FORMA.forEach(([x, y], i) => { const k = pe(u, 0.1 + i * 0.16, 1.5 + i * 0.16, cur.sal); if (k > 0.002) raptor(e, { m: T(x + 5.5 * (1 - k), y, 0), giro: -(1 - k) * 5.5 / 0.467 * 57.3, luz: 1, segJ: 8, sin: i ? ['chasis'] : [] }); }); return camara(e, [[0, -9.3, -4.6, 2.9, 1.5, -0.1, 0.62, 33], [D, -9.8, -1.1, 3.0, 1.5, 0, 0.60, 33]], u, { v0: 0.6, v1: 0.5 }); } });
+// la decoración entra como un barrido sobre la fibra desnuda
+defMat('fibraC', { type: 4, col: '#303337', rough: 0.34, coat: 0.9, coatR: 0.05, scale: 260 });
+plano('decoracion', DET, PAUSAS[2].t0, { tres: (u, D) => { const e = estudio('grafito', [1.5, 0, 0.8], 2.7, 0.85, { pos: { ao: 0.35 } }); tira(e, mez(4.6, -1.8, pe(u, 0, D, cur.su)), 0.8, { w: 0.5 }); const x = mez(-0.95, 4.2, pe(u, 0.25, D - 0.7, cur.su)); const LI = { col: [1.4, 1.7, 2.6], metal: 0, rough: 0.5, mezcla: 1 }; e.region([plan([1, 0, 0.16], [x, 0, 0.8])], LI); e.region([plan([-1, 0, -0.16], [x, 0, 0.8])], LI); const s = ['esquinas', 'chasis']; if (x > -0.9) raptor(e, { sin: s, op: { corte: 1 }, luz: 1 }); if (x < 4.15) raptor(e, { sin: s, op: { corte: 2 }, todo: undefined, desnudo: 1, luz: 1 }); raptor(e, { sin: ['piel', 'exterior'], segJ: 12 });
+  return camara(e, [[0, -2.9, -4.3, 1.55, 1.25, 0, 0.80, 33], [D, -1.2, -5.2, 1.35, 1.55, 0, 0.82, 32]], u, { v0: 0.6, v1: 0.5 }); } });
