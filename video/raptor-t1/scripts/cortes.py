@@ -1,7 +1,7 @@
-# Cortes exactos del vídeo, leído a 25 imágenes por segundo: diferencia entre fotogramas frente a la mediana de su entorno
+# Cortes exactos del vídeo del cliente, leído a 25 imágenes por segundo: diferencia entre fotogramas frente a la mediana de su entorno
 import subprocess, numpy as np, sys
 f = sys.argv[1]; W, H = 128, 72; T = W * H * 3
-p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', f, '-vf', f'crop=1440:810:240:150,fps=25,scale={W}:{H}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', f, '-vf', f'fps=25,scale={W}:{H}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 ant = hant = None; d = []; hd = []; lum = []; mov = []
 while True:
     b = p.stdout.read(T)
