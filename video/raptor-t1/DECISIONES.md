@@ -8,6 +8,7 @@ Documental 16:9, 1920 × 1080 a 25 fps, 9:46. Todo es código: un trazador de ra
 - **El largo es el que dice la voz, 459 centímetros.** Tu plano pone 4.820 milímetros. Si el bueno es el del plano, habría que cambiar el audio.
 - **La voz habla de radiadores frontales.** En las fotos, el radiador grande con sus cuatro ventiladores va detrás, y así está dibujado. Ningún rótulo dice dónde va.
 - **El vídeo de Drive no traía marca de agua** abajo a la derecha. Algunas tomas llevaban un aviso legal en la parte baja y se quitó encuadrando por dentro, sin borrones ni parches.
+- **«El nuevo arma» está tal como lo escribiste** y como lo dice la voz. «Arma» es femenino: lo correcto en español es «la nueva arma». Si lo cambias, tendrías que cambiar también el audio.
 - **El vídeo es material oficial de Ford y las fotografías son de prensa.** Podrían reclamar el vídeo. Cada toma se cambia por separado en `src/tramos.js`.
 - **El sonido del vídeo oficial no se usa**, porque lleva encima su propia locución y su música. El V8, la arena y el viento que se oyen están sintetizados para cada toma.
 - **Las únicas cifras en pantalla son las del guion.** Las curvas de potencia y de par llevan escrito «Curvas esquemáticas»: solo son exactos los puntos que da la voz.
@@ -62,3 +63,47 @@ Lo que se mueve se calcula; no está animado a ojo.
 - **Una transición con las ondas del capó.** Distraía más que las bandas.
 - **Escala en los ejes de las curvas:** habría supuesto inventar datos.
 - **La imagen de referencia de otro autor** que venía en la carpeta: sirvió para orientarse y no sale en el vídeo.
+
+## Iteraciones
+
+1. **Forma del coche.** Cada vista se superpuso al plano y a las fotos, se corrigió la carrocería y se volvió a comparar, hasta que la silueta cuadró en todas.
+2. **Decoración.** Tras tu aviso se repasó calcomanía por calcomanía contra el plano de colores y las fotos, y se quitó el dorsal de todo el coche.
+3. **Letras del morro.** Las primeras FORD no eran las del coche. Se redibujaron sobre los primeros planos: contorno rojo, huecos y rejilla.
+4. **Los 77 planos 3D a media resolución.** Se revisaron uno a uno antes de lanzar el render final: encuadres, piezas que asomaban y momentos que no coincidían con la frase.
+5. **Piezas del revés.** Al cortar en sección, algunas se pintaban como si fueran macizas. Ahora cada malla comprueba sola hacia dónde mira.
+6. **Cambios de golpe.** Había piezas que aparecían o cambiaban de color en un solo fotograma: los coches del equipo, el capó de recambio, las esquinas del chasis, las piedras y los trazos de los reglajes. Ahora todo entra y sale en movimiento. `scripts/golpes.mjs` lo comprueba en todos los planos sin renderizarlos.
+7. **Extremos sueltos.** Se revisaron todos los tubos y cables contra las piezas que tienen al lado. Faltaban collares donde los tubos cruzan la chapa, un rodamiento en el semieje, la salida del escape y los soportes de las pantallas y del retrovisor interior.
+8. **Amortiguadores.** El desenfoque de movimiento mezclaba el muelle de uno con el de su vecino y dejaba un rastro rojo. Cada muelle lleva ahora su propia identidad.
+9. **Gráficas y rótulos.** Se apartaron de las piezas, se comprobó que ninguno pisa a otro y que todos se leen sobre su fondo.
+10. **Mezcla.** El paso del coche casi no se oía en las pausas y tapaba un poco la voz en otras tomas. Se niveló toma a toma y se comprobó que cada sonido cae con su imagen.
+11. **Repaso a tamaño real.** Con el render final en marcha se amplió un fotograma de cada plano. Salieron tres detalles que en pequeño no se veían: los cantos dentados de la placa del tornillo, las láminas del amortiguador, que punteaban con el aceite, y el rótulo de los asientos, que se despegaba de la chapa.
+
+## Tiempo total
+
+Desde el encargo, a las 12:40 del 31 de diciembre de 2026.
+
+## Estructura del código
+
+- `src/linea.js`: la línea de tiempo. De aquí salen los tiempos de la voz, el 3D, los rótulos y el sonido.
+- `src/planos/`: los 77 planos 3D, por capítulos.
+- `src/montaje.js`: qué se ve en cada instante. `seek(t)` pinta cualquier fotograma sin depender del anterior.
+- `src/rotulos.js` y `src/graficas.js`: textos, llamadas, portada, curvas y cierre.
+- `src/tramos.js`: los trozos del vídeo real, con su encuadre.
+- `motor/`: el trazador, el generador de piezas y el túnel de viento.
+- `audio/`: música, V8 sintetizado, sonido de cada toma y efectos.
+- `vo/`: la voz y sus tiempos.
+- `scripts/`: render, mezcla, exportación y comprobaciones.
+
+## Cómo volver a generarlo
+
+Hace falta Linux con Node 22, Python 3 con NumPy y Pillow, ffmpeg, un compilador de C++ y un procesador con AVX-512. Todo se lanza desde esta carpeta.
+
+1. `npm install`, `npm run sdk` y `npm run motor`: dependencias y motor.
+2. `bash scripts/piezas.sh`, `node scripts/sdf-letras.mjs`, `node scripts/librea.mjs` y `node scripts/pantallas.mjs`: piezas, decoración y pantallas del habitáculo.
+3. `motor/bin/tunel 0 2400 1600 build/aero/y0.bin` y `node scripts/aero.mjs`: túnel de viento y líneas de aire.
+4. `python3 scripts/cortes.py <vídeo de Drive> > build/cortes.txt` y `node scripts/clips.mjs <vídeo de Drive> build/cortes.txt`: los trozos del vídeo real.
+5. `bash scripts/reparte.sh`: los 77 planos 3D. Se puede cortar y relanzar; sigue por donde iba.
+6. `node audio/musica.mjs`, `node audio/coche.mjs`, `node audio/efectos.mjs` y `node scripts/mezcla.mjs`: sonido.
+7. `bash scripts/monta.sh`, `bash scripts/codifica.sh`, `bash scripts/entrega.sh` y `bash scripts/hoja.sh`: montaje, las dos calidades y la hoja de contactos.
+
+Para ver un fotograma suelto: `node scripts/render.mjs --fotos 150,300 --dir out/ver`.
