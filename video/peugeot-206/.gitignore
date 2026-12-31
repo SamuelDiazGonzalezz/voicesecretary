@@ -13,3 +13,4 @@ motor/sdk
 motor/obj/
 motor/bin/
 __pycache__/
+reels/*-title.png

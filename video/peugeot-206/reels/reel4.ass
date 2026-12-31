@@ -1,0 +1,191 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Glow,Red Hat Display Black,104,&HFFFFFFFF,&HFFFFFFFF,&H40FFFFFF,&HFF000000,0,0,0,0,100,100,2,0,1,9,0,2,40,40,420,1
+Style: Sub,Red Hat Display Black,104,&H00FFFFFF,&H00FFFFFF,&H50202020,&H80000000,0,0,0,0,100,100,2,0,1,1.5,3,2,40,40,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.23,0:00:01.31,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx95\fscy95}AL MISMO TIEMPO
+Dialogue: 1,0:00:00.23,0:00:01.31,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx95\fscy95}AL MISMO TIEMPO
+Dialogue: 0,0:00:01.31,0:00:02.07,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx89\fscy89}LA REFRIGERACIÓN
+Dialogue: 1,0:00:01.31,0:00:02.07,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx89\fscy89}LA REFRIGERACIÓN
+Dialogue: 0,0:00:02.07,0:00:02.63,Glow,,0,0,0,,{\blur14\fad(30,30)}EXIGÍA
+Dialogue: 1,0:00:02.07,0:00:02.63,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EXIGÍA
+Dialogue: 0,0:00:02.63,0:00:03.51,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx94\fscy94}UN TRABAJO FINO
+Dialogue: 1,0:00:02.63,0:00:03.51,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx94\fscy94}UN TRABAJO FINO
+Dialogue: 0,0:00:03.51,0:00:04.49,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx94\fscy94}DE CANALIZACIÓN
+Dialogue: 1,0:00:03.51,0:00:04.49,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx94\fscy94}DE CANALIZACIÓN
+Dialogue: 0,0:00:04.85,0:00:05.59,Glow,,0,0,0,,{\blur14\fad(30,30)}INTERCOOLER
+Dialogue: 1,0:00:04.85,0:00:05.59,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INTERCOOLER
+Dialogue: 0,0:00:05.59,0:00:07.04,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx87\fscy87}AIRE-AIRE FRONTAL
+Dialogue: 1,0:00:05.59,0:00:07.04,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx87\fscy87}AIRE-AIRE FRONTAL
+Dialogue: 0,0:00:07.04,0:00:07.75,Glow,,0,0,0,,{\blur14\fad(30,30)}RADIADORES
+Dialogue: 1,0:00:07.04,0:00:07.75,Sub,,0,0,0,,{\blur0.6\fad(30,30)}RADIADORES
+Dialogue: 0,0:00:07.75,0:00:08.66,Glow,,0,0,0,,{\blur14\fad(30,30)}INCLINADOS
+Dialogue: 1,0:00:07.75,0:00:08.66,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INCLINADOS
+Dialogue: 0,0:00:08.66,0:00:09.35,Glow,,0,0,0,,{\blur14\fad(30,30)}REFRIGERACIÓN
+Dialogue: 1,0:00:08.66,0:00:09.35,Sub,,0,0,0,,{\blur0.6\fad(30,30)}REFRIGERACIÓN
+Dialogue: 0,0:00:09.35,0:00:09.99,Glow,,0,0,0,,{\blur14\fad(30,30)}DE ACEITE
+Dialogue: 1,0:00:09.35,0:00:09.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE ACEITE
+Dialogue: 0,0:00:09.99,0:00:10.63,Glow,,0,0,0,,{\blur14\fad(30,30)}CON CÁRTER
+Dialogue: 1,0:00:09.99,0:00:10.63,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CON CÁRTER
+Dialogue: 0,0:00:10.63,0:00:11.28,Glow,,0,0,0,,{\blur14\fad(30,30)}TRABAJADO
+Dialogue: 1,0:00:10.63,0:00:11.28,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TRABAJADO
+Dialogue: 0,0:00:11.28,0:00:11.83,Glow,,0,0,0,,{\blur14\fad(30,30)}Y EVACUACIÓN
+Dialogue: 1,0:00:11.28,0:00:11.83,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y EVACUACIÓN
+Dialogue: 0,0:00:11.83,0:00:12.39,Glow,,0,0,0,,{\blur14\fad(30,30)}TÉRMICA
+Dialogue: 1,0:00:11.83,0:00:12.39,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TÉRMICA
+Dialogue: 0,0:00:12.39,0:00:13.43,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx87\fscy87}EN UN VANO MOTOR
+Dialogue: 1,0:00:12.39,0:00:13.43,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx87\fscy87}EN UN VANO MOTOR
+Dialogue: 0,0:00:13.43,0:00:13.75,Glow,,0,0,0,,{\blur14\fad(30,30)}DONDE
+Dialogue: 1,0:00:13.43,0:00:13.75,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DONDE
+Dialogue: 0,0:00:13.75,0:00:14.79,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx90\fscy90}CADA CENTÍMETRO
+Dialogue: 1,0:00:13.75,0:00:14.79,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx90\fscy90}CADA CENTÍMETRO
+Dialogue: 0,0:00:14.79,0:00:15.16,Glow,,0,0,0,,{\blur14\fad(30,30)}CUENTA
+Dialogue: 1,0:00:14.79,0:00:15.16,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CUENTA
+Dialogue: 0,0:00:20.26,0:00:21.01,Glow,,0,0,0,,{\blur14\fad(30,30)}LA TRANSMISIÓN
+Dialogue: 1,0:00:20.26,0:00:21.01,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA TRANSMISIÓN
+Dialogue: 0,0:00:21.01,0:00:21.33,Glow,,0,0,0,,{\blur14\fad(30,30)}ES UNO
+Dialogue: 1,0:00:21.01,0:00:21.33,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ES UNO
+Dialogue: 0,0:00:21.33,0:00:22.05,Glow,,0,0,0,,{\blur14\fad(30,30)}DE LOS PUNTOS
+Dialogue: 1,0:00:21.33,0:00:22.05,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE LOS PUNTOS
+Dialogue: 0,0:00:22.05,0:00:23.01,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx86\fscy86}MÁS INTERESANTES
+Dialogue: 1,0:00:22.05,0:00:23.01,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx86\fscy86}MÁS INTERESANTES
+Dialogue: 0,0:00:23.01,0:00:23.65,Glow,,0,0,0,,{\blur14\fad(30,30)}PARA COMPARAR
+Dialogue: 1,0:00:23.01,0:00:23.65,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PARA COMPARAR
+Dialogue: 0,0:00:23.65,0:00:24.61,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx87\fscy87}CON OTROS ICONOS
+Dialogue: 1,0:00:23.65,0:00:24.61,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx87\fscy87}CON OTROS ICONOS
+Dialogue: 0,0:00:24.61,0:00:25.19,Glow,,0,0,0,,{\blur14\fad(30,30)}DE LA SERIE
+Dialogue: 1,0:00:24.61,0:00:25.19,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE LA SERIE
+Dialogue: 0,0:00:25.75,0:00:26.37,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx81\fscy81}A DIFERENCIA DE LOS
+Dialogue: 1,0:00:25.75,0:00:26.37,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx81\fscy81}A DIFERENCIA DE LOS
+Dialogue: 0,0:00:26.37,0:00:27.49,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx86\fscy86}WORLD RALLY CARS
+Dialogue: 1,0:00:26.37,0:00:27.49,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx86\fscy86}WORLD RALLY CARS
+Dialogue: 0,0:00:27.49,0:00:29.81,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx86\fscy86}DE LA ERA 2011–2016
+Dialogue: 1,0:00:27.49,0:00:29.81,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx86\fscy86}DE LA ERA 2011–2016
+Dialogue: 0,0:00:29.81,0:00:30.29,Glow,,0,0,0,,{\blur14\fad(30,30)}QUE QUEDARON
+Dialogue: 1,0:00:29.81,0:00:30.29,Sub,,0,0,0,,{\blur0.6\fad(30,30)}QUE QUEDARON
+Dialogue: 0,0:00:30.29,0:00:31.01,Glow,,0,0,0,,{\blur14\fad(30,30)}RESTRINGIDOS
+Dialogue: 1,0:00:30.29,0:00:31.01,Sub,,0,0,0,,{\blur0.6\fad(30,30)}RESTRINGIDOS
+Dialogue: 0,0:00:31.01,0:00:31.73,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx98\fscy98}A DIFERENCIALES
+Dialogue: 1,0:00:31.01,0:00:31.73,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx98\fscy98}A DIFERENCIALES
+Dialogue: 0,0:00:31.73,0:00:32.42,Glow,,0,0,0,,{\blur14\fad(30,30)}MECÁNICOS
+Dialogue: 1,0:00:31.73,0:00:32.42,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MECÁNICOS
+Dialogue: 0,0:00:32.68,0:00:34.97,Glow,,0,0,0,,{\blur14\fad(30,30)}EL 206 WRC
+Dialogue: 1,0:00:32.68,0:00:34.97,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL 206 WRC
+Dialogue: 0,0:00:34.97,0:00:35.46,Glow,,0,0,0,,{\blur14\fad(30,30)}OPERABA
+Dialogue: 1,0:00:34.97,0:00:35.46,Sub,,0,0,0,,{\blur0.6\fad(30,30)}OPERABA
+Dialogue: 0,0:00:35.46,0:00:35.94,Glow,,0,0,0,,{\blur14\fad(30,30)}EN LA ETAPA
+Dialogue: 1,0:00:35.46,0:00:35.94,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN LA ETAPA
+Dialogue: 0,0:00:35.94,0:00:36.74,Glow,,0,0,0,,{\blur14\fad(30,30)}DE TRANSMISIÓN
+Dialogue: 1,0:00:35.94,0:00:36.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE TRANSMISIÓN
+Dialogue: 0,0:00:36.74,0:00:37.30,Glow,,0,0,0,,{\blur14\fad(30,30)}INTEGRAL
+Dialogue: 1,0:00:36.74,0:00:37.30,Sub,,0,0,0,,{\blur0.6\fad(30,30)}INTEGRAL
+Dialogue: 0,0:00:37.30,0:00:37.70,Glow,,0,0,0,,{\blur14\fad(30,30)}CON TRES
+Dialogue: 1,0:00:37.30,0:00:37.70,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CON TRES
+Dialogue: 0,0:00:37.70,0:00:38.34,Glow,,0,0,0,,{\blur14\fad(30,30)}DIFERENCIALES
+Dialogue: 1,0:00:37.70,0:00:38.34,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DIFERENCIALES
+Dialogue: 0,0:00:38.34,0:00:38.98,Glow,,0,0,0,,{\blur14\fad(30,30)}CONTROLADOS
+Dialogue: 1,0:00:38.34,0:00:38.98,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CONTROLADOS
+Dialogue: 0,0:00:38.98,0:00:39.94,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx81\fscy81}ELECTRÓNICAMENTE
+Dialogue: 1,0:00:38.98,0:00:39.94,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx81\fscy81}ELECTRÓNICAMENTE
+Dialogue: 0,0:00:39.94,0:00:40.90,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx87\fscy87}MEDIANTE GESTIÓN
+Dialogue: 1,0:00:39.94,0:00:40.90,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx87\fscy87}MEDIANTE GESTIÓN
+Dialogue: 0,0:00:40.90,0:00:41.72,Glow,,0,0,0,,{\blur14\fad(30,30)}HIDRÁULICA
+Dialogue: 1,0:00:40.90,0:00:41.72,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HIDRÁULICA
+Dialogue: 0,0:00:41.72,0:00:42.34,Glow,,0,0,0,,{\blur14\fad(30,30)}Y UN REPARTO
+Dialogue: 1,0:00:41.72,0:00:42.34,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y UN REPARTO
+Dialogue: 0,0:00:42.34,0:00:42.74,Glow,,0,0,0,,{\blur14\fad(30,30)}BASE
+Dialogue: 1,0:00:42.34,0:00:42.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}BASE
+Dialogue: 0,0:00:42.74,0:00:43.38,Glow,,0,0,0,,{\blur14\fad(30,30)}EQUILIBRADO
+Dialogue: 1,0:00:42.74,0:00:43.38,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EQUILIBRADO
+Dialogue: 0,0:00:43.38,0:00:43.78,Glow,,0,0,0,,{\blur14\fad(30,30)}EN TORNO
+Dialogue: 1,0:00:43.38,0:00:43.78,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN TORNO
+Dialogue: 0,0:00:43.78,0:00:45.63,Glow,,0,0,0,,{\blur14\fad(30,30)}AL 50/50
+Dialogue: 1,0:00:43.78,0:00:45.63,Sub,,0,0,0,,{\blur0.6\fad(30,30)}AL 50/50
+Dialogue: 0,0:00:45.63,0:00:46.58,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx79\fscy79}LA POTENCIA PASABA
+Dialogue: 1,0:00:45.63,0:00:46.58,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx79\fscy79}LA POTENCIA PASABA
+Dialogue: 0,0:00:46.58,0:00:47.38,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx90\fscy90}POR UN EMBRAGUE
+Dialogue: 1,0:00:46.58,0:00:47.38,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx90\fscy90}POR UN EMBRAGUE
+Dialogue: 0,0:00:47.38,0:00:48.10,Glow,,0,0,0,,{\blur14\fad(30,30)}MULTIDISCO
+Dialogue: 1,0:00:47.38,0:00:48.10,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MULTIDISCO
+Dialogue: 0,0:00:48.10,0:00:48.74,Glow,,0,0,0,,{\blur14\fad(30,30)}DE CARBONO
+Dialogue: 1,0:00:48.10,0:00:48.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE CARBONO
+Dialogue: 0,0:00:48.74,0:00:49.46,Glow,,0,0,0,,{\blur14\fad(30,30)}HACIA UNA CAJA
+Dialogue: 1,0:00:48.74,0:00:49.46,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HACIA UNA CAJA
+Dialogue: 0,0:00:49.46,0:00:50.10,Glow,,0,0,0,,{\blur14\fad(30,30)}SECUENCIAL
+Dialogue: 1,0:00:49.46,0:00:50.10,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SECUENCIAL
+Dialogue: 0,0:00:50.10,0:00:50.58,Glow,,0,0,0,,{\blur14\fad(30,30)}MONTADA
+Dialogue: 1,0:00:50.10,0:00:50.58,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MONTADA
+Dialogue: 0,0:00:50.58,0:00:51.62,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx78\fscy78}LONGITUDINALMENTE
+Dialogue: 1,0:00:50.58,0:00:51.62,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx78\fscy78}LONGITUDINALMENTE
+Dialogue: 0,0:00:51.62,0:00:52.57,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx97\fscy97}JUNTO AL MOTOR
+Dialogue: 1,0:00:51.62,0:00:52.57,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx97\fscy97}JUNTO AL MOTOR
+Dialogue: 0,0:00:52.57,0:00:53.30,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx95\fscy95}Y DESARROLLADA
+Dialogue: 1,0:00:52.57,0:00:53.30,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx95\fscy95}Y DESARROLLADA
+Dialogue: 0,0:00:53.30,0:00:54.07,Glow,,0,0,0,,{\blur14\fad(30,30)}CON XTRAC
+Dialogue: 1,0:00:53.30,0:00:54.07,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CON XTRAC
+Dialogue: 0,0:00:54.37,0:00:55.26,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx79\fscy79}CON ARQUITECTURAS
+Dialogue: 1,0:00:54.37,0:00:55.26,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx79\fscy79}CON ARQUITECTURAS
+Dialogue: 0,0:00:55.26,0:00:56.14,Glow,,0,0,0,,{\blur14\fad(30,30)}DE CINCO O SEIS
+Dialogue: 1,0:00:55.26,0:00:56.14,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE CINCO O SEIS
+Dialogue: 0,0:00:56.14,0:00:56.86,Glow,,0,0,0,,{\blur14\fad(30,30)}VELOCIDADES
+Dialogue: 1,0:00:56.14,0:00:56.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)}VELOCIDADES
+Dialogue: 0,0:00:56.86,0:00:57.74,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx91\fscy91}SEGÚN EVOLUCIÓN
+Dialogue: 1,0:00:56.86,0:00:57.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx91\fscy91}SEGÚN EVOLUCIÓN
+Dialogue: 0,0:00:57.74,0:00:58.80,Glow,,0,0,0,,{\blur14\fad(30,30)}Y REGLAMENTO
+Dialogue: 1,0:00:57.74,0:00:58.80,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y REGLAMENTO
+Dialogue: 0,0:00:58.80,0:00:59.82,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx79\fscy79}ADEMÁS DEL ICÓNICO
+Dialogue: 1,0:00:58.80,0:00:59.82,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx79\fscy79}ADEMÁS DEL ICÓNICO
+Dialogue: 0,0:00:59.82,0:01:00.38,Glow,,0,0,0,,{\blur14\fad(30,30)}ACCIONAMIENTO
+Dialogue: 1,0:00:59.82,0:01:00.38,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ACCIONAMIENTO
+Dialogue: 0,0:01:00.38,0:01:01.10,Glow,,0,0,0,,{\blur14\fad(30,30)}HIDRÁULICO
+Dialogue: 1,0:01:00.38,0:01:01.10,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HIDRÁULICO
+Dialogue: 0,0:01:01.10,0:01:01.50,Glow,,0,0,0,,{\blur14\fad(30,30)}DETRÁS
+Dialogue: 1,0:01:01.10,0:01:01.50,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DETRÁS
+Dialogue: 0,0:01:01.50,0:01:02.06,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL VOLANTE
+Dialogue: 1,0:01:01.50,0:01:02.06,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL VOLANTE
+Dialogue: 0,0:01:02.06,0:01:02.78,Glow,,0,0,0,,{\blur14\fad(30,30)}EN SUS ÚLTIMAS
+Dialogue: 1,0:01:02.06,0:01:02.78,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN SUS ÚLTIMAS
+Dialogue: 0,0:01:02.78,0:01:03.38,Glow,,0,0,0,,{\blur14\fad(30,30)}CAMPAÑAS
+Dialogue: 1,0:01:02.78,0:01:03.38,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CAMPAÑAS
+Dialogue: 0,0:01:03.72,0:01:04.30,Glow,,0,0,0,,{\blur14\fad(30,30)}LA CAPACIDAD
+Dialogue: 1,0:01:03.72,0:01:04.30,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA CAPACIDAD
+Dialogue: 0,0:01:04.30,0:01:04.94,Glow,,0,0,0,,{\blur14\fad(30,30)}DE PROGRAMAR
+Dialogue: 1,0:01:04.30,0:01:04.94,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE PROGRAMAR
+Dialogue: 0,0:01:04.94,0:01:05.34,Glow,,0,0,0,,{\blur14\fad(30,30)}EL GRADO
+Dialogue: 1,0:01:04.94,0:01:05.34,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL GRADO
+Dialogue: 0,0:01:05.34,0:01:05.98,Glow,,0,0,0,,{\blur14\fad(30,30)}DE BLOQUEO
+Dialogue: 1,0:01:05.34,0:01:05.98,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE BLOQUEO
+Dialogue: 0,0:01:05.98,0:01:06.54,Glow,,0,0,0,,{\blur14\fad(30,30)}ENTRE EJES
+Dialogue: 1,0:01:05.98,0:01:06.54,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ENTRE EJES
+Dialogue: 0,0:01:06.54,0:01:07.18,Glow,,0,0,0,,{\blur14\fad(30,30)}Y RUEDAS
+Dialogue: 1,0:01:06.54,0:01:07.18,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y RUEDAS
+Dialogue: 0,0:01:07.18,0:01:08.11,Glow,,0,0,0,,{\blur14\fad(30,30)}EN TIEMPO REAL
+Dialogue: 1,0:01:07.18,0:01:08.11,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN TIEMPO REAL
+Dialogue: 0,0:01:08.11,0:01:09.10,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx83\fscy83}PERMITÍA COMBINAR
+Dialogue: 1,0:01:08.11,0:01:09.10,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx83\fscy83}PERMITÍA COMBINAR
+Dialogue: 0,0:01:09.10,0:01:09.66,Glow,,0,0,0,,{\blur14\fad(30,30)}LA ROTACIÓN
+Dialogue: 1,0:01:09.10,0:01:09.66,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA ROTACIÓN
+Dialogue: 0,0:01:09.66,0:01:10.14,Glow,,0,0,0,,{\blur14\fad(30,30)}RÁPIDA
+Dialogue: 1,0:01:09.66,0:01:10.14,Sub,,0,0,0,,{\blur0.6\fad(30,30)}RÁPIDA
+Dialogue: 0,0:01:10.14,0:01:11.18,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx83\fscy83}DE UN COCHE CORTO
+Dialogue: 1,0:01:10.14,0:01:11.18,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx83\fscy83}DE UN COCHE CORTO
+Dialogue: 0,0:01:11.18,0:01:11.74,Glow,,0,0,0,,{\blur14\fad(30,30)}EN LA ENTRADA
+Dialogue: 1,0:01:11.18,0:01:11.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN LA ENTRADA
+Dialogue: 0,0:01:11.74,0:01:12.57,Glow,,0,0,0,,{\blur14\fad(30,30)}DE LA CURVA
+Dialogue: 1,0:01:11.74,0:01:12.57,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE LA CURVA
+Dialogue: 0,0:01:12.57,0:01:13.29,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx87\fscy87}CON UNA TRACCIÓN
+Dialogue: 1,0:01:12.57,0:01:13.29,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx87\fscy87}CON UNA TRACCIÓN
+Dialogue: 0,0:01:13.29,0:01:13.69,Glow,,0,0,0,,{\blur14\fad(30,30)}LIMPIA
+Dialogue: 1,0:01:13.29,0:01:13.69,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LIMPIA
+Dialogue: 0,0:01:13.69,0:01:14.57,Glow,,0,0,0,,{\blur14\fad(30,30)}AL ABRIR GAS
+Dialogue: 1,0:01:13.69,0:01:14.57,Sub,,0,0,0,,{\blur0.6\fad(30,30)}AL ABRIR GAS
+Dialogue: 0,0:01:14.57,0:01:15.29,Glow,,0,0,0,,{\blur14\fad(30,30)}EN EL VÉRTICE
+Dialogue: 1,0:01:14.57,0:01:15.29,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN EL VÉRTICE

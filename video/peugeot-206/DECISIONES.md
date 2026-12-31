@@ -90,6 +90,16 @@ Lo que se mueve se calcula; no está animado a ojo.
 | Render final del 3D, con las revisiones y correcciones a la vez | 17:00 – 23:30 |
 | Montaje definitivo, repaso completo y exportación | 23:30 – 00:05 |
 
+## Clips verticales
+
+Seis clips de 9:16 (1080 × 1920, 25 fps, entre 72 y 87 segundos) con el formato del canal: el documental nítido en el centro, el mismo vídeo difuminado alrededor, título en recuadro blanco los cinco primeros segundos, subtítulos blancos y la imagen del cliente al final. Se montan con `scripts/make-reels.py`.
+
+- **Seis y no más:** es lo que da el documental con clips de esa duración, cortados siempre al acabar una frase. Solo queda fuera el resumen final, de 17 segundos.
+- **Los que empiezan en un cambio de capítulo** llevan los primeros fotogramas recalculados sin la transición (`scripts/clips-entrada.mjs`).
+- **El difuminado se oscurece en las zonas claras.** Este documental tiene muchos fondos claros y los subtítulos blancos se perdían.
+- **La portada es la misma imagen del final**, en `reels/portada.jpg`.
+- **No están publicados ni programados.** Títulos y descripciones, en `reels/posts.json`. Cuando el cliente dé la fecha, se programan con `scripts/programa-clips.py`, uno cada 3 horas y con la hora de Canarias.
+
 ## Estructura del código
 
 - `src/linea.js`: la línea de tiempo. De aquí salen los tiempos de la voz, el 3D, los rótulos y el sonido.
@@ -101,6 +111,7 @@ Lo que se mueve se calcula; no está animado a ojo.
 - `audio/`: música y efectos.
 - `vo/`: la voz y sus tiempos.
 - `scripts/`: render, mezcla, exportación y comprobaciones.
+- `reels/`: los seis clips verticales, con sus textos y su portada.
 
 ## Cómo volver a generarlo
 

@@ -44,3 +44,6 @@ Si el cliente da una imagen de portada (ejemplo: `video/polo-r/scripts/zernio-sc
 - Entre el comienzo del clip y la primera palabra, unos 0,3 s.
 - Los subtítulos no acaban en artículo o preposición ni cruzan una coma (`grupos()`, `PEGA` y `CORTA`).
 - `scripts/programa-clips.py HORA REDES` enseña el plan y solo sube y programa con `--hazlo`. **La hora es la de Canarias.** El cliente dice cuándo y en qué redes; para el Impreza pidió **uno cada 3 horas**, con Facebook aparte.
+
+## Mejoras desde el Peugeot 206 (`video/peugeot-206/scripts/make-reels.py`)
+- El **difuminado se oscurece en las luces** (`lutyuv`), para que los subtítulos blancos se lean sobre fondos claros, y se calcula en 10 bits sin el filtro `eq`, que lo teñía de verde.
