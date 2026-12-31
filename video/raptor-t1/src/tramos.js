@@ -4,8 +4,8 @@
 import { P, PAUSAS, FPS } from './linea.js';
 import { ARR, DES, DEB, HON, ANA, EVO, SAL, TER, FAT, TOD, AER } from './planos/p1.js'; import { PAP, POL } from './planos/p2.js'; import { OPT, RIE } from './planos/p3.js'; import { ABR, EPO, OCH, DUN, LIN, MOD, INS, DOS, MUS, AGU } from './planos/p4.js'; import { CUA, FIA, TRI, TRB, DIS, EVF, PIE, COM } from './planos/p5.js'; import { APO, DIS1, PAR, ALI, TAN, MAS, LNZ, FAD0, FAD, SUC } from './planos/p6.js'; import { HAB, SZ1, CLV, MUN, AFI, ESC, REG, CNJ, DEF, NOC, REA } from './planos/p7.js';
 const TODO = [0.5, 0.5, 1], NOR = [0.0, 1.03, 0.96, 1.0], OSC = [0.012, 1.03, 0.96, 1.05], CLA = [-0.02, 1.05, 0.95, 0.96];
-export const TRAMOS = {}, HUECOS = {}; const COLA = 22; // fotogramas de más que se guardan por si el plano siguiente entra con transición
-const hueco = (nom, t0, t1, L) => { let x = Math.round(t0 * FPS); const f1 = Math.round(t1 * FPS), ids = []; L.forEach(([f, n, r = TODO, g = NOR], i) => { const m = i === L.length - 1 ? f1 - x : typeof n === 'string' ? Math.round((P(n) - 0.08) * FPS) - x : n; if (!(m > 8)) throw new Error('hueco ' + nom + ': la toma ' + f + ' se queda en ' + m); const id = 'v' + f; if (TRAMOS[id]) throw new Error('toma repetida ' + f); TRAMOS[id] = { f, n: m, cola: COLA, r, g }; ids.push(id); x += m; }); HUECOS[nom] = { t0, t1, ids }; };
+export const TRAMOS = {}, HUECOS = {}; const COLA = 22, JUSTA = { 2745: 16, 6998: 17, 7085: 17 }; // fotogramas de más que se guardan por si el plano siguiente entra con transición; esas tres tomas se cortan antes en el original
+const hueco = (nom, t0, t1, L) => { let x = Math.round(t0 * FPS); const f1 = Math.round(t1 * FPS), ids = []; L.forEach(([f, n, r = TODO, g = NOR], i) => { const m = i === L.length - 1 ? f1 - x : typeof n === 'string' ? Math.round((P(n) - 0.08) * FPS) - x : n; if (!(m > 8)) throw new Error('hueco ' + nom + ': la toma ' + f + ' se queda en ' + m); const id = 'v' + f; if (TRAMOS[id]) throw new Error('toma repetida ' + f); TRAMOS[id] = { f, n: m, cola: JUSTA[f] ?? COLA, r, g }; ids.push(id); x += m; }); HUECOS[nom] = { t0, t1, ids }; };
 const PF = PAUSAS;
 // Momentos que marcan los cambios de fotografía dentro de un hueco
 export const MT = { evo: PF[3].t1 - 0.12, motor: PF[6].t0 + 4.08, campo: P('el verdadero campo') - 0.10, salto: DIS - 2.36, foco: PIE - 4.44, juntos: AFI - 2.20, nasser: P('con nombres como') - 0.06, mattias: P('Mattias Ekström') - 0.22, nani: P('y Nani Roma') - 0.10 };
@@ -32,7 +32,7 @@ hueco('geometria', DIS1, PAR, [[607, 18], [2489, 42], [1635, 0]]);
 hueco('maraton', ALI, TAN, [[3623, 73], [1687, 26], [536, 0]]);
 hueco('lanzada', LNZ, MAS, [[87, 35, TXT], [146, 35, TXT, OSC], [9023, 0]]);
 hueco('exige', FAD0, FAD, [[3312, 27], [1579, 16], [6537, 17], [6620, 0]]);
-hueco('barro', SUC, HAB, [[659, 46], [6695, 18], [6641, 20], [7774, 78], [9045, 0]]);
+hueco('barro', SUC, HAB, [[659, 46], [6695, 18], [6641, 20], [7774, 85], [9045, 0]]);
 hueco('carlos', SZ1, CLV, [[946, 25, [0.65, 0.35, 0.70]], [977, 0]]);
 hueco('mundial', MT.juntos, AFI, [[3886, 0, TODO, OSC]]);
 hueco('escuadron', ESC, MT.nasser, [[6129, 55], [6003, 25], [6060, 30], [9489, 0]]);
