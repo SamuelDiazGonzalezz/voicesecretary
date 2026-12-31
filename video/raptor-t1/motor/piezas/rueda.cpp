@@ -1,0 +1,31 @@
+// Llanta de 17" (doce ventanas, seis tuercas) y neumático de 37". Eje de giro Z, cara exterior +Z.
+#include "letras.h"
+static float s5r(float a, float b, float x) { float t = cl((x - a) / (b - a)); return t * t * t * (t * (t * 6 - 15) + 10); }
+static const float RE = 467;
+static float barrilete(V p) { float r = std::hypot(p.x, p.y); V2 q(r, p.z); static const std::vector<V2> pf = redondea({ V2(222, -118), V2(237, -118), V2(237, -109), V2(219, -106), V2(217, -80), V2(217, -62), V2(196, -44), V2(196, 18), V2(217, 40), V2(218, 104), V2(237, 109), V2(238, 121), V2(226, 122), V2(212, 104), V2(210, 48), V2(189, 24), V2(189, -48), V2(210, -66), V2(211, -106) }, std::vector<float>(19, 3.0f), true, 3); return poli(pf, q); }
+PIEZA(r_llanta) { return mallar([](V p) {
+  float r = std::hypot(p.x, p.y), d = barrilete(p); if (r < 214 && p.z > 20) {
+    float zc = mix(58, 82, s5r(70, 205, r)); float pl = in(r - 213, std::fabs(p.z - zc + 9) - 11, 4); V s = rep(p, 12, 15); // ventana: arco redondo dentro, casi recta fuera, y sus flancos paralelos al radio de al lado
+    float a = 15 * PI / 180, h = std::min(s.x * std::sin(a) - s.y * std::cos(a), s.x * std::sin(a) + s.y * std::cos(a)) - mix(9.5f, 7.0f, s5r(120, 180, s.x)); float w = in(in(-h, 131 - s.x, 17), s.x - 199.5f, 9); float bis = (p.z - zc) * 0.55f; pl = re(pl, w - cl(bis + 5, 0, 7), 2.0f);
+    float ner = std::max(std::max(r - 214, 84 - r), std::max(std::fabs(rep(p, 12).y) - mix(5.5f, 8, s5r(150, 205, r)), std::max(zc - 46 - p.z, p.z - zc + 9))); pl = un(pl, ner, 5);
+    pl = re(pl, in(r - 71, zc - 7 - p.z, 3), 2.0f); pl = re(pl, in(r - 45, -200.f, 0), 1.5f); V b = rep(p, 6); pl = re(pl, std::hypot(b.x - 58, b.y) - 8.6f, 1); V c = rep(p, 6, 30); pl = re(pl, in(std::hypot(c.x - 58, c.y) - 8, zc - 14 - p.z, 1), 1.5f); d = un(d, pl, 6); }
+  return d; }, V(-240, -240, -120), V(240, 240, 124), 1.5f); }
+PIEZA(r_tuercas) { Malla m; for (int i = 0; i < 6; i++) { float a = 2 * PI * i / 6; Malla t = torno(redondea({ V2(0, 58), V2(6.5f, 58), V2(8.5f, 50), V2(14.5f, 40), V2(15, 36), V2(0, 36) }, { 0, 1, 1, 1, 0, 0 }, false), 30); m.une(mueve(t, V(58 * std::cos(a), 58 * std::sin(a), 6))); } return m; }
+PIEZA(r_buje) { return torno(redondea({ V2(33, 20), V2(33, 118), V2(35, 121), V2(40, 121), V2(42, 118), V2(42, 60), V2(44, 56), V2(44, 20) }, { 0, 1, 1, 1, 1, 1, 1, 0 }, true), 90); }
+PIEZA(r_bujeI) { Malla m = torno(redondea({ V2(0, 74), V2(12, 74), V2(13, 72), V2(13, 64), V2(24, 62), V2(33, 62), V2(33, 58), V2(0, 58) }, { 0, 1, 1, 1, 1, 0, 0, 0 }, false), 60); return m; }
+// Banda de rodadura: bloques poligonales trabados; los surcos son las fronteras entre puntos de un patrón que se repite catorce veces
+struct Taco { std::vector<V2> s; float C; int F = 7, N = 56; Taco() { C = 2 * PI * RE; float p = C / N; const float zf[7] = { -139, -94, -47, 0, 47, 94, 139 }; auto h = [](int a, int b, int k) { uint32_t x = (uint32_t)(a * 73856093) ^ (uint32_t)(b * 19349663) ^ (uint32_t)(k * 83492791); x ^= x >> 13; x *= 0x5bd1e995; x ^= x >> 15; return (x & 0xffff) / 65535.f - 0.5f; }; s.resize(F * N); for (int f = 0; f < F; f++) for (int i = 0; i < N; i++) { int k = i % 4; bool bor = f == 0 || f == F - 1; int ff = f <= 3 ? f : 6 - f; int kk = f > 3 ? (k + 2) % 4 : k; s[f * N + i] = V2((i + (f & 1) * 0.5f + (f > 3 ? 0.25f : 0) + 0.5f) * p + h(kk, ff, 1) * (bor ? 10 : 22), zf[f] + h(kk, ff, 2) * (bor ? 5 : 19) * (f > 3 ? -1 : 1)); } }
+  float operator()(float u, float z) const { float p = C / N; float d1 = 1e9f; V2 a(0, 0); auto cerca = [&](auto g) { int i0 = (int)std::floor(u / p); for (int f = 0; f < F; f++) for (int i = i0 - 2; i <= i0 + 2; i++) { int k = ((i % N) + N) % N; V2 q = s[f * N + k]; q.x += (i - k) / N * C; g(q); } }; cerca([&](V2 q) { float d = (q.x - u) * (q.x - u) + (q.y - z) * (q.y - z); if (d < d1) { d1 = d; a = q; } });
+    float e = 1e9f; cerca([&](V2 q) { V2 v = q - a; float l = len(v); if (l < 1e-3f) return; e = std::min(e, dot((q + a) * 0.5f - V2(u, z), v) / l - (2.6f + 1.7f * std::fabs(std::sin(l * 1.7f)))); }); return e; } };
+static float carcasa(V2 q) { static const Cont c([] { return std::vector<V2>{ { 219, 0 }, { 219, 106 }, { 236, 109 }, { 262, 132 }, { 304, 152 }, { 350, 160 }, { 392, 159 }, { 426, 153 }, { 450, 146 }, { 464, 128 }, { 466, 90 }, { RE, 0 }, { RE, -20 }, { 219, -20 } }; }(), { { 1, 6 }, { 2, 10 }, { 3, 40 }, { 4, 60 }, { 5, 60 }, { 6, 40 }, { 7, 30 }, { 8, 6 }, { 9, 9 }, { 10, 120 } }); return c(q.x, q.y); }
+PIEZA(r_goma) { return mallar([](V p) { static const Taco T; float r = std::hypot(p.x, p.y), z = std::fabs(p.z); float d = carcasa({ r, z });
+  if (r > 380 && d < 24) { float a = std::atan2(p.y, p.x); if (a < 0) a += 2 * PI; float u = a * RE; // surcos de 15 mm en la banda; en el hombro los bloques bajan por el flanco
+    float g = T(u, p.z), sup = carcasa({ r, z }), prof = mix(15, 7, s5r(142, 158, z)) * mix(1, s5r(404, 420, r), s5r(138, 146, z)); if (r > 404 && prof > 0.3f) d = re(d, in(g, -(sup + prof), 1.0f), 1.5f); }
+  if (z > 120 && r < 404) { float nv = std::min(std::fabs(r - 396) - 1.6f, std::min(std::fabs(r - 268) - 1.8f, std::fabs(r - 276) - 1.2f)); d = std::min(d, in(nv, d - 2.0f, 1)); }
+  return d; }, V(-470, -470, -164), V(470, 470, 164), 2.7f, 2.2f); }
+// BFGoodrich en relieve sobre el flanco exterior, dos veces
+static Malla flanco(const char* n, float alto, float esc, float gr) { const Letras& L = letras(n); return mallar([&, alto, esc, gr](V p) { float r = std::hypot(p.x, p.y); if (p.z < 120) return 40.f; float d = 1e3f; for (int k = 0; k < 2; k++) { float a = std::atan2(p.y, p.x) - (k ? 1.30f : 1.30f + PI); while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; float u = -a * 352 / esc, v = (r - 352) / esc + alto; d = std::min(d, L(u, v) * esc); } return in(d, std::fabs(carcasa({ r, p.z }) - 0.2f) - gr, 0.4f); }, V(-390, -390, 130), V(390, 390, 164), 1.5f, 1.8f); }
+PIEZA(r_bf) { return flanco("bf", 22, 1, 1.3f); }
+PIEZA(r_goodB) { return flanco("goodB", 22, 1, 1.2f); }
+PIEZA(r_goodA) { return flanco("goodA", 22, 1, 1.6f); }
+PIEZA(r_marca) { return mallar([](V p) { float r = std::hypot(p.x, p.y), a = std::atan2(p.y, p.x) - 2.35f; return in(caja2({ a * 300, r - 300 }, { 7, 13 }, 1), std::fabs(carcasa({ r, p.z })) - 0.7f, 0.2f); }, V(-235, 190, 120), V(-185, 235, 162), 0.8f, 1.8f); }

@@ -1,0 +1,10 @@
+{
+  "name": "ford-raptor-t1-dakar-2027-documental",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sdk": "bash scripts/sdk.sh",
+    "motor": "make -C motor all bin/piezas bin/tunel"
+  },
+  "devDependencies": { "playwright-core": "^1.63.0" }
+}

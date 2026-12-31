@@ -1,0 +1,6 @@
+// node scripts/banco/ve.mjs modulo.js salida_% escena[,escena…] [--ancho n] [--spp n]: cada escena a su tamaño (las de foto, al de la foto)
+import { spawn } from 'node:child_process'; import path from 'node:path'; import { cabecera, cuadro } from '../../src/motor3.js';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'); const a = process.argv.slice(2); const op = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : d; }; const an = +op('--ancho', 1600), spp = +op('--spp', 3), tt = op('--t', '0'); const M = await import(path.resolve(a[0])); const TAM = M.TAM ?? {};
+const p = spawn(path.join(root, 'motor/bin/trazador'), [path.join(root, 'build/mallas/'), path.join(root, 'build/'), '4'], { stdio: ['pipe', 'ignore', 'inherit'] }); p.stdin.write(cabecera(root + '/'));
+for (const n of a[2].split(',')) for (const t of tt.split(',')) { const [w, h] = TAM[n] ?? [an, Math.round(an * 9 / 16)], k = TAM[n] ? Math.min(1, an / w) : 1; const e = M[n](+t); p.stdin.write(cuadro(e, e, { out: path.resolve(a[1].replace('%', tt === '0' ? n : n + '_' + t)), w: Math.round(w * k), h: Math.round(h * k), spp })); }
+p.stdin.end(); await new Promise((r) => p.on('close', r));

@@ -1,0 +1,15 @@
+node_modules
+build/
+vo/take16.wav
+out/*
+!out/ford-raptor-t1-dakar-2027.mp4
+!out/hoja-de-contactos.jpg
+!out/vo-map.json
+assets/clip/
+# se regeneran con los guiones de scripts/
+assets/tex/*.sdf
+assets/tex/librea_*.png
+motor/sdk
+motor/obj/
+motor/bin/
+__pycache__/
