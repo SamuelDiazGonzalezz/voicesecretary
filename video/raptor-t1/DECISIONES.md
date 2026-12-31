@@ -78,6 +78,8 @@ Lo que se mueve se calcula; no está animado a ojo.
 10. **Mezcla.** El paso del coche casi no se oía en las pausas y tapaba un poco la voz en otras tomas. Se niveló toma a toma y se comprobó que cada sonido cae con su imagen.
 11. **Repaso a tamaño real.** Con el render final en marcha se amplió un fotograma de cada plano. Salieron tres detalles que en pequeño no se veían: los cantos dentados de la placa del tornillo, las láminas del amortiguador, que punteaban con el aceite, y el rótulo de los asientos, que se despegaba de la chapa.
 12. **Fotograma a fotograma.** `scripts/sueltos.py` compara cada fotograma terminado con el anterior y el siguiente. Así aparecieron dos fallos que duraban una sola imagen: el gas encendido de un cilindro se colaba en el de al lado, y un tubo del turbo aparecía de golpe al irse el intercooler.
+13. **Montaje definitivo.** Al ver los trozos ya montados se corrigió lo que no se nota en los planos sueltos: una lista que pisaba el escape, un título de reglamento con dos ideas (ahora son dos títulos seguidos), la pista de arena de la frenada, que se acababa dentro del plano, y cuatro tomas reales que terminaban unas décimas antes que su transición.
+14. **Jerarquía de las cifras.** El texto pequeño entraba antes que su número en cinco planos; ahora entran juntos. Y el depósito ganó el símbolo del centro de gravedad, que es lo que la voz está explicando.
 
 ## Tiempo total
 
