@@ -99,7 +99,7 @@ Desde el encargo, a las 12:40 del 31 de diciembre de 2026.
 Hace falta Linux con Node 22, Python 3 con NumPy y Pillow, ffmpeg, un compilador de C++ y un procesador con AVX-512. Todo se lanza desde esta carpeta.
 
 1. `npm install`, `npm run sdk` y `npm run motor`: dependencias y motor.
-2. `bash scripts/piezas.sh`, `node scripts/sdf-letras.mjs`, `node scripts/librea.mjs` y `node scripts/pantallas.mjs`: piezas, decoración y pantallas del habitáculo.
+2. `node scripts/sdf-letras.mjs`, `bash scripts/piezas.sh`, `node scripts/librea.mjs` y `node scripts/pantallas.mjs`, en ese orden: letras en relieve, piezas, decoración y pantallas del habitáculo.
 3. `motor/bin/tunel 0 2400 1600 build/aero/y0.bin` y `node scripts/aero.mjs`: túnel de viento y líneas de aire.
 4. `python3 scripts/cortes.py <vídeo de Drive> > build/cortes.txt` y `node scripts/clips.mjs <vídeo de Drive> build/cortes.txt`: los trozos del vídeo real.
 5. `bash scripts/reparte.sh`: los 77 planos 3D. Se puede cortar y relanzar; sigue por donde iba.

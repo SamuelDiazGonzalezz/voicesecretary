@@ -2,7 +2,7 @@
 import { I, mm, T, RX, RY, RZ } from './motor3.js'; import { carroceria, exterior } from './coche.js'; import { jaula } from './jaula.js'; import { esquina } from './suspension.js'; import { mecanica } from './mecanica.js'; import { cabina } from './cabina.js'; import { plan, CORTE } from './planos/base.js';
 const C = { capo: [-0.80, 0, 0.72, 0.10], luna: [-0.22, 0, 1.22, 0.05], techo: [0.10, 0, 1.02, 0.0], tapa: [0.90, 0, 0.92, 0.08], morro: [-1.05, 0, 0.10, 0.16], cola: [1.05, 0, 0.16, 0.16], escape: [0.35, -0.45, 0, 0.2], ventiladores: [0.62, 0, 0.62, 0.2], cabina: [0, 0, 0, 0.1] };
 const L = { puertas: [0, 1.00, 0.40, 0.06], aletas: [0, 0.72, 0.72, 0.10], flancos: [0.10, 1.05, 0.10, 0.12], bajos: [0, 0.95, -0.10, 0.14], nichos: [0, 0.70, 0.10, 0.16], herrajes: [0, 0.85, 0.72, 0.10], repuestos: [0, 0.95, 0.12, 0.16] };
-const TOD = [...Object.keys(C), ...Object.keys(L), 'puertaD', 'puertaI']; const lat = (n) => L[n === 'puertaD' || n === 'puertaI' ? 'puertas' : n];
+export const TOD = [...Object.keys(C), ...Object.keys(L), 'puertaD', 'puertaI']; const lat = (n) => L[n === 'puertaD' || n === 'puertaI' ? 'puertas' : n];
 export function despiezado(e, k, o = {}) { const M = o.m ?? I, sin = o.sin ?? [], ve = (g) => !sin.includes(g); const d = (v) => { const q = k(v[3]); return [v[0] * q, v[1] * q, v[2] * q]; };
   if (ve('piel')) { const cen = { ...o.coche, m: M, sin: [...TOD.filter((g) => !C[g]), ...sin], off: (g) => (C[g] ? d(C[g]) : [0, 0, 0]) }; carroceria(e, cen); exterior(e, cen); const q = Math.max(...Object.values(L).map((v) => k(v[3])));
     if (q < 0.0005) { const t = { ...o.coche, m: M, sin: [...Object.keys(C), ...sin] }; carroceria(e, t); exterior(e, t); }
