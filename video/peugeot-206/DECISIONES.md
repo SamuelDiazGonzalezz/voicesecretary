@@ -76,6 +76,19 @@ Lo que se mueve se calcula; no está animado a ojo.
 10. **Encuadre del recorrido.** El giro completo de la rueda se cortaba por abajo. Se abrió el plano.
 11. **Cambios de golpe.** Había piezas que aparecían, se iban o cambiaban de color en un solo fotograma: las ruedas al montar la carrocería, los paneles al desmontarla, los conductos de freno, los cables del motor, los tubos de la jaula y la barra estabilizadora. También un giro brusco de la cámara al mirar el coche a plomo y el aire caliente del capó, que asomaba de una vez. Ahora todo entra y sale en movimiento y el color cambia poco a poco. `scripts/golpes.mjs` lo comprueba en todos los planos sin renderizarlos.
 12. **Últimos detalles del 3D.** Con todo renderizado aún quedaban tres fallos pequeños. Las bombillas del faro y el pie del alerón se veían rojos en el plano del morro, porque el motor los tomaba por un corte. El cristal de ese faro desaparecía de golpe. Y dos tornillos del diferencial quedaban flotando al retirar media carcasa. Se corrigieron en el motor y en las piezas y se repitieron esos planos.
+13. **Repaso final del montaje.** Con el vídeo entero unido se movieron los últimos rótulos que rozaban una pieza o quedaban pegados al borde: la cota de longitud, los cuatro cilindros, las torretas, la barra estabilizadora, el intercooler, la refrigeración de aceite, la salida de aire caliente y la lista del resumen. Después se compararon 310 fotogramas del montaje con los que pinta el código, uno cada 1,6 segundos, y todos coinciden.
+
+## Tiempo total
+
+**10 horas y 50 minutos de trabajo.** Desde el encargo, a las 12:25 del 30 de diciembre de 2026, hasta la entrega, pasada la medianoche, con 50 minutos de parada por el límite de uso.
+
+| Fase | Hora canaria |
+| --- | --- |
+| Material, voz, forma del coche y decoración | 12:25 – 14:08 |
+| Piezas de ingeniería y los 67 planos 3D aprobados en borrador | 14:08 – 15:24 |
+| Vídeo real, montaje, rótulos, gráficas, música y efectos | 15:28 – 17:00, con la parada de 15:41 a 16:31 |
+| Render final del 3D, con las revisiones y correcciones a la vez | 17:00 – 23:30 |
+| Montaje definitivo, repaso completo y exportación | 23:30 – 00:05 |
 
 ## Estructura del código
 
