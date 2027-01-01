@@ -1,0 +1,179 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Glow,Red Hat Display Black,104,&HFFFFFFFF,&HFFFFFFFF,&H40FFFFFF,&HFF000000,0,0,0,0,100,100,2,0,1,9,0,2,40,40,420,1
+Style: Sub,Red Hat Display Black,104,&H00FFFFFF,&H00FFFFFF,&H50202020,&H80000000,0,0,0,0,100,100,2,0,1,1.5,3,2,40,40,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.26,0:00:00.89,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx96\fscy96}EN LA EVOLUCIÓN
+Dialogue: 1,0:00:00.26,0:00:00.89,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx96\fscy96}EN LA EVOLUCIÓN
+Dialogue: 0,0:00:00.89,0:00:02.78,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx79\fscy79}HACIA EL DAKAR 2027
+Dialogue: 1,0:00:00.89,0:00:02.78,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx79\fscy79}HACIA EL DAKAR 2027
+Dialogue: 0,0:00:02.78,0:00:03.13,Glow,,0,0,0,,{\blur14\fad(30,30)}LA PUESTA
+Dialogue: 1,0:00:02.78,0:00:03.13,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA PUESTA
+Dialogue: 0,0:00:03.13,0:00:03.53,Glow,,0,0,0,,{\blur14\fad(30,30)}A PUNTO
+Dialogue: 1,0:00:03.13,0:00:03.53,Sub,,0,0,0,,{\blur0.6\fad(30,30)}A PUNTO
+Dialogue: 0,0:00:03.53,0:00:04.33,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx90\fscy90}ESPECÍFICA DE LOS
+Dialogue: 1,0:00:03.53,0:00:04.33,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx90\fscy90}ESPECÍFICA DE LOS
+Dialogue: 0,0:00:04.33,0:00:05.61,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx73\fscy73}AMORTIGUADORES FOX
+Dialogue: 1,0:00:04.33,0:00:05.61,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx73\fscy73}AMORTIGUADORES FOX
+Dialogue: 0,0:00:05.61,0:00:05.93,Glow,,0,0,0,,{\blur14\fad(30,30)}HA SIDO
+Dialogue: 1,0:00:05.61,0:00:05.93,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HA SIDO
+Dialogue: 0,0:00:05.93,0:00:06.73,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx78\fscy78}UNO DE LOS GRANDES
+Dialogue: 1,0:00:05.93,0:00:06.73,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx78\fscy78}UNO DE LOS GRANDES
+Dialogue: 0,0:00:06.73,0:00:07.85,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx86\fscy86}FOCOS DE TRABAJO
+Dialogue: 1,0:00:06.73,0:00:07.85,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx86\fscy86}FOCOS DE TRABAJO
+Dialogue: 0,0:00:07.85,0:00:08.33,Glow,,0,0,0,,{\blur14\fad(30,30)}BUSCANDO
+Dialogue: 1,0:00:07.85,0:00:08.33,Sub,,0,0,0,,{\blur0.6\fad(30,30)}BUSCANDO
+Dialogue: 0,0:00:08.33,0:00:08.97,Glow,,0,0,0,,{\blur14\fad(30,30)}QUE EL COCHE
+Dialogue: 1,0:00:08.33,0:00:08.97,Sub,,0,0,0,,{\blur0.6\fad(30,30)}QUE EL COCHE
+Dialogue: 0,0:00:08.97,0:00:09.53,Glow,,0,0,0,,{\blur14\fad(30,30)}LEA MEJOR
+Dialogue: 1,0:00:08.97,0:00:09.53,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LEA MEJOR
+Dialogue: 0,0:00:09.53,0:00:10.01,Glow,,0,0,0,,{\blur14\fad(30,30)}EL TERRENO
+Dialogue: 1,0:00:09.53,0:00:10.01,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL TERRENO
+Dialogue: 0,0:00:10.01,0:00:10.97,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx89\fscy89}EN ZONAS RÁPIDAS
+Dialogue: 1,0:00:10.01,0:00:10.97,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx89\fscy89}EN ZONAS RÁPIDAS
+Dialogue: 0,0:00:10.97,0:00:11.53,Glow,,0,0,0,,{\blur14\fad(30,30)}DE PIEDRA
+Dialogue: 1,0:00:10.97,0:00:11.53,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE PIEDRA
+Dialogue: 0,0:00:11.53,0:00:12.17,Glow,,0,0,0,,{\blur14\fad(30,30)}Y MANTENGA
+Dialogue: 1,0:00:11.53,0:00:12.17,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y MANTENGA
+Dialogue: 0,0:00:12.17,0:00:12.81,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx99\fscy99}LA COMPOSTURA
+Dialogue: 1,0:00:12.17,0:00:12.81,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx99\fscy99}LA COMPOSTURA
+Dialogue: 0,0:00:12.81,0:00:13.61,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx99\fscy99}SIN DESCOLOCAR
+Dialogue: 1,0:00:12.81,0:00:13.61,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx99\fscy99}SIN DESCOLOCAR
+Dialogue: 0,0:00:13.61,0:00:14.09,Glow,,0,0,0,,{\blur14\fad(30,30)}LA ZAGA
+Dialogue: 1,0:00:13.61,0:00:14.09,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA ZAGA
+Dialogue: 0,0:00:14.09,0:00:15.18,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx82\fscy82}EN APOYOS FUERTES
+Dialogue: 1,0:00:14.09,0:00:15.18,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx82\fscy82}EN APOYOS FUERTES
+Dialogue: 0,0:00:19.17,0:00:20.11,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx74\fscy74}TODO ESE MOVIMIENTO
+Dialogue: 1,0:00:19.17,0:00:20.11,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx74\fscy74}TODO ESE MOVIMIENTO
+Dialogue: 0,0:00:20.11,0:00:21.06,Glow,,0,0,0,,{\blur14\fad(30,30)}DE SUSPENSIÓN
+Dialogue: 1,0:00:20.11,0:00:21.06,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE SUSPENSIÓN
+Dialogue: 0,0:00:21.06,0:00:21.71,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx91\fscy91}SE APOYA EN UNOS
+Dialogue: 1,0:00:21.06,0:00:21.71,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx91\fscy91}SE APOYA EN UNOS
+Dialogue: 0,0:00:21.71,0:00:22.35,Glow,,0,0,0,,{\blur14\fad(30,30)}NEUMÁTICOS
+Dialogue: 1,0:00:21.71,0:00:22.35,Sub,,0,0,0,,{\blur0.6\fad(30,30)}NEUMÁTICOS
+Dialogue: 0,0:00:22.35,0:00:23.47,Glow,,0,0,0,,{\blur14\fad(30,30)}BFGOODRICH
+Dialogue: 1,0:00:22.35,0:00:23.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)}BFGOODRICH
+Dialogue: 0,0:00:23.47,0:00:24.91,Glow,,0,0,0,,{\blur14\fad(30,30)}DE 37 PULGADAS
+Dialogue: 1,0:00:23.47,0:00:24.91,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE 37 PULGADAS
+Dialogue: 0,0:00:24.91,0:00:25.39,Glow,,0,0,0,,{\blur14\fad(30,30)}MONTADOS
+Dialogue: 1,0:00:24.91,0:00:25.39,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MONTADOS
+Dialogue: 0,0:00:25.39,0:00:25.95,Glow,,0,0,0,,{\blur14\fad(30,30)}SOBRE LLANTAS
+Dialogue: 1,0:00:25.39,0:00:25.95,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SOBRE LLANTAS
+Dialogue: 0,0:00:25.95,0:00:26.59,Glow,,0,0,0,,{\blur14\fad(30,30)}DE ALUMINIO
+Dialogue: 1,0:00:25.95,0:00:26.59,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE ALUMINIO
+Dialogue: 0,0:00:26.59,0:00:27.07,Glow,,0,0,0,,{\blur14\fad(30,30)}REFORZADO
+Dialogue: 1,0:00:26.59,0:00:27.07,Sub,,0,0,0,,{\blur0.6\fad(30,30)}REFORZADO
+Dialogue: 0,0:00:27.07,0:00:28.59,Glow,,0,0,0,,{\blur14\fad(30,30)}DE 17 PULGADAS
+Dialogue: 1,0:00:27.07,0:00:28.59,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE 17 PULGADAS
+Dialogue: 0,0:00:28.59,0:00:28.99,Glow,,0,0,0,,{\blur14\fad(30,30)}DEJANDO
+Dialogue: 1,0:00:28.59,0:00:28.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEJANDO
+Dialogue: 0,0:00:28.99,0:00:29.55,Glow,,0,0,0,,{\blur14\fad(30,30)}UNA ALTURA
+Dialogue: 1,0:00:28.99,0:00:29.55,Sub,,0,0,0,,{\blur0.6\fad(30,30)}UNA ALTURA
+Dialogue: 0,0:00:29.55,0:00:30.27,Glow,,0,0,0,,{\blur14\fad(30,30)}LIBRE AL SUELO
+Dialogue: 1,0:00:29.55,0:00:30.27,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LIBRE AL SUELO
+Dialogue: 0,0:00:30.27,0:00:31.86,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx86\fscy86}DE 400 MILÍMETROS
+Dialogue: 1,0:00:30.27,0:00:31.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx86\fscy86}DE 400 MILÍMETROS
+Dialogue: 0,0:00:32.05,0:00:32.91,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx89\fscy89}CON UNA ANCHURA
+Dialogue: 1,0:00:32.05,0:00:32.91,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx89\fscy89}CON UNA ANCHURA
+Dialogue: 0,0:00:32.91,0:00:33.23,Glow,,0,0,0,,{\blur14\fad(30,30)}TOTAL
+Dialogue: 1,0:00:32.91,0:00:33.23,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TOTAL
+Dialogue: 0,0:00:33.23,0:00:34.27,Glow,,0,0,0,,{\blur14\fad(30,30)}DE 2.300
+Dialogue: 1,0:00:33.23,0:00:34.27,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE 2.300
+Dialogue: 0,0:00:34.27,0:00:35.12,Glow,,0,0,0,,{\blur14\fad(30,30)}MILÍMETROS
+Dialogue: 1,0:00:34.27,0:00:35.12,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MILÍMETROS
+Dialogue: 0,0:00:35.12,0:00:35.71,Glow,,0,0,0,,{\blur14\fad(30,30)}UNA LONGITUD
+Dialogue: 1,0:00:35.12,0:00:35.71,Sub,,0,0,0,,{\blur0.6\fad(30,30)}UNA LONGITUD
+Dialogue: 0,0:00:35.71,0:00:37.39,Glow,,0,0,0,,{\blur14\fad(30,30)}DE 459
+Dialogue: 1,0:00:35.71,0:00:37.39,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE 459
+Dialogue: 0,0:00:37.39,0:00:38.11,Glow,,0,0,0,,{\blur14\fad(30,30)}CENTÍMETROS
+Dialogue: 1,0:00:37.39,0:00:38.11,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CENTÍMETROS
+Dialogue: 0,0:00:38.11,0:00:38.67,Glow,,0,0,0,,{\blur14\fad(30,30)}Y UN ÁNGULO
+Dialogue: 1,0:00:38.11,0:00:38.67,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y UN ÁNGULO
+Dialogue: 0,0:00:38.67,0:00:39.23,Glow,,0,0,0,,{\blur14\fad(30,30)}DE ATAQUE
+Dialogue: 1,0:00:38.67,0:00:39.23,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE ATAQUE
+Dialogue: 0,0:00:39.23,0:00:39.71,Glow,,0,0,0,,{\blur14\fad(30,30)}SUPERIOR
+Dialogue: 1,0:00:39.23,0:00:39.71,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SUPERIOR
+Dialogue: 0,0:00:39.71,0:00:40.72,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx97\fscy97}A LOS 70 GRADOS
+Dialogue: 1,0:00:39.71,0:00:40.72,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx97\fscy97}A LOS 70 GRADOS
+Dialogue: 0,0:00:40.98,0:00:42.51,Glow,,0,0,0,,{\blur14\fad(30,30)}EL RAPTOR T1+
+Dialogue: 1,0:00:40.98,0:00:42.51,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL RAPTOR T1+
+Dialogue: 0,0:00:42.51,0:00:43.23,Glow,,0,0,0,,{\blur14\fad(30,30)}ESTÁ DISEÑADO
+Dialogue: 1,0:00:42.51,0:00:43.23,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ESTÁ DISEÑADO
+Dialogue: 0,0:00:43.23,0:00:44.27,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx85\fscy85}GEOMÉTRICAMENTE
+Dialogue: 1,0:00:43.23,0:00:44.27,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx85\fscy85}GEOMÉTRICAMENTE
+Dialogue: 0,0:00:44.27,0:00:44.99,Glow,,0,0,0,,{\blur14\fad(30,30)}PARA ENCARAR
+Dialogue: 1,0:00:44.27,0:00:44.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PARA ENCARAR
+Dialogue: 0,0:00:44.99,0:00:45.95,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx88\fscy88}PAREDES DE ARENA
+Dialogue: 1,0:00:44.99,0:00:45.95,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx88\fscy88}PAREDES DE ARENA
+Dialogue: 0,0:00:45.95,0:00:46.91,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx98\fscy98}CASI VERTICALES
+Dialogue: 1,0:00:45.95,0:00:46.91,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx98\fscy98}CASI VERTICALES
+Dialogue: 0,0:00:46.91,0:00:47.55,Glow,,0,0,0,,{\blur14\fad(30,30)}SIN CLAVAR
+Dialogue: 1,0:00:46.91,0:00:47.55,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SIN CLAVAR
+Dialogue: 0,0:00:47.55,0:00:48.03,Glow,,0,0,0,,{\blur14\fad(30,30)}EL MORRO
+Dialogue: 1,0:00:47.55,0:00:48.03,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL MORRO
+Dialogue: 0,0:00:48.03,0:00:48.83,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx95\fscy95}NI COMPROMETER
+Dialogue: 1,0:00:48.03,0:00:48.83,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx95\fscy95}NI COMPROMETER
+Dialogue: 0,0:00:48.83,0:00:49.55,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx99\fscy99}LOS RADIADORES
+Dialogue: 1,0:00:48.83,0:00:49.55,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx99\fscy99}LOS RADIADORES
+Dialogue: 0,0:00:49.55,0:00:50.25,Glow,,0,0,0,,{\blur14\fad(30,30)}FRONTALES
+Dialogue: 1,0:00:49.55,0:00:50.25,Sub,,0,0,0,,{\blur0.6\fad(30,30)}FRONTALES
+Dialogue: 0,0:00:50.25,0:00:50.91,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx90\fscy90}Y PARA ALIMENTAR
+Dialogue: 1,0:00:50.25,0:00:50.91,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx90\fscy90}Y PARA ALIMENTAR
+Dialogue: 0,0:00:50.91,0:00:51.39,Glow,,0,0,0,,{\blur14\fad(30,30)}EL APETITO
+Dialogue: 1,0:00:50.91,0:00:51.39,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL APETITO
+Dialogue: 0,0:00:51.39,0:00:52.27,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL V8
+Dialogue: 1,0:00:51.39,0:00:52.27,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL V8
+Dialogue: 0,0:00:52.27,0:00:52.99,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx97\fscy97}DURANTE ETAPAS
+Dialogue: 1,0:00:52.27,0:00:52.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx97\fscy97}DURANTE ETAPAS
+Dialogue: 0,0:00:52.99,0:00:53.55,Glow,,0,0,0,,{\blur14\fad(30,30)}MARATÓN
+Dialogue: 1,0:00:52.99,0:00:53.55,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MARATÓN
+Dialogue: 0,0:00:53.55,0:00:54.19,Glow,,0,0,0,,{\blur14\fad(30,30)}Y ESPECIALES
+Dialogue: 1,0:00:53.55,0:00:54.19,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y ESPECIALES
+Dialogue: 0,0:00:54.19,0:00:54.59,Glow,,0,0,0,,{\blur14\fad(30,30)}DE CIENTOS
+Dialogue: 1,0:00:54.19,0:00:54.59,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE CIENTOS
+Dialogue: 0,0:00:54.59,0:00:55.42,Glow,,0,0,0,,{\blur14\fad(30,30)}DE KILÓMETROS
+Dialogue: 1,0:00:54.59,0:00:55.42,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE KILÓMETROS
+Dialogue: 0,0:00:55.66,0:00:56.35,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx93\fscy93}EN LAS ENTRAÑAS
+Dialogue: 1,0:00:55.66,0:00:56.35,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx93\fscy93}EN LAS ENTRAÑAS
+Dialogue: 0,0:00:56.35,0:00:57.07,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL CHASIS
+Dialogue: 1,0:00:56.35,0:00:57.07,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL CHASIS
+Dialogue: 0,0:00:57.07,0:00:57.63,Glow,,0,0,0,,{\blur14\fad(30,30)}SE ESCONDE
+Dialogue: 1,0:00:57.07,0:00:57.63,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SE ESCONDE
+Dialogue: 0,0:00:57.63,0:00:58.19,Glow,,0,0,0,,{\blur14\fad(30,30)}UN DEPÓSITO
+Dialogue: 1,0:00:57.63,0:00:58.19,Sub,,0,0,0,,{\blur0.6\fad(30,30)}UN DEPÓSITO
+Dialogue: 0,0:00:58.19,0:00:58.91,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx99\fscy99}DE COMBUSTIBLE
+Dialogue: 1,0:00:58.19,0:00:58.91,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx99\fscy99}DE COMBUSTIBLE
+Dialogue: 0,0:00:58.91,0:01:00.48,Glow,,0,0,0,,{\blur14\fad(30,30)}DE 520 LITROS
+Dialogue: 1,0:00:58.91,0:01:00.48,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE 520 LITROS
+Dialogue: 0,0:01:00.71,0:01:01.39,Glow,,0,0,0,,{\blur14\fad(30,30)}CUYA UBICACIÓN
+Dialogue: 1,0:01:00.71,0:01:01.39,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CUYA UBICACIÓN
+Dialogue: 0,0:01:01.39,0:01:02.43,Glow,,0,0,0,,{\blur14\fad(30,30)}CENTRAL Y BAJA
+Dialogue: 1,0:01:01.39,0:01:02.43,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CENTRAL Y BAJA
+Dialogue: 0,0:01:02.43,0:01:03.39,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx96\fscy96}ES FUNDAMENTAL
+Dialogue: 1,0:01:02.43,0:01:03.39,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx96\fscy96}ES FUNDAMENTAL
+Dialogue: 0,0:01:03.39,0:01:03.63,Glow,,0,0,0,,{\blur14\fad(30,30)}PARA QUE
+Dialogue: 1,0:01:03.39,0:01:03.63,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PARA QUE
+Dialogue: 0,0:01:03.63,0:01:04.43,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx78\fscy78}EL COMPORTAMIENTO
+Dialogue: 1,0:01:03.63,0:01:04.43,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx78\fscy78}EL COMPORTAMIENTO
+Dialogue: 0,0:01:04.43,0:01:04.99,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL COCHE
+Dialogue: 1,0:01:04.43,0:01:04.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL COCHE
+Dialogue: 0,0:01:04.99,0:01:05.55,Glow,,0,0,0,,{\blur14\fad(30,30)}NO CAMBIE
+Dialogue: 1,0:01:04.99,0:01:05.55,Sub,,0,0,0,,{\blur0.6\fad(30,30)}NO CAMBIE
+Dialogue: 0,0:01:05.55,0:01:06.43,Glow,,0,0,0,,{\blur14\fad(30,30)}DRÁSTICAMENTE
+Dialogue: 1,0:01:05.55,0:01:06.43,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DRÁSTICAMENTE
+Dialogue: 0,0:01:06.43,0:01:07.23,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx99\fscy99}ENTRE LA SALIDA
+Dialogue: 1,0:01:06.43,0:01:07.23,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx99\fscy99}ENTRE LA SALIDA
+Dialogue: 0,0:01:07.23,0:01:08.35,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx90\fscy90}A DEPÓSITO LLENO
+Dialogue: 1,0:01:07.23,0:01:08.35,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx90\fscy90}A DEPÓSITO LLENO
+Dialogue: 0,0:01:08.35,0:01:08.99,Glow,,0,0,0,,{\blur14\fad(30,30)}Y LA LLEGADA
+Dialogue: 1,0:01:08.35,0:01:08.99,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y LA LLEGADA
+Dialogue: 0,0:01:08.99,0:01:09.65,Glow,,0,0,0,,{\blur14\fad(30,30)}EN RESERVA
+Dialogue: 1,0:01:08.99,0:01:09.65,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN RESERVA

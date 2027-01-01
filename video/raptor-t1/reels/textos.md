@@ -42,7 +42,7 @@ Fuente: Ford Racing (vídeo y datos)
 
 **¿Por qué Ford dijo no al turbo en el Dakar? | Parte 4/7**
 
-Sin turbo desaparecen los intercoolers, las tuberías a presión y las válvulas de descarga, que lo pasan mal a cuarenta grados entre dunas lentas. Queda un V8 de cinco litros con 360 caballos y una respuesta que el piloto puede medir en la cresta de una duna.
+Sin turbo sobran los intercoolers, las tuberías a presión y las válvulas de descarga. También desaparece buena parte del calor que castiga al motor entre dunas lentas, a cuarenta grados. Queda un V8 de cinco litros, con unos 360 caballos y una respuesta que el piloto puede medir en la cresta de una duna.
 
 ¿Tú qué llevarías al desierto, V8 o V6 biturbo?
 

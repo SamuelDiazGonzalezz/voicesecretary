@@ -28,6 +28,7 @@ Cuando el cliente pida «clipéalo» un vídeo largo, se hace así. El ejemplo c
   «Vídeo completo en el canal EVO HERITAGE» y hashtags), `tags`, y en Facebook `platformSpecificData:
   {"contentType": "reel"}`. YouTube los clasifica solos como Shorts (vertical y < 3 min).
 - **Fuentes en todas las descripciones**, solo las principales: 2 o 3 como mucho.
+- **Las descripciones no siguen plantilla**: en cada vídeo, y en cada reel, cambian el arranque, el orden y la forma de remitir al vídeo entero. Nada de repetir «Mientras los rivales…», «lo desmontamos en 3D» o «Te leo en los comentarios».
 - **Una publicación cada 4 horas**, hora de Madrid. Script: `REELS=1 TIKTOK=1 python3 scripts/zernio-schedule.py`
   (`ONLY_TIKTOK=1` para programar solo TikTok)
   (textos en `clips/posts.json`, horas en `WHEN`).
@@ -48,3 +49,7 @@ Si el cliente da una imagen de portada (ejemplo: `video/polo-r/scripts/zernio-sc
 
 ## Mejoras desde el Peugeot 206 (`video/peugeot-206/scripts/make-reels.py`)
 - El **difuminado se oscurece en las luces** (`lutyuv`), para que los subtítulos blancos se lean sobre fondos claros, y se calcula en 10 bits sin el filtro `eq`, que lo teñía de verde.
+
+## Mejoras desde el Raptor (`video/raptor-t1/scripts/make-reels.py`)
+- El corte de cada reel se toma del fotograma exacto en que cambia el plano (`build/cortes.json`): si empieza uno antes, el reel arranca congelado en el plano anterior.
+- Si un reel empieza dentro de una transición de capítulo, `scripts/clips-entrada.mjs` prepara antes ese arranque sin la transición.
