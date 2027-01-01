@@ -1,0 +1,201 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Glow,Red Hat Display Black,104,&HFFFFFFFF,&HFFFFFFFF,&H40FFFFFF,&HFF000000,0,0,0,0,100,100,2,0,1,9,0,2,40,40,420,1
+Style: Sub,Red Hat Display Black,104,&H00FFFFFF,&H00FFFFFF,&H50202020,&H80000000,0,0,0,0,100,100,2,0,1,1.5,3,2,40,40,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.28,0:00:00.64,Glow,,0,0,0,,{\blur14\fad(30,30)}UN MOTOR
+Dialogue: 1,0:00:00.28,0:00:00.64,Sub,,0,0,0,,{\blur0.6\fad(30,30)}UN MOTOR
+Dialogue: 0,0:00:00.64,0:00:02.00,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx99\fscy99}V8 ATMOSFÉRICO
+Dialogue: 1,0:00:00.64,0:00:02.00,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx99\fscy99}V8 ATMOSFÉRICO
+Dialogue: 0,0:00:02.00,0:00:02.72,Glow,,0,0,0,,{\blur14\fad(30,30)}DE CINCO LITROS
+Dialogue: 1,0:00:02.00,0:00:02.72,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE CINCO LITROS
+Dialogue: 0,0:00:02.72,0:00:03.92,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx74\fscy74}SIN TURBOCOMPRESOR
+Dialogue: 1,0:00:02.72,0:00:03.92,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx74\fscy74}SIN TURBOCOMPRESOR
+Dialogue: 0,0:00:03.92,0:00:04.56,Glow,,0,0,0,,{\blur14\fad(30,30)}ENCAPSULADO
+Dialogue: 1,0:00:03.92,0:00:04.56,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ENCAPSULADO
+Dialogue: 0,0:00:04.56,0:00:05.12,Glow,,0,0,0,,{\blur14\fad(30,30)}EN UN CHASIS
+Dialogue: 1,0:00:04.56,0:00:05.12,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN UN CHASIS
+Dialogue: 0,0:00:05.12,0:00:06.00,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx86\fscy86}TUBULAR DE ACERO
+Dialogue: 1,0:00:05.12,0:00:06.00,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx86\fscy86}TUBULAR DE ACERO
+Dialogue: 0,0:00:06.00,0:00:07.92,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx88\fscy88}AEROESPACIAL T45
+Dialogue: 1,0:00:06.00,0:00:07.92,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx88\fscy88}AEROESPACIAL T45
+Dialogue: 0,0:00:07.92,0:00:08.64,Glow,,0,0,0,,{\blur14\fad(30,30)}Y SUSPENDIDO
+Dialogue: 1,0:00:07.92,0:00:08.64,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y SUSPENDIDO
+Dialogue: 0,0:00:08.64,0:00:09.04,Glow,,0,0,0,,{\blur14\fad(30,30)}SOBRE DOS
+Dialogue: 1,0:00:08.64,0:00:09.04,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SOBRE DOS
+Dialogue: 0,0:00:09.04,0:00:10.32,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx73\fscy73}AMORTIGUADORES FOX
+Dialogue: 1,0:00:09.04,0:00:10.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx73\fscy73}AMORTIGUADORES FOX
+Dialogue: 0,0:00:10.32,0:00:11.12,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx98\fscy98}POR CADA RUEDA
+Dialogue: 1,0:00:10.32,0:00:11.12,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx98\fscy98}POR CADA RUEDA
+Dialogue: 0,0:00:11.12,0:00:11.92,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx93\fscy93}CON TRESCIENTOS
+Dialogue: 1,0:00:11.12,0:00:11.92,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx93\fscy93}CON TRESCIENTOS
+Dialogue: 0,0:00:11.92,0:00:12.32,Glow,,0,0,0,,{\blur14\fad(30,30)}CINCUENTA
+Dialogue: 1,0:00:11.92,0:00:12.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CINCUENTA
+Dialogue: 0,0:00:12.32,0:00:13.04,Glow,,0,0,0,,{\blur14\fad(30,30)}MILÍMETROS
+Dialogue: 1,0:00:12.32,0:00:13.04,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MILÍMETROS
+Dialogue: 0,0:00:13.04,0:00:13.64,Glow,,0,0,0,,{\blur14\fad(30,30)}DE RECORRIDO
+Dialogue: 1,0:00:13.04,0:00:13.64,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE RECORRIDO
+Dialogue: 0,0:00:14.01,0:00:14.48,Glow,,0,0,0,,{\blur14\fad(30,30)}ASÍ ES COMO
+Dialogue: 1,0:00:14.01,0:00:14.48,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ASÍ ES COMO
+Dialogue: 0,0:00:14.48,0:00:16.40,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx83\fscy83}EL FORD RAPTOR T1+
+Dialogue: 1,0:00:14.48,0:00:16.40,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx83\fscy83}EL FORD RAPTOR T1+
+Dialogue: 0,0:00:16.40,0:00:17.36,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx87\fscy87}DESAFÍA LAS LEYES
+Dialogue: 1,0:00:16.40,0:00:17.36,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx87\fscy87}DESAFÍA LAS LEYES
+Dialogue: 0,0:00:17.36,0:00:18.08,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx99\fscy99}DE LA FIABILIDAD
+Dialogue: 1,0:00:17.36,0:00:18.08,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx99\fscy99}DE LA FIABILIDAD
+Dialogue: 0,0:00:18.08,0:00:18.64,Glow,,0,0,0,,{\blur14\fad(30,30)}TÉRMICA
+Dialogue: 1,0:00:18.08,0:00:18.64,Sub,,0,0,0,,{\blur0.6\fad(30,30)}TÉRMICA
+Dialogue: 0,0:00:18.64,0:00:19.36,Glow,,0,0,0,,{\blur14\fad(30,30)}Y LA DINÁMICA
+Dialogue: 1,0:00:18.64,0:00:19.36,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y LA DINÁMICA
+Dialogue: 0,0:00:19.36,0:00:20.16,Glow,,0,0,0,,{\blur14\fad(30,30)}EN EL DESIERTO
+Dialogue: 1,0:00:19.36,0:00:20.16,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN EL DESIERTO
+Dialogue: 0,0:00:20.16,0:00:20.88,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx84\fscy84}EN SU PREPARACIÓN
+Dialogue: 1,0:00:20.16,0:00:20.88,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx84\fscy84}EN SU PREPARACIÓN
+Dialogue: 0,0:00:20.88,0:00:22.77,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx82\fscy82}PARA EL DAKAR 2027
+Dialogue: 1,0:00:20.88,0:00:22.77,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx82\fscy82}PARA EL DAKAR 2027
+Dialogue: 0,0:00:23.39,0:00:24.02,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx80\fscy80}MIENTRAS EL DEBATE
+Dialogue: 1,0:00:23.39,0:00:24.02,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx80\fscy80}MIENTRAS EL DEBATE
+Dialogue: 0,0:00:24.02,0:00:24.74,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx97\fscy97}EN LA CATEGORÍA
+Dialogue: 1,0:00:24.02,0:00:24.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx97\fscy97}EN LA CATEGORÍA
+Dialogue: 0,0:00:24.74,0:00:25.38,Glow,,0,0,0,,{\blur14\fad(30,30)}ULTIMATE
+Dialogue: 1,0:00:24.74,0:00:25.38,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ULTIMATE
+Dialogue: 0,0:00:25.38,0:00:26.10,Glow,,0,0,0,,{\blur14\fad(30,30)}SIGUE DIVIDIDO
+Dialogue: 1,0:00:25.38,0:00:26.10,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SIGUE DIVIDIDO
+Dialogue: 0,0:00:26.10,0:00:26.74,Glow,,0,0,0,,{\blur14\fad(30,30)}ENTRE BLOQUES
+Dialogue: 1,0:00:26.10,0:00:26.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ENTRE BLOQUES
+Dialogue: 0,0:00:26.74,0:00:27.62,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx81\fscy81}TURBOALIMENTADOS
+Dialogue: 1,0:00:26.74,0:00:27.62,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx81\fscy81}TURBOALIMENTADOS
+Dialogue: 0,0:00:27.62,0:00:28.18,Glow,,0,0,0,,{\blur14\fad(30,30)}COMPLEJOS
+Dialogue: 1,0:00:27.62,0:00:28.18,Sub,,0,0,0,,{\blur0.6\fad(30,30)}COMPLEJOS
+Dialogue: 0,0:00:28.18,0:00:28.74,Glow,,0,0,0,,{\blur14\fad(30,30)}Y SOLUCIONES
+Dialogue: 1,0:00:28.18,0:00:28.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y SOLUCIONES
+Dialogue: 0,0:00:28.74,0:00:29.62,Glow,,0,0,0,,{\blur14\fad(30,30)}ELECTRIFICADAS
+Dialogue: 1,0:00:28.74,0:00:29.62,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ELECTRIFICADAS
+Dialogue: 0,0:00:29.62,0:00:30.42,Glow,,0,0,0,,{\blur14\fad(30,30)}QUE YA HICIERON
+Dialogue: 1,0:00:29.62,0:00:30.42,Sub,,0,0,0,,{\blur0.6\fad(30,30)}QUE YA HICIERON
+Dialogue: 0,0:00:30.42,0:00:30.82,Glow,,0,0,0,,{\blur14\fad(30,30)}HISTORIA
+Dialogue: 1,0:00:30.42,0:00:30.82,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HISTORIA
+Dialogue: 0,0:00:30.82,0:00:31.44,Glow,,0,0,0,,{\blur14\fad(30,30)}EN EL PASADO
+Dialogue: 1,0:00:30.82,0:00:31.44,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN EL PASADO
+Dialogue: 0,0:00:31.73,0:00:32.50,Glow,,0,0,0,,{\blur14\fad(30,30)}FORD RACING
+Dialogue: 1,0:00:31.73,0:00:32.50,Sub,,0,0,0,,{\blur0.6\fad(30,30)}FORD RACING
+Dialogue: 0,0:00:32.50,0:00:33.46,Glow,,0,0,0,,{\blur14\fad(30,30)}Y M-SPORT
+Dialogue: 1,0:00:32.50,0:00:33.46,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y M-SPORT
+Dialogue: 0,0:00:33.46,0:00:33.94,Glow,,0,0,0,,{\blur14\fad(30,30)}APOSTARON
+Dialogue: 1,0:00:33.46,0:00:33.94,Sub,,0,0,0,,{\blur0.6\fad(30,30)}APOSTARON
+Dialogue: 0,0:00:33.94,0:00:34.90,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx86\fscy86}POR UNA FILOSOFÍA
+Dialogue: 1,0:00:33.94,0:00:34.90,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx86\fscy86}POR UNA FILOSOFÍA
+Dialogue: 0,0:00:34.90,0:00:35.46,Glow,,0,0,0,,{\blur14\fad(30,30)}MECÁNICA
+Dialogue: 1,0:00:34.90,0:00:35.46,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MECÁNICA
+Dialogue: 0,0:00:35.46,0:00:36.18,Glow,,0,0,0,,{\blur14\fad(30,30)}BRUTALMENTE
+Dialogue: 1,0:00:35.46,0:00:36.18,Sub,,0,0,0,,{\blur0.6\fad(30,30)}BRUTALMENTE
+Dialogue: 0,0:00:36.18,0:00:36.82,Glow,,0,0,0,,{\blur14\fad(30,30)}HONESTA
+Dialogue: 1,0:00:36.18,0:00:36.82,Sub,,0,0,0,,{\blur0.6\fad(30,30)}HONESTA
+Dialogue: 0,0:00:36.82,0:00:37.78,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx97\fscy97}REFINADA A BASE
+Dialogue: 1,0:00:36.82,0:00:37.78,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx97\fscy97}REFINADA A BASE
+Dialogue: 0,0:00:37.78,0:00:38.74,Glow,,0,0,0,,{\blur14\fad(30,30)}DE KILÓMETROS
+Dialogue: 1,0:00:37.78,0:00:38.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE KILÓMETROS
+Dialogue: 0,0:00:38.74,0:00:39.22,Glow,,0,0,0,,{\blur14\fad(30,30)}ARENA
+Dialogue: 1,0:00:38.74,0:00:39.22,Sub,,0,0,0,,{\blur0.6\fad(30,30)}ARENA
+Dialogue: 0,0:00:39.22,0:00:39.86,Glow,,0,0,0,,{\blur14\fad(30,30)}Y FALLOS
+Dialogue: 1,0:00:39.22,0:00:39.86,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y FALLOS
+Dialogue: 0,0:00:39.86,0:00:40.42,Glow,,0,0,0,,{\blur14\fad(30,30)}CORREGIDOS
+Dialogue: 1,0:00:39.86,0:00:40.42,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CORREGIDOS
+Dialogue: 0,0:00:40.42,0:00:41.09,Glow,,0,0,0,,{\blur14\fad(30,30)}EN CARRERA
+Dialogue: 1,0:00:40.42,0:00:41.09,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN CARRERA
+Dialogue: 0,0:00:41.58,0:00:42.78,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx78\fscy78}ESTA ES LA ANATOMÍA
+Dialogue: 1,0:00:41.58,0:00:42.78,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx78\fscy78}ESTA ES LA ANATOMÍA
+Dialogue: 0,0:00:42.78,0:00:43.46,Glow,,0,0,0,,{\blur14\fad(30,30)}COMPLETA
+Dialogue: 1,0:00:42.78,0:00:43.46,Sub,,0,0,0,,{\blur0.6\fad(30,30)}COMPLETA
+Dialogue: 0,0:00:43.46,0:00:44.06,Glow,,0,0,0,,{\blur14\fad(30,30)}COMPONENTE
+Dialogue: 1,0:00:43.46,0:00:44.06,Sub,,0,0,0,,{\blur0.6\fad(30,30)}COMPONENTE
+Dialogue: 0,0:00:44.06,0:00:44.94,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx91\fscy91}POR COMPONENTE
+Dialogue: 1,0:00:44.06,0:00:44.94,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx91\fscy91}POR COMPONENTE
+Dialogue: 0,0:00:44.94,0:00:46.94,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx78\fscy78}DEL FORD RAPTOR T1+
+Dialogue: 1,0:00:44.94,0:00:46.94,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx78\fscy78}DEL FORD RAPTOR T1+
+Dialogue: 0,0:00:46.94,0:00:47.50,Glow,,0,0,0,,{\blur14\fad(30,30)}QUE PILOTARÁ
+Dialogue: 1,0:00:46.94,0:00:47.50,Sub,,0,0,0,,{\blur0.6\fad(30,30)}QUE PILOTARÁ
+Dialogue: 0,0:00:47.50,0:00:48.30,Glow,,0,0,0,,{\blur14\fad(30,30)}CARLOS SAINZ
+Dialogue: 1,0:00:47.50,0:00:48.30,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CARLOS SAINZ
+Dialogue: 0,0:00:48.30,0:00:49.84,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx94\fscy94}EN EL DAKAR 2027
+Dialogue: 1,0:00:48.30,0:00:49.84,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx94\fscy94}EN EL DAKAR 2027
+Dialogue: 0,0:00:50.06,0:00:50.38,Glow,,0,0,0,,{\blur14\fad(30,30)}Y CÓMO
+Dialogue: 1,0:00:50.06,0:00:50.38,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y CÓMO
+Dialogue: 0,0:00:50.38,0:00:51.26,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx88\fscy88}HA EVOLUCIONADO
+Dialogue: 1,0:00:50.38,0:00:51.26,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx88\fscy88}HA EVOLUCIONADO
+Dialogue: 0,0:00:51.26,0:00:51.58,Glow,,0,0,0,,{\blur14\fad(30,30)}RESPECTO
+Dialogue: 1,0:00:51.26,0:00:51.58,Sub,,0,0,0,,{\blur0.6\fad(30,30)}RESPECTO
+Dialogue: 0,0:00:51.58,0:00:52.22,Glow,,0,0,0,,{\blur14\fad(30,30)}A LA VERSIÓN
+Dialogue: 1,0:00:51.58,0:00:52.22,Sub,,0,0,0,,{\blur0.6\fad(30,30)}A LA VERSIÓN
+Dialogue: 0,0:00:52.22,0:00:53.04,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx88\fscy88}DEL AÑO ANTERIOR
+Dialogue: 1,0:00:52.22,0:00:53.04,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx88\fscy88}DEL AÑO ANTERIOR
+Dialogue: 0,0:00:56.67,0:00:57.10,Glow,,0,0,0,,{\blur14\fad(30,30)}PARA ENTENDER
+Dialogue: 1,0:00:56.67,0:00:57.10,Sub,,0,0,0,,{\blur0.6\fad(30,30)}PARA ENTENDER
+Dialogue: 0,0:00:57.10,0:00:57.50,Glow,,0,0,0,,{\blur14\fad(30,30)}EL SALTO
+Dialogue: 1,0:00:57.10,0:00:57.50,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL SALTO
+Dialogue: 0,0:00:57.50,0:00:59.90,Glow,,0,0,0,,{\blur14\fad(30,30)}DE 2026 A 2027
+Dialogue: 1,0:00:57.50,0:00:59.90,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE 2026 A 2027
+Dialogue: 0,0:00:59.90,0:01:00.62,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx92\fscy92}HAY QUE EMPEZAR
+Dialogue: 1,0:00:59.90,0:01:00.62,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx92\fscy92}HAY QUE EMPEZAR
+Dialogue: 0,0:01:00.62,0:01:01.34,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx98\fscy98}POR LA MADUREZ
+Dialogue: 1,0:01:00.62,0:01:01.34,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx98\fscy98}POR LA MADUREZ
+Dialogue: 0,0:01:01.34,0:01:02.01,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL PROYECTO
+Dialogue: 1,0:01:01.34,0:01:02.01,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL PROYECTO
+Dialogue: 0,0:01:02.43,0:01:03.84,Glow,,0,0,0,,{\blur14\fad(30,30)}EL DAKAR 2027
+Dialogue: 1,0:01:02.43,0:01:03.84,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL DAKAR 2027
+Dialogue: 0,0:01:03.84,0:01:04.16,Glow,,0,0,0,,{\blur14\fad(30,30)}MARCA
+Dialogue: 1,0:01:03.84,0:01:04.16,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MARCA
+Dialogue: 0,0:01:04.16,0:01:04.80,Glow,,0,0,0,,{\blur14\fad(30,30)}EL TERCER AÑO
+Dialogue: 1,0:01:04.16,0:01:04.80,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL TERCER AÑO
+Dialogue: 0,0:01:04.80,0:01:05.20,Glow,,0,0,0,,{\blur14\fad(30,30)}EN PISTA
+Dialogue: 1,0:01:04.80,0:01:05.20,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN PISTA
+Dialogue: 0,0:01:05.20,0:01:06.74,Glow,,0,0,0,,{\blur14\fad(30,30)}DEL RAPTOR T1+
+Dialogue: 1,0:01:05.20,0:01:06.74,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DEL RAPTOR T1+
+Dialogue: 0,0:01:07.07,0:01:07.60,Glow,,0,0,0,,{\blur14\fad(30,30)}EN UN RAID
+Dialogue: 1,0:01:07.07,0:01:07.60,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN UN RAID
+Dialogue: 0,0:01:07.60,0:01:08.40,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx98\fscy98}DE DOS SEMANAS
+Dialogue: 1,0:01:07.60,0:01:08.40,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx98\fscy98}DE DOS SEMANAS
+Dialogue: 0,0:01:08.40,0:01:08.88,Glow,,0,0,0,,{\blur14\fad(30,30)}NO GANA
+Dialogue: 1,0:01:08.40,0:01:08.88,Sub,,0,0,0,,{\blur0.6\fad(30,30)}NO GANA
+Dialogue: 0,0:01:08.88,0:01:09.60,Glow,,0,0,0,,{\blur14\fad(30,30)}SOLO EL COCHE
+Dialogue: 1,0:01:08.88,0:01:09.60,Sub,,0,0,0,,{\blur0.6\fad(30,30)}SOLO EL COCHE
+Dialogue: 0,0:01:09.60,0:01:10.24,Glow,,0,0,0,,{\blur14\fad(30,30)}MÁS RÁPIDO
+Dialogue: 1,0:01:09.60,0:01:10.24,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MÁS RÁPIDO
+Dialogue: 0,0:01:10.24,0:01:11.04,Glow,,0,0,0,,{\blur14\fad(30,30)}EN UN PRÓLOGO
+Dialogue: 1,0:01:10.24,0:01:11.04,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN UN PRÓLOGO
+Dialogue: 0,0:01:11.04,0:01:11.92,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx87\fscy87}SINO EL PROTOTIPO
+Dialogue: 1,0:01:11.04,0:01:11.92,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx87\fscy87}SINO EL PROTOTIPO
+Dialogue: 0,0:01:11.92,0:01:12.32,Glow,,0,0,0,,{\blur14\fad(30,30)}QUE MEJOR
+Dialogue: 1,0:01:11.92,0:01:12.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)}QUE MEJOR
+Dialogue: 0,0:01:12.32,0:01:12.96,Glow,,0,0,0,,{\blur14\fad(30,30)}GESTIONA
+Dialogue: 1,0:01:12.32,0:01:12.96,Sub,,0,0,0,,{\blur0.6\fad(30,30)}GESTIONA
+Dialogue: 0,0:01:12.96,0:01:13.44,Glow,,0,0,0,,{\blur14\fad(30,30)}LA FATIGA
+Dialogue: 1,0:01:12.96,0:01:13.44,Sub,,0,0,0,,{\blur0.6\fad(30,30)}LA FATIGA
+Dialogue: 0,0:01:13.44,0:01:14.47,Glow,,0,0,0,,{\blur14\fad(30,30)\fscx86\fscy86}DE SUS MATERIALES
+Dialogue: 1,0:01:13.44,0:01:14.47,Sub,,0,0,0,,{\blur0.6\fad(30,30)\fscx86\fscy86}DE SUS MATERIALES
+Dialogue: 0,0:01:14.47,0:01:14.88,Glow,,0,0,0,,{\blur14\fad(30,30)}EL PESO
+Dialogue: 1,0:01:14.47,0:01:14.88,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EL PESO
+Dialogue: 0,0:01:14.88,0:01:15.36,Glow,,0,0,0,,{\blur14\fad(30,30)}EN ORDEN
+Dialogue: 1,0:01:14.88,0:01:15.36,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN ORDEN
+Dialogue: 0,0:01:15.36,0:01:15.84,Glow,,0,0,0,,{\blur14\fad(30,30)}DE MARCHA
+Dialogue: 1,0:01:15.36,0:01:15.84,Sub,,0,0,0,,{\blur0.6\fad(30,30)}DE MARCHA
+Dialogue: 0,0:01:15.84,0:01:16.48,Glow,,0,0,0,,{\blur14\fad(30,30)}Y EL ACCESO
+Dialogue: 1,0:01:15.84,0:01:16.48,Sub,,0,0,0,,{\blur0.6\fad(30,30)}Y EL ACCESO
+Dialogue: 0,0:01:16.48,0:01:17.04,Glow,,0,0,0,,{\blur14\fad(30,30)}MECÁNICO
+Dialogue: 1,0:01:16.48,0:01:17.04,Sub,,0,0,0,,{\blur0.6\fad(30,30)}MECÁNICO
+Dialogue: 0,0:01:17.04,0:01:17.76,Glow,,0,0,0,,{\blur14\fad(30,30)}EN UN VIVAC
+Dialogue: 1,0:01:17.04,0:01:17.76,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN UN VIVAC
+Dialogue: 0,0:01:17.76,0:01:18.32,Glow,,0,0,0,,{\blur14\fad(30,30)}CON EL RELOJ
+Dialogue: 1,0:01:17.76,0:01:18.32,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CON EL RELOJ
+Dialogue: 0,0:01:18.32,0:01:18.80,Glow,,0,0,0,,{\blur14\fad(30,30)}CORRIENDO
+Dialogue: 1,0:01:18.32,0:01:18.80,Sub,,0,0,0,,{\blur0.6\fad(30,30)}CORRIENDO
+Dialogue: 0,0:01:18.80,0:01:19.36,Glow,,0,0,0,,{\blur14\fad(30,30)}EN CONTRA
+Dialogue: 1,0:01:18.80,0:01:19.36,Sub,,0,0,0,,{\blur0.6\fad(30,30)}EN CONTRA
