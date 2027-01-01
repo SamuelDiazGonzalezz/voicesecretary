@@ -27,6 +27,7 @@ Cuando el cliente pida «clipéalo» un vídeo largo, se hace así. El ejemplo c
 - Publicación: `POST /v1/posts` con `title` (YouTube, ≤ 100 caracteres, «Parte X/N»), `content` (descripción con
   «Vídeo completo en el canal EVO HERITAGE» y hashtags), `tags`, y en Facebook `platformSpecificData:
   {"contentType": "reel"}`. YouTube los clasifica solos como Shorts (vertical y < 3 min).
+- **Fuentes en todas las descripciones**, solo las principales: 2 o 3 como mucho.
 - **Una publicación cada 4 horas**, hora de Madrid. Script: `REELS=1 TIKTOK=1 python3 scripts/zernio-schedule.py`
   (`ONLY_TIKTOK=1` para programar solo TikTok)
   (textos en `clips/posts.json`, horas en `WHEN`).
