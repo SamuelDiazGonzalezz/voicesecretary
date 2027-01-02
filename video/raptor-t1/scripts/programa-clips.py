@@ -38,7 +38,7 @@ for k, p in enumerate(posts):
         if r in ('youtube', 'facebook'): b['mediaItems'][0]['thumbnail'] = portada; b['title'] = p['title']
         if r == 'youtube': b.update(content=p['text'], tags=p['tags'], visibility='public')
         if r == 'facebook': b['content'] = largo; b['platforms'][0]['platformSpecificData'] = {'contentType': 'reel'}
-        if r == 'instagram': b['content'] = p['title'] + '\n\n' + p['instagram']; b['platforms'][0]['platformSpecificData'] = {'shareToFeed': False, 'instagramThumbnail': portada}
+        if r == 'instagram': b['content'] = p['title'] + '\n\n' + p['instagram']; b['platforms'][0]['platformSpecificData'] = {'shareToFeed': True, 'instagramThumbnail': portada}
         if r == 'tiktok':                                     # la locución es sintética, así que se declara; si TikTok no acepta la portada, coge el fotograma de la imagen final
             b.update(content=largo, tiktokSettings={'privacy_level': 'PUBLIC_TO_EVERYONE', 'allow_comment': True, 'allow_duet': True, 'allow_stitch': True, 'commercial_content_type': 'none', 'content_preview_confirmed': True, 'express_consent_given': True,
                      'media_type': 'video', 'video_cover_image_url': portada, 'video_cover_timestamp_ms': int((dur - 1.8) * 1000), 'auto_add_music': False, 'video_made_with_ai': True})
