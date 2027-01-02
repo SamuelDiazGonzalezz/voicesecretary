@@ -2,13 +2,13 @@
 #   python3 scripts/programa-clips.py 2027-01-01T15:00 youtube,tiktok            solo enseña el plan; no sube ni programa nada
 #   python3 scripts/programa-clips.py 2027-01-01T15:00 youtube,tiktok --hazlo    sube los clips y los programa. La hora es la de Canarias
 # Los ids quedan en reels/scheduled.json, por clip y red; si se corta, al repetir la orden sigue por donde iba. Para quitar uno: DELETE /v1/posts/{id}.
-# La clave la inyecta el proxy del entorno (cabecera Authorization); aquí va un valor de relleno. TikTok va con la segunda cuenta de Zernio.
+# La clave la inyecta el proxy del entorno (cabecera Authorization); aquí va un valor de relleno. TikTok e Instagram van con la segunda cuenta de Zernio.
 import json, os, subprocess, sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = lambda *p: os.path.join(ROOT, 'reels', *p)
 API, API_TT, CAN = 'https://zernio.com/api/v1', 'https://api.zernio.com/v1', ZoneInfo('Atlantic/Canary')
-CUENTA = {'youtube': '6b1b34f012702b8c99a17078', 'tiktok': '6b21c6994a709aaf4fc6b27b', 'facebook': '6b1b3549843258322e512af5'}
+CUENTA = {'youtube': '6b1b34f012702b8c99a17078', 'tiktok': '6b21c6994a709aaf4fc6b27b', 'facebook': '6b1b3549843258322e512af5', 'instagram': '6b38ed411ff5cbcd52a3cbcb'}
 CADA = timedelta(hours=3)
 args = [x for x in sys.argv[1:] if not x.startswith('--')]; hazlo = '--hazlo' in sys.argv
 if len(args) != 2 or not set(args[1].split(',')) <= set(CUENTA): sys.exit('faltan la hora de Canarias del primer clip y las redes, por ejemplo: 2027-01-01T15:00 youtube,tiktok')
@@ -35,12 +35,13 @@ for k, p in enumerate(posts):
     if e not in done: done.append(e)
     for r in faltan:
         b = {'scheduledFor': iso, 'timezone': 'Europe/Madrid', 'mediaItems': [{'type': 'video', 'url': video}], 'platforms': [{'platform': r, 'accountId': CUENTA[r]}]}
-        if r != 'tiktok': b['mediaItems'][0]['thumbnail'] = portada; b['title'] = p['title']
+        if r in ('youtube', 'facebook'): b['mediaItems'][0]['thumbnail'] = portada; b['title'] = p['title']
         if r == 'youtube': b.update(content=p['text'], tags=p['tags'], visibility='public')
         if r == 'facebook': b['content'] = largo; b['platforms'][0]['platformSpecificData'] = {'contentType': 'reel'}
+        if r == 'instagram': b['content'] = p['title'] + '\n\n' + p['instagram']; b['platforms'][0]['platformSpecificData'] = {'shareToFeed': True, 'instagramThumbnail': portada}
         if r == 'tiktok':                                     # la locución es sintética, así que se declara; si TikTok no acepta la portada, coge el fotograma de la imagen final
             b.update(content=largo, tiktokSettings={'privacy_level': 'PUBLIC_TO_EVERYONE', 'allow_comment': True, 'allow_duet': True, 'allow_stitch': True, 'commercial_content_type': 'none', 'content_preview_confirmed': True, 'express_consent_given': True,
                      'media_type': 'video', 'video_cover_image_url': portada, 'video_cover_timestamp_ms': int((dur - 1.8) * 1000), 'auto_add_music': False, 'video_made_with_ai': True})
-        res = api('POST', '/posts', b, API_TT if r == 'tiktok' else API); post = res.get('post', res)
+        res = api('POST', '/posts', b, API_TT if r in ('tiktok', 'instagram') else API); post = res.get('post', res)
         if not post.get('_id'): sys.exit(f"no se ha creado {r} {p['clip']}: {str(res)[:400]}")
         e[r] = {'id': post['_id'], 'when': iso, 'mediaUrl': video, 'cover': portada}; json.dump(done, open(SAVED, 'w'), indent=1); print(hora, r, p['clip'], post.get('status'), [x.get('status') for x in post.get('platforms', [])], flush=True)

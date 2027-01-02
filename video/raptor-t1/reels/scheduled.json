@@ -18,6 +18,12 @@
    "when": "2027-01-01T15:00:00Z",
    "mediaUrl": "https://media.zernio.com/temp/1798807362957_6d8c84b8e0560c19_ford-raptor-reel1.mp4",
    "cover": "https://media.zernio.com/temp/1798807362105_7d5006bf7fa93408_portada.jpg"
+  },
+  "instagram": {
+   "id": "6b38fb2a3b5bcc22d30cf28f",
+   "when": "2027-01-02T15:00:00Z",
+   "mediaUrl": "https://media.zernio.com/temp/1798896423721_e7729e57fb0b7ba0_ford-raptor-reel1.mp4",
+   "cover": "https://media.zernio.com/temp/1798896422867_8e8ca72d76d8f9ce_portada.jpg"
   }
  },
  {
@@ -39,6 +45,12 @@
    "when": "2027-01-01T18:00:00Z",
    "mediaUrl": "https://media.zernio.com/temp/1798807370439_2bfcf8d7f2867279_ford-raptor-reel2.mp4",
    "cover": "https://media.zernio.com/temp/1798807369538_010bb5609d6e1441_portada.jpg"
+  },
+  "instagram": {
+   "id": "6b38fb3115720cb02ddef2de",
+   "when": "2027-01-02T18:00:00Z",
+   "mediaUrl": "https://media.zernio.com/temp/1798896429601_6fde29785c2d8390_ford-raptor-reel2.mp4",
+   "cover": "https://media.zernio.com/temp/1798896428872_a76bf2cf97dd7bca_portada.jpg"
   }
  },
  {
@@ -60,6 +72,12 @@
    "when": "2027-01-01T21:00:00Z",
    "mediaUrl": "https://media.zernio.com/temp/1798807377095_658398873bc8e8e3_ford-raptor-reel3.mp4",
    "cover": "https://media.zernio.com/temp/1798807376453_a48da600859e21ee_portada.jpg"
+  },
+  "instagram": {
+   "id": "6b38fb3615720cb02ddef2e6",
+   "when": "2027-01-02T21:00:00Z",
+   "mediaUrl": "https://media.zernio.com/temp/1798896435664_c7f3ae426dd4b2d8_ford-raptor-reel3.mp4",
+   "cover": "https://media.zernio.com/temp/1798896435059_83638655c0075eab_portada.jpg"
   }
  },
  {
@@ -81,6 +99,12 @@
    "when": "2027-01-02T00:00:00Z",
    "mediaUrl": "https://media.zernio.com/temp/1798807384957_3ff2cb23f0378f84_ford-raptor-reel4.mp4",
    "cover": "https://media.zernio.com/temp/1798807384378_eeab04f085cc008b_portada.jpg"
+  },
+  "instagram": {
+   "id": "6b38fb3a799800a6b722a321",
+   "when": "2027-01-03T00:00:00Z",
+   "mediaUrl": "https://media.zernio.com/temp/1798896440665_7f23012d3dd43684_ford-raptor-reel4.mp4",
+   "cover": "https://media.zernio.com/temp/1798896439792_247b88b95b6f95f9_portada.jpg"
   }
  },
  {
@@ -102,6 +126,12 @@
    "when": "2027-01-02T03:00:00Z",
    "mediaUrl": "https://media.zernio.com/temp/1798807392449_e228063f21171132_ford-raptor-reel5.mp4",
    "cover": "https://media.zernio.com/temp/1798807391711_b844bc2b2df49a88_portada.jpg"
+  },
+  "instagram": {
+   "id": "6b38fb3f2659f712563b5b0e",
+   "when": "2027-01-03T03:00:00Z",
+   "mediaUrl": "https://media.zernio.com/temp/1798896444460_9c3c01299721a5d5_ford-raptor-reel5.mp4",
+   "cover": "https://media.zernio.com/temp/1798896443848_fc014b186ce5342a_portada.jpg"
   }
  },
  {
@@ -123,6 +153,12 @@
    "when": "2027-01-02T06:00:00Z",
    "mediaUrl": "https://media.zernio.com/temp/1798807400851_6dae71fa78f2ec58_ford-raptor-reel6.mp4",
    "cover": "https://media.zernio.com/temp/1798807399911_8dd5de46386f202b_portada.jpg"
+  },
+  "instagram": {
+   "id": "6b38fb4415720cb02ddef347",
+   "when": "2027-01-03T06:00:00Z",
+   "mediaUrl": "https://media.zernio.com/temp/1798896450450_92af219ddad0e4ff_ford-raptor-reel6.mp4",
+   "cover": "https://media.zernio.com/temp/1798896449429_27195b180fd99b7e_portada.jpg"
   }
  },
  {
@@ -144,6 +180,12 @@
    "when": "2027-01-02T09:00:00Z",
    "mediaUrl": "https://media.zernio.com/temp/1798807407588_55dd1151efd66113_ford-raptor-reel7.mp4",
    "cover": "https://media.zernio.com/temp/1798807407007_d22efbf3f181fdc0_portada.jpg"
+  },
+  "instagram": {
+   "id": "6b38fb48799800a6b722a360",
+   "when": "2027-01-03T09:00:00Z",
+   "mediaUrl": "https://media.zernio.com/temp/1798896454407_b22f758d61a87f28_ford-raptor-reel7.mp4",
+   "cover": "https://media.zernio.com/temp/1798896453741_c37b3f18e1786333_portada.jpg"
   }
  }
 ]
